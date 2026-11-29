@@ -2,12 +2,16 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **45 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **49 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
-## design-and-formatting (2)
+## design-and-formatting (6)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
+| [a11y-semantic-audit](../skills/a11y-semantic-audit/SKILL.md) | 1.0.0 | Apache-2.0 | Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit. |
+| [a2ui-catalog-builder](../skills/a2ui-catalog-builder/SKILL.md) | 1.0.0 | Apache-2.0 | Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces. |
+| [agentic-design-lint](../skills/agentic-design-lint/SKILL.md) | 1.0.0 | Apache-2.0 | Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests. |
+| [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | 1.0.0 | Apache-2.0 | Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards. |
 | [impeccable](../skills/impeccable/SKILL.md) | 2.0.0 | Apache-2.0 | Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing. |
 | [latex](../skills/latex/SKILL.md) | 2.0.0 | Apache-2.0 | Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support. |
 
@@ -73,6 +77,7 @@ This repository contains **45 skills**. Each Perplexity upload archive contains 
 
 A skill lists the skills it needs under `requires` in `registry/skills.json`, and the ones its text names as optional under `related`. `npm run skills:install` from a checkout, or `npx --yes github:Leotus-Richard/AI-SKILLS --skill <name>` from any project, adds required skills automatically; see [installation](INSTALLATION.md#skills-that-require-other-skills). A skill not listed here names no other skill.
 
+- **agentic-design-lint** optionally works with `a11y-semantic-audit`, `dashboard-data-orchestrator`.
 - **create-verification-skill** optionally works with `maintain-verification-skill`.
 - **deslop** optionally works with `commit-workflow`.
 - **domain-modeling** optionally works with `grill-with-docs`.
@@ -96,10 +101,14 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 
 Every live evaluation (`skill-eval.yml`) of each skill's current version, newest first, from `registry/skills.json`. A result speaks only for the models it names: the same skill can help one model and not another. Lift is the Tier 3 score with the skill minus the score without it.
 
+- **a11y-semantic-audit** 1.0.0: not yet tested with a model
+- **a2ui-catalog-builder** 1.0.0: not yet tested with a model
+- **agentic-design-lint** 1.0.0: not yet tested with a model
 - **agile-work-hierarchy** 1.0.0: not yet tested with a model
 - **bug-report** 1.0.0: not yet tested with a model
 - **commit-workflow** 1.0.0: not yet tested with a model
 - **create-verification-skill** 3.0.0: not yet tested with a model
+- **dashboard-data-orchestrator** 1.0.0: not yet tested with a model
 - **deslop** 2.0.0: not yet tested with a model
 - **domain-modeling** 2.0.0: not yet tested with a model
 - **enterprise-agent-architecture** 1.0.0: not yet tested with a model
@@ -147,6 +156,18 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 
 Newest first. Each entry states the expected behavior of that version; see [versioning](VERSIONING.md).
 
+### a11y-semantic-audit
+
+- **1.0.0** (2026-11-29, initial): When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals.
+
+### a2ui-catalog-builder
+
+- **1.0.0** (2026-11-29, initial): When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer.
+
+### agentic-design-lint
+
+- **1.0.0** (2026-11-29, initial): Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics.
+
 ### agile-work-hierarchy
 
 - **1.0.0** (2026-11-24, initial): Plans, reviews, or reconciles Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy with independent Bugs and separate dependency edges. Drafts by default and changes a tracker only with authorization; the bundled validator checks plan structure (exit 0 valid, 1 violations, 2 usage error).
@@ -165,6 +186,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): No longer carries a copy of maintain-verification-skill under references/upstream/related/; it names that skill as an optional follow-up for upkeep. Existing users who read the bundled copy should install maintain-verification-skill. control-ui and control-cli stay bundled, and generating and proving a verification skill is unchanged.
 - **1.0.1** (2026-11-24, patch): Behavior unchanged. SOURCE.md now records the SHA-256 of each upstream file whose link targets were adjusted at import, so the bundled copy can be verified.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Generate and execute a project-local verification skill for a local app; not remote deployment or installation.
+
+### dashboard-data-orchestrator
+
+- **1.0.0** (2026-11-29, initial): When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone.
 
 ### deslop
 
@@ -370,10 +395,14 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ## Provenance
 
+- **a11y-semantic-audit**: user-supplied; user-supplied source with no independently verified URL.
+- **a2ui-catalog-builder**: user-supplied; user-supplied source with no independently verified URL.
+- **agentic-design-lint**: user-supplied; user-supplied source with no independently verified URL.
 - **agile-work-hierarchy**: original; <https://github.com/Leotus-Richard/AI-SKILLS/tree/881f8a1e46a3f8b64f22ac9d6d95824f137e26ea/skills/graph-engineering>, <https://docs.github.com/en/rest/issues/sub-issues>, <https://linear.app/docs/parent-and-sub-issues>, <https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics?view=azure-devops>, <https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/>.
 - **bug-report**: original; user-supplied source with no independently verified URL.
 - **commit-workflow**: user-supplied; user-supplied source with no independently verified URL.
 - **create-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/create-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-ui>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-cli>.
+- **dashboard-data-orchestrator**: user-supplied; user-supplied source with no independently verified URL.
 - **deslop**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/deslop/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit>.
 - **domain-modeling**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>.
 - **enterprise-agent-architecture**: user-supplied; user-supplied source with no independently verified URL.

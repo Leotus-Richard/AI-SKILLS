@@ -2,6 +2,93 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "name": "a11y-semantic-audit",
+      "version": "1.0.0",
+      "description": "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Described as grounded in design sources that were not named, so none is cited or checked. Directives unchanged at import; frontmatter adapted.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-29",
+          "expectedBehavior": "When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/a11y-semantic-audit",
+      "fileCount": 3,
+      "uncompressedBytes": 16594,
+      "contentSha256": "842b406325fa108b19a8376c68e83e39b15afec65a9eee2d60acddd4ca48c3e7"
+    },
+    {
+      "name": "a2ui-catalog-builder",
+      "version": "1.0.0",
+      "description": "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The catalog schema is the author's and was not checked against a published A2UI specification. At import the JSON example was made valid and the 75% token-saving figure marked as an unmeasured estimate.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-29",
+          "expectedBehavior": "When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/a2ui-catalog-builder",
+      "fileCount": 3,
+      "uncompressedBytes": 16362,
+      "contentSha256": "63eb1509b79873896e521c07eef2f8bf083a600a602d45dacfccdffbd469a91a"
+    },
+    {
+      "name": "agentic-design-lint",
+      "version": "1.0.0",
+      "description": "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "a11y-semantic-audit",
+        "dashboard-data-orchestrator"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Bundles the owner's ESLint plugin and GitHub Actions workflow. At import the touch-target pattern was fixed, the plugin renamed to .cjs and the workflow moved off Node.js 20. Tested only against hand-built AST nodes.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-29",
+          "expectedBehavior": "Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/agentic-design-lint",
+      "fileCount": 5,
+      "uncompressedBytes": 24263,
+      "contentSha256": "a2ca97ee12cbe43aaac7e6677206e56f133a24da51892044a6f2606e0f414f76"
+    },
+    {
       "name": "agile-work-hierarchy",
       "version": "1.0.0",
       "description": "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira.",
@@ -144,6 +231,34 @@
       "fileCount": 9,
       "uncompressedBytes": 33449,
       "contentSha256": "cdf6c330a32af2fac9c58e5a4295230d2a2e70923a86624dde072952331652f6"
+    },
+    {
+      "name": "dashboard-data-orchestrator",
+      "version": "1.0.0",
+      "description": "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. No upstream source is cited. Directives unchanged at import; frontmatter adapted.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-29",
+          "expectedBehavior": "When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/dashboard-data-orchestrator",
+      "fileCount": 3,
+      "uncompressedBytes": 15191,
+      "contentSha256": "14c32148835575d8fa3a515551c79ae0e5fdcc0c21cb75e298df5ed135f7fea8"
     },
     {
       "name": "deslop",
