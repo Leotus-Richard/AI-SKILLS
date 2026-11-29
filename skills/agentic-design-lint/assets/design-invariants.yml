@@ -23,4 +23,4 @@ jobs:
         run: npm ci
 
       - name: Run Agentic Design AST Linter
-        run: npx eslint 'src/**/*.{jsx,tsx}' --rule 'agentic-design/no-pseudo-buttons: error' --rule 'agentic-design/require-explicit-form-labels: error' --rule 'agentic-design/tabular-numeric-alignment: warn' --rule 'agentic-design/minimum-touch-target: error'
+        run: ./node_modules/.bin/eslint 'src/**/*.{jsx,tsx}' --rule 'agentic-design/no-pseudo-buttons: error' --rule 'agentic-design/require-explicit-form-labels: error' --rule 'agentic-design/tabular-numeric-alignment: warn' --rule 'agentic-design/minimum-touch-target: error'
