@@ -1,0 +1,58 @@
+---
+name: a11y-semantic-audit
+description: "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit."
+metadata:
+  version: "1.0.0"
+  author: "Leotus-Richard"
+  tags: [design-and-formatting]
+---
+
+# A11y Semantic Audit — Inclusive Component & Semantic HTML Directives
+
+When authoring or modifying interface components or templates, execute the following mandatory checks. Standard semantic HTML elements must always be prioritized over custom `<div>` / ARIA hacks.
+
+---
+
+## 1. Semantic Elements vs. Pseudo-Buttons
+- **Prohibit `<div>` / `<span>` Buttons**: Never attach click handlers or `role="button"` to non-interactive elements (`<div>`, `<span>`, `<a>` without `href`). Use standard `<button type="button">` or `<button type="submit">`.
+- **Link vs. Button Separation**:
+  - If it navigates to a new URL, destination, or anchor: use an `<a href="...">`.
+  - If it triggers an action, state mutation, dialog, or script: use a `<button>`.
+- **Keyboard Parity for Free**: Using native `<button>` automatically guarantees Space and Enter activation, standard tab focus order, and screen reader announcements without custom event listeners.
+
+---
+
+## 2. Inclusive Form Design Patterns
+- **Labels Above Inputs**: Every form field must have an explicit, persistent `<label for="[id]">` positioned directly **above** the input element.
+  - **The Placeholder Anti-Pattern**: Never rely on `placeholder` text as a label. Placeholders disappear on focus, exhibit insufficient visual contrast, and fail assistive technology.
+  - **No Floating Labels**: Avoid floating labels that shrink or animate, as they create cognitive friction and legibility issues for low-vision users.
+- **Form Grouping & Legends**: Multi-field groups (such as radio button lists or checkbox groups) must be wrapped in a `<fieldset>` with an explicit `<legend>`.
+- **Error Summary Banners**:
+  - Form validation errors must be collected in an Error Summary banner at the top of the form with `role="group"` and `aria-labelledby="error-summary-heading"`.
+  - Heading text must be clear and non-punitive (e.g., *"There is a problem"*, not *"Invalid Input Error"*).
+  - Each item in the error summary must anchor link directly to the corresponding field `id` with `aria-describedby` linking the inline message.
+
+---
+
+## 3. Stateful & Interactive Component Semantics
+- **Toggle Buttons**:
+  - Implement toggles using `<button aria-pressed="true|false">` or `<button aria-expanded="true|false">`.
+  - Do not repurpose `<input type="checkbox">` for immediate actions (e.g., toggling dark mode or activating features), as checkboxes imply deferred submission.
+- **Accordions & Disclosures**:
+  - Use `<button aria-expanded="true|false" aria-controls="[content-id]">` to toggle collapsible content.
+  - The expandable container must have an explicit `id="[content-id]"` matching `aria-controls`.
+- **Modals & Dialogs**:
+  - Use standard `<dialog>` or a container with `role="dialog"`, `aria-modal="true"`, and `aria-labelledby="[title-id]"`.
+  - Maintain a strict **focus trap** within the modal while open.
+  - Pressing `Escape` must dismiss the dialog and restore keyboard focus to the triggering element.
+- **Live Regions**:
+  - Asynchronous content updates (search result counts, dynamic filter counters, upload progress) must be wrapped in an `aria-live="polite"` or `role="status"` container to announce changes without interrupting active screen reader tasks.
+
+---
+
+## 4. Bounded Affordance & Touch Ergonomics
+- **Bounded Interactive Shapes**: Interactive elements must feature clear, bounded containers (visible borders or contrasting surface fills). Never leave interactive controls as floating, unbounded text.
+- **Minimum 50×50px Hit Targets**: Touch targets must occupy at least **50×50px** of clickable/tappable area (via padding or physical dimensions) to accommodate finger-tap imprecision.
+- **Catastrophe Reversibility (Undo over Modals)**:
+  - Destructive actions (deletions, archiving) should avoid intrusive confirmation modals (*"Are you sure?"*).
+  - Implement immediate execution paired with a persistent, non-modal **Undo notification banner**.

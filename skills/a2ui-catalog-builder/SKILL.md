@@ -1,0 +1,76 @@
+---
+name: a2ui-catalog-builder
+description: "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces."
+metadata:
+  version: "1.0.0"
+  author: "Leotus-Richard"
+  tags: [design-and-formatting]
+---
+
+# A2UI Catalog Builder — Generative UI Architecture & Catalog Directives
+
+When building interfaces where artificial intelligence or autonomous agents generate user interfaces, eliminate unstructured markdown chat streams. Enforce the **A2UI protocol** and **System 1 Action Autocomplete** to render native, secure, interactive components.
+
+---
+
+## 1. Strict Separation of Layout and Data (Security Invariant)
+- **Zero Raw Executable Code**: Autonomous agents are strictly prohibited from generating raw HTML strings, JSX snippets, or executable JavaScript scripts.
+- **Lightweight Declarative Schema**: Agents emit only declarative JSON specifications referencing pre-registered, client-side native components (React, SwiftUI, Flutter).
+- **Injection Defense**: Client applications bind live database records to pre-vetted catalog components. Unsanitized LLM output can never execute malicious scripts or alter DOM structure beyond declared component schemas.
+
+---
+
+## 2. The A2UI Catalog Specification
+Every A2UI interface must be composed from a versioned, strictly typed component catalog adhering to the following schema:
+
+```json
+{
+  "version": "v1.0",
+  "surfaceId": "unique-surface-guid",
+  "catalogId": "enterprise_design_system_v2",
+  "components": [
+    {
+      "id": "action-card-root",
+      "component": "ActionCard",
+      "properties": {
+        "title": "Approve Vendor Invoice #4092",
+        "badge": { "label": "Requires Review", "variant": "warning" },
+        "fields": [
+          { "label": "Vendor", "value": "Acme Industrial Logistics" },
+          { "label": "Amount", "value": "$14,820.00", "numericAlign": "right" }
+        ],
+        "actions": [
+          {
+            "id": "approve-btn",
+            "type": "button",
+            "variant": "primary",
+            "label": "Approve Transfer",
+            "actionPayload": { "endpoint": "/api/v1/invoices/4092/approve", "method": "POST" }
+          },
+          {
+            "id": "reject-btn",
+            "type": "button",
+            "variant": "destructive",
+            "label": "Reject",
+            "actionPayload": { "endpoint": "/api/v1/invoices/4092/reject", "method": "POST" }
+          }
+        ]
+      }
+    }
+  ]
+}
+```
+
+---
+
+## 3. Server-Side Macro Optimization (Token Reduction)
+- **Avoid Verbose Repetition**: Do not require frontier models to generate repetitive component boilerplate (CSS classes, padding tokens, container wrappers).
+- **Macro Expansion Engine**: Agents emit compact functional intents (e.g., `{"macro": "ReviewInvoice", "invoiceId": 4092}`); a lightweight server-side pre-processor expands this macro into the full A2UI JSON tree before transmission.
+- **Inference Efficiency**: Cuts LLM token generation overhead (the author estimates by up to 75%; not measured here) and keeps the output on the design system tokens the macros expand to.
+
+---
+
+## 4. System 1 Autocomplete for Actions
+- **Action-Oriented Anticipation**: Rather than waiting for conversational back-and-forth, monitor live user inputs, keystrokes, and workspace state to proactively render progressive action cards.
+- **Micro-Decision Cards**: When intent confidence exceeds threshold (e.g., matching a candidate profile, scheduling a meeting, triggering a deployment), render a pre-populated action card directly inline with keyboard-accessible approval toggles.
+- **Instant Reversibility**: Pair action cards with an immediate undo buffer instead of intrusive modal confirmations.
