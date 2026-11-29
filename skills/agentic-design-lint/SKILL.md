@@ -47,9 +47,10 @@ Enforce design invariants mechanically instead of relying on review. The rules t
    ```
 
    In a legacy `.eslintrc.js`, load the file with `require` and pass it through the config's plugin mechanism for the installed ESLint version. The `--rule` flags in the workflow only work once the plugin is registered.
-4. Copy `assets/design-invariants.yml` to `.github/workflows/` and adjust the paths filter to the project's source layout. Adding a workflow is a change to the repository's CI, so make it only when the user asked for the gate.
-5. Run ESLint locally on the source tree and report the findings per rule. Report which commands ran and what they printed. A workflow file that exists is not evidence that CI passed.
+4. Make sure `eslint` is a dev dependency in the project's lockfile. The workflow runs `./node_modules/.bin/eslint` after `npm ci`, so it fails rather than downloading an unpinned ESLint.
+5. Copy `assets/design-invariants.yml` to `.github/workflows/` and adjust the paths filter to the project's source layout. Adding a workflow is a change to the repository's CI, so make it only when the user asked for the gate.
+6. Run ESLint locally on the source tree and report the findings per rule. Report which commands ran and what they printed. A workflow file that exists is not evidence that CI passed.
 
 ## Limits
 
-The rules are syntactic heuristics. They read string literal attributes only, so a `className` built from an expression, a utility library such as `clsx`, or a styled component is not seen. `require-explicit-form-labels` accepts any `id` without checking that a matching `<label htmlFor>` exists or sits above the input. `minimum-touch-target` understands Tailwind-style class names only. Treat a clean run as "no listed pattern found", not as an accessibility audit.
+The rules are syntactic heuristics. They read string literal attributes only, so a `className` built from an expression, a utility library such as `clsx`, or a styled component is not seen. `require-explicit-form-labels` accepts any `id`; it does not look for a matching `<label htmlFor>` or where that label sits. `minimum-touch-target` understands Tailwind-style class names only. Treat a clean run as "no listed pattern found", not as an accessibility audit.
