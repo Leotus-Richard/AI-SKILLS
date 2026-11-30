@@ -5,6 +5,7 @@
 // From any project:     npx --yes github:Leotus-Richard/AI-SKILLS#<tag|commit> --skill <name...> [options]
 //
 //   --with-related  also install the skills the requested ones name as optional
+// When the selection holds both sides of a recorded contradiction, it says which guidance applies when.
 //   --print         print the equivalent Skills CLI command and install nothing
 //   --ref <ref>     install from the GitHub repository at this tag, branch or commit
 //   --source <src>  install from another path or repository
@@ -18,17 +19,20 @@ import { existsSync, readFileSync, realpathSync } from 'node:fs';
 import { basename, dirname, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  chooseSource, installArguments, installCommand, parseInstallArguments, resolveInstallSet, revisionFromLockfile,
+  chooseSource, contradictionNotice, contradictionsWithin, installArguments, installCommand, listContradictions,
+  parseInstallArguments, resolveInstallSet, revisionFromLockfile,
 } from './dependencies.mjs';
 
 const root = resolve(import.meta.dirname, '..');
 
+// `contradictions` lists the recorded contradictions this selection brings together.
 export function planInstall(argv, registry) {
   const options = parseInstallArguments(argv);
   // '*' already means every skill, and with no --skill the CLI asks which to install.
-  if (options.all) return { options, skills: ['*'], added: [] };
-  if (!options.skills.length) return { options, skills: [], added: [] };
-  return { options, ...resolveInstallSet(registry.skills, options.skills, { withRelated: options.withRelated }) };
+  if (options.all) return { options, skills: ['*'], added: [], contradictions: listContradictions(registry.contradictions) };
+  if (!options.skills.length) return { options, skills: [], added: [], contradictions: [] };
+  const plan = resolveInstallSet(registry.skills, options.skills, { withRelated: options.withRelated });
+  return { options, ...plan, contradictions: contradictionsWithin(registry.contradictions, plan.skills) };
 }
 
 function ancestors(directory) {
@@ -70,7 +74,7 @@ function isMainModule() {
 if (isMainModule()) {
   try {
     const registry = JSON.parse(readFileSync(join(root, 'registry', 'skills.json'), 'utf8'));
-    const { options, skills, added } = planInstall(process.argv.slice(2), registry);
+    const { options, skills, added, contradictions } = planInstall(process.argv.slice(2), registry);
     const checkout = existsSync(join(root, 'skills'));
     const detected = checkout ? null : detectRevision(root);
     // A printed command is for use elsewhere, so it never names this machine's folder.
@@ -82,6 +86,12 @@ if (isMainModule()) {
       console.error('Could not tell which revision this copy came from, so skills come from the default branch. Pass --ref to pin them.');
     }
     for (const { name, reason } of added) console.error(`Also installing ${name} (${reason}).`);
+    // A notice, not a refusal: the skills still install, and each one's SKILL.md carries the same rule.
+    if (options.all && contradictions.length) {
+      console.error(`Installing every skill brings together all ${contradictions.length} recorded contradictions. The catalog (docs/CATALOG.md) lists which guidance applies when.`);
+    } else {
+      for (const entry of contradictions) console.error(contradictionNotice(entry));
+    }
     if (options.print) {
       console.log(installCommand(skills, { source, rest: options.rest }));
     } else {
