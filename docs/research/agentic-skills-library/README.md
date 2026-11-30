@@ -5,7 +5,7 @@ Two imports, kept here as reference material:
 - A shared Gemini report that proposes a library of 44 skills in 10 domains, built from seven notebooks.
 - That library as files, downloaded from Google Drive.
 
-Nothing in it has been adopted. None of the 44 skills exists under the repository's `skills/`, and the registry is unchanged.
+The 44 proposals remain research material. The combined contribution adds two installable skills to the registry, GPUI and Understand Anything. See [Skill overlap and composition](composition.md) for where the proposals overlap with the catalog and how to combine the installable skills.
 
 ## Files
 
