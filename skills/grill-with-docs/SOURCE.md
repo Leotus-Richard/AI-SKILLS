@@ -19,3 +19,7 @@ The MIT license for this source is included in LICENSE.txt.
 ## Revision on 24 November 2026
 
 Front-loaded the description's "Use when" trigger and shortened it; added `metadata` (author, tags) and Prerequisites, Limitations, and Troubleshooting sections drawn from the skill's existing guidance. Guided by SkillEvaluator 1.0.1 Tier 1 findings; no new capability is claimed. The description now points multi-session planning to Wayfinder. Author metadata credits Matt Pocock as the source author.
+
+## Changes in 1.1.0 (30 November 2026)
+
+Added a Contradictions section that says which guidance applies when `principle-never-block-on-the-human` or `interrogate` is also installed. The pointer to Wayfinder now names the `wayfinder` skill. This is the library's own text, not Matt Pocock's.

@@ -4,7 +4,7 @@ description: "Design, review or refine frontend interfaces using Impeccable's pr
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
@@ -30,7 +30,7 @@ Read `references/portability.md` at task start. Preserve the user's brief, conte
 4. For audit or critique, inspect the real target and use the selected rubric. Keep technical observations separate from visual judgment, identify locations/severity and label unrun checks. A visual score is not compliance certification. Do not fix during an evaluation-only task.
 5. Before authorized UI edits read `references/upstream/reference/craft-floor.md`. Keep refinement within the existing identity; replace a visual world only for an actual redesign request. Use native audit/adapt and platform guidance only when the source identifies iOS/Android/adaptive UI.
 6. Verify one batched desktop/mobile/state/keyboard pass where actually available, repair findings together, then confirm with at most one further round. Respect earlier task budgets. Report missing browser/render/detector evidence instead of claiming it passed; stop open-ended polishing.
-7. Hand off canonical work IDs to a `work-tracking` skill when one is installed and needed, and use a `commit-workflow` skill, if installed, only for explicitly authorized small tested commits. Do not ship, push or publish from a design pass.
+7. Hand off canonical work IDs to a work-tracking skill when one is installed and needed (in this library, `agile-work-hierarchy`), and use a `commit-workflow` skill, if installed, only for explicitly authorized small tested commits. Do not ship, push or publish from a design pass.
 
 ## Resources
 
@@ -42,6 +42,10 @@ The command catalog gives exact conditional playbook paths. Read native platform
 
 Return the requested local brief, evidence-linked review or scoped UI change with actual verification limits. Stop at unknown direction/authority. Browser live mode, pin shortcuts, hooks, native helper execution, image-provider calls and update checks are not enabled by this portable package.
 
+## Contradictions
+
+The `a11y-semantic-audit` skill, when installed, applies fixed rules that are stricter than the playbooks here: 50×50px touch targets where the playbooks use 44px, labels always above inputs and no floating labels. Meet the stricter rule in new components. In an established design, keep its identity as this hub says, report where it falls short of those rules, and change the pattern only when the user asked for that audit or for the fix. Name the rule behind each finding.
+
 ## Conditional dependencies and provenance
 
-Optional companions, used only when installed: `work-tracking` for shared work records, `commit-workflow` for authorized commits, and `create-verification-skill` for a requested reusable app check. Read only the selected companion. Preserve `LICENSE.txt` and `NOTICE.md`. The upstream hub and reference playbooks come from Impeccable 4.0.3 (<https://github.com/pbakaus/impeccable>); `SOURCE.md` lists the pinned commit and the few changes.
+Optional companions, used only when installed: a work-tracking skill such as `agile-work-hierarchy` for shared work records, `commit-workflow` for authorized commits, and `create-verification-skill` for a requested reusable app check. Read only the selected companion. Preserve `LICENSE.txt` and `NOTICE.md`. The upstream hub and reference playbooks come from Impeccable 4.0.3 (<https://github.com/pbakaus/impeccable>); `SOURCE.md` lists the pinned commit and the few changes.

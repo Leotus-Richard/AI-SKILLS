@@ -25,3 +25,7 @@ The license, MIT (Copyright (c) 2026 Lauren Tan), is bundled in `LICENSE.txt`.
 ## Changes in 2.0.0 (24 November 2026)
 
 The toolkit's shared `references/local-execution-contract.md` is removed. It was the same 4.7 KB file in every toolkit skill, and it named skills and a manifest that are not in this library. The limits that govern this skill are now a short list under Scope in `SKILL.md`. Left out as general practice rather than limits: its alias table, its dependency-reading and failure-handling vocabulary, and its reminders to keep output formats and build the smallest correct solution. Its commit rules are not copied here. They belong to the separate `commit-workflow` skill, which this skill uses when it is installed.
+
+## Changes in 2.1.0 (30 November 2026)
+
+The two mentions of a `work-tracking` skill, which is not in this library, now name `agile-work-hierarchy`, and "completionEvidence" is written out as recorded completion evidence.

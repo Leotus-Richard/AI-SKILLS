@@ -12,3 +12,7 @@ Changes at import:
 - "Slashes LLM token generation overhead by up to 75% while guaranteeing 100% adherence to design system tokens" is reworded to mark the 75% as the author's estimate. Neither figure was measured here.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
+
+## Changes in 2.0.0 (30 November 2026)
+
+Added a paragraph saying the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer in section 4 now applies only to actions that can be undone, with an explicit approval step for the rest, and names the `enterprise-agent-architecture` skill.

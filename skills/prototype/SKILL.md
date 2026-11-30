@@ -2,7 +2,7 @@
 name: prototype
 description: "Create a disposable local logic or UI prototype to settle a named design question; not production implementation."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -27,6 +27,10 @@ This skill applies to the selected task only and works locally. Do not activate 
 3. Avoid persistence unless it is the question; use owned scratch data only. Omit production polish that does not answer the decision.
 4. Exercise the edge cases or variants, capture the observed result and ask the user for subjective choices when needed.
 5. Keep the artifact local. Record the decision and a cleanup/promotion boundary; do not push a throwaway branch.
+
+## Contradictions
+
+The `wayfinder` skill, when installed, has prototype tickets that default to an outline, a diagram or a walkthrough, with runnable code only on request. When the question comes from such a ticket, follow that default unless the user asked for runnable code. Used on its own, this skill builds a runnable artifact.
 
 ## Commit handoff
 

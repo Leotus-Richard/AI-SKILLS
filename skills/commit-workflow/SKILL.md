@@ -3,7 +3,7 @@ name: commit-workflow
 description: "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work."
 compatibility: "Git. The project's own check commands must be known; this skill does not guess them."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -33,8 +33,14 @@ Slice boundaries, staged review, proposed message, confirmed identity or explici
 
 Never use the agent/harness identity as a fallback or infer an alias from an email/login. Do not use --no-verify, disable hooks, fake successful tests, silently weaken checks, or commit a red/incomplete slice. Repair at most two rounds, then stop/escalate with evidence. A plan to commit is not a commit.
 
+## Contradictions
+
+- The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. A commit is not covered by it. A commit still needs the authority described under Scope, and a missing identity or a failing check still blocks it.
+- The `principle-sequence-verifiable-units` skill, when installed, describes committing a failing test first and the fix on top. This skill's rule holds: no red commit. Watch the test fail, then commit the test and the fix together as one green slice, and name the observed failure under Tests.
+- The `principle-outcome-oriented-execution` skill, when installed, accepts planned breakage inside a declared migration phase. That breakage stays in the working tree. Commit at the phase's verification boundary, when the checks pass.
+
 ## Resources and dependencies
 
 Read `references/policy.md` for cadence/message/size rules and `references/identity.md` for identity safety. Use `assets/message.txt` only as a template.
 
-Where a test-driven-development skill or a work-tracking skill is installed, it supplies the observed red/green checks or the canonical work IDs when relevant. These are conditional disciplines, not mandatory stages or blanket publication permission.
+Where a test-driven-development skill or a work-tracking skill is installed, it supplies the observed red/green checks or the canonical work IDs when relevant. In this library the work-tracking skill is `agile-work-hierarchy`. These are conditional disciplines, not mandatory stages or blanket publication permission.

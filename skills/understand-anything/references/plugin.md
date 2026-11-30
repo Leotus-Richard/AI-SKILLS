@@ -12,9 +12,9 @@ This skill reads a graph. The parts of Understand-Anything that create or displa
 
 ## When the plugin is installed
 
-Hand the request to the plugin's command and follow the plugin's instructions for it, not this skill's. Hosts invoke commands differently, so use the form the host lists. When the host lists no such command, treat the plugin as not installed.
+Use a plugin command only for a request in the table above that the user made. A question the graph would have answered is not such a request: answer it from the source and mention the plugin as an option. For a request the user did make, hand it to the plugin's command and follow the plugin's instructions for it, not this skill's. Hosts invoke commands differently, so use the form the host lists. When the host lists no such command, treat the plugin as not installed.
 
-Before a command's first run in a project, tell the user what it does. This was read from the plugin's files at version 2.9.8, not observed running:
+Before a command's first run in a project, tell the user what it does and wait for their go-ahead. This was read from the plugin's files at version 2.9.8, not observed running:
 
 - `understand` installs the plugin's Node.js dependencies with pnpm and builds its analysis library inside the plugin's own folder the first time. It then runs a multi-stage analysis that dispatches subagents. Upstream warns that the first full run can use a large number of tokens on a big project. Later runs re-analyze changed files only.
 - It writes the graph and its working files into the project's data directory.

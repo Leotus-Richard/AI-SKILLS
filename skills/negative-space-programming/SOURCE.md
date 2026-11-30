@@ -10,3 +10,7 @@ Changes at import on 24 November 2026:
 - Added, from the skill's own guidance: an example request with its expected result, "Assertions and other guards", Prerequisites, Limitations and Troubleshooting.
 
 Checked at import: `assets/morph-foo.ts` was loaded with Node.js 26.13.1 (built-in type stripping). `morphFoo({ bar: 2 })` returned 10, and `morphFoo({})` threw an `AssertionError` with the message "foo.bar must be defined before morphFoo". It was not type-checked with `tsc`.
+
+## Changes in 1.1.0 (30 November 2026)
+
+Added a Contradictions section that says which guidance applies when `principle-type-system-discipline`, `principle-boundary-discipline` or `deslop` is also installed.
