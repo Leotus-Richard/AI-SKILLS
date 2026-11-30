@@ -11,11 +11,11 @@ Tier 1 and the PR scan need no model at all. Tier 2, Tier 3 and SkillSpector's L
 
 | Workflow | Trigger | Runner | Gate |
 | --- | --- | --- | --- |
-| `validate.yml` | PR, push to `main`, manual | Linux: self-hosted ARM64. macOS and Windows: GitHub-hosted. Fork PRs: GitHub-hosted Linux | Blocking |
+| `validate.yml` | PR, push to `main`, manual | Self-hosted. Fork PRs: not run | Blocking |
 | `skill-checks.yml` → SkillSpector | PR, push, manual | Self-hosted | **Blocking** on any active finding not in `.skillspector-baseline.yaml` |
 | `skill-checks.yml` → SkillEvaluator Tier 1 | PR (changed skills), push and manual (all) | Self-hosted, native install | Advisory until `SKILL_TIER1_ENFORCE=true` |
 | `skill-checks.yml` → PR comment | PRs from this repository | Self-hosted | Posts both results as one PR comment, updated on each push. The job that writes it never runs PR code |
-| `validate.yml` → Skill versions | PRs | Self-hosted; fork PRs GitHub-hosted | **Blocking.** A changed skill needs a version bump and an expected-behavior entry ([versioning](VERSIONING.md)) |
+| `validate.yml` → Skill versions | PRs | Self-hosted. Fork PRs: not run | **Blocking.** A changed skill needs a version bump and an expected-behavior entry ([versioning](VERSIONING.md)) |
 | `skill-eval.yml` | Manual; weekly if `SKILL_EVAL_SCHEDULED=true` | Self-hosted, Docker sandboxes, LM Studio or a cloud provider | Advisory. Produces reports |
 | `release.yml` | `v*` tag, manual | Self-hosted | Blocking |
 
@@ -37,7 +37,7 @@ The runners are ARM64 Linux VMs on Apple Silicon Macs. Each runner VM needs:
 
 **Security.** This repository is public. Self-hosted runners execute whatever the workflow checks out, so:
 
-- Every self-hosted job runs only for pushes, manual runs, and PRs from branches in this repository. Fork PRs get GitHub-hosted Linux validation, and a maintainer can run `skill-checks.yml` manually after reviewing the change.
+- Every self-hosted job runs only for pushes, manual runs, and PRs from branches in this repository. Fork PRs get no automatic checks. To check one, a maintainer reviews the change, pushes it to a branch in this repository, and the checks run there.
 - In **Settings → Actions → General**, also set *Fork pull request workflows from outside collaborators* to **Require approval for all outside collaborators**.
 - Use a dedicated, non-admin runner user. Consider ephemeral runners (`--ephemeral`) so each job starts clean.
 

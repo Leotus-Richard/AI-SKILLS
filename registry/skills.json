@@ -2,6 +2,67 @@
   "schemaVersion": 1,
   "skills": [
     {
+      "name": "a11y-semantic-audit",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Described as grounded in design sources that were not named, so none is cited or checked. Directives unchanged at import; frontmatter adapted."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "bump": "initial",
+          "expectedBehavior": "When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "a2ui-catalog-builder",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The catalog schema is the author's and was not checked against a published A2UI specification. At import the JSON example was made valid and the 75% token-saving figure marked as an unmeasured estimate."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "bump": "initial",
+          "expectedBehavior": "When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "agentic-design-lint",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "related": [
+        "a11y-semantic-audit",
+        "dashboard-data-orchestrator"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Bundles the owner's ESLint plugin and GitHub Actions workflow. At import the touch-target pattern was fixed, the plugin renamed to .cjs and the workflow moved off Node.js 20. Tested only against hand-built AST nodes."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "bump": "initial",
+          "expectedBehavior": "Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "agile-work-hierarchy",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -106,6 +167,25 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "dashboard-data-orchestrator",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. No upstream source is cited. Directives unchanged at import; frontmatter adapted."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-29",
+          "bump": "initial",
+          "expectedBehavior": "When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone."
         }
       ],
       "evaluations": []
