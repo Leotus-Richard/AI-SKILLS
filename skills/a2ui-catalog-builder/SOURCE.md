@@ -1,0 +1,14 @@
+# Source and contribution notes
+
+Written by the repository owner and contributed here under Apache-2.0 (`LICENSE.txt`) on 29 November 2026. No upstream source is cited. The catalog schema in section 2 is the author's; it was not checked against any published A2UI specification.
+
+Changes at import:
+
+- The non-standard `trigger` frontmatter key is folded into `description` as a "Use when" clause.
+- `metadata` gains `version`, `author` and `tags`; this repository starts the skill at 1.0.0.
+- The heading drops its `/a2ui-catalog-builder` slash-command prefix, since not every agent has slash commands.
+- The JSON example wrote the amount as `"\$14,820.00"`, which is not valid JSON. It is now `"$14,820.00"`, and the example parses.
+- Sections 3 and 4 had fallen outside the Markdown structure in the supplied text. They are restored as headed sections with the same bullets.
+- "Slashes LLM token generation overhead by up to 75% while guaranteeing 100% adherence to design system tokens" is reworded to mark the 75% as the author's estimate. Neither figure was measured here.
+
+Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.

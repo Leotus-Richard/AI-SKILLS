@@ -1,0 +1,13 @@
+# Source and contribution notes
+
+Written by the repository owner and contributed here under Apache-2.0 (`LICENSE.txt`) on 29 November 2026. The owner described it as grounded in design sources but did not name them, so no upstream source is cited and none was checked.
+
+Changes at import:
+
+- The non-standard `trigger` frontmatter key is folded into `description` as a "Use when" clause.
+- `metadata` gains `version`, `author` and `tags`; this repository starts the skill at 1.0.0.
+- The heading drops its `/dashboard-data-orchestrator` slash-command prefix, since not every agent has slash commands.
+
+The directives themselves are unchanged.
+
+Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
