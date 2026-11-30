@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  INSTALL_SOURCE, SKILLS_CLI_VERSION, chooseSource, findDependencyIssues, findNamedSkills, installCommand,
+  INSTALL_SOURCE, SKILLS_CLI_VERSION, chooseSource, contradictionNotice, contradictionsWithin, findContradictionIssues,
+  findDependencyIssues, findNamedSkills, installCommand, listContradictions, opposingSkills,
   parseInstallArguments, requiredClosure, resolveInstallSet, revisionFromLockfile,
 } from '../scripts/dependencies.mjs';
 import { findSkillsCli, planInstall } from '../scripts/install.mjs';
@@ -88,6 +89,76 @@ test('declarations and the skill text must agree', () => {
   assert.match(issues, /map-maker: SKILL\.md names the skill "retro"; list it under requires or related/);
   assert.match(issues, /interview: "retro" is listed in both requires and related/);
   assert.match(issues, /retro: requires must be a list of skill names/);
+});
+
+// press-on says not to ask; interview and map-maker wait for answers. interview and map-maker agree with each other.
+const disagreements = [
+  { id: 'asking', topic: 'Asking or proceeding', sides: [['press-on'], ['map-maker', 'interview']], rule: 'Proceed on reversible work. Wait where the answer is the output.' },
+  { id: 'alone', topic: 'Reviewing alone', sides: [['retro'], ['interview']], rule: 'Review alone for findings. Interview when decisions are open.' },
+];
+
+test('a selection is told about a contradiction only when it holds both sides', () => {
+  assert.deepEqual(contradictionsWithin(disagreements, ['interview', 'map-maker', 'glossary']), [], 'skills on one side agree');
+  assert.deepEqual(contradictionsWithin(disagreements, ['press-on', 'glossary']), []);
+  const found = contradictionsWithin(disagreements, ['press-on', 'interview', 'retro']);
+  assert.deepEqual(found.map(entry => entry.id), ['alone', 'asking'], 'ordered by id');
+  assert.deepEqual(found[1].sides, [['press-on'], ['interview']], 'only the selected skills are named');
+  assert.equal(
+    contradictionNotice(found[1]),
+    'Contradiction (Asking or proceeding): press-on and interview give different guidance on purpose. Proceed on reversible work. Wait where the answer is the output.',
+  );
+  assert.deepEqual(opposingSkills(disagreements, 'interview'), ['press-on', 'retro']);
+  assert.deepEqual(opposingSkills(disagreements, 'map-maker'), ['press-on'], 'not the skill beside it');
+  assert.deepEqual(opposingSkills(disagreements, 'glossary'), []);
+  assert.deepEqual(listContradictions(undefined), []);
+  assert.deepEqual(listContradictions([{ id: 'half', topic: 'One side', sides: [['retro']], rule: 'x' }, null]), [], 'a malformed entry warns nobody');
+});
+
+test('the install plan carries the contradictions its skills bring together', () => {
+  const registry = { skills: [...library, { name: 'press-on' }], contradictions: disagreements };
+  assert.deepEqual(planInstall(['--skill', 'press-on'], registry).contradictions, []);
+  const plan = planInstall(['--skill', 'press-on', 'map-maker'], registry);
+  assert.deepEqual(plan.skills, ['press-on', 'map-maker', 'interview', 'glossary']);
+  assert.deepEqual(plan.contradictions.map(entry => entry.id), ['asking'], 'a required skill counts: interview came with map-maker');
+  assert.deepEqual(plan.contradictions[0].sides, [['press-on'], ['interview', 'map-maker']]);
+  assert.equal(planInstall(['--skill', '*'], registry).contradictions.length, 2, 'every skill means every contradiction');
+  assert.deepEqual(planInstall(['--agent', 'codex'], registry).contradictions, []);
+  assert.deepEqual(planInstall(['--skill', 'retro', 'interview'], { skills: library }).contradictions, [], 'a registry without the list');
+});
+
+test('each skill in a contradiction names the skills it contradicts', () => {
+  const skills = [{ name: 'press-on' }, { name: 'map-maker', requires: ['interview'] }, { name: 'interview' }, { name: 'retro' }];
+  const texts = new Map([
+    ['press-on', 'Do not ask. The `interview` skill and the map-maker skill wait for answers: wait there.'],
+    ['map-maker', 'Charts a route with the `interview` skill. The press-on skill does not apply to its questions.'],
+    ['interview', 'Asks questions. The press-on skill does not apply. **retro** reviews alone.'],
+    ['retro', 'Reviews alone.'],
+  ]);
+  assert.deepEqual(findDependencyIssues(skills, texts, disagreements), [], 'a named opposing skill needs no requires or related entry');
+  assert.match(findDependencyIssues(skills, texts).join('\n'), /press-on: SKILL\.md names the skill "interview"; list it under requires or related/);
+  assert.deepEqual(findContradictionIssues(disagreements, skills, texts), [
+    'retro: contradiction "alone" puts it against "interview", but SKILL.md never names interview; say there which guidance applies when both are installed',
+  ]);
+  texts.set('retro', 'Reviews alone. The `interview` skill asks the user instead.');
+  assert.deepEqual(findContradictionIssues(disagreements, skills, texts), []);
+  assert.deepEqual(findContradictionIssues(undefined, skills, texts), []);
+
+  const issues = findContradictionIssues([
+    { id: 'Bad Id', topic: '', sides: [['retro'], ['retro', 'ghost']], rule: 'short' },
+    { id: 'alone', topic: 'Reviewing alone', sides: [['retro', 'retro'], ['interview']], rule: 'Review alone for findings. Interview when decisions are open.' },
+    { id: 'alone', topic: 'Again', sides: [['retro']], rule: 'Review alone for findings. Interview when decisions are open.' },
+    'nope',
+  ], skills, texts).join('\n');
+  assert.match(issues, /contradictions\[0\]\.id must be a lowercase hyphenated name/);
+  assert.match(issues, /contradiction "Bad Id": topic must name what the skills disagree on/);
+  assert.match(issues, /contradiction "Bad Id": rule must say which guidance applies when/);
+  assert.match(issues, /contradiction "Bad Id": "ghost" is not a skill in this library/);
+  assert.match(issues, /contradiction "Bad Id": "retro" is on both sides/);
+  assert.match(issues, /contradiction "alone": a side lists a skill twice/);
+  assert.match(issues, /contradictions\[2\]\.id "alone" is used twice/);
+  assert.match(issues, /contradiction "alone": sides must be two non-empty lists of skill names/);
+  assert.match(issues, /contradictions\[3\] must be an object/);
+  assert.deepEqual(findContradictionIssues({}, skills, texts), ['contradictions must be a list']);
 });
 
 test('installer arguments keep the CLI options and expand only the skills', () => {

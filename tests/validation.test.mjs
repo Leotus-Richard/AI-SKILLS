@@ -131,3 +131,29 @@ test('a skill that names another skill must declare it, and declarations must be
   save();
   assert.throws(() => validateRepository(root), /sample: requires lists "ghost", which is not a skill in this library/);
 });
+
+test('skills that contradict each other must be recorded and must each name the other', t => {
+  const { root, skill, registry } = fixture(t);
+  const other = join(root, 'skills', 'press-on');
+  mkdirSync(other, { recursive: true });
+  const otherMain = join(other, 'SKILL.md');
+  writeFileSync(otherMain, '---\nname: press-on\ndescription: Use this fixture as the other side.\nmetadata:\n  version: "1.0.0"\n---\n\nDo not ask.\n');
+  writeFileSync(join(other, 'LICENSE.txt'), 'Fixture license\n');
+  writeFileSync(join(other, 'SOURCE.md'), 'Fixture provenance\n');
+  registry.skills.push({ ...registry.skills[0], name: 'press-on' });
+  const save = () => writeFileSync(join(root, 'registry', 'skills.json'), JSON.stringify(registry));
+  const main = join(skill, 'SKILL.md');
+  writeFileSync(main, readFileSync(main, 'utf8') + '\nThe press-on skill does not apply here: ask and wait.\n');
+  save();
+  assert.throws(() => validateRepository(root), /sample: SKILL\.md names the skill "press-on"; list it under requires or related.*or under contradictions/);
+
+  registry.contradictions = [{ id: 'asking', topic: 'Asking or proceeding', sides: [['sample'], ['press-on']], rule: 'Proceed on reversible work. Wait where the answer is the output.' }];
+  save();
+  assert.throws(() => validateRepository(root), /press-on: contradiction "asking" puts it against "sample", but SKILL\.md never names sample/);
+  writeFileSync(otherMain, readFileSync(otherMain, 'utf8') + '\nThe `sample` skill waits for answers: wait there.\n');
+  assert.equal(validateRepository(root).skills.length, 2);
+
+  registry.contradictions[0].sides[1].push('ghost');
+  save();
+  assert.throws(() => validateRepository(root), /contradiction "asking": "ghost" is not a skill in this library/);
+});

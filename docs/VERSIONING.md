@@ -10,6 +10,7 @@ Each skill has its own [semantic version](https://semver.org/). Everything in `s
 | Version history and expected behavior | `versions` in the skill's entry in `registry/skills.json`, oldest first |
 | Models that tested a version | `evaluations` in the same registry entry, added by live evaluation runs |
 | Other skills it needs | `requires` and `related` in the same registry entry; see [dependencies](#dependencies) |
+| Skills it contradicts | `contradictions` at the top of `registry/skills.json`; see [contradictions](#contradictions) |
 
 The [catalog](CATALOG.md) shows each skill's version, what each version is expected to do, and which models last tested it.
 
@@ -55,6 +56,30 @@ A skill's registry entry may list `requires` (skills its workflow sends the agen
 
 Do not copy a library skill into another skill to avoid a dependency. See [installation](INSTALLATION.md#skills-that-require-other-skills) for how required skills are installed.
 
+## Contradictions
+
+Two skills may give different guidance on the same point when each serves its own goal. Record the pair once under `contradictions` at the top of `registry/skills.json`:
+
+```json
+{
+  "id": "stress-testing-a-design",
+  "topic": "Stress-testing a design",
+  "sides": [["interrogate"], ["grill-with-docs"]],
+  "rule": "Use interrogate to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
+}
+```
+
+- `sides` holds two lists. Every skill in one list contradicts every skill in the other. Skills in the same list do not contradict each other.
+- `rule` says which guidance applies when, in 20–500 characters. `topic` names the point of disagreement in at most 80.
+- Each skill names the skills on the other side in its `SKILL.md` and says there what to do when both are installed. An agent reads the skill text, not the registry.
+- A skill that names another only because the two contradict needs no `requires` or `related` entry for it.
+
+Record a contradiction only when both behaviors are wanted. When two skills give opposite guidance for the same situation and no goal separates them, decide which one holds and change the other.
+
+Joining or leaving a contradiction comes with a text change, so it is **minor**. It is **major** when the new text reverses what the skill does when it is installed alone.
+
+The [catalog](CATALOG.md#contradictions) lists every contradiction, and the install command prints the rule when one selection holds both sides; see [installation](INSTALLATION.md#skills-that-contradict-each-other).
+
 ## The expected-behavior entry
 
 Add an entry for the new version at the end of the skill's `versions` list in `registry/skills.json`:
@@ -74,7 +99,7 @@ Add an entry for the new version at the end of the skill's `versions` list in `r
 
 ## What CI checks
 
-- `npm run validate`: every skill has a strict `metadata.version`; every registry `versions` list is ordered, its bump types match its versions, and its last entry is the current version with an expected-behavior description; evaluation records are well formed and don't claim a version newer than the current one.
+- `npm run validate`: every skill has a strict `metadata.version`; every registry `versions` list is ordered, its bump types match its versions, and its last entry is the current version with an expected-behavior description; evaluation records are well formed and don't claim a version newer than the current one; every contradiction names real skills on two sides, and each of those skills names the other side in its text.
 - **Skill versions** in `validate.yml`, on pull requests: every skill whose files changed has a version greater than at the PR's base, with a matching registry entry. It prints each change and its expected behavior in the job summary. You can run it locally with `node scripts/check-versions.mjs --base origin/main`.
 
 ## Models used to test a version

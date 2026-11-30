@@ -7,7 +7,7 @@ import { join, resolve, sep } from 'node:path';
 import { unzipSync } from 'fflate';
 import {
   assertPortableRelativePaths, collectSkillFiles, createCatalog,
-  readSkillFrontmatter, writeCatalog,
+  readSkillFrontmatter, renderCatalogMarkdown, writeCatalog,
 } from '../scripts/catalog.mjs';
 import { buildPerplexity, createPerplexityArchive, PERPLEXITY_LIMITS } from '../scripts/build.mjs';
 
@@ -52,6 +52,25 @@ test('catalog derives descriptions and support-file hashes from canonical source
   const second = await createCatalog(root);
   assert.notEqual(first.skills[0].contentSha256, second.skills[0].contentSha256);
   assert.equal(first.skills[1].contentSha256, second.skills[1].contentSha256);
+});
+
+test('catalog lists recorded contradictions, and stays the same when there are none', async t => {
+  const root = await fixture(t);
+  const plain = await createCatalog(root);
+  assert.equal('contradictions' in plain, false);
+  assert.doesNotMatch(renderCatalogMarkdown(plain), /## Contradictions/);
+  const registryPath = join(root, 'registry', 'skills.json');
+  const registry = JSON.parse(await readFile(registryPath, 'utf8'));
+  registry.contradictions = [{ id: 'pace', topic: 'Pace | speed', sides: [['zulu'], ['alpha']], rule: 'Go fast in zulu work. Go slow in alpha work.' }];
+  await writeFile(registryPath, JSON.stringify(registry));
+  const catalog = await createCatalog(root);
+  assert.deepEqual(catalog.contradictions, [{ id: 'pace', topic: 'Pace | speed', sides: [['zulu'], ['alpha']], rule: 'Go fast in zulu work. Go slow in alpha work.' }]);
+  const page = renderCatalogMarkdown(catalog);
+  assert.match(page, /## Contradictions\n/);
+  assert.match(page, /- \*\*Pace \\\| speed\*\*: `zulu` against `alpha`\. Go fast in zulu work\. Go slow in alpha work\.\n/);
+  assert.match(page, /INSTALLATION\.md#skills-that-contradict-each-other/);
+  assert.doesNotMatch(renderCatalogMarkdown(catalog, { linkMode: 'archive' }), /INSTALLATION\.md#skills-that-contradict-each-other/);
+  assert.ok(page.indexOf('## Dependencies') < page.indexOf('## Contradictions') && page.indexOf('## Contradictions') < page.indexOf('## Tested with'));
 });
 
 test('catalog check detects drift without rewriting generated files', async t => {
