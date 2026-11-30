@@ -1,0 +1,11 @@
+default_language_version:
+  python: python3.13
+
+repos:
+  - repo: https://github.com/NVIDIA/SkillEvaluator
+    rev: v1.2.0
+    hooks:
+      - id: skillevaluator-quality
+        args: ["--min-score", "80"]
+      - id: skillevaluator-schema
+      - id: skillevaluator-lint-scripts
