@@ -15,3 +15,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Evidence limits
 
 The 50×50 px touch target is the author's own rule. It is stricter than WCAG 2.2, which asks for 24×24 CSS px at level AA (2.5.8) and 44×44 CSS px at level AAA (2.5.5).
+
+## Changes in 2.0.0 (30 November 2026)
+
+The undo rule in section 4 now applies only to actions that can be undone, and an action that cannot be undone keeps a confirmation. Added a Contradictions section for `impeccable` and `gpui`. These two changes are the first to the directives since import.

@@ -2,7 +2,7 @@
 name: principle-boundary-discipline
 description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -35,5 +35,9 @@ Code organization:
 **The tests:**
 - "Is this data crossing a system boundary right now?" If not, validation is redundant.
 - "Can this be a pure function that the shell just calls?" If yes, extract it.
+
+**Contradictions:** the **negative-space-programming** skill, when installed, asserts internal invariants at the point the code relies on them. That is not the validation this principle keeps at the boundary. Do not repeat boundary validation inside the system. Do keep an assertion that stops on a broken internal assumption.
+
+Skills named here are optional. Apply this principle without them when they are not installed.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

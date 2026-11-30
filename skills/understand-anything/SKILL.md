@@ -1,10 +1,10 @@
 ---
 name: understand-anything
-description: "Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (.ua/knowledge-graph.json). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle."
+description: "Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle."
 license: MIT
 compatibility: "Needs file search and, for freshness and diff checks, git. Building or refreshing the graph, the dashboard, and domain, wiki and Figma analysis need the upstream plugin, installed separately."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Egonex (Understand-Anything)"
   tags: [engineering-practice]
 ---
@@ -37,7 +37,7 @@ This skill applies to the selected task only and works locally.
 
 1. Pick one mode from the table. When the request fits none, say what this skill covers and stop.
 2. Read `references/graph.md`. Locate the data directory and `knowledge-graph.json`.
-3. When there is no graph, say so. Building one needs the plugin: follow `references/plugin.md`. Do not write a graph by hand or imitate the plugin's pipeline. Offer to answer from the source files instead, and label that answer as not graph-based. The `how-it-works` skill, when installed, explains a subsystem from source alone.
+3. When there is no graph, say so and offer to answer from the source files, labelling that answer as not graph-based. The `how-it-works` skill, when installed, explains a subsystem from source alone. Do not write a graph by hand or imitate the plugin's pipeline. Building a graph needs the plugin. Mention it as an option, and run a plugin command only when the user asked for the graph to be built and has agreed to what the command does, as `references/plugin.md` describes.
 4. Check that the graph is current, as `references/graph.md` describes. When it is behind the code, say so before the answer and name what changed.
 5. Follow the mode's reference file. Search the graph for what you need. Do not load the whole file.
 6. Answer with file paths and node names. Separate what the graph says from what you read in the source during this task.

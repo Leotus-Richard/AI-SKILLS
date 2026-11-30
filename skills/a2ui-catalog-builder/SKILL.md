@@ -2,7 +2,7 @@
 name: a2ui-catalog-builder
 description: "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -10,6 +10,8 @@ metadata:
 # A2UI Catalog Builder — Generative UI Architecture & Catalog Directives
 
 When building interfaces where artificial intelligence or autonomous agents generate user interfaces, eliminate unstructured markdown chat streams. Enforce the **A2UI protocol** and **System 1 Action Autocomplete** to render native, secure, interactive components.
+
+These directives govern the product's runtime agents: the ones that emit interface specifications for end users while the product runs. They do not restrict a coding agent that writes the application's source, which includes the catalog's own components.
 
 ---
 
@@ -73,4 +75,4 @@ Every A2UI interface must be composed from a versioned, strictly typed component
 ## 4. System 1 Autocomplete for Actions
 - **Action-Oriented Anticipation**: Rather than waiting for conversational back-and-forth, monitor live user inputs, keystrokes, and workspace state to proactively render progressive action cards.
 - **Micro-Decision Cards**: When intent confidence exceeds threshold (e.g., matching a candidate profile, scheduling a meeting, triggering a deployment), render a pre-populated action card directly inline with keyboard-accessible approval toggles.
-- **Instant Reversibility**: Pair action cards with an immediate undo buffer instead of intrusive modal confirmations.
+- **Instant Reversibility**: When an action can be undone, pair its card with an immediate undo buffer instead of an intrusive modal confirmation. An action that cannot be undone, such as moving money or starting a deployment, keeps an explicit approval step that names the action and its consequence. The `enterprise-agent-architecture` skill, when installed, sets the approval rules for such high-risk actions.

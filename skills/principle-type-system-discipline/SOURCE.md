@@ -11,10 +11,13 @@ Adapted from pstack's `principle-type-system-discipline` skill in [cursor/plugin
 - Upstream names sibling principles without their prefix ("the **x** principle skill"). They are renamed to this library's skill names ("the **principle-x** skill").
 - A sentence says the skills named in the text are optional.
 - A one-line source note is added at the end.
+- A Contradictions paragraph is added before the source note (2.1.0). It is this library's text, not upstream's.
+- The pointer to a `typescript-best-practices` skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed (2.1.0).
 
 History:
 
 - 1.0.0 (24 November 2026): imported from Engineering Toolkit v1.3 (archive SHA-256 `7f405a52796e66437fd04795b4ae14cff4b8a1f633437e17313c3c5f03c5e967`), which wrapped the original in a task-scoped hub and a shared `references/local-execution-contract.md`, with the upstream text at `references/upstream/ORIGINAL-SKILL.md`. The archive does not record who prepared that adaptation.
 - 2.0.0 (24 November 2026): the hub, the contract and the separate original are removed. `SKILL.md` is now the principle itself.
+- 2.1.0 (30 November 2026): adds a Contradictions paragraph that says which guidance applies when negative-space-programming is also installed.
 
 The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.

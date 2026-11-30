@@ -2,7 +2,7 @@
 name: deslop
 description: "Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Cursor (Team Kit)"
   tags: [engineering-practice]
 ---
@@ -26,6 +26,10 @@ This skill applies to the selected task only and works locally. Do not activate 
 2. Identify abnormal wrappers, speculative helpers, redundant trusted-internal guards and comments that restate code.
 3. Preserve required boundary validation, security and user behavior.
 4. Propose or apply only changes within the current scope and rerun the relevant local checks.
+
+## Contradictions
+
+The `negative-space-programming` skill, when installed, adds assertions that state an internal invariant and fail fast. Do not remove those as redundant guards. Remove a guard that silently substitutes a default, skips work or repeats a check the boundary already made.
 
 ## Commit handoff
 

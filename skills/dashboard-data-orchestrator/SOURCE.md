@@ -11,3 +11,7 @@ Changes at import:
 The directives themselves are unchanged.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
+
+## Changes in 2.0.0 (30 November 2026)
+
+Section 2 no longer lists hover states as a place for secondary actions. Hover may reveal a shortcut, but every action must also be reachable by keyboard and by touch. This is the first change to the directives since import.

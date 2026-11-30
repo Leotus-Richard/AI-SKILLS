@@ -30,3 +30,7 @@ Retrieved on 29 November 2026, except the `gpui-macros` crate, fetched a few min
 - Forks of GPUI and component crates built on it were not read.
 - GPUI is pre-1.0. Re-verify against the version in use before relying on a signature. A release after 0.2.2 makes these notes out of date.
 - SkillSpector 2.13.6 was run on the folder without its model pass and reported no findings. SkillEvaluator was not run. `evals/gpui/` holds Tier 3 cases; no live evaluation has run.
+
+## Changes in 1.1.0 (30 November 2026)
+
+Added a sentence that points to `impeccable` for visual design, and a Contradictions section for `a11y-semantic-audit`. Neither changes the GPUI notes.

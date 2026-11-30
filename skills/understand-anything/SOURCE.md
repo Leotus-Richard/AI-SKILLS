@@ -43,3 +43,7 @@ Those parts depend on each other and on a build step inside the plugin folder, s
 - The search steps were tried by hand against that sample. No agent evaluation has measured whether this skill improves answers.
 - The pinned commit says what was reviewed. It does not say the fork or upstream is unchanged since. Compare before installing the plugin.
 - This skill starts at 1.0.0 in this library. The upstream plugin version is 2.9.8.
+
+## Changes in 1.1.0 (30 November 2026)
+
+Step 3 of the workflow and `references/plugin.md` now offer a source-based answer first, run a plugin command only for a request the user made, and wait for the user's go-ahead before a command's first run. The description also names the older `.understand-anything/` folder, which `references/graph.md` already handled.

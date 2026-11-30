@@ -1,5 +1,156 @@
 {
   "schemaVersion": 1,
+  "contradictions": [
+    {
+      "id": "asking-or-proceeding",
+      "topic": "Asking the user or proceeding",
+      "sides": [
+        [
+          "principle-never-block-on-the-human"
+        ],
+        [
+          "commit-workflow",
+          "grill-with-docs",
+          "wayfinder"
+        ]
+      ],
+      "rule": "Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead."
+    },
+    {
+      "id": "broken-intermediate-states",
+      "topic": "Broken intermediate states",
+      "sides": [
+        [
+          "principle-outcome-oriented-execution"
+        ],
+        [
+          "commit-workflow",
+          "principle-sequence-verifiable-units"
+        ]
+      ],
+      "rule": "Inside a migration phase declared with its verification boundary, work may be broken until that boundary. Everywhere else, each unit ends green before the next starts. Commits are green in both cases."
+    },
+    {
+      "id": "failing-test-first-commits",
+      "topic": "Committing a failing test first",
+      "sides": [
+        [
+          "commit-workflow"
+        ],
+        [
+          "principle-sequence-verifiable-units"
+        ]
+      ],
+      "rule": "With commit-workflow installed, no commit is red: watch the test fail, then commit the test and the fix together and name the observed failure. Without it, the failing test may be committed first with the fix on top."
+    },
+    {
+      "id": "html-rules-on-native-ui",
+      "topic": "HTML rules on a native interface",
+      "sides": [
+        [
+          "a11y-semantic-audit"
+        ],
+        [
+          "gpui"
+        ]
+      ],
+      "rule": "The audit's HTML element and ARIA rules do not apply to GPUI code. Apply only the rules that do not depend on HTML: keyboard access to every action, persistent labels, large enough targets and undo for reversible destructive actions."
+    },
+    {
+      "id": "prototype-form",
+      "topic": "What a prototype is",
+      "sides": [
+        [
+          "wayfinder"
+        ],
+        [
+          "prototype"
+        ]
+      ],
+      "rule": "A prototype ticket in a Wayfinder map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code."
+    },
+    {
+      "id": "runtime-assertions",
+      "topic": "Runtime assertions inside the system",
+      "sides": [
+        [
+          "negative-space-programming"
+        ],
+        [
+          "deslop",
+          "principle-boundary-discipline",
+          "principle-type-system-discipline"
+        ]
+      ],
+      "rule": "Where the language can express the condition as a type, fix the type. Assert only what types cannot express, at the point the code relies on it. Keep input validation at the boundary, and keep assertions that state an invariant when removing redundant guards."
+    },
+    {
+      "id": "scripts-or-subagents",
+      "topic": "A script or subagents for bulk work",
+      "sides": [
+        [
+          "principle-guard-the-context-window"
+        ],
+        [
+          "principle-build-the-lever"
+        ]
+      ],
+      "rule": "When one deterministic script can process every unit, run it and keep its summary. Send to subagents only the bulk a script cannot handle, and only where the user and the host allow them."
+    },
+    {
+      "id": "size-of-a-change",
+      "topic": "Size of a change",
+      "sides": [
+        [
+          "principle-laziness-protocol"
+        ],
+        [
+          "principle-experience-first",
+          "principle-redesign-from-first-principles"
+        ]
+      ],
+      "rule": "Make the smallest change for a refactor or a requirement the design already fits. Redesign when a new requirement changes what the design assumes. Spend extra work where the user's experience needs it and keep the rest small."
+    },
+    {
+      "id": "stress-testing-a-design",
+      "topic": "Stress-testing a design",
+      "sides": [
+        [
+          "interrogate"
+        ],
+        [
+          "grill-with-docs"
+        ]
+      ],
+      "rule": "Use interrogate to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
+    },
+    {
+      "id": "tracker-records",
+      "topic": "Decision tickets and work items",
+      "sides": [
+        [
+          "wayfinder"
+        ],
+        [
+          "agile-work-hierarchy"
+        ]
+      ],
+      "rule": "Wayfinder decision tickets stay outside the Epic-to-Task hierarchy, and a Wayfinder task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy."
+    },
+    {
+      "id": "ui-rule-strictness",
+      "topic": "Fixed interface rules or the product's own design",
+      "sides": [
+        [
+          "a11y-semantic-audit"
+        ],
+        [
+          "impeccable"
+        ]
+      ],
+      "rule": "Meet the audit's fixed rules (50 by 50 pixel targets, labels above inputs, no floating labels) in new components. In an established design, report where it falls short, name the rule behind each finding, and change the pattern only when the user asked for the audit or the fix."
+    }
+  ],
   "skills": [
     {
       "name": "a11y-semantic-audit",
@@ -16,6 +167,12 @@
           "date": "2026-11-29",
           "bump": "initial",
           "expectedBehavior": "When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-30",
+          "bump": "major",
+          "expectedBehavior": "The undo rule now applies only to destructive actions that can be undone. An action that cannot be undone keeps a confirmation that names the action and its consequence. Existing users: a design that relied on undo for an irreversible action no longer passes. Adds a Contradictions section: with impeccable installed, apply the fixed rules to new components and report them against an established design; with gpui installed, the HTML and ARIA rules do not apply to GPUI code."
         }
       ],
       "evaluations": []
@@ -24,6 +181,9 @@
       "name": "a2ui-catalog-builder",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
+      "related": [
+        "enterprise-agent-architecture"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "urls": [],
@@ -35,6 +195,12 @@
           "date": "2026-11-29",
           "bump": "initial",
           "expectedBehavior": "When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-30",
+          "bump": "major",
+          "expectedBehavior": "States that the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer now applies only to actions that can be undone; an action that cannot, such as moving money or starting a deployment, keeps an explicit approval step. Existing users: an irreversible action card needs that approval step. Names enterprise-agent-architecture, now listed as related, for approval rules."
         }
       ],
       "evaluations": []
@@ -58,6 +224,12 @@
           "date": "2026-11-29",
           "bump": "initial",
           "expectedBehavior": "Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-11-30",
+          "bump": "patch",
+          "expectedBehavior": "Limits now says that minimum-touch-target also passes 48px utilities and any padding class, so a pass does not show that the 50 by 50 pixel rule in a11y-semantic-audit is met. The rules and the workflow file behave as before."
         }
       ],
       "evaluations": []
@@ -66,6 +238,9 @@
       "name": "agile-work-hierarchy",
       "category": "workflow",
       "license": "Apache-2.0",
+      "related": [
+        "graph-engineering"
+      ],
       "provenance": {
         "kind": "original",
         "urls": [
@@ -83,6 +258,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Plans, reviews, or reconciles Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy with independent Bugs and separate dependency edges. Drafts by default and changes a tracker only with authorization; the bundled validator checks plan structure (exit 0 valid, 1 violations, 2 usage error)."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: with wayfinder installed, its decision tickets are planning records that stay outside this hierarchy, and a Wayfinder task ticket is not a Task. Names the graph-engineering skill as the source of its node, edge and gate vocabulary, now listed as related. Hierarchy rules, adapters and the validator are unchanged."
         }
       ],
       "evaluations": []
@@ -110,6 +291,9 @@
       "name": "commit-workflow",
       "category": "engineering-practice",
       "license": "Apache-2.0",
+      "related": [
+        "agile-work-hierarchy"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "urls": [],
@@ -121,6 +305,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Prepares small, tested commits one slice at a time: a structured message with Why and the checks that actually passed, the identity the requester confirmed for both author and committer, and no co-author trailer or agent credit. Checks run on the exact staged tree before the commit and again on the commit itself. It grants no authority to commit, push or rewrite history, and it stops and asks when a repository convention conflicts with its rules."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: a commit still needs its authority when principle-never-block-on-the-human is installed; no failing-test-only commit when principle-sequence-verifiable-units is installed; planned breakage from principle-outcome-oriented-execution stays in the working tree until the checks pass. Names agile-work-hierarchy as this library's work-tracking skill. The commit rules are unchanged."
         }
       ],
       "evaluations": []
@@ -186,6 +376,12 @@
           "date": "2026-11-29",
           "bump": "initial",
           "expectedBehavior": "When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-30",
+          "bump": "major",
+          "expectedBehavior": "Secondary actions go in action menus or contextual drawers. Hover may reveal a shortcut on pointer devices, but every action must also be reachable by keyboard and by touch. Existing users: a dashboard whose secondary actions appear only on hover no longer follows this skill. The other directives are unchanged."
         }
       ],
       "evaluations": []
@@ -218,6 +414,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: with negative-space-programming installed, a fail-fast assertion that states an internal invariant is not removed as a redundant guard. Guards that substitute a default, skip work or repeat a boundary check are still removed. Scope and workflow are unchanged."
         }
       ],
       "evaluations": []
@@ -277,6 +479,9 @@
       "name": "gpui",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
+      "related": [
+        "impeccable"
+      ],
       "provenance": {
         "kind": "original",
         "urls": [
@@ -291,6 +496,12 @@
           "date": "2026-11-30",
           "bump": "initial",
           "expectedBehavior": "Finds which GPUI a Rust project builds against (published 0.2.2, a Zed git revision, or a fork) before writing code, then sets up, extends or reviews the app with that version's API: entities and views that call cx.notify, elements styled from div(), actions with key contexts and focus, and tasks that are stored or detached. Diagnoses common compile errors and runtime symptoms from its troubleshooting tables. Does not install toolchains or packages unasked, and reports what was built or run versus only read."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Says the skill covers GPUI's mechanics and points to impeccable, now listed as related, for visual design decisions. Adds a Contradictions section: with a11y-semantic-audit installed, its HTML and ARIA rules do not apply to GPUI code, and only the rules that do not depend on HTML carry over. The GPUI workflow and references are unchanged."
         }
       ],
       "evaluations": []
@@ -319,7 +530,8 @@
       "category": "workflow",
       "license": "MIT",
       "related": [
-        "domain-modeling"
+        "domain-modeling",
+        "wayfinder"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -340,6 +552,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Interviews the user in dependency-aware rounds with recommendations to settle a plan or design in one session, maintaining a domain glossary and qualifying ADRs. Points multi-session planning to Wayfinder and does not treat the interview as authorization to implement."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: principle-never-block-on-the-human does not apply to the interview, and interrogate is the skill for reviewing an existing design or diff without the user. Names the wayfinder skill for multi-session planning, now listed as related. The interview method, glossary and ADR formats are unchanged."
         }
       ],
       "evaluations": []
@@ -369,6 +587,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        },
+        {
+          "version": "2.0.1",
+          "date": "2026-11-30",
+          "bump": "patch",
+          "expectedBehavior": "The description no longer points to a why skill, which is not in this library. It now says the skill explains behavior from the source code and is not for the history of why the code was written that way. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -378,6 +602,7 @@
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "related": [
+        "agile-work-hierarchy",
         "commit-workflow",
         "create-verification-skill"
       ],
@@ -402,6 +627,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged."
         }
       ],
       "evaluations": []
@@ -431,6 +662,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged."
         }
       ],
       "evaluations": []
@@ -516,6 +753,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Identifies the invariant a code path relies on and enforces it with a throwing assertion placed before mutation or side effects, with a message naming the value and the expected condition. Keeps expected user and network errors in normal error handling, and never substitutes a silent default for a violated invariant."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section. With principle-type-system-discipline installed, fix the type first and assert only what types cannot express. With principle-boundary-discipline installed, keep input validation at the boundary and do not repeat it inside. With deslop installed, assertions that state an invariant are kept. Used alone, the workflow is unchanged."
         }
       ],
       "evaluations": [
@@ -558,6 +801,7 @@
       "category": "workflow",
       "license": "Apache-2.0",
       "related": [
+        "agile-work-hierarchy",
         "commit-workflow",
         "graph-engineering",
         "show-me-your-work"
@@ -579,6 +823,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -643,6 +893,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -677,6 +933,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-guard-the-context-window installed, build the lever before routing bulk to subagents, which are for work a script cannot handle and only where the user and the host allow them. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -735,6 +997,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds one sentence: where another skill in this library caps design candidates at two, build two and ask before building a third. Elsewhere the principle still asks for two or three competing prototypes."
         }
       ],
       "evaluations": []
@@ -764,6 +1032,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -883,6 +1157,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-build-the-lever installed, check first whether one script can process every unit; send to subagents only the bulk a script cannot handle, and only where the user and the host allow subagents. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -912,6 +1192,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -1060,6 +1346,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph. The principle covers how to carry out work the user already authorized and does not widen that authority. With grill-with-docs or wayfinder installed, ask and wait where the user's answer is the output. With commit-workflow installed, stop for commit approval, a missing identity or a failing check. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -1089,6 +1381,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -1150,6 +1448,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest change is the default, and a redesign is for a requirement that changes what the design assumes. Used alone, the principle is unchanged."
         }
       ],
       "evaluations": []
@@ -1212,6 +1516,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: inside a migration phase declared under principle-outcome-oriented-execution, the unit is the phase; with commit-workflow installed, the failing test is not committed on its own but together with its fix, with the observed failure named. Without those skills the principle is unchanged, including failing test first."
         }
       ],
       "evaluations": []
@@ -1303,6 +1613,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged."
         }
       ],
       "evaluations": []
@@ -1341,6 +1657,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: when the question comes from a wayfinder prototype ticket, follow that ticket's default of an outline, diagram or walkthrough unless the user asked for runnable code. Used on its own, the skill still builds a runnable throwaway artifact."
         }
       ],
       "evaluations": []
@@ -1403,6 +1725,7 @@
       "category": "engineering-practice",
       "license": "MIT",
       "related": [
+        "agile-work-hierarchy",
         "commit-workflow"
       ],
       "provenance": {
@@ -1427,6 +1750,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library, and refers to recorded completion evidence in plain words. The decision trail is unchanged."
         }
       ],
       "evaluations": []
@@ -1453,6 +1782,12 @@
           "date": "2026-11-30",
           "bump": "initial",
           "expectedBehavior": "Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged."
         }
       ],
       "evaluations": []
@@ -1495,6 +1830,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged."
         }
       ],
       "evaluations": []

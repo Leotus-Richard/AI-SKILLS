@@ -4,7 +4,7 @@ description: "Use when building, extending or reviewing a native desktop UI in R
 license: Apache-2.0
 compatibility: "Compiling needs a Rust toolchain and GPUI's platform build dependencies. API notes were read from gpui 0.2.2 and Zed commit a36d4850; none of the examples were compiled."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -22,6 +22,8 @@ GPUI is pre-1.0 and changes between versions. The single most useful step is the
 - Explaining a GPUI compile error or a runtime symptom such as a view that does not repaint.
 
 Not for web-view desktop apps such as Tauri or Electron, for other Rust UI toolkits, or for choosing between frameworks. If the project uses a fork or a component crate built on GPUI, this skill covers only the upstream API underneath it.
+
+This skill covers GPUI's mechanics, not visual design. For decisions about layout, hierarchy, typography and copy, use the `impeccable` skill when it is installed.
 
 ## Scope
 
@@ -77,6 +79,10 @@ Expected result:
 - Every bound action has a handler reachable from a focusable element with the binding's context, or a global handler.
 - Tests that exist pass: `cargo test`, with GPUI's `test-support` feature enabled for test builds.
 - When a desktop session exists, the window opens, text is visible, and each new control and shortcut was exercised once.
+
+## Contradictions
+
+The `a11y-semantic-audit` skill, when installed, checks semantic HTML and ARIA. GPUI has neither, so its element rules do not apply to GPUI code. Apply only what does not depend on HTML: every action reachable from the keyboard, persistent labels, large enough click targets and undo for reversible destructive actions.
 
 ## Limitations
 
