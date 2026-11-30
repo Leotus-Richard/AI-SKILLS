@@ -5,7 +5,7 @@ Two imports, kept here as reference material:
 - A shared Gemini report that proposes a library of 44 skills in 10 domains, built from seven notebooks.
 - That library as files, downloaded from Google Drive.
 
-The 44 proposals remain research material. The combined contribution adds two installable skills to the registry, GPUI and Understand Anything. See [Skill overlap and composition](composition.md) for where the proposals overlap with the catalog and how to combine the installable skills.
+None of the 44 proposals is an installable skill. They are not under the repository's `skills/` and have no registry entry. [Overlap with the catalog](composition.md) shows where they overlap with skills the catalog already has.
 
 ## Files
 
@@ -14,6 +14,7 @@ The 44 proposals remain research material. The combined contribution adds two in
 | [report.md](report.md) | The whole Gemini report as Markdown, including its tables, code and figure captions. |
 | [proposed-skills.json](proposed-skills.json) | The 44 skills the report proposes, as data: domain, name, triggers, autonomy and model tier, description, the frameworks each rests on, and the files each would bundle. |
 | [figures/](figures/) | The two diagrams that the report page shows as images. |
+| [composition.md](composition.md) | Where the proposals overlap with skills already in the catalog, and what each could still add. |
 | [library/](library/) | The library from Drive: 44 skills, their reference guides, the root and CI files, and `skills-index.csv`. |
 
 ## What was removed before publishing
