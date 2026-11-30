@@ -274,6 +274,28 @@
       "evaluations": []
     },
     {
+      "name": "gpui",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui",
+          "https://crates.io/crates/gpui/0.2.2"
+        ],
+        "notes": "Written for this repository and contributed under Apache-2.0. API facts were read from GPUI source (Apache-2.0): the Zed repository at commit a36d4850f3c087bfef8a3552e2e15d72d97efdf4 and the published gpui 0.2.2 crate. Snippets are modelled on upstream examples; no upstream file is bundled. Nothing was compiled or run."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-30",
+          "bump": "initial",
+          "expectedBehavior": "Finds which GPUI a Rust project builds against (published 0.2.2, a Zed git revision, or a fork) before writing code, then sets up, extends or reviews the app with that version's API: entities and views that call cx.notify, elements styled from div(), actions with key contexts and focus, and tasks that are stored or detached. Diagnoses common compile errors and runtime symptoms from its troubleshooting tables. Does not install toolchains or packages unasked, and reports what was built or run versus only read."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "graph-engineering",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1405,6 +1427,32 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "understand-anything",
+      "category": "engineering-practice",
+      "license": "MIT",
+      "related": [
+        "how-it-works"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills",
+          "https://github.com/Egonex-AI/Understand-Anything"
+        ],
+        "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+        "notes": "Understand-Anything 2.9.8 by Egonex, read from the repository owner's fork, which was identical to upstream at this commit. Portable adaptation of its four graph-reading skills (chat, explain, diff, onboard). The graph-building pipeline, dashboard, subagents, hooks, scripts and installers are not included; upstream MIT notice retained."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-30",
+          "bump": "initial",
+          "expectedBehavior": "Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked."
         }
       ],
       "evaluations": []
