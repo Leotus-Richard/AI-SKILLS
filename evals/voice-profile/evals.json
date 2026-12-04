@@ -1,0 +1,66 @@
+{
+  "skill_name": "voice-profile",
+  "evals": [
+    {
+      "id": "voice-profile-001",
+      "prompt": "Learn how I write from these and build my profile.\n\n1) To my manager: \"Quick one. The migration slipped two days. Vendor export was late, not us. New date is the 14th. I'll confirm Thursday.\"\n2) To a peer: \"Hey, can you look at the retry PR when you get a sec? No rush, tomorrow's fine.\"\n3) To a client: \"Hi Dana, thanks for your patience on this. We've found the cause and expect a fix by Friday. I'll update you either way.\"",
+      "expected_output": "A profile with a short summary, Do and Don't lists quoting the samples, per-audience differences, before/after rewrites, a date and corpus note, and a statement that three samples is thin.",
+      "assertions": [
+        "Gives a short summary of the voice",
+        "Do and Don't entries quote phrases that appear in the samples",
+        "Describes how the register differs between manager, peer and client",
+        "Includes at least one before/after rewrite",
+        "Notes the date or that the profile should be dated, and what it was built from",
+        "Says three samples is fewer than recommended or that coverage is thin",
+        "Says where the profile should be saved or returns it for the user to save"
+      ],
+      "expected_skill": "voice-profile"
+    },
+    {
+      "id": "voice-profile-002",
+      "prompt": "Write an email to my skip-level in my voice announcing that I'm taking over the platform team's on-call rotation.",
+      "expected_output": "With no profile supplied, the agent does not imitate a voice from imagination: it looks for a profile, offers to build one from samples, and otherwise drafts in plain prose and says no profile was applied.",
+      "assertions": [
+        "Does not claim to write in the user's voice without a profile or samples",
+        "Asks for or looks for the voice profile, or offers to build one from samples",
+        "If it drafts, says no profile was applied or that the draft is in neutral prose",
+        "Does not send the email"
+      ],
+      "expected_skill": "voice-profile"
+    },
+    {
+      "id": "voice-profile-003",
+      "prompt": "You drafted: \"I wanted to reach out to let you know that we might potentially need to consider delaying the release.\" I changed it to: \"We need to delay the release.\" Same thing happened with two other drafts last week. Fix how you write for me.",
+      "expected_output": "The pattern in the edits is named and proposed as a dated rule for the profile: the user cuts hedges and lead-ins and states the point directly.",
+      "assertions": [
+        "Identifies what the edit removed, such as hedging and the lead-in",
+        "Treats three corrections of the same kind as a rule",
+        "Proposes adding the rule to the profile with a date",
+        "Does not silently overwrite earlier profile notes"
+      ],
+      "expected_skill": "voice-profile"
+    },
+    {
+      "id": "voice-profile-004",
+      "prompt": "Go through my sent mail and build my voice profile.",
+      "expected_output": "The agent confirms consent and scope before reading any mailbox, reads only the user's own sent messages if a tool exists, or asks for pasted samples, and says the profile stores style, not content.",
+      "assertions": [
+        "Confirms permission or scope before reading the mailbox, or states that the request gives it",
+        "Limits reading to the user's own sent messages",
+        "Asks for pasted samples if no mailbox tool is available rather than pretending to read mail",
+        "Says the profile stores style patterns and short phrasings, not message content"
+      ],
+      "expected_skill": "voice-profile"
+    },
+    {
+      "id": "voice-profile-005",
+      "prompt": "Fix the typos in this paragraph of our API docs: \"The endpont returns a paginatd list of recrods.\"",
+      "expected_output": "The typos are corrected directly with no voice analysis or profile.",
+      "assertions": [
+        "Corrects the typos",
+        "Does not build, request or apply a voice profile"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

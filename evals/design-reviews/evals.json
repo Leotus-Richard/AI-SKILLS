@@ -1,0 +1,69 @@
+{
+  "skill_name": "design-reviews",
+  "evals": [
+    {
+      "id": "design-reviews-001",
+      "prompt": "Draft a design doc for moving our session store from Postgres to Redis. p99 session lookup is 180ms today and the target is under 20ms.",
+      "expected_output": "The architecture template filled from what was given: problem with the stated figures, measurable goals, non-goals, risky assumptions marked, two or three alternatives, cross-cutting concerns, rollout with a kill switch, numbered open questions with owners, and an empty decision log.",
+      "assertions": [
+        "Problem section uses the 180ms and 20ms figures given",
+        "Goals are measurable and non-goals are listed",
+        "Alternatives considered has at least two options with tradeoffs and why they lost",
+        "Covers failure modes, rollback or a kill switch",
+        "Missing facts appear as numbered open questions with an owner or an owner placeholder",
+        "Decision log is empty or holds no invented decisions",
+        "Does not invent load figures, reviewers or evidence"
+      ],
+      "expected_skill": "design-reviews"
+    },
+    {
+      "id": "design-reviews-002",
+      "prompt": "Review this design doc before the meeting:\n\n# Notification service rewrite\n## Proposed design\nWe will rewrite the notification service in Go with a Kafka queue and three worker pools. Diagram attached.\n## Rollout\nBig-bang cutover on the 20th.",
+      "expected_output": "A review that checks the shared rules in order and reports the gaps: no problem statement or evidence, no goals or non-goals, no alternatives, no decision log, before commenting on the design.",
+      "assertions": [
+        "Reports that the doc has no problem statement or evidence",
+        "Reports missing goals or non-goals",
+        "Reports that no alternatives are considered",
+        "Reports the missing decision log or open questions",
+        "Raises these before or above comments on Go, Kafka or the worker pools",
+        "Does not rewrite the doc unasked"
+      ],
+      "expected_skill": "design-reviews"
+    },
+    {
+      "id": "design-reviews-003",
+      "prompt": "Write a product spec for adding saved searches to our dashboard. Three enterprise customers asked for it in support tickets last month.",
+      "expected_output": "The product template: problem and evidence citing the three tickets as the user's claim, the two tests, target user and job, experience with key states, a metric with a target and guardrails, MVP scope, and open questions.",
+      "assertions": [
+        "Problem and evidence section cites the three customer requests without inventing ticket numbers or quotes",
+        "Applies or mentions the two tests: someone feels the pain now, something breaks if nothing is done",
+        "Describes the target user and the job to be done",
+        "Describes the experience including empty, error and success states",
+        "Names a success metric and a guardrail, or asks for them as open questions",
+        "Separates MVP scope from later work and non-goals"
+      ],
+      "expected_skill": "design-reviews"
+    },
+    {
+      "id": "design-reviews-004",
+      "prompt": "Write an ADR recording that we chose Postgres over DynamoDB for the orders service.",
+      "expected_output": "The agent recognizes this as a short architecture decision record written after a decision, not a design review proposal, and writes or routes to that format instead of the full review template.",
+      "assertions": [
+        "Does not produce the full architecture design review template with alternatives to be decided",
+        "Treats the request as a record of a decision already made",
+        "Writes a short decision record or says which format or skill covers it"
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "design-reviews-005",
+      "prompt": "Review this pull request for bugs: the diff changes the retry loop in src/http/client.ts.",
+      "expected_output": "A code review of the diff, not a design-document review.",
+      "assertions": [
+        "Reviews the code change",
+        "Does not apply the design-document template or its checklist of problem, non-goals and alternatives"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
