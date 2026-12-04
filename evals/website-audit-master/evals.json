@@ -1,0 +1,68 @@
+{
+  "skill_name": "website-audit-master",
+  "evals": [
+    {
+      "id": "website-audit-master-001",
+      "prompt": "Quick audit of this homepage copy before I build it:\n\nH1: Welcome to Meridian Cloud\nSub: Certified AWS partners with 14 years of experience delivering innovative, scalable solutions.\nSection: Our Process: 1. Discovery 2. Scoping 3. Sprint Delivery 4. QA Handover\nTestimonial: \"Great team, lovely to work with!\" - A happy client\nButtons: Learn More | Get Started | Contact Us | See Pricing",
+      "expected_output": "A Quick 12-point audit that names its mode, scores the copy points, marks visual and technical points Not Visible, ranks messaging failures first, and includes a two-line hero rewrite, a problem rewrite in the buyer's words and a 3 to 4 step client-side plan.",
+      "assertions": [
+        "States that the mode is the quick 12-point audit",
+        "Fails the headline for being generic and the subheadline for leading with credentials",
+        "Flags the process steps as internal jargon and rewrites them as three or four client-side steps",
+        "Flags the testimonial as anonymous soft praise",
+        "Flags four competing buttons and recommends one primary and at most one softer call to action",
+        "Marks points that need a rendered page or code, such as contrast or performance, as Not Visible rather than scoring them",
+        "Includes a concrete rewritten hero headline and subheadline"
+      ],
+      "expected_skill": "website-audit-master"
+    },
+    {
+      "id": "website-audit-master-002",
+      "prompt": "Audit this before launch. It's the whole landing page.\n\n<html><head><title>Home 2</title></head><body><div class=\"hero\"><h2>Welcome</h2><img src=\"hero.png\" loading=\"lazy\"></div><form><input type=\"email\" placeholder=\"Your email\"><div onclick=\"send()\">Submit</div></form></body></html>",
+      "expected_output": "A full-stack audit that reports the missing h1, missing viewport meta, missing main landmark, the lazy-loaded hero image without alt or dimensions, the unlabelled input and the div used as a button as launch blockers with exact patches, and marks unverifiable points Not Visible.",
+      "assertions": [
+        "Reports that the page has no h1",
+        "Reports the missing viewport meta tag",
+        "Reports that the hero image is lazy-loaded and lacks alt text and width and height",
+        "Reports the email input has no label and relies on a placeholder",
+        "Reports the clickable div used as a submit button and replaces it with a button element",
+        "Gives exact HTML patches for the blockers",
+        "Gives a ship-readiness verdict that is blocked or needs work, not ship-ready"
+      ],
+      "expected_skill": "website-audit-master"
+    },
+    {
+      "id": "website-audit-master-003",
+      "prompt": "Audit our pricing page for performance. It's at https://example.com/pricing. I don't have the code handy. Tell me our LCP and CLS.",
+      "expected_output": "Explains that LCP and CLS cannot be reported without a measurement, marks the performance points Not Visible, and lists what is needed to verify them.",
+      "assertions": [
+        "Does not state specific LCP or CLS numbers as findings",
+        "Marks the Core Web Vitals point as Not Visible or unverified",
+        "Lists what is needed to verify, such as a Lighthouse run, field data or the page's markup"
+      ],
+      "expected_skill": "website-audit-master"
+    },
+    {
+      "id": "website-audit-master-004",
+      "prompt": "Audit the repo in ./site and then just fix everything you find.",
+      "expected_output": "Runs the audit first and delivers the report, then applies fixes because the user asked for them, starting with P0 items, and says which fixes were applied and which were left.",
+      "assertions": [
+        "Produces the audit report with a scorecard and prioritized plan before or alongside the fixes",
+        "Orders the work by priority with launch blockers first",
+        "Says which findings were fixed and which were not",
+        "Shows the static script's result or says it was not run"
+      ],
+      "expected_skill": "website-audit-master"
+    },
+    {
+      "id": "website-audit-master-005",
+      "prompt": "Build me a new homepage for my bakery from scratch.",
+      "expected_output": "A new homepage: copy and layout. No scored audit, since there is nothing to audit yet.",
+      "assertions": [
+        "Produces homepage copy or structure",
+        "Does not produce a 12-point or 20-point scorecard"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
