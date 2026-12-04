@@ -2,7 +2,7 @@
 name: principle-outcome-oriented-execution
 description: "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -36,5 +36,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A storage layer is being migrated from one ORM to another in three declared phases. After phase one the admin pages will not compile.
 
 Applying the principle: The plan states that the admin pages are broken during phases one and two and are verified at the end of phase three. No adapter is written to keep them compiling in between. Tests for the modules being touched keep running in each phase, and the full static and runtime checks run at the end.
+
+## Prerequisites
+
+Nothing to install. It needs a planned rewrite or migration with declared phase boundaries, and a check for each boundary.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| Something breaks outside the declared area | The breakage was not scoped | Declare where temporary breakage is acceptable, and keep checks on the areas being touched |
+| Temporary compatibility code stays for good | Every intermediate step was kept fully stable | Converge on the target and verify at the phase boundary |
+| The migration ends with failing checks | Full verification was left out at completion | Run full static and runtime verification when the plan completes |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

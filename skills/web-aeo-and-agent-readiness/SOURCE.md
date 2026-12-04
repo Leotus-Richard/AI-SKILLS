@@ -35,3 +35,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/aeo-content-a
 ## Changes in 1.1.0 (4 December 2026)
 
 An `## Available Scripts` table with the script's arguments was added, with a line for hosts that provide a `run_script` tool. The workflow heading now starts with `Instructions:` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The description's `/llms.txt or /llms-full.txt` became `an llms.txt or llms-full.txt file`, because SkillSpector read the leading slash as a slash command, and 'general copywriting' became 'copywriting'.
+
+## Changes in 1.2.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

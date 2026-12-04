@@ -2,7 +2,7 @@
 name: dealing-with-ambiguity
 description: "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -143,6 +143,12 @@ one only when it is installed.
   hard-to-reverse work. That is product direction, which that principle
   leaves with the human.
 
+## Prerequisites
+
+- The request as the user gave it, and any material they point to.
+- Read access to the code, documents, logs or metrics that could answer a question before it goes to the user.
+- Nothing to install.
+
 ## Limitations
 
 - The skill frames a problem. It does not solve it or estimate it.
@@ -150,3 +156,12 @@ one only when it is installed.
   session. Say which sources were out of reach.
 - Stakeholders are reached through the user unless the user asks for a
   message to be drafted for them. The skill sends nothing.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The user receives a long list of questions | The questions the agent could answer itself were not worked first | Answer what the code, documents and conversation can answer, then ask only what is left, ranked |
+| No answer comes | The user is away | State the assumptions, take the interpretation that is cheapest to reverse, and proceed on reversible work only |
+| Stakeholders mean different things by one word | The terms were never agreed | List each meaning under "What I still don't know" and ask which applies |
+| The problem statement has no number in it | Success was described with an adjective | Ask for the metric, the target and the date, or propose them and mark them as a proposal |

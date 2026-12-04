@@ -2,7 +2,7 @@
 name: how-it-works
 description: "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- The local source of the subsystem to explain.
+- A named target: a feature, a module or a flow.
+- Nothing to install. The explorer and explainer templates come with the skill.
 
 ## Instructions
 
@@ -40,6 +46,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "How does the background sync work in this repo?"
 
 Expected result: an explanation built from the local source: an overview, the key concepts, the runtime flow from trigger to write, where each part lives with file paths, and the gotchas. Each claim points at code that was read. Runtime behavior that was not observed, such as retry timing under load, is labelled as an unverified assumption. The reply does not cover why the code was written that way, and no code is changed.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The target is too broad to explain in one pass | It spans several subsystems | Partition it into two to four independent angles |
+| A claim cannot be tied to code | It came from a comment, a doc or inference | Read the code anchor. Label what stays unobserved as an unverified assumption |
+| Runtime behavior may differ from what the code suggests | Configuration or dynamic dispatch decides it | Say the explanation comes from reading the code, and name what a run would need to show |
+| The source is not available locally | Only part of the repository is checked out | Report the missing input. Do not describe code that was not read |
 
 ## Upstream resources
 

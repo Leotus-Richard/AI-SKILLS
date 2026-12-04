@@ -2,7 +2,7 @@
 name: voice-profile
 description: "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -123,9 +123,25 @@ known instead of guessed.
 This skill requires no other skill and names none. Other skills that draft
 on the user's behalf may require this one for the voice.
 
+## Prerequisites
+
+- To build a profile: 10 to 20 real samples of the user's writing.
+- A per-user location outside any shared repository to keep the profile, or the reply when nothing persists between sessions.
+- The user's explicit consent before a mailbox or a chat is read.
+
 ## Limitations
 
 - A profile from a few samples is thin. Say how many samples it rests on and
   which audiences are missing.
 - Style is not substance. The profile changes how a message sounds, not
   whether its claims are true.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| No profile is found | None was built, or it is kept somewhere else | Ask once where it is, or offer to build one. Draft in neutral prose until then |
+| Drafts read like a caricature | Signature phrases are overused | Use one signature phrase per message, and apply the profile's restraint too |
+| The profile misses an audience | No sample covered it | List that audience as not yet known and ask for samples |
+| The user keeps making the same edit | The profile is out of date | Fold the pattern into the profile with a dated note |
+| The profile cannot be saved | There is no write tool, or nothing persists | Return the profile text in the reply for the user to save |

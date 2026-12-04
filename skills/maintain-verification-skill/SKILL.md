@@ -2,7 +2,7 @@
 name: maintain-verification-skill
 description: "Refresh an existing local verification skill and feature map against observed app behavior."
 metadata:
-  version: "3.1.0"
+  version: "3.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- An existing verification skill for the project. When there is none, `create-verification-skill` comes first; it is installed with this skill.
+- A local app instance the agent owns and can start and drive.
+- The changed source of the features to check again.
 
 ## Instructions
 
@@ -44,6 +50,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "The app's login moved to a new page. Update our verification skill."
 
 Expected result: the existing verification skill and its feature map are found and read, along with the changed login source. One launch, doctor, drive, capture and cleanup pass runs against an owned local instance. The login steps in the feature map are corrected to what the run showed, and the captured evidence is kept after cleanup. Features that could not be driven are listed as unresolved drift. When the project does not have such a skill yet, the reply says so and uses `create-verification-skill` first.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The project's verification skill cannot be found | The project never generated one | Say so and use `create-verification-skill` |
+| A feature in the map can no longer be driven | The app changed | Correct the steps to what the run showed, or list the feature as unresolved drift |
+| The run passes and leaves no proof | Evidence was not captured, or cleanup removed it | Capture the evidence and keep it after cleanup |
+| A correction has no evidence behind it | It was inferred from the source alone | Make only the corrections a run supports, and label the rest as assumptions |
 
 ## Required skill
 

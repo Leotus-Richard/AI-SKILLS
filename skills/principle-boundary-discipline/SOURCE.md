@@ -17,5 +17,6 @@ History:
 - 2.0.0 (24 November 2026): the hub, the contract and the separate original are removed. `SKILL.md` is now the principle itself.
 - 2.1.0 (30 November 2026): adds a Contradictions paragraph that says which guidance applies when negative-space-programming is also installed.
 - 2.2.0 (4 December 2026): an `## Instructions` heading and an `## Examples` section with one worked example are added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. Both are this library's additions, not upstream text.
+- 2.3.0 (4 December 2026): `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). Both are this library's additions, not upstream text. The troubleshooting rows restate the principle's own rules as misapplications and corrections.
 
 The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.

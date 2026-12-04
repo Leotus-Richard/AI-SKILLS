@@ -2,7 +2,7 @@
 name: principle-laziness-protocol
 description: "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -27,5 +27,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: Three modules each decide on their own whether a user is on the trial plan, and a new rule changes that decision.
 
 Applying the principle: The decision moves into one function, and the three modules receive its result as a flag. The three copies are deleted. The diff removes more lines than it adds, and no new layer is introduced.
+
+## Prerequisites
+
+Nothing to install. It needs the diff or the design under consideration.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The smallest diff left a design that no longer fits the requirement | The requirement changed what the design assumes | Redesign, as the Contradictions note says |
+| One decision is made in several places | It has no single source of truth | Put it behind one and pass the result as a simple flag |
+| The user's experience got worse to keep the diff small | Smallness was applied to what the user gets | Do the work the experience needs and keep everything else small |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

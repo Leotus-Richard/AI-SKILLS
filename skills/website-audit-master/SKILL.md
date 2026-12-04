@@ -2,7 +2,7 @@
 name: website-audit-master
 description: "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens)."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -23,6 +23,11 @@ Select the mode automatically based on the user's inputs (state the chosen mode 
 > If code or screenshots are absent for specific visual/technical dimensions, mark those points `Not Visible` instead of guessing, and audit every verifiable dimension thoroughly.
 
 ---
+
+## Prerequisites
+
+- The site: a local repository, built HTML, a copy draft or screenshots.
+- Python 3 for `scripts/audit_html.py`, with no packages.
 
 ## Instructions: Audit Workflow
 
@@ -207,3 +212,11 @@ The `a11y-semantic-audit` skill, when installed, sets fixed house rules for comp
 2. **Ban vague advice:** Never write *"improve spacing"*, *"tighten copy"*, or *"boost contrast"*. Supply exact pixel/rem/ch targets, exact contrast ratios, concrete before/after copy rewrites, and exact target files.
 3. **Respect buyer context over aesthetic dogma:** A stark minimalist layout still fails if it feels cold or alien to the target buyer; a dense engineering dashboard fails if treated like a brochure.
 4. **Never fabricate visual or runtime findings:** If you only have copy or partial code, mark unverifiable visual/performance items `Not Visible` and list what is needed to verify them.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The script is not found | A relative path was used | Give its full path in this skill's folder |
+| Python 3 is missing | No interpreter | Write "Static script not run" and check by hand |
+| Many points are `Not Visible` | Only copy or partial code was supplied | List what each one needs |

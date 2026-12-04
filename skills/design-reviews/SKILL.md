@@ -2,7 +2,7 @@
 name: design-reviews
 description: "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -168,8 +168,23 @@ one only when it is installed.
   maintainability against its own rubric. This skill's review checks that
   the document is complete enough to be reviewed.
 
+## Prerequisites
+
+- For a draft: the problem and its evidence, such as tickets, data, quotes or existing docs.
+- For a review: the document to review.
+- Nothing to install. A place to save the draft is needed only when the user asks for it to be saved.
+
 ## Limitations
 
 - The templates structure a document. They do not make the design right.
 - A doc drafted from thin material is mostly open questions. Say so instead
   of filling it out.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The problem section cannot be written | The request is still vague | Write the gaps as numbered open questions with owners. Use `dealing-with-ambiguity` when it is installed |
+| Only one option is on the table | The decision was made before the doc | Ask which alternatives were considered and why they lost. Do not invent them |
+| The draft is mostly open questions | The source material is thin | Say so, and list the evidence that would close each question |
+| Reviewers reopen settled points | The decision log is empty | Record each real decision with its reviewers and date, and what was deferred |

@@ -23,3 +23,7 @@ The undo rule in section 4 now applies only to actions that can be undone, and a
 ## Changes in 2.1.0 (4 December 2026)
 
 A short `## Instructions` section and an `## Examples` section with one worked request and result were added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The numbered directives are unchanged. The new instructions say an audit reports findings and leaves the code unchanged unless fixes were asked for.
+
+## Changes in 2.2.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

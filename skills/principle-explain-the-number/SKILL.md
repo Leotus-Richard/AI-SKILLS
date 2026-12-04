@@ -2,7 +2,7 @@
 name: principle-explain-the-number
 description: "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured anything but the work you think."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -28,5 +28,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A change to the request parser shows a 3x throughput gain in one benchmark run.
 
 Applying the principle: Before the number is reported, the benchmark is run ten times and the spread recorded. A profile taken during a run shows the load generator, not the server, using all of one core, so the generator bounds the result. The error count shows a third of the requests failed fast on a parse error. The 3x is not reported. The benchmark is fixed, and the new figure is reported with its run count, spread and limiter.
+
+## Prerequisites
+
+Nothing to install. It needs a measured number, a way to run the measurement again, and a profile or system counters taken during a run.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The limiter is a guess | It was read from the code, not from a profile or counters | Take a profile or counters during a run, then map the limiter to source |
+| The number has no run count or spread | It came from one run | Run it again and keep the count and the spread with the number |
+| The time saved is larger than the time the changed piece took | The number measures something else | List what else it could be measuring and rule each one out with evidence |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-explain-the-number/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

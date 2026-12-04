@@ -2,7 +2,7 @@
 name: principle-separate-before-serializing-shared-state
 description: "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -27,5 +27,17 @@ Use this order: separate first, serialize only when sharing is required.
 Situation: Two background workers both update fields in one `state.json`, and updates are occasionally lost.
 
 Applying the principle: Each worker gets its own state file, and the status page reads both and merges them. No lock is added, because nothing requires the two workers to share one file.
+
+## Prerequisites
+
+Nothing to install. It needs to be known which files, branches or APIs more than one actor writes.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A lock was added and the race remains | The lock is an instruction, not a structure | Enforce it structurally: a lockfile, sequential phases or a single writer |
+| Actors wait on a lock they do not need | They publish independent facts into one object | Give each its own file, key or branch, and merge at the read boundary |
+| A race appears now and then | The shared mutable state was not identified | List what both actors read and write before running them together |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-separate-before-serializing-shared-state/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

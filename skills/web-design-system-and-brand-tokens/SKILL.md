@@ -2,7 +2,7 @@
 name: web-design-system-and-brand-tokens
 description: "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -32,6 +32,12 @@ Load only the reference file needed for the current step:
   file before considering the token system complete.
 
 ---
+
+## Prerequisites
+
+- Python 3 for `scripts/verify_tokens.py`. It needs no packages.
+- The brand inputs: colors, fonts, and any existing styles or logo.
+- The project's CSS entry point, or its Tailwind v4 setup, where the tokens will live.
 
 ## Instructions: Core 5-Step Workflow
 
@@ -206,3 +212,13 @@ This skill works by itself and requires no other skill.
   Keep those names when extending the system, and add new tokens instead of renaming these.
 - `premium-web-craft-polish` and `website-audit-master` are optional companions for later polish
   and for a scored audit. This skill does not need them.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The script reports a failing pair | The ratio is under 4.5:1 for text, or under 3.0:1 for UI | Adjust the token and run the check again. A failing pair is not shipped |
+| The script reads no colors from the file | The values are not hex, or the file path is wrong | Correct the path, or pass hex pairs with `--pair BG:FG` |
+| Light mode passes and dark mode fails | Only one theme was checked | Run the check for each theme with `--theme` |
+| Python 3 is not available | The environment has no interpreter | Work out the ratios another way, and say the script was not run |
+| Pages drift from the tokens | Components use hardcoded colors | Replace them with the semantic custom properties |

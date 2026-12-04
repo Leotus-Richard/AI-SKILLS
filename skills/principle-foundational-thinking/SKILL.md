@@ -2,7 +2,7 @@
 name: principle-foundational-thinking
 description: "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -34,5 +34,17 @@ Applying the principle:
 - The `Notification` type and its states are defined first.
 - Every read path (inbox list, unread count, daily digest) is traced against that type, which shows that a per-user index is needed.
 - The shared type and the test fixture land before any channel is written, because every later step uses them.
+
+## Prerequisites
+
+Nothing to install. It needs the core types and the access patterns of the data before the logic is written.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The logic keeps being rewritten | The data shape was chosen late | Define the core types and trace each access pattern first |
+| An abstraction serves three similar statements | It was extracted too early | Inline it. Converge the types and data models, not every line |
+| Every phase rebuilds the same setup | The scaffold was left for later | Do first what every later phase benefits from: CI, linting, test infrastructure and shared types |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-foundational-thinking/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

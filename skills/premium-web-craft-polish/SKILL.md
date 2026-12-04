@@ -2,7 +2,7 @@
 name: premium-web-craft-polish
 description: "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness)."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -22,6 +22,12 @@ Surgical **post-build** visual elevation, editorial art direction, and micro-int
   - Authoring a net-new `BRAND.md` and token system before coding → use `web-design-system-and-brand-tokens`.
 
 ---
+
+## Prerequisites
+
+- A built site or page with working copy and structure.
+- Its source: HTML and CSS, or the React or Astro project.
+- For the hardening checks: a browser at 375px width and at 200% zoom. Without one, the checks are reported as read from the code.
 
 ## Step 1: Triage & Select Steering Verb(s)
 
@@ -174,3 +180,12 @@ This skill works by itself and requires no other skill. Every skill named here i
 - **Never polish into noise:** Heavy parallax, glowing mesh gradients, and theatrical scroll-jacking scream "AI demo," not human craft. When in doubt, invoke `distill` and `quieter`.
 - **Never rewrite testimonial words:** Trim strictly verbatim and bold 4–6 real words—never alter or fabricate client quotes.
 - **Do not silently mask broken messaging:** If the page lacks clear positioning or has a Resume Homepage, polish what was asked *and* explicitly flag a handoff to `website-build-and-polish`.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The page still looks generic after the pass | The copy and structure are the problem | Flag the handoff to `website-build-and-polish` when it is installed, and say what work remains |
+| The polish added noise | Parallax, gradients or scroll effects were stacked | Apply `distill` and `quieter` |
+| The page overflows sideways at 375px | A long word, a URL or a fixed width | Add `overflow-wrap: anywhere` and remove the fixed width |
+| A hardening item could not be checked | The session has no rendered page | Say which items were checked in a rendered page and which were read from the code |

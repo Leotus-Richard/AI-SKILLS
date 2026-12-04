@@ -2,7 +2,7 @@
 name: "wayfinder"
 description: "Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, workflow]
 ---
@@ -26,6 +26,12 @@ Wayfinder plans by default. Its tickets resolve questions; they are not slices o
 - Use Mode 1 to chart a new map: agree the destination, survey, write the tickets, then stop.
 - Use Mode 2 to work one ticket of an existing map, then stop.
 - Keep each decision in its own ticket record, and return the map, the tickets and the resume packet at every session boundary.
+
+## Prerequisites
+
+- A destination the user agrees to: what the effort is finding its way toward.
+- For Mode 2: the existing map, its tickets and the last resume packet.
+- A place to keep the records, or the reply when nothing persists between sessions.
 
 ## A portable decision register
 
@@ -175,6 +181,16 @@ Return this alongside the latest register at a session boundary. It is a compact
 - The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. A HITL ticket is the exception: the human's decision is its resolution, so ask and wait. AFK research may proceed.
 - The `agile-work-hierarchy` skill, when installed, keeps delivery work as an Epic or Milestone, Features, User Stories and Tasks. Decision tickets are not part of that tree, and a task ticket here is not one of its Tasks: it only unblocks a decision. Keep the map and its tickets out of the delivery hierarchy. When the route is clear, hand the settled decisions to that skill to plan the work.
 - The `prototype` skill, when installed, builds a runnable throwaway artifact. A prototype ticket here defaults to the cheapest example that answers the question, often an outline or a walkthrough. Use the `prototype` skill for it only when the user asks for runnable code.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A session starts with no memory of the map | The records were not saved, or were not supplied | Ask for the resume packet, the map and the tickets before working a ticket |
+| Planning slid into implementation | A ticket was called a task, or a note mentioned execution | Stop. Tickets resolve questions, and implementation needs the user's explicit request |
+| A ticket cannot be resolved without the user | It is a HITL ticket | Ask and wait. AFK research may proceed |
+| Part of the map cannot be phrased as a question | It is still fog | Keep it under "Not yet specified" until a precise question can be written |
+| A save is reported and nothing changed | No integration ran | Return copyable records, and say what was saved and what was not |
 
 ## Provenance and adaptation
 

@@ -2,7 +2,7 @@
 name: website-build-and-polish
 description: "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness)."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -21,6 +21,12 @@ Build high-trust, conversion-focused websites, service pages, and launch pages b
   - Post-build visual styling passes, art direction grids, or micro-interaction tuning on already-written pages → use `premium-web-craft-polish`.
   - Scored 12-pt or 20-pt diagnostic critiques → use `website-audit-master`.
   - Deep multi-step form/wizard ARIA engineering, consent bars, or SaaS dashboards → use `inclusive-forms-and-ui-patterns`.
+
+## Prerequisites
+
+- The `web-design-system-and-brand-tokens` skill, which installs with this one.
+- The business inputs: the offer, the audience, and real proof such as reviews or case studies.
+- For the launch gate: a rendered page. Without one, the checks are reported as read from the code.
 
 ## Choose Your Build Mode & Load Only Relevant References
 
@@ -205,3 +211,13 @@ When delivering a build or redesign, provide:
 - **Never chase flashiness:** Heavy animations and gradients no longer signal premium quality because AI generates them in seconds. Quiet precision in copy, spacing, contrast, and alignment builds trust.
 - **Never rewrite or fabricate testimonials:** Only trim verbatim quotes to 2–3 sentences and bold 4–6 real words.
 - **Never start "out of the pool":** Leading with methodology names, credentials, or internal process steps triggers immediate bounce. Start inside the buyer's felt symptom and client-side journey.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The copy cannot be locked | The offer or the audience is unclear | Ask for the missing input. Layout waits until the copy blueprint is agreed |
+| There are no testimonials | The business has no case studies yet | Label walkthroughs as reference architecture or sample audits. Proof is never fabricated |
+| The page looks like a default template | Library defaults were left in place | Apply the de-slopping CSS from the UI libraries reference, and the project's tokens |
+| A launch check could not be run | The session has no rendered page | Say which checks were run and which were read from the code |
+| The page has no tokens | `BRAND.md` and `tokens.css` do not exist yet | Run the `web-design-system-and-brand-tokens` workflow first |

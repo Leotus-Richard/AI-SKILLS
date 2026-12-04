@@ -2,7 +2,7 @@
 name: principle-prove-it-works
 description: "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'"
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -33,5 +33,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A fix to a scheduled job is written, and the unit tests pass.
 
 Applying the principle: The job is run for real against a test database. A short script reads back the rows it wrote and compares them with the expected values. The script and its output go into the report. "The tests pass" is not reported as proof that the job works.
+
+## Prerequisites
+
+Nothing to install. It needs access to the real output: the running process, the actual value or the rendered result.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The work is reported as passing and is wrong | A proxy was checked, such as a file time or a self-report | Check the real thing directly |
+| A check fails and the system looks fine | The observation method is faulty | Suspect the method before the system |
+| A reviewer cannot repeat the check | It was a one-time look | Script the comparison and keep its output |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-prove-it-works/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
