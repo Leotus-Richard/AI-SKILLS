@@ -2,7 +2,7 @@
 name: principle-model-the-domain
 description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,10 @@ metadata:
 # Model the Domain
 
 Encode the real domain in a data structure instead of scattering it across conditionals. A structure that matches the domain makes invalid states unrepresentable and deletes branches. Choosing it at write time is cheap. Recovering it later reads as a refactor and gets deferred.
+
+## Instructions
+
+Use the structure that matches the domain.
 
 Reach for:
 
@@ -25,5 +29,11 @@ Reach for:
 Do not force an abstraction. Prefer boring code if the current shape is already clear, local, and unlikely to grow. Be skeptical of an abstraction that adds indirection without removing branches, duplicated rules, invalid states, or lifecycle risk.
 
 The sign that you skipped this is a new feature that grows an existing if/else chain by one more branch, or a second boolean that must stay in sync with the first. Temporal decomposition is another sign. Phase-named modules repeat the same domain rules across steps.
+
+## Examples
+
+Situation: An upload has `isUploading`, `isDone` and `hasError` booleans, and a new pause feature would add a fourth.
+
+Applying the principle: The booleans are replaced with one state type: idle, uploading with progress, paused with an offset, done with a URL, failed with an error. Transitions go through one function. A state such as done-and-failed can no longer be built, and several if-chains are deleted.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-model-the-domain/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

@@ -15,3 +15,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Changes in 2.0.0 (30 November 2026)
 
 Section 2 no longer lists hover states as a place for secondary actions. Hover may reveal a shortcut, but every action must also be reachable by keyboard and by touch. This is the first change to the directives since import.
+
+## Changes in 2.1.0 (4 December 2026)
+
+A short `## Instructions` section and an `## Examples` section with one worked request and result were added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The numbered directives are unchanged.

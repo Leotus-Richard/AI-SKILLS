@@ -2,7 +2,7 @@
 name: dashboard-data-orchestrator
 description: "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -10,6 +10,15 @@ metadata:
 # Dashboard Data Orchestrator — Professional Dashboard Architecture
 
 When constructing analytical dashboards, reporting views, or data tables, apply these directives to ensure clarity and avoid amateur layout flaws.
+
+---
+
+## Instructions
+
+1. Use the four numbered sections below as the checklist for each table, card, chart and view the task touches.
+2. Start from the data: set alignment and number format per column type (section 1), then decide what is visible by default and what moves to a menu or drawer (section 2).
+3. Add the empty states and keep saturated color for status (section 3), and place controls by zone (section 4).
+4. When reviewing an existing dashboard, report each gap with its location and the rule it breaks.
 
 ---
 
@@ -44,3 +53,11 @@ When constructing analytical dashboards, reporting views, or data tables, apply 
 - **Primary Zone (Center)**: Core operational telemetry and active graphs live in the visual center.
 - **Secondary Zone (Edges/Tabs)**: Filter controls, date-range pickers, and segment toggles sit along the upper or side boundaries.
 - **Tertiary Zone (Corners)**: Account settings, global documentation, and platform preferences remain in top-right corners.
+
+---
+
+## Examples
+
+Request: "Build the invoices table for the billing dashboard."
+
+Expected result: the amount and quantity columns are right-aligned with `font-variant-numeric: tabular-nums`. Customer names are left-aligned and the status badge is centered. Export and duplicate sit in a row menu that is reachable by keyboard and by touch, not only on hover. The invoice ID is a copy chip. With no invoices, the table says why it is empty and offers a "Create invoice" call to action. Red, amber and green appear only on status.

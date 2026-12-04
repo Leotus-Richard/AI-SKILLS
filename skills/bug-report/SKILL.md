@@ -2,7 +2,7 @@
 name: bug-report
 description: "Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Leotus-Richard"
   tags: [bug-report, issues, debugging, documentation]
 ---
@@ -19,7 +19,7 @@ Write a bug report that someone else can reproduce from the report alone: what i
 
 Not for requesting a feature, fixing the bug, or writing a pull request.
 
-## Workflow
+## Instructions
 
 1. **Check that it is a bug.** A bug is behavior that differs from what the documentation, the specification or an earlier version promises. If it is a feature request or a question, say so and do not file it as a bug.
 2. **Reproduce it if you can.** Say in the report whether you reproduced it yourself or are passing on what someone told you.

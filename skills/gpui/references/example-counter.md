@@ -167,4 +167,4 @@ mod tests {
 ## Platform notes
 
 - `cmd-q` is Command-Q on macOS. On Linux and Windows `cmd` is the Super or Windows key, so bind `ctrl-q` there as well if the app should quit from the keyboard.
-- On macOS the Zed-source line does not quit when the last window closes unless a quit mode or an `on_window_closed` handler says so. See [setup and versions](setup-and-versions.md).
+- On macOS the Zed-source line does not quit when the last window closes unless a quit mode or an `on_window_closed` handler says so. See setup and versions, `setup-and-versions.md`.

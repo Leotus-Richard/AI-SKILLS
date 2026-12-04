@@ -114,4 +114,4 @@ async fn detached_work_runs_when_the_test_yields(cx: &mut TestAppContext) {
 - Spawned tasks do not run until the test yields. `cx.run_until_parked()` runs everything that is ready.
 - `entity.read(cx)` is not available on a `TestAppContext`. Use `read_with`.
 - A test that awaits something outside GPUI's scheduler, such as a real thread, a real file or a real socket, panics unless it first calls `cx.executor().allow_parking()`. Prefer a fake for the outside system.
-- For anything that depends on the element tree, such as action dispatch through focus, open a window in the test and wrap it: `VisualTestContext::from_window(window.into(), cx)`. The [counter example](example-counter.md) includes such a test.
+- For anything that depends on the element tree, such as action dispatch through focus, open a window in the test and wrap it: `VisualTestContext::from_window(window.into(), cx)`. The counter example, `example-counter.md`, includes such a test.

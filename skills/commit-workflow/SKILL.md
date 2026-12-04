@@ -3,7 +3,7 @@ name: commit-workflow
 description: "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work."
 compatibility: "Git. The project's own check commands must be known; this skill does not guess them."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -14,7 +14,7 @@ metadata:
 
 Read `references/policy.md` before preparing commits. Commit only within specifically authorized repository/task scope and the host's confirmation policy. This skill adds behavior; it does not grant authority to commit, push, merge, sign, amend, rebase or change Git settings. If the repository's own convention requires an attribution line this skill forbids, stop and ask the user instead of overriding either rule.
 
-## Workflow
+## Instructions
 
 1. Read repository policy and inspect existing changes, hooks, signing requirements and test commands. Do not stage unrelated/user-owned work. Read `references/identity.md` before resolving author/committer identity.
 2. Plan one independently testable and reversible behavioral slice at a time. Default to a size review above 10 files or 300 added-plus-deleted lines; split unrelated purposes. Document approved exceptions for inseparable mechanical/generated changes. Never commit solely because time passed or a test turned red.
@@ -32,6 +32,12 @@ Slice boundaries, staged review, proposed message, confirmed identity or explici
 ## Failure boundary
 
 Never use the agent/harness identity as a fallback or infer an alias from an email/login. Do not use --no-verify, disable hooks, fake successful tests, silently weaken checks, or commit a red/incomplete slice. Repair at most two rounds, then stop/escalate with evidence. A plan to commit is not a commit.
+
+## Examples
+
+Request: "Commit the retry fix." The user has confirmed the name and email to commit under. The working tree also holds an unrelated README edit the user made.
+
+Expected result: only the files of the retry fix are staged, and the README edit is left alone. The staged diff is reviewed. The project's checks run on the staged tree, and each command and its exit status are recorded. The message is `fix(retry): stop retrying on 4xx responses`, with a Why line and the tests that actually ran, and no co-author or generated-by line. The commit is made with the confirmed identity as author and committer and then verified: parent, tree, identity and a rerun of the checks. The reply gives the SHA. Nothing is pushed.
 
 ## Contradictions
 

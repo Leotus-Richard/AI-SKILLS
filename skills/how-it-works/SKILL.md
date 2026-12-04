@@ -2,7 +2,7 @@
 name: how-it-works
 description: "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way."
 metadata:
-  version: "2.0.1"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -20,10 +20,10 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Identify the code target and choose narrow versus cross-cutting scope.
-2. Read the explorer/explainer templates. For a complex target, partition two to four independent angles.
+2. Read the explorer/explainer templates and use them for the steps below. For a complex target, partition two to four independent angles.
 3. Explore local code sequentially or with authorized readonly workers; validate findings at the actual code anchors.
 4. Synthesize Overview, Key Concepts, How It Works, Where Things Live and Gotchas, omitting irrelevant sections.
 
@@ -34,6 +34,12 @@ Code-grounded subsystem explanation and any unverified runtime assumptions.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "How does the background sync work in this repo?"
+
+Expected result: an explanation built from the local source: an overview, the key concepts, the runtime flow from trigger to write, where each part lives with file paths, and the gotchas. Each claim points at code that was read. Runtime behavior that was not observed, such as retry timing under load, is labelled as an unverified assumption. The reply does not cover why the code was written that way, and no code is changed.
 
 ## Upstream resources
 

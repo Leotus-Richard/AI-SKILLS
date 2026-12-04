@@ -30,3 +30,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 `scripts/verify_tokens.py` was run with Python 3 on the `tokens.css` block in `references/token-architecture-guide.md`. It checked 32 pairs across the light and dark scopes and reported all 32 passing AA (4.5:1) and 21 passing AAA. The Tailwind v4 bridge, the shadcn overrides and the specialist library snippets were not built or rendered, and the named fonts were not loaded.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/brand-md-template.md`, `references/shadcn-radix-theming.md`, `references/token-architecture-guide.md`, `scripts/verify_tokens.py`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+An `## Available Scripts` table with the script's arguments was added, with a line for hosts that provide a `run_script` tool. The workflow heading now starts with `Instructions:` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends.

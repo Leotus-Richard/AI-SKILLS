@@ -169,3 +169,12 @@ The INCOMPLETE result is a scanner coverage gap, not a vulnerability. In `agile-
 NVIDIA's amd64 image, which uses a different SkillSpector build, also marked `grill-with-docs` INCOMPLETE. Lines 58 and 123 of its `SKILL.md` mention files the skill *creates* (`GLOSSARY.md`, `docs/adr/0001-slug.md`). The native setup does not flag them.
 
 Common quality findings across all five skills: no `metadata.author` / `metadata.tags` frontmatter, descriptions longer than the 200-character recommendation (`enterprise-agent-architecture` is 853), and no Limitations or Troubleshooting sections. No skill has a Tier 3 dataset yet apart from the starter for `agile-work-hierarchy`, so **no skill's actual lift has been measured**.
+
+## Tier 1 medium findings on 2026-12-04
+
+A local Tier 1 run over all 65 skills, with SkillEvaluator 1.0.1 and the baseline CI uses, reported 140 medium findings in 56 skills. Most were a missing `## Instructions` or `## Examples` heading. After the fixes in that day's versions the same run reports one:
+
+- `gpui`: "Skill name very short". The check wants five characters or more. The name is the framework's own, and renaming a skill is a major change for everyone who installed it, so it stays.
+
+One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `show-me-your-work` keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
+

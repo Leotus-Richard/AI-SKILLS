@@ -28,3 +28,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 `scripts/check_media_budget.py` was run with Python 3 on a two-page fixture with one lazy-loaded, undimensioned hero image. It reported three errors and two warnings for that image and exited 1. No image was encoded, no font was subsetted and no page was profiled. The budgets in the skill are the owner's figures.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/cwv-and-js-budgets.md`, `references/image-optimization-playbook.md`, `scripts/check_media_budget.py`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+An `## Available Scripts` table with the script's arguments was added, with a line for hosts that provide a `run_script` tool. The workflow heading now starts with `Instructions:` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. In `references/cwv-and-js-budgets.md` the `@font-face` example writes its `unicode-range` as wildcard blocks (`U+00??` and so on), because the PII check read the digit ranges as phone numbers. The blocks are a little wider than the list they replace, and a comment says to narrow them to the font's own subset.

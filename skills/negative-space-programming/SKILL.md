@@ -2,7 +2,7 @@
 name: negative-space-programming
 description: "Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Leotus-Richard"
   tags: [assertions, invariants, fail-fast, code-review]
 ---
@@ -19,7 +19,7 @@ Define what must be true for a code path to be valid, then enforce those conditi
 - A review finds silent coercion, unchecked null values, or hidden assumptions.
 - The user asks for contract assertions, invariant checks, or negative space programming.
 
-## Workflow
+## Instructions
 
 1. Identify the invariant.
    - Inspect parameters, intermediate values, external responses, and state.

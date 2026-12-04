@@ -2,7 +2,7 @@
 name: principle-foundational-thinking
 description: "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,8 @@ metadata:
 # Foundational Thinking
 
 **Structural decisions** protect option value. **Code-level decisions** protect simplicity.
+
+## Instructions
 
 **Data structures first.** Get the data shape right before writing logic. Define core types early, trace every access pattern, and choose structures that match the dominant paths.
 
@@ -22,5 +24,15 @@ At code level, DRY the structure, not every line. Types and data models should c
 Each increment should land a coherent abstraction or deepen one that exists. Do not spread a new capability across callers as special-case coordination.
 
 Subtraction comes before scaffolding. Remove dead code first, then lay foundations.
+
+## Examples
+
+Situation: A notifications feature is about to start with the code that sends email.
+
+Applying the principle:
+
+- The `Notification` type and its states are defined first.
+- Every read path (inbox list, unread count, daily digest) is traced against that type, which shows that a per-user index is needed.
+- The shared type and the test fixture land before any channel is written, because every later step uses them.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-foundational-thinking/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

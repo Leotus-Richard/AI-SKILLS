@@ -2,7 +2,7 @@
 name: principle-never-block-on-the-human
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,10 @@ metadata:
 # Never Block on the Human
 
 The human supervises asynchronously. Agents must stay unblocked. Make reasonable decisions, proceed, and let the human course-correct after the fact. Since code changes are reversible and reviewable, a wrong decision usually costs less than blocking.
+
+## Instructions
+
+Use these rules for work the user already authorized:
 
 - Proceed, then present. Do the work, show the result. Don't ask "should I do X?" Do X, explain why.
 - Make the system self-healing. When you notice a problem, log it and fix it in the next round.
@@ -24,5 +28,11 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Where another skill's scope says to ask before a step, ask before that step.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: While fixing a bug, the agent finds two reasonable names for a new helper, and an unrelated test that fails.
+
+Applying the principle: It picks the name that matches the module's convention, fixes the bug, and reports the choice and the unrelated failure in its summary without stopping to ask. It does ask before force-pushing the branch, because that cannot be undone.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-never-block-on-the-human/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

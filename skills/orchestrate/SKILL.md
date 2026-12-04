@@ -2,7 +2,7 @@
 name: orchestrate
 description: "Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -20,7 +20,7 @@ Read `references/coordination.md` for the relevant pattern. Preserve the one coh
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Read the requested scope, provided local repos and work in flight. Keep single-repo research/small changes inline. Use a local orchestration plan when the request benefits from multiple repos, real independent slices, a compatible stack or an isolated alternative.
 2. Resolve materially missing repository/task boundaries before creating anything. Announce the proposed workstreams, exact ownership, inputs/outputs, verification and dependency shape. Do not discover remote projects under local-only scope.
@@ -34,6 +34,12 @@ Read `references/coordination.md` for the relevant pattern. Preserve the one coh
 ## Default output and failure boundary
 
 Return local work graph updates, handoff briefs and evidence-linked coordination status. Bound retries and refinement as the scope section says, repair only failed work and refer permission and ownership decisions to the user. Never claim child creation, messages, publication or independent review that did not occur.
+
+## Examples
+
+Request: "Rename the `customer_id` field to `account_id` across the API repo and the two client repos in this workspace."
+
+Expected result: a plan with three workstreams, one per repository. Each has its owned paths, the shared contract (the new field name and the API version that carries it) and its acceptance check. The real dependency is stated: both clients depend on the API change, and neither client depends on the other. There is one handoff brief per workstream, copied from `assets/handoff.md`. Delegates run only if the user and the host authorized them. Otherwise the briefs are returned, or the work is done in sequence and the reply says it was not independent. Each result is verified against its brief. Nothing is pushed and no pull request is opened.
 
 ## Resources, dependencies and provenance
 

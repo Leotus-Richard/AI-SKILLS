@@ -2,7 +2,7 @@
 name: "grill-with-docs"
 description: "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, design-review, interviewing, domain-modeling, adr, glossary]
 ---
@@ -16,6 +16,13 @@ Adapted from Matt Pocock's `grill-with-docs`, `grilling`, and `domain-modeling` 
 Use a structured interview to turn a fuzzy plan, design, or decision into a shared understanding, while capturing agreed vocabulary and qualifying architectural decisions as they emerge. Use this for a change that can be settled in one working session. Use the `wayfinder` skill for a larger effort with unresolved decisions across sessions.
 
 This is a planning and documentation method. An interview does not itself authorize implementation or changes to external systems.
+
+## Usage
+
+1. Start from the available evidence, before asking anything.
+2. Run the interview in dependency-aware rounds, and keep the glossary current as terms are resolved.
+3. Offer an ADR only for a decision that meets all three conditions.
+4. Return what the "What to return" section lists, and say what is still unresolved.
 
 ## Start from available evidence
 
@@ -162,6 +169,6 @@ For each artifact, distinguish text prepared for saving from a file actually cre
 | A decision fails the ADR conditions | Not every decision needs a record | Keep it in the session summary instead of writing an ADR |
 | Saving a document fails or no write tool exists | Missing capability or permission | Return the content as a titled, copyable block and say it was not saved |
 
-## Example
+## Examples
 
 User request: "Grill this design and document our terminology and architectural decisions." Read the supplied design, ask the current independent decision questions with recommendations, wait for answers, and capture glossary changes and qualifying ADRs during the exchange.
