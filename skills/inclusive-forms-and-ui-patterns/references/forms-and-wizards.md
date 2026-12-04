@@ -85,7 +85,7 @@ loss, misaligned checkbox grids, and unstyled native `<select>` controls).
     <div id="error-summary" class="error-summary" role="group" aria-labelledby="error-summary-heading" tabindex="-1" hidden>
       <h2 id="error-summary-heading" class="error-summary__title">There is a problem: fix 2 items before continuing</h2>
       <ul>
-        <li><a href="#work-email">Enter a valid work email address, such as alex@company.com</a></li>
+        <li><a href="#work-email">Enter a valid work email address, such as alex@example.com</a></li>
         <li><a href="#scope-cloud">Select at least one project scope</a></li>
       </ul>
     </div>
@@ -114,7 +114,7 @@ loss, misaligned checkbox grids, and unstyled native `<select>` controls).
         class="field__input"
       />
       <p id="work-email-error" class="field__error">
-        Enter a valid work email address, such as alex@company.com
+        Enter a valid work email address, such as alex@example.com
       </p>
     </div>
 

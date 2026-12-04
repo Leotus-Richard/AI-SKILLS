@@ -20,6 +20,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 - The skill names no other skill, so it has no `requires` or `related` entry.
 - `references/image-optimization-playbook.md` ran `sharp-cli` and `svgo` through `npx` with no version, which downloads whatever is newest. The recipes now run the copies in the project's `node_modules`, so the lockfile pins them.
 - One warning message in `scripts/check_media_budget.py` lost the backticks around `<picture>`. SkillSpector read them as a shell command and could not finish inspecting the script. The check is unchanged.
+- The description says "picture-element" where it had the tag in angle brackets, because a skill description must not contain markup.
 - An example request, the expected result and checks were added, with a statement of what the skill requires and which skills are optional companions. Handoffs now apply only to skills that are installed.
 
 ## Evidence

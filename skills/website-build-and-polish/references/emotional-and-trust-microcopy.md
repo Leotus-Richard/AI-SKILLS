@@ -47,7 +47,7 @@ Never settle for `"Thanks! Your message was sent."` Confirm the exact next step:
 <section class="confirmation-card" role="status" aria-live="polite">
   <h2>We received your audit request.</h2>
   <p>
-    Marcus will review your notes and reply to <strong>daniela@ledgerloop.io</strong>
+    Marcus will review your notes and reply to <strong>daniela@example.com</strong>
     within 1 business day (by Thursday at 5:00 PM ET) with two calendar options
     and initial observations.
   </p>

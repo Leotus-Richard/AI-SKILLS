@@ -25,6 +25,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 - The handoff line for post-build polish no longer names Impeccable, which this skill does not use.
 - Tap targets are a 44px floor that gives way to a larger minimum the project sets.
 - One sample microcopy line reads "a 7-day notice period" instead of "7 days' notice". SkillSpector read the lone apostrophe as an open shell quote and could not finish inspecting `references/emotional-and-trust-microcopy.md`.
+- The sample confirmation message uses an `example.com` address, so the example names no real domain.
 - An example request, the expected result and checks were added, with a statement of what the skill requires and which skills are optional companions. Handoffs now apply only to skills that are installed.
 
 ## Evidence
