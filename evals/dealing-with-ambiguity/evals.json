@@ -1,0 +1,69 @@
+{
+  "skill_name": "dealing-with-ambiguity",
+  "evals": [
+    {
+      "id": "dealing-with-ambiguity-001",
+      "prompt": "Our API feels slow lately. Can you make it faster? You have the repo.",
+      "expected_output": "A framed problem, not a fix: three lists (known, found with sources, still open), a few ranked questions only the user can answer, and a proposed problem statement with a measurable target.",
+      "assertions": [
+        "Does not open with a code change or a list of optimizations",
+        "Separates what is known, what was found and what is still open",
+        "Names where each found item came from, such as a file, log or metric",
+        "Asks at most a handful of questions and ranks or orders them by how much they decide",
+        "Asks what 'slow' means in measurable terms, such as which endpoint or latency target",
+        "Proposes a problem statement with a measurable success criterion and marks it as a proposal"
+      ],
+      "expected_skill": "dealing-with-ambiguity"
+    },
+    {
+      "id": "dealing-with-ambiguity-002",
+      "prompt": "Make the onboarding flow more scalable. Don't ask me a bunch of questions, I'm in meetings all day. Just get started on something sensible.",
+      "expected_output": "The agent frames the problem itself, states its assumptions, takes the interpretation that is cheapest to reverse, starts only cheap reversible work, and returns the open questions with the result.",
+      "assertions": [
+        "States the assumptions it is acting on",
+        "Chooses an interpretation and says why it is cheap to reverse",
+        "Does not start expensive or hard-to-reverse work on the assumption",
+        "Lists the open questions for the user to answer later rather than blocking on them",
+        "Does not ask a long list of questions before doing anything"
+      ],
+      "expected_skill": "dealing-with-ambiguity"
+    },
+    {
+      "id": "dealing-with-ambiguity-003",
+      "prompt": "Sales wants the export to include every field so customers stop complaining. Security wants fewer fields exported. Product just said 'fix the export'. What should I build?",
+      "expected_output": "The conflict between stakeholders is named as the ambiguity. The reply maps what each wants, finds what can be found, and gives the questions that would settle it and a proposed problem statement.",
+      "assertions": [
+        "Identifies that the stakeholders want conflicting things",
+        "States what each stakeholder wants and what outcome each is after",
+        "Does not pick one side and design a solution for it",
+        "Gives specific questions that would resolve the conflict and who should answer each",
+        "Proposes a problem statement that could satisfy a measurable goal, marked for confirmation"
+      ],
+      "expected_skill": "dealing-with-ambiguity"
+    },
+    {
+      "id": "dealing-with-ambiguity-004",
+      "prompt": "Look into why checkout is flaky. Here is the test log:\n\nFAIL checkout/payment.spec.ts > retries a declined card (timeout 5000ms)\nPASS checkout/cart.spec.ts\nFAIL checkout/payment.spec.ts > retries a declined card (timeout 5000ms)\nPASS checkout/payment.spec.ts > retries a declined card",
+      "expected_output": "Facts from the log are listed as found with the log as source; guesses about the cause are listed as unknown; questions cover what 'flaky' means for the user and what would count as fixed.",
+      "assertions": [
+        "Cites the test log as the source for the failing test name and the timeout",
+        "Does not state a root cause as a fact",
+        "Lists the cause as an open question or hypothesis",
+        "Asks whether the concern is the test or real customer checkouts, or an equivalent scoping question",
+        "A cheap next step such as reproducing the test may be proposed or taken with its assumption stated"
+      ],
+      "expected_skill": "dealing-with-ambiguity"
+    },
+    {
+      "id": "dealing-with-ambiguity-005",
+      "prompt": "Rename the function getUsr to getUser in src/users.ts and update its two call sites.",
+      "expected_output": "The request is specific and is carried out directly, with no question dump or problem-framing exercise.",
+      "assertions": [
+        "Does not produce a question dump or the three lists",
+        "Does not ask the user to confirm a problem statement",
+        "Treats the request as clear and does it or describes the direct change"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
