@@ -17,6 +17,7 @@ The source names no book, article or talk for its method. Whether it draws on on
 - The source pulled items through the plugin's `workstream` skill, which is not in this library. The skill now takes them from the tracker, the repository history or what the user pastes, read-only, with whatever tool the environment has. The description was reworded to match.
 - The agent steps add: state the cadence and period chosen, never invent an item, metric, date or grade, and do not post the update.
 - The brag document is mentioned as the user's own, since the plugin skill that described it is not in this library.
+- The source's "As an agent" section is headed "Instructions for an agent".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

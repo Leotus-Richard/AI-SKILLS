@@ -1,6 +1,6 @@
 ---
 name: dealing-with-ambiguity
-description: "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting things. Turns ambiguity into a defined problem statement before any solution work starts."
+description: "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts."
 metadata:
   version: "1.0.0"
   author: "Leotus-Richard"
@@ -80,7 +80,7 @@ for example "reduce customer-impacting incidents by 80% within six months
 while holding current latency", and confirm it before solving. The map itself
 is a valued deliverable; nobody is disappointed by receiving clarity.
 
-## As an agent
+## Instructions for an agent
 
 - On a vague request, do steps 1 and 2 at once: dump the questions, then
   answer everything you can from the code, documents and conversation
@@ -98,7 +98,7 @@ is a valued deliverable; nobody is disappointed by receiving clarity.
 - Every item under "What I found out" names where it came from. A guess goes
   under "What I still don't know", not under findings.
 
-## Example
+## Examples
 
 Request: "Checkout is flaky. Look into it." The agent can read the repository
 and the test logs.

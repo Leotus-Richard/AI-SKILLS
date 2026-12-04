@@ -108,7 +108,7 @@ Numbered, each with an owner.
 |---|---|---|---|
 ```
 
-## As an agent
+## Instructions for an agent
 
 **Drafting.** Start with the problem and evidence sections. Fill them from
 what the user and the project supply: tickets, data, quotes, existing docs.
@@ -127,7 +127,7 @@ user asks.
 **Before a real review.** Offer a pre-review pass through reviewer personas
 when the `personas` skill is installed.
 
-## Example
+## Examples
 
 Request: "Draft a design doc for moving our session store from the database
 to a cache. Latency data is in `docs/latency.md`."

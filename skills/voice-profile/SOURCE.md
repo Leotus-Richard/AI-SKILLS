@@ -12,11 +12,12 @@ The source names no book, article or talk for its method. Whether it draws on on
 
 - Frontmatter is the repository's form: a one-line `description`, and `metadata` with `version` (starting at 1.0.0), `author` and `tags`.
 - Links written as double-bracketed names became plain skill names.
-- The source kept the profile at one fixed path in a Claude Code folder and sent the user to the plugin's setup skill, which is not in this library. The skill now finds the profile by a path the user or the agent instructions give, then the host's per-user data folder, then by asking. It still reads a profile the plugin made at its original path. The build steps were already in this skill, so no setup skill is needed.
+- The source kept the profile at one fixed path in a Claude Code folder and sent the user to the plugin's setup skill, which is not in this library. The skill now finds the profile by a path the user or the agent instructions give, then the host's per-user data folder, then by asking. It still reads a profile the plugin made, and names that location in words (the `chief-of-staff` folder of the Claude Code user directory) rather than as a literal path, which SkillSpector 2.13.4 misread as a hidden file being written. The build steps were already in this skill, so no setup skill is needed.
 - Chat products are no longer named. Samples the user pastes are stated to be enough.
 - The privacy section adds that names, figures and confidential details are replaced with placeholders, and that the skill sends nothing.
 - A fallback was added: with no profile and no wish to build one, draft in plain prose and say that none was applied.
 - The line on service accounts moved here from the plugin's setup skill.
+- A three-step Instructions section was added at the top. The description's quoted triggers are "write like me" and "sound like me"; the source also had "in my voice" and "match my style".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

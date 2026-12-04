@@ -16,6 +16,7 @@ The source names no book, article or talk for its method. Whether it draws on on
 - The agent rules say to run only what is safe to run locally and to ask before a process that deploys, publishes or changes shared systems. The source said to learn processes by running build, test and deploy scripts.
 - A paragraph was added for helping a person ramp up, and a rule to mark relationships on the concept map that were not checked.
 - The skill names `understand-anything` as an optional companion.
+- The source's "As an agent" section is headed "Instructions for an agent".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

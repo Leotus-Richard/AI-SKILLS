@@ -96,7 +96,7 @@ be read a year later and still make sense.
 **Resource asks** — people, budget, decisions
 ```
 
-## As an agent
+## Instructions for an agent
 
 1. Determine the cadence and the period. When the request does not say, infer
    it from the wording and state what you chose.
@@ -112,7 +112,7 @@ be read a year later and still make sense.
 6. Show the draft. Posting or sending it is the user's action, unless they
    explicitly ask you to and a tool for it is available.
 
-## Example
+## Examples
 
 Request: "Write my weekly update. The work is in this repository's issues."
 
