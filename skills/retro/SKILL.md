@@ -2,7 +2,7 @@
 name: retro
 description: "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -20,9 +20,9 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
-1. Read writing-for-agents, then the explicitly supplied session evidence or current-session artifacts.
+1. Read writing-for-agents, then use only the explicitly supplied session evidence or current-session artifacts.
 2. Inspect the actual project lint/check/test commands before suggesting a replacement.
 3. Identify navigation, missing guardrails, standards, oversized instructions, expensive tooling, and evidence-access gaps.
 4. Prefer an executable guardrail for a mechanical mistake; reserve prose standards for judgment.
@@ -35,6 +35,12 @@ Evidence-linked improvement list with proposed enforcement, cost, and remaining 
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "Look back at this session and tell me what would have made it go faster."
+
+Expected result: a ranked list drawn from the session's actual evidence. Each item says what happened (for example, the full test suite ran four times because no single-test command was documented), the proposed fix, whether that fix is an executable guardrail or a written standard, and what it costs. A mechanical mistake gets a lint or script proposal instead of more prose. Gaps in the evidence are listed. Nothing is changed unless the user asks.
 
 ## Conditional skill dependencies
 

@@ -13,3 +13,7 @@ This import does not independently verify the source's framework capabilities or
 ## Revision on 24 November 2026
 
 Front-loaded the description's "Use when" trigger and shortened it; added `metadata` (author, tags) and Prerequisites, Limitations, and Troubleshooting sections drawn from the skill's existing guidance. Guided by SkillEvaluator 1.0.1 Tier 1 findings; no new capability is claimed. The description dropped the pillar and tier enumeration (still in the body) but keeps the agent types and framework names that route requests here.
+
+## Changes in 1.0.1 (4 December 2026)
+
+`## How to work` became `## Instructions` and `## Example use and acceptance` became `## Examples and acceptance`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.

@@ -1,13 +1,15 @@
 ---
 name: principle-explain-the-number
-description: "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think."
+description: "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured anything but the work you think."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
 
 # Explain the Number
+
+## Instructions
 
 - **Ask "why not double?"** Name the resource or code path that bounds the result, such as a core, a lock, the disk, the network, or the load generator itself. Get it from a profile or from system counters taken during a run, then map it to source. A guess from reading the code is not a limiter. If you cannot say why the number is not twice as good, you do not know what you measured.
 - **List what else the number could be measuring, and rule out each one with evidence.** The usual suspects are errors, skipped or cached work, code that never ran, an untuned side (one left on default settings), noise, and a piece too small to matter end to end.
@@ -20,5 +22,11 @@ You skipped this when the evidence behind a number has no run count, no spread, 
 Distinct from Prove It Works (the **principle-prove-it-works** skill), which checks that an output is real.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: A change to the request parser shows a 3x throughput gain in one benchmark run.
+
+Applying the principle: Before the number is reported, the benchmark is run ten times and the spread recorded. A profile taken during a run shows the load generator, not the server, using all of one core, so the generator bounds the result. The error count shows a third of the requests failed fast on a parse error. The 3x is not reported. The benchmark is fixed, and the new figure is reported with its run count, spread and limiter.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-explain-the-number/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

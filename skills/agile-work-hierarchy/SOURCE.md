@@ -22,3 +22,7 @@ Front-loaded the description's "Use when" trigger and shortened it; added `metad
 ## Changes in 1.1.0 (30 November 2026)
 
 Added a Contradictions section: Wayfinder decision tickets stay outside this hierarchy. The opening paragraph now names the `graph-engineering` skill where it said "Graph Engineering".
+
+## Changes in 1.2.0 (4 December 2026)
+
+A `## Usage` section that orders the existing sections was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. Nothing else changed.

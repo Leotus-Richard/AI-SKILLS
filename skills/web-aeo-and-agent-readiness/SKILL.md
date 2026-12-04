@@ -1,8 +1,8 @@
 ---
 name: web-aeo-and-agent-readiness
-description: "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate /llms.txt or /llms-full.txt, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, general copywriting from scratch, form validation, or Core Web Vitals optimization."
+description: "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -29,7 +29,7 @@ which installs with this one.
 | Embedded AI UX: native components instead of chat walls, System 1 and System 2 speeds, simplicity | `references/agentic-ui-a2ui-and-system1.md` |
 | Scaffold or validate `/llms.txt` from a local site directory | `scripts/generate_llms_txt.py` |
 
-## 5-Stage Agent-Readiness Workflow
+## Instructions: 5-Stage Agent-Readiness Workflow
 
 Work through these five stages in order—or jump directly to the requested stage when upgrading an
 existing site.
@@ -150,6 +150,14 @@ it has one:
 4. Read `references/agentic-ui-a2ui-and-system1.md` for the System 1 / System 2 split, the
    simplicity rules and the pattern decision matrix.
 
+## Available Scripts
+
+| Script | Purpose | Arguments |
+| --- | --- | --- |
+| `scripts/generate_llms_txt.py` | Drafts an `llms.txt` from a local site directory, or validates an existing one. The draft is printed unless `--output` names a file. | Generate: `--root DIR`, `--base-url URL`, `--site-name NAME`, `--summary TEXT`, `--output FILE`, `--md-twins`, `--include-optional`. Validate: `--validate FILE`, `--json`, `--strict` (non-zero exit on warnings too). |
+
+Run it with `python3` and the script's full path. In a host that provides a `run_script` tool, pass that tool the same script path and arguments.
+
 ## Hard Non-Negotiables
 
 - **Zero hidden stuffing:** Never put claims, prices, or keywords in `/llms.txt` or JSON-LD that
@@ -175,7 +183,7 @@ Before completing an AEO / agent-readiness engagement, confirm every applicable 
 State for each item whether it was produced and checked, produced but not checked, or left to the
 user (external accounts, engines the agent could not reach).
 
-## Example
+## Examples
 
 **Request:** "ChatGPT keeps describing us as a monitoring tool and never links to us. We are an
 Astro site. Make us readable to answer engines."

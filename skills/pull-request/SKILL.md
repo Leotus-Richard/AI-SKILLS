@@ -2,7 +2,7 @@
 name: pull-request
 description: "Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Leotus-Richard"
   tags: [pull-request, code-review, git, documentation]
 ---
@@ -19,7 +19,7 @@ Write a pull request a reviewer can understand, run and trust: what changed and 
 
 Not for writing commit messages, reviewing someone else's pull request, or deciding what to build.
 
-## Workflow
+## Instructions
 
 1. **Read the change before writing about it.** Read the full diff against the base branch and the list of commits. Describe what the diff does, not what the task was meant to do.
 2. **Check that the change is one thing.** If the diff mixes unrelated changes, say so and propose splitting it before you describe it.

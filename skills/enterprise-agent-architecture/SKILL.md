@@ -2,7 +2,7 @@
 name: enterprise-agent-architecture
 description: "Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Leotus-Richard
   tags: [ai-agents, architecture, governance, retrieval, evaluation, design-review]
 ---
@@ -13,7 +13,7 @@ A domain agent is not a chatbot with documents attached. It is a **governed reas
 
 This is a self-contained design and review guide. For framework-specific APIs and platform support, consult the current official documentation for the selected framework before making implementation recommendations.
 
-## How to work
+## Instructions
 
 1. **Start at the boundary, not the tech.** Before models, RAG, MCP, or vector DBs, pin down who the agent serves, what domain it owns, what it refuses, and which of the three modes it covers. Ask the user if this isn't clear — everything downstream depends on it.
 2. **Walk the eight pillars in order.** Each pillar constrains the next; skipping ahead (e.g., designing retrieval before the knowledge model) is the most common failure.
@@ -142,7 +142,7 @@ Use these to structure a design doc or to find gaps in an existing one.
 | Sources disagree | No authority ranking applied | Resolve with T0–T5 tiers and freshness; show the conflict instead of blending answers |
 | The user asks for something the design cannot evidence | Missing source or tool | Say what evidence is missing and record it as an open question |
 
-## Example use and acceptance
+## Examples and acceptance
 
 Example request: "Design a governed diagnostic agent for our platform, with a separate path for proposed changes."
 

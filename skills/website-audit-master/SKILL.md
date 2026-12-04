@@ -2,7 +2,7 @@
 name: website-audit-master
 description: "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens)."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -24,7 +24,7 @@ Select the mode automatically based on the user's inputs (state the chosen mode 
 
 ---
 
-## Audit Workflow
+## Instructions: Audit Workflow
 
 ### Step 1 — Gather Context & Conversion Goal
 Before scoring a single pixel or headline, confirm (from the user's prompt or the site itself):
@@ -164,6 +164,14 @@ Whenever Pillar 1 or Pillar 2 issues exist, include all four concrete deliverabl
 
 ---
 
+## Available Scripts
+
+| Script | Purpose | Arguments |
+| --- | --- | --- |
+| `scripts/audit_html.py` | Static checks on an HTML, Astro or CSS file or a site directory, reported as PASS, WARN and FAIL findings. Reads only. | `path`, `--json`, `--strict` (exit code 1 when any FAIL is found). |
+
+Run it with `python3` and the script's full path. In a host that provides a `run_script` tool, pass that tool the same script path and arguments.
+
 ## Handoff to Specialist Skills (Implementation Loop)
 
 This skill works by itself and requires no other skill. The patches in its report are complete enough to apply as written.
@@ -178,7 +186,7 @@ When the user asks to **fix** the audited issues rather than only review them, a
 
 The `a11y-semantic-audit` skill, when installed, sets fixed house rules for components and forms. Score points 10 to 12 against those rules as well: touch targets of 50×50px in new components, labels above inputs with no floating labels, and a grouped error summary. Name the rule behind each finding. A target between 44px and 50px in an existing design is a finding to report, not a failure of point 12.
 
-## Example
+## Examples
 
 **Request:** "Here is our repo. We launch next week. Why does the homepage feel cheap, and is anything going to embarrass us?"
 

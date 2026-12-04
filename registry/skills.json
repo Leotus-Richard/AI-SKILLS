@@ -173,6 +173,12 @@
           "date": "2026-11-30",
           "bump": "major",
           "expectedBehavior": "The undo rule now applies only to destructive actions that can be undone. An action that cannot be undone keeps a confirmation that names the action and its consequence. Existing users: a design that relied on undo for an irreversible action no longer passes. Adds a Contradictions section: with impeccable installed, apply the fixed rules to new components and report them against an established design; with gpui installed, the HTML and ARIA rules do not apply to GPUI code."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section that says how to use the four numbered sections when writing a component and when auditing one, and an Examples section with one worked audit. In an audit the code is left unchanged unless the user asked for fixes. The directives themselves are unchanged."
         }
       ],
       "evaluations": []
@@ -201,6 +207,12 @@
           "date": "2026-11-30",
           "bump": "major",
           "expectedBehavior": "States that the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer now applies only to actions that can be undone; an action that cannot, such as moving money or starting a deployment, keeps an explicit approval step. Existing users: an irreversible action card needs that approval step. Names enterprise-agent-architecture, now listed as related, for approval rules."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections and what to check at the end, and an Examples section with one worked request and result. The directives themselves are unchanged."
         }
       ],
       "evaluations": []
@@ -230,6 +242,12 @@
           "date": "2026-11-30",
           "bump": "patch",
           "expectedBehavior": "Limits now says that minimum-touch-target also passes 48px utilities and any padding class, so a pass does not show that the 50 by 50 pixel rule in a11y-semantic-audit is met. The rules and the workflow file behave as before."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -264,6 +282,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: with wayfinder installed, its decision tickets are planning records that stay outside this hierarchy, and a Wayfinder task ticket is not a Task. Names the graph-engineering skill as the source of its node, edge and gate vocabulary, now listed as related. Hierarchy rules, adapters and the validator are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Usage section that gives the order in which to use the existing sections. No rule, script, plan format or output changed."
         }
       ],
       "evaluations": []
@@ -283,6 +307,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Writes a bug report from what was observed, using the repository's own issue template when it has one and the bundled one otherwise: a summary of the bug, numbered steps to reproduce it, the expected behavior and why, the environment with versions read from the system, screenshots, and additional notes. Writes \"unknown\" where a fact is missing instead of inventing it, takes secrets out of logs, says when something is a feature request, and sends a security weakness to private reporting. Files a report only when asked."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
         }
       ],
       "evaluations": []
@@ -311,6 +341,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: a commit still needs its authority when principle-never-block-on-the-human is installed; no failing-test-only commit when principle-sequence-verifiable-units is installed; planned breakage from principle-outcome-oriented-execution stays in the working tree until the checks pass. Names agile-work-hierarchy as this library's work-tracking skill. The commit rules are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -357,6 +393,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -382,6 +424,12 @@
           "date": "2026-11-30",
           "bump": "major",
           "expectedBehavior": "Secondary actions go in action menus or contextual drawers. Hover may reveal a shortcut on pointer devices, but every action must also be reachable by keyboard and by touch. Existing users: a dashboard whose secondary actions appear only on hover no longer follows this skill. The other directives are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections, for building and for review, and an Examples section with one worked request and result. The directives themselves are unchanged."
         }
       ],
       "evaluations": []
@@ -475,6 +523,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: with negative-space-programming installed, a fail-fast assertion that states an internal invariant is not removed as a redundant guard. Guards that substitute a default, skip work or repeat a boundary check are still removed. Scope and workflow are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 4 now says to run the local checks again where it said rerun. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -507,6 +561,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -551,6 +611,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Guides design and review of governed enterprise AI agents through the eight pillars, source authority tiers, hybrid retrieval and risk-tiered governance. Produces design documents or ranked reviews that separate proposed controls from implemented ones, and checks framework claims against current documentation."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged."
         }
       ],
       "evaluations": []
@@ -582,6 +648,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Says the skill covers GPUI's mechanics and points to impeccable, now listed as related, for visual design decisions. Adds a Contradictions section: with a11y-semantic-audit installed, its HTML and ARIA rules do not apply to GPUI code, and only the rules that do not depend on HTML carry over. The GPUI workflow and references are unchanged."
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The Workflow section is now headed Instructions and Example is now Examples. The references name each other by file name instead of linking, so each one is a single link from SKILL.md. No guidance changed."
         }
       ],
       "evaluations": []
@@ -601,6 +673,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Turns agent workflows into explicit execution graphs (node contracts, routers, gates, bounded loops, checkpoints) or reviews existing ones, leading with ranked findings. Recommends a plain script when a graph is not needed and stays framework-neutral unless one is chosen."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The 'Choose the scope' section is now headed 'Usage: choose the scope'. Its content and everything else are unchanged."
         }
       ],
       "evaluations": []
@@ -638,6 +716,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: principle-never-block-on-the-human does not apply to the interview, and interrogate is the skill for reviewing an existing design or diff without the user. Names the wayfinder skill for multi-session planning, now listed as related. The interview method, glossary and ADR formats are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -673,6 +757,12 @@
           "date": "2026-11-30",
           "bump": "patch",
           "expectedBehavior": "The description no longer points to a why skill, which is not in this library. It now says the skill explains behavior from the source code and is not for the history of why the code was written that way. Behavior is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 2 now says to use the templates it tells the agent to read. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -713,6 +803,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -743,6 +839,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section that lists Steps 1 to 4 in order, and Example is now Examples. The forms reference describes the accepted phone formats in different words; the parsing rule is the same."
         }
       ],
       "evaluations": []
@@ -778,6 +880,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -803,6 +911,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "No longer reads references/local-execution-contract.md, which is removed. The skill only formats math, and its own steps already cover what applied from that file. Existing users: nothing to change. The formatting rules and delimiters are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -844,6 +958,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -869,6 +989,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section. With principle-type-system-discipline installed, fix the type first and assert only what types cannot express. With principle-boundary-discipline installed, keep input validation at the boundary and do not repeat it inside. With deslop installed, assertions that state an invariant are kept. Used alone, the workflow is unchanged."
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
         }
       ],
       "evaluations": [
@@ -939,6 +1065,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -993,6 +1125,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged."
         }
       ],
       "evaluations": []
@@ -1028,6 +1166,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1063,6 +1207,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1103,6 +1253,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-guard-the-context-window installed, build the lever before routing bulk to subagents, which are for work a script cannot handle and only where the user and the host allow them. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'a skill that subagents follow' where it read 'a skill your subagents follow'. It triggers on the same requests, and the rules are unchanged."
         }
       ],
       "evaluations": []
@@ -1132,6 +1288,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1167,6 +1329,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds one sentence: where another skill in this library caps design candidates at two, build two and ask before building a third. Elsewhere the principle still asks for two or three competing prototypes."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1202,6 +1370,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1234,6 +1408,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The benchmark checklist moves to references/benchmark-checklist.md. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'anything but the work you think' where it read 'something other than the work you think'. It triggers on the same requests, and the rules are unchanged."
         }
       ],
       "evaluations": []
@@ -1263,6 +1443,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1292,6 +1478,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1327,6 +1519,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-build-the-lever installed, check first whether one script can process every unit; send to subagents only the bulk a script cannot handle, and only where the user and the host allow subagents. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1362,6 +1560,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1391,6 +1595,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1420,6 +1630,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1452,6 +1668,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1481,6 +1703,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1516,6 +1744,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph. The principle covers how to carry out work the user already authorized and does not widen that authority. With grill-with-docs or wayfinder installed, ask and wait where the user's answer is the output. With commit-workflow installed, stop for commit approval, a missing identity or a failing check. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1551,6 +1785,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1583,6 +1823,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The 'Script the check when you can' heading moves one level down, under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1618,6 +1864,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest change is the default, and a redesign is for a requirement that changes what the design assumes. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1647,6 +1899,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1686,6 +1944,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: inside a migration phase declared under principle-outcome-oriented-execution, the unit is the phase; with commit-workflow installed, the failing test is not committed on its own but together with its fix, with the observed failure named. Without those skills the principle is unchanged, including failing test first."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1715,6 +1979,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1744,6 +2014,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1783,6 +2059,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1827,6 +2109,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: when the question comes from a wayfinder prototype ticket, follow that ticket's default of an outline, diagram or walkthrough unless the user asked for runnable code. Used on its own, the skill still builds a runnable throwaway artifact."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1849,6 +2137,12 @@
           "date": "2026-11-24",
           "bump": "initial",
           "expectedBehavior": "Writes a pull request title and description from the actual diff, using the repository's own template when it has one and the bundled one otherwise: what changed and why, the type of change, runnable steps to test it, steps to validate the outcome with what the reviewer should see, a checklist ticked only for what was done, with a reason beside each unticked box, and notes on what is left for a future change. Flags a diff that mixes unrelated changes. Opens a pull request only when asked."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
         }
       ],
       "evaluations": []
@@ -1905,6 +2199,12 @@
           "date": "2026-11-24",
           "bump": "major",
           "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 1 now says to use only the supplied session evidence, as the Scope section already required. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1945,6 +2245,12 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library, and refers to recorded completion evidence in plain words. The decision trail is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2108,6 +2414,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Works through five stages or the one requested: a validated /llms.txt and Markdown twins, a canonical 3-tier value proposition with plain HTML pricing and comparison pages, JSON-LD that matches visible copy plus crawler policy, a 4-scenario prompt battery with scoring, and fast-action UX for embedded AI. Sends the component catalog and payload schema to a2ui-catalog-builder, which it requires. Drafts external account setup without changing accounts, and reports scores only for engines actually queried."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Available Scripts table for scripts/generate_llms_txt.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The description says 'an llms.txt or llms-full.txt file' without the leading slashes and drops the word 'general'; it triggers on the same requests."
         }
       ],
       "evaluations": []
@@ -2133,6 +2445,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Settles five brand decisions from the request and the project, asking only for one that cannot be inferred, then writes BRAND.md, a three-tier tokens.css for the chosen themes with typography, spacing and radius scales, and a Tailwind v4 or shadcn bridge when the project uses them. Runs the bundled contrast script on the result and reports its actual output, or says it was not run. Requires no other skill and defines the token names that website-build-and-polish and inclusive-forms-and-ui-patterns use."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Available Scripts table for scripts/verify_tokens.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The workflow, the token rules and the script are unchanged."
         }
       ],
       "evaluations": []
@@ -2152,6 +2470,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Sets performance budgets first, then fixes the bottleneck: AVIF and WebP in picture elements with srcset and sizes, an eagerly loaded high-priority hero, explicit media dimensions, self-hosted subsetted WOFF2 with matched fallbacks, islands instead of large bundles and facades for third-party embeds. Runs the bundled media budget script and reports its output. States Core Web Vitals figures only when a tool measured them, naming the tool. Requires and names no other skill."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Available Scripts table for scripts/check_media_budget.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The font-face example in the budgets reference writes its unicode-range as wildcard blocks. The workflow and the script are unchanged."
         }
       ],
       "evaluations": []
@@ -2180,6 +2504,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Available Scripts table for scripts/audit_html.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. In the script, contrast grading moves into a helper function; its arguments, output and exit codes are unchanged."
         }
       ],
       "evaluations": []
@@ -2209,6 +2539,12 @@
           "date": "2026-12-03",
           "bump": "initial",
           "expectedBehavior": "Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run."
+        },
+        {
+          "version": "1.0.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged."
         }
       ],
       "evaluations": []

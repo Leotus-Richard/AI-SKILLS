@@ -2,7 +2,7 @@
 name: website-build-and-polish
 description: "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness)."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -11,7 +11,7 @@ metadata:
 
 Build high-trust, conversion-focused websites, service pages, and launch pages by locking customer-first messaging, offer architecture, ethical reassurance, and brand-matched UI tokens **before** writing page layout code.
 
-## When to Use & Scope Boundaries
+## Usage & Scope Boundaries
 
 - **Use this skill when:**
   - Creating or fully redesigning a business website, homepage, service page, or product launch/sales page.
@@ -186,7 +186,7 @@ When delivering a build or redesign, provide:
 - Adding `/llms.txt`, Markdown twin routes, JSON-LD, or ChatGPT/Claude recommendation readiness? → **`web-aeo-and-agent-readiness`**
 - Running a scored 12-pt or 20-pt diagnostic audit with P0/P1/P2 remediation? → **`website-audit-master`**
 
-## Example
+## Examples
 
 **Request:** "Rebuild our homepage. We are a two-person cloud cost consultancy and the current page opens with our certifications. Here are six client reviews."
 

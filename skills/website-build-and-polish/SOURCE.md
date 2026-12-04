@@ -33,3 +33,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 Nothing was built or rendered. The HTML skeleton and the CSS in the references were read, not run. Token names in the CSS were checked against the names defined by `web-design-system-and-brand-tokens`.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/emotional-and-trust-microcopy.md`, `references/storybrand-and-launch-copy.md`, `references/ui-libraries-and-tokens.md`.
+
+## Changes in 1.0.1 (4 December 2026)
+
+`## When to Use & Scope Boundaries` became `## Usage & Scope Boundaries` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.

@@ -34,3 +34,7 @@ Retrieved on 29 November 2026, except the `gpui-macros` crate, fetched a few min
 ## Changes in 1.1.0 (30 November 2026)
 
 Added a sentence that points to `impeccable` for visual design, and a Contradictions section for `a11y-semantic-audit`. Neither changes the GPUI notes.
+
+## Changes in 1.1.1 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. Six links from one reference to another became plain file names, because the check wants every reference one link from `SKILL.md`. No guidance changed.

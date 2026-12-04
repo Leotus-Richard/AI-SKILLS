@@ -2,7 +2,7 @@
 name: principle-attack-the-premise
 description: "Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -12,6 +12,8 @@ metadata:
 When two or more fixes that share one premise have failed the same gate, suspect the premise, not the fixes.
 
 **Why:** Each failure under a shared premise is evidence about the premise.
+
+## Instructions
 
 **Pattern:**
 - **Write the premise down.** The premise is the one sentence that every failed fix assumed.
@@ -26,5 +28,11 @@ When two or more fixes that share one premise have failed the same gate, suspect
 This principle is distinct from Redesign from First Principles (the **principle-redesign-from-first-principles** skill), which rebuilds a design around a new requirement. It questions a fact the current design assumes.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: A job queue keeps backing up on two of eight workers. A retry policy and then a larger worker pool were tried, and the same backlog alert fired after each.
+
+Applying the principle: Both fixes assumed the load was spread evenly, so that premise is written down and a script counts queued jobs per worker on each run. The same two workers hold most of the backlog every time, because jobs are hashed by tenant and two tenants dominate. The hash key is changed so that no worker draws the heavy tenants on every run. No rebalancer is added.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

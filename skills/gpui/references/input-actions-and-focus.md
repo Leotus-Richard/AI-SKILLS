@@ -116,7 +116,7 @@ cx.bind_keys([
 
 - The third argument is the key context. `Some("Counter")` applies only while focus is inside an element that declared `.key_context("Counter")`. `None` applies everywhere.
 - Keystroke syntax: modifiers joined to the key with `-`. The modifiers are `ctrl`, `alt`, `shift`, `fn`, and `cmd` (also written `super` or `win`) for the platform key. A sequence is written with a space: `"cmd-k left"`.
-- `cmd` is the Command key on macOS and the Super or Windows key elsewhere. A shortcut meant to be Command on macOS and Control elsewhere needs two bindings chosen per platform, or the `secondary` modifier, which behaves differently in the two snapshots; see [setup and versions](setup-and-versions.md).
+- `cmd` is the Command key on macOS and the Super or Windows key elsewhere. A shortcut meant to be Command on macOS and Control elsewhere needs two bindings chosen per platform, or the `secondary` modifier, which behaves differently in the two snapshots; see setup and versions, `setup-and-versions.md`.
 - `KeyBinding::new` panics on a keystroke or context it cannot parse. That happens at startup, so a typo fails fast.
 
 ## Focus
