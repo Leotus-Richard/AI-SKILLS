@@ -138,3 +138,18 @@ The import changed the skills where they disagreed with skills already in this l
 - `website-audit-master`'s script no longer reports the tokens skill's reference palette as failing.
 
 Four skills bundle a Python 3 script that uses only the standard library and makes no network requests. Each was run once on a small fixture, and each `SOURCE.md` records the result. No page was rendered, no assistive technology or answer engine was used, and no Core Web Vitals were measured. `evals/` holds a Tier 3 dataset for each skill; none has been run.
+
+## Chief of Staff skills
+
+Seven skills in category `workflow` are adapted from the Chief of Staff plugin, version 0.1.0, at <https://github.com/BittahCriminal/Chief-of-Staff/tree/a8619fe1f99f2651f3597ed17465f0543b8ba46b>: `dealing-with-ambiguity`, `design-reviews`, `email-templates`, `personas`, `rapid-onboarding`, `status-updates` and `voice-profile`. The plugin is licensed under Apache-2.0 and each skill bundles that license text. Its manifest names L. Richard as author, and the repository owner supplied the link.
+
+The plugin's other four skills (`chief-of-staff-setup`, `workstream`, `impress-your-boss` and `world-class-engineer-habits`), its harness description and its mail connector note are not imported. The import replaced what depended on them:
+
+- `voice-profile` and `personas` kept personal files at fixed paths in a Claude Code folder that the setup skill created. They now take a path the user gives or the host's per-user folder, and still read files the plugin made at its original paths.
+- `status-updates`, `email-templates` and `personas` read work items through `workstream`. They now use the tracker, repository history or material the user supplies, with whatever tool the environment has.
+- `design-reviews` no longer abbreviates its architecture review as ADR, which in this library is the decision record `grill-with-docs` writes.
+- `dealing-with-ambiguity` waits for the user only before expensive or hard-to-reverse work, so it does not disagree with `principle-never-block-on-the-human`. No contradiction is recorded for any of the seven.
+
+`email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `wayfinder` 2.2.0 and `understand-anything` 1.2.0 each name one of the new skills as an optional companion.
+
+The source names no book, article or talk for its methods, and none was checked. No skill was run against a model. `evals/` holds a dataset for each; none has been run.

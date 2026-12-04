@@ -57,6 +57,28 @@ test('each website skill installs with exactly the skills it requires', () => {
   for (const name of Object.keys(expected)) assert.deepEqual(opposingSkills(registry.contradictions, name), []);
 });
 
+test('each Chief of Staff skill installs with exactly the skills it requires', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
+  const expected = {
+    'dealing-with-ambiguity': [],
+    'design-reviews': [],
+    'email-templates': ['voice-profile'],
+    personas: [],
+    'rapid-onboarding': [],
+    'status-updates': ['voice-profile'],
+    'voice-profile': [],
+  };
+  for (const [name, required] of Object.entries(expected)) {
+    assert.deepEqual(resolveInstallSet(registry.skills, [name]).skills, [name, ...required], `${name} should install with ${required.join(', ') || 'nothing else'}`);
+    assert.deepEqual(opposingSkills(registry.contradictions, name), [], `${name} should not be in a recorded contradiction`);
+  }
+  // All seven together need nothing from outside the set.
+  assert.deepEqual(resolveInstallSet(registry.skills, Object.keys(expected)).added, []);
+  // The two older skills that name a new one keep their own install sets.
+  assert.deepEqual(resolveInstallSet(registry.skills, ['wayfinder']).skills, ['wayfinder', 'grill-with-docs']);
+  assert.deepEqual(resolveInstallSet(registry.skills, ['understand-anything']).skills, ['understand-anything']);
+});
+
 test('related skills come along only when asked, one level deep, with what they require', () => {
   const plan = resolveInstallSet(library, ['retro'], { withRelated: true });
   assert.deepEqual(plan.skills, ['retro', 'interview', 'glossary']);

@@ -303,6 +303,77 @@
       "contentSha256": "2a960b68960f5ad1befce080912e3e1926a76492f277b5727212e1b6db13a408"
     },
     {
+      "name": "dealing-with-ambiguity",
+      "version": "1.0.0",
+      "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting things. Turns ambiguity into a defined problem statement before any solution work starts.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "grill-with-docs",
+        "principle-never-block-on-the-human",
+        "wayfinder"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the dealing-with-ambiguity skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The rule on when to wait for the user was worded to agree with principle-never-block-on-the-human. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/dealing-with-ambiguity/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "On a vague request, lists the questions, answers what the code, documents and conversation answer, and returns three lists: known, found with sources, and still open. Asks the user only the remaining questions, batched and ranked. Proposes a problem statement with a measurable success criterion. Waits for a yes before expensive or hard-to-reverse work; otherwise states its assumptions, takes the interpretation cheapest to reverse and proceeds.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/dealing-with-ambiguity",
+      "fileCount": 3,
+      "uncompressedBytes": 20617,
+      "contentSha256": "41d995ca497fea700a3e61fd8d45dd2c935c7ff615dea0e3317aa21f0a78c227"
+    },
+    {
+      "name": "design-reviews",
+      "version": "1.0.0",
+      "description": "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "dealing-with-ambiguity",
+        "grill-with-docs",
+        "interrogate",
+        "personas"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the design-reviews skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The review document is no longer abbreviated ADR, which in this library means the decision record grill-with-docs writes. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/design-reviews/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Drafts an architecture or product design review from the matching template, with evidence taken from the user's material, non-goals, two or three alternatives, and missing facts as numbered open questions with owners. Leaves the decision log empty until something is decided. When reviewing a doc, reports gaps in problem clarity, non-goals, alternatives and decision log before the design, and does not edit the doc unless asked.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/design-reviews",
+      "fileCount": 3,
+      "uncompressedBytes": 20783,
+      "contentSha256": "6d70a5d5f4005946179f022848fd62558aac2e3f9e66c2ec9fd80a80d80b5d1a"
+    },
+    {
       "name": "deslop",
       "version": "2.1.0",
       "description": "Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries.",
@@ -387,6 +458,39 @@
       "fileCount": 7,
       "uncompressedBytes": 14760,
       "contentSha256": "1f913fc8520444f2945826d7ff800fdc8d0ecd0a3e3aa0a4eabdd90bf833926e"
+    },
+    {
+      "name": "email-templates",
+      "version": "1.0.0",
+      "description": "Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "voice-profile"
+      ],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the email-templates skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The plugin's workstream skill is not imported; templates are filled from the conversation and sources the user points to. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/email-templates/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Picks one of five templates by intent: bad news early, status ping, ask, blameless escalation or meeting follow-up. Fills it only from facts the user gave or pointed to and lists the rest as placeholders. Applies the user's voice profile through voice-profile, or says none was applied. Shows the draft and does not send it unless the user explicitly asks.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/email-templates",
+      "fileCount": 3,
+      "uncompressedBytes": 18732,
+      "contentSha256": "35f0ade618e380aeeb6d8d10f0ea8c00ab08268140880e1be7866d946fdbb51b"
     },
     {
       "name": "enterprise-agent-architecture",
@@ -861,6 +965,40 @@
       "fileCount": 5,
       "uncompressedBytes": 23755,
       "contentSha256": "f9b9804ab6009e6ba44a9b4d4e1fb8adaa9dbe5b64347e45008562933b63c1af"
+    },
+    {
+      "name": "personas",
+      "version": "1.0.0",
+      "description": "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "design-reviews",
+        "interrogate"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the personas skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. Reusable defaults are found at a path the user gives or the host's per-user folder instead of one fixed Claude Code path. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/personas/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Writes a user persona from the template with a source cited for every claim, an anti-scope section and a date, and writes unsupported claims as open questions. Pre-reviews a design doc through the reviewer personas and reports findings by persona as question, what the doc says or omits, and fix, leaving out what the doc already answers. Says whether the passes were independent and does not edit the doc unless asked.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/personas",
+      "fileCount": 3,
+      "uncompressedBytes": 20361,
+      "contentSha256": "defc75d4b5f721adc0233977dd33f5b042d6751b1c78eb33e432a63de640206c"
     },
     {
       "name": "premium-web-craft-polish",
@@ -1980,6 +2118,39 @@
       "contentSha256": "706fe6d16bdf624fcc96b0f39b59125886111dff57f2d2b3789f3533e1883e42"
     },
     {
+      "name": "rapid-onboarding",
+      "version": "1.0.0",
+      "description": "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "understand-anything"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the rapid-onboarding skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. Running a process that deploys or changes shared systems now needs the user's go-ahead. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/rapid-onboarding/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Sorts onboarding material into facts to know cold, pointers to reference facts, processes to learn by doing, and a concept map with labelled relationships, and keeps a question log. In an unfamiliar codebase, pins the few core facts, runs safe local processes, states the concept map for correction and marks links it did not check. Uses the understand-anything graph as source material when that skill and a graph are present.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/rapid-onboarding",
+      "fileCount": 3,
+      "uncompressedBytes": 19993,
+      "contentSha256": "52d63786093a9c82d073b54be51614c068f3fae90caf998f5e73a7568a1437e3"
+    },
+    {
       "name": "retro",
       "version": "2.0.0",
       "description": "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes.",
@@ -2068,14 +2239,48 @@
       "contentSha256": "41a1a9ddc3f5f16c7ee5407ace8334978b73e81f3afb441df1d5beed8529141a"
     },
     {
+      "name": "status-updates",
+      "version": "1.0.0",
+      "description": "Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "voice-profile"
+      ],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the status-updates skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The plugin's workstream skill is not imported; items come from the tracker, repository history or pasted text, read-only. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/status-updates/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Writes a weekly, monthly or quarterly update in the template for that cadence and states the period. Takes done, in-flight and blocked items from the tracker, repository history or pasted text without changing them. Gives every blocker a mitigation and an ask, flags gaps instead of inventing items, metrics or dates, applies the user's voice profile through voice-profile or says none was applied, and does not post the update.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/status-updates",
+      "fileCount": 3,
+      "uncompressedBytes": 19321,
+      "contentSha256": "67e233823524c4ac41e6f25412a673ebce59760422f487a3b8040154143a04dd"
+    },
+    {
       "name": "understand-anything",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
       "category": "engineering-practice",
       "license": "MIT",
       "requires": [],
       "related": [
-        "how-it-works"
+        "how-it-works",
+        "rapid-onboarding"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -2100,16 +2305,53 @@
           "date": "2026-11-30",
           "expectedBehavior": "With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/understand-anything",
       "fileCount": 9,
-      "uncompressedBytes": 28922,
-      "contentSha256": "36844dc1acfe6654de517763be33d56c7545ade456edb877dcee40a431f7b57a"
+      "uncompressedBytes": 29637,
+      "contentSha256": "e474a73bb1d6d00e464c23096d36550236c94dc4a77ef31612a902a8818be59d"
+    },
+    {
+      "name": "voice-profile",
+      "version": "1.0.0",
+      "description": "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me', 'in my voice', match my style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the voice-profile skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The profile is found at a path the user gives or the host's per-user folder instead of one fixed Claude Code path, and the plugin's setup skill is not needed. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
+        "urls": [
+          "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/voice-profile/SKILL.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-04",
+          "expectedBehavior": "Finds voice-profile.md at a path the user or agent instructions give, in the host's per-user folder, or by asking; builds it from 10 to 20 real samples with quoted phrases, per-audience differences, before/after rewrites and a date. Applies it to drafts, folds the user's edits back in with dated notes, and with no profile drafts in plain prose and says so. Reads mailboxes or chats only with consent, stores style and not content, and sends nothing.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/voice-profile",
+      "fileCount": 3,
+      "uncompressedBytes": 19804,
+      "contentSha256": "4fb34b910c0f430582b5dbc6b17216e01036617b35732ca807f29f4a048975ea"
     },
     {
       "name": "wayfinder",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs.",
       "category": "workflow",
       "license": "MIT",
@@ -2117,6 +2359,7 @@
         "grill-with-docs"
       ],
       "related": [
+        "dealing-with-ambiguity",
         "domain-modeling"
       ],
       "provenance": {
@@ -2155,12 +2398,18 @@
           "date": "2026-11-30",
           "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged.",
           "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Ticket types, session rules and contradictions are unchanged.",
+          "version": "2.2.0"
         }
       ],
       "path": "skills/wayfinder",
       "fileCount": 4,
-      "uncompressedBytes": 22546,
-      "contentSha256": "0bb2dfcf1254a1632b40a5aaa12cc6c4c9f3effd18fa88f4e5eece09bba93e49"
+      "uncompressedBytes": 23215,
+      "contentSha256": "5e43be531feb1f0dce2d3a62877e32347122dcd0e49936d53042669b11f71bad"
     },
     {
       "name": "web-aeo-and-agent-readiness",

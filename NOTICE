@@ -10,6 +10,7 @@ skills by Lauren Tan, and MIT-licensed Cursor Team Kit skills by Cursor
 (Apache-2.0), whose own NOTICE.md travels with that skill, and an adaptation
 of Understand-Anything by Egonex (MIT; Copyright (c) 2026 Yuxiang Lin and
 Infinite Universe, Inc.).
+Seven workflow skills are adapted from the Chief of Staff plugin (Apache-2.0).
 The root license does not replace those third-party notices.
 
 Provenance and adaptation details are recorded in registry/skills.json,

@@ -2,7 +2,7 @@
 name: "wayfinder"
 description: "Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
 ---
 
@@ -72,7 +72,7 @@ If an existing ticket proves out of scope, mark it excluded or close it in the a
 ## Mode 1: chart a map
 
 1. **Agree the destination.** Use the `grill-with-docs` interview method to clarify the endpoint and vocabulary. Do not assume the user's answers.
-2. **Survey breadth first.** Explore the major areas of uncertainty before going deep on one thread. Identify questions that can be stated now and uncertainty still too vague to ticket. If the whole route is already clear and fits in one conversation, explain that a map is unnecessary and offer the appropriate next planning step.
+2. **Survey breadth first.** Explore the major areas of uncertainty before going deep on one thread. Identify questions that can be stated now and uncertainty still too vague to ticket. With the `dealing-with-ambiguity` skill installed, run this survey as its question triage: what the evidence already answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. If the whole route is already clear and fits in one conversation, explain that a map is unnecessary and offer the appropriate next planning step.
 3. **Draft the map.** Fill Destination and Notes, leave Decisions so far empty, and record the remaining fog in Not yet specified. Return the actual map text.
 4. **Create precise ticket records, then wire dependencies.** Assign stable record IDs first. In a second pass, add blocker relationships and cross-references using the real IDs or confirmed tracker URLs. Do not use fake issue-number placeholders that could link to unrelated issues.
 5. **Identify research work.** Research independent questions using available capabilities and the requested scope. Parallelize only when the environment actually supports it. Otherwise research sequentially or list the queued questions; do not claim they are running elsewhere. Record evidence in the relevant research-ticket records.

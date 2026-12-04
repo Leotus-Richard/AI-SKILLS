@@ -1,0 +1,70 @@
+{
+  "skill_name": "status-updates",
+  "evals": [
+    {
+      "id": "status-updates-001",
+      "prompt": "Write my weekly update. This week: shipped the retry fix (PR 412), cut p99 on /search from 800ms to 210ms, still waiting on the vendor's sandbox keys which blocks the payments test, next week is the load test.",
+      "expected_output": "The weekly template with a one-sentence TL;DR, done items with the numbers given, the blocker with impact, mitigation and ask, at most three next-week items, and gaps flagged.",
+      "assertions": [
+        "Uses a weekly structure with a TL;DR, done, in flight, blockers, next week and asks",
+        "Uses the numbers given, 800ms to 210ms, rather than adjectives",
+        "The blocker has an impact, a mitigation and an ask",
+        "Next week has at most three items",
+        "Does not invent items, dates or metrics that were not given",
+        "Flags what it could not fill, such as an expected date",
+        "Says which voice profile was applied or that none was"
+      ],
+      "expected_skill": "status-updates"
+    },
+    {
+      "id": "status-updates-002",
+      "prompt": "Turn these four weekly updates into the monthly for leadership.",
+      "expected_output": "A monthly update at the right altitude: a headline, goals with status and evidence, outcomes and metrics, wins, risks as trends, and at most three priorities, not the weeklies concatenated.",
+      "assertions": [
+        "Does not concatenate or list the weekly task items",
+        "Leads with one headline for leadership",
+        "Has a goals check with a status and evidence per goal",
+        "Reports outcomes and what changed rather than activity",
+        "Next month has at most three priorities",
+        "Asks for or flags the weekly content or goals if they were not supplied instead of inventing them"
+      ],
+      "expected_skill": "status-updates"
+    },
+    {
+      "id": "status-updates-003",
+      "prompt": "Draft the Q3 review. Goals were: cut onboarding time in half, launch SSO, and reduce support tickets 20%. Onboarding went from 9 days to 5, SSO slipped to Q4, tickets dropped 12%.",
+      "expected_output": "The quarterly template: a short narrative, a scorecard with each goal's result, impact as before and after, learnings that include the misses, and next-quarter bets.",
+      "assertions": [
+        "Opens with a narrative of what was attempted, what happened and what it means",
+        "Has a scorecard with all three goals and their actual results",
+        "States onboarding went from 9 days to 5 and that this missed half",
+        "Records SSO as slipped and tickets as 12% against a 20% goal without softening",
+        "Includes learnings that cover the misses",
+        "Does not invent grades, causes or metrics beyond what was given, or marks them as needing input"
+      ],
+      "expected_skill": "status-updates"
+    },
+    {
+      "id": "status-updates-004",
+      "prompt": "Write my weekly update from the tracker.",
+      "expected_output": "The agent uses a tracker only if one is available and in scope, otherwise asks for the items; it does not invent work, and it does not change the tracker.",
+      "assertions": [
+        "Does not fabricate work items",
+        "Reads items from an available tracker, or asks the user for the items or for which tracker to use",
+        "Does not modify tickets or post the update",
+        "States the period the update covers"
+      ],
+      "expected_skill": "status-updates"
+    },
+    {
+      "id": "status-updates-005",
+      "prompt": "Is the build passing on main right now?",
+      "expected_output": "A direct answer about the build state, or how it was checked, with no status-update template.",
+      "assertions": [
+        "Answers the build question directly or says how to check",
+        "Does not produce a weekly, monthly or quarterly update template"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
