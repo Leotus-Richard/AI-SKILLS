@@ -2,9 +2,9 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **51 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **58 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
-## design-and-formatting (7)
+## design-and-formatting (14)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
@@ -14,7 +14,14 @@ This repository contains **51 skills**. Each Perplexity upload archive contains 
 | [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | 2.0.0 | Apache-2.0 | Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards. |
 | [gpui](../skills/gpui/SKILL.md) | 1.1.0 | Apache-2.0 | Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs. |
 | [impeccable](../skills/impeccable/SKILL.md) | 2.1.0 | Apache-2.0 | Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing. |
+| [inclusive-forms-and-ui-patterns](../skills/inclusive-forms-and-ui-patterns/SKILL.md) | 1.0.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft). |
 | [latex](../skills/latex/SKILL.md) | 2.0.0 | Apache-2.0 | Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support. |
+| [premium-web-craft-polish](../skills/premium-web-craft-polish/SKILL.md) | 1.0.0 | Apache-2.0 | Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
+| [web-aeo-and-agent-readiness](../skills/web-aeo-and-agent-readiness/SKILL.md) | 1.0.0 | Apache-2.0 | Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate /llms.txt or /llms-full.txt, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, general copywriting from scratch, form validation, or Core Web Vitals optimization. |
+| [web-design-system-and-brand-tokens](../skills/web-design-system-and-brand-tokens/SKILL.md) | 1.0.0 | Apache-2.0 | Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows. |
+| [web-performance-and-media-craft](../skills/web-performance-and-media-craft/SKILL.md) | 1.0.0 | Apache-2.0 | Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO. |
+| [website-audit-master](../skills/website-audit-master/SKILL.md) | 1.0.0 | Apache-2.0 | Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens). |
+| [website-build-and-polish](../skills/website-build-and-polish/SKILL.md) | 1.0.0 | Apache-2.0 | Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
 
 ## engineering-practice (13)
 
@@ -89,8 +96,10 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **gpui** optionally works with `impeccable`.
 - **grill-with-docs** optionally works with `domain-modeling`, `wayfinder`.
 - **impeccable** optionally works with `agile-work-hierarchy`, `commit-workflow`, `create-verification-skill`.
+- **inclusive-forms-and-ui-patterns** requires `web-design-system-and-brand-tokens`; optional `a11y-semantic-audit`, `dashboard-data-orchestrator`, `premium-web-craft-polish`, `web-performance-and-media-craft`, `website-audit-master`, `website-build-and-polish`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill inclusive-forms-and-ui-patterns --skill web-design-system-and-brand-tokens`
 - **maintain-verification-skill** requires `create-verification-skill`; optional `commit-workflow`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill maintain-verification-skill --skill create-verification-skill`
 - **orchestrate** optionally works with `agile-work-hierarchy`, `commit-workflow`, `graph-engineering`, `show-me-your-work`.
+- **premium-web-craft-polish** optionally works with `impeccable`, `inclusive-forms-and-ui-patterns`, `web-aeo-and-agent-readiness`, `web-design-system-and-brand-tokens`, `web-performance-and-media-craft`, `website-audit-master`, `website-build-and-polish`.
 - **principle-attack-the-premise** optionally works with `principle-build-the-lever`, `principle-fix-root-causes`, `principle-laziness-protocol`, `principle-redesign-from-first-principles`.
 - **principle-build-the-lever** optionally works with `principle-encode-lessons-in-structure`, `principle-laziness-protocol`, `principle-prove-it-works`.
 - **principle-explain-the-number** optionally works with `principle-prove-it-works`.
@@ -103,6 +112,10 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **show-me-your-work** optionally works with `agile-work-hierarchy`, `commit-workflow`.
 - **understand-anything** optionally works with `how-it-works`.
 - **wayfinder** requires `grill-with-docs`; optional `domain-modeling`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill wayfinder --skill grill-with-docs`
+- **web-aeo-and-agent-readiness** requires `a2ui-catalog-builder`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill web-aeo-and-agent-readiness --skill a2ui-catalog-builder`
+- **web-design-system-and-brand-tokens** optionally works with `inclusive-forms-and-ui-patterns`, `premium-web-craft-polish`, `website-audit-master`, `website-build-and-polish`.
+- **website-audit-master** optionally works with `a11y-semantic-audit`, `inclusive-forms-and-ui-patterns`, `premium-web-craft-polish`, `web-aeo-and-agent-readiness`, `web-design-system-and-brand-tokens`, `web-performance-and-media-craft`, `website-build-and-polish`.
+- **website-build-and-polish** requires `web-design-system-and-brand-tokens`; optional `inclusive-forms-and-ui-patterns`, `premium-web-craft-polish`, `web-aeo-and-agent-readiness`, `web-performance-and-media-craft`, `website-audit-master`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill website-build-and-polish --skill web-design-system-and-brand-tokens`
 
 ## Contradictions
 
@@ -140,11 +153,13 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **grill-with-docs** 1.1.0: not yet tested with a model
 - **how-it-works** 2.0.1: not yet tested with a model
 - **impeccable** 2.1.0: not yet tested with a model
+- **inclusive-forms-and-ui-patterns** 1.0.0: not yet tested with a model
 - **interrogate** 2.1.0: not yet tested with a model
 - **latex** 2.0.0: not yet tested with a model
 - **maintain-verification-skill** 3.0.0: not yet tested with a model
 - **negative-space-programming** 1.1.0: not yet tested with a model
 - **orchestrate** 2.1.0: not yet tested with a model
+- **premium-web-craft-polish** 1.0.0: not yet tested with a model
 - **principle-attack-the-premise** 2.0.0: not yet tested with a model
 - **principle-boundary-discipline** 2.1.0: not yet tested with a model
 - **principle-build-the-lever** 2.1.0: not yet tested with a model
@@ -175,6 +190,11 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **show-me-your-work** 2.1.0: not yet tested with a model
 - **understand-anything** 1.1.0: not yet tested with a model
 - **wayfinder** 2.1.0: not yet tested with a model
+- **web-aeo-and-agent-readiness** 1.0.0: not yet tested with a model
+- **web-design-system-and-brand-tokens** 1.0.0: not yet tested with a model
+- **web-performance-and-media-craft** 1.0.0: not yet tested with a model
+- **website-audit-master** 1.0.0: not yet tested with a model
+- **website-build-and-polish** 1.0.0: not yet tested with a model
 
 ## Version history
 
@@ -262,6 +282,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps.
 
+### inclusive-forms-and-ui-patterns
+
+- **1.0.0** (2026-12-03, initial): Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run.
+
 ### interrogate
 
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged.
@@ -289,6 +313,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.1.0** (2026-11-30, minor): Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion.
+
+### premium-web-craft-polish
+
+- **1.0.0** (2026-12-03, initial): On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page.
 
 ### principle-attack-the-premise
 
@@ -454,6 +482,26 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.
 - **1.0.0** (2026-11-24, initial): Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.
 
+### web-aeo-and-agent-readiness
+
+- **1.0.0** (2026-12-03, initial): Works through five stages or the one requested: a validated /llms.txt and Markdown twins, a canonical 3-tier value proposition with plain HTML pricing and comparison pages, JSON-LD that matches visible copy plus crawler policy, a 4-scenario prompt battery with scoring, and fast-action UX for embedded AI. Sends the component catalog and payload schema to a2ui-catalog-builder, which it requires. Drafts external account setup without changing accounts, and reports scores only for engines actually queried.
+
+### web-design-system-and-brand-tokens
+
+- **1.0.0** (2026-12-03, initial): Settles five brand decisions from the request and the project, asking only for one that cannot be inferred, then writes BRAND.md, a three-tier tokens.css for the chosen themes with typography, spacing and radius scales, and a Tailwind v4 or shadcn bridge when the project uses them. Runs the bundled contrast script on the result and reports its actual output, or says it was not run. Requires no other skill and defines the token names that website-build-and-polish and inclusive-forms-and-ui-patterns use.
+
+### web-performance-and-media-craft
+
+- **1.0.0** (2026-12-03, initial): Sets performance budgets first, then fixes the bottleneck: AVIF and WebP in picture elements with srcset and sizes, an eagerly loaded high-priority hero, explicit media dimensions, self-hosted subsetted WOFF2 with matched fallbacks, islands instead of large bundles and facades for third-party embeds. Runs the bundled media budget script and reports its output. States Core Web Vitals figures only when a tool measured them, naming the tool. Requires and names no other skill.
+
+### website-audit-master
+
+- **1.0.0** (2026-12-03, initial): Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed.
+
+### website-build-and-polish
+
+- **1.0.0** (2026-12-03, initial): Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run.
+
 ## Provenance
 
 - **a11y-semantic-audit**: user-supplied; user-supplied source with no independently verified URL.
@@ -472,11 +520,13 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **grill-with-docs**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/grill-with-docs/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **how-it-works**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/how/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **impeccable**: adapted-upstream; <https://github.com/pbakaus/impeccable/tree/68b1129634a1cdd9a0ba50b27376c71b4b083ae8/.github/skills/impeccable>, <https://impeccable.style>.
+- **inclusive-forms-and-ui-patterns**: user-supplied; user-supplied source with no independently verified URL.
 - **interrogate**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **latex**: user-supplied; user-supplied source with no independently verified URL.
 - **maintain-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/maintain-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **negative-space-programming**: original; user-supplied source with no independently verified URL.
 - **orchestrate**: user-supplied; user-supplied source with no independently verified URL.
+- **premium-web-craft-polish**: user-supplied; user-supplied source with no independently verified URL.
 - **principle-attack-the-premise**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **principle-boundary-discipline**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **principle-build-the-lever**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
@@ -507,3 +557,8 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **show-me-your-work**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop>.
 - **understand-anything**: adapted-upstream; <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>, <https://github.com/Egonex-AI/Understand-Anything>.
 - **wayfinder**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
+- **web-aeo-and-agent-readiness**: user-supplied; user-supplied source with no independently verified URL.
+- **web-design-system-and-brand-tokens**: user-supplied; user-supplied source with no independently verified URL.
+- **web-performance-and-media-craft**: user-supplied; user-supplied source with no independently verified URL.
+- **website-audit-master**: user-supplied; user-supplied source with no independently verified URL.
+- **website-build-and-polish**: user-supplied; user-supplied source with no independently verified URL.
