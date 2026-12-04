@@ -29,6 +29,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 - Status chips in the table example are centred in their column, as `dashboard-data-orchestrator` directs.
 - Touch targets keep the 44px floor and 48px target, and give way to a larger minimum. The skill says that `a11y-semantic-audit`'s 50×50px applies to new components when that skill is installed.
 - A scope line says the element and ARIA rules are for HTML, not native interfaces.
+- The sample error message uses an `example.com` address, so the example names no real domain.
 - An example request, the expected result and checks were added, with a statement of what the skill requires and which skills are optional companions. Handoffs now apply only to skills that are installed.
 
 ## Evidence

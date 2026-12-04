@@ -28,6 +28,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 - Fixes are routed to a specialist skill only when that skill is installed, and the report's patches stand without them.
 - With `a11y-semantic-audit` installed, points 10 to 12 are also scored against its fixed rules. The rubric's error summary and touch target lines were worded to agree with them.
 - One docstring in `scripts/audit_html.py` lost a backticked `--- ... ---`. SkillSpector read it as a shell command and could not finish inspecting the script. The code is unchanged.
+- The CSS block inside the report template is fenced with tildes. A backtick fence nested in a backtick fence made SkillSpector 2.13.4 read the rest of `SKILL.md` as shell code and report the scan as incomplete.
 - An example request, the expected result and checks were added, with a statement of what the skill requires and which skills are optional companions. Handoffs now apply only to skills that are installed.
 
 ## Evidence
