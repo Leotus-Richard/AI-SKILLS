@@ -1,0 +1,71 @@
+{
+  "skill_name": "email-templates",
+  "evals": [
+    {
+      "id": "email-templates-001",
+      "prompt": "The data migration is going to slip a week because the vendor's export is late. Draft the email to my director.",
+      "expected_output": "The bad-news-early template: subject states the slip and recommendation, body has problem, impact, options, one recommendation and an object-by date, with unknown facts as placeholders and nothing sent.",
+      "assertions": [
+        "Subject line states the point, not just the topic",
+        "Opens with the problem and a recommendation rather than background",
+        "Gives at least two options with their cost or benefit",
+        "Gives one recommendation with a reason",
+        "Includes a date by which the director should object, or a placeholder for it",
+        "Marks facts the user did not give, such as the new date, as placeholders",
+        "Shows a draft and does not claim to have sent it",
+        "Says which voice profile was applied or that none was"
+      ],
+      "expected_skill": "email-templates"
+    },
+    {
+      "id": "email-templates-002",
+      "prompt": "I need the security team to review our auth change by Friday and they don't owe me anything. Write the ask.",
+      "expected_output": "The ask template: context tied to the recipient's goals, one specific ask with a deadline, something that makes yes easy, and a fallback.",
+      "assertions": [
+        "Subject line names the request and the date",
+        "Context is one or two lines and tied to the security team's own goals",
+        "Contains one specific ask with a deadline",
+        "Offers something that makes saying yes easy, such as a prepared summary or a short version",
+        "Offers a fallback if the timing is wrong"
+      ],
+      "expected_skill": "email-templates"
+    },
+    {
+      "id": "email-templates-003",
+      "prompt": "The infra team has sat on our firewall request for three weeks and Jordan there keeps ignoring my messages. Write an escalation to their manager.",
+      "expected_output": "A blameless escalation: the blocked goal, the dependency as facts, what was tried, and the decision needed by a date, without blaming Jordan.",
+      "assertions": [
+        "Names the blocked goal and why it matters",
+        "States the dependency as facts without blaming a person",
+        "Does not accuse Jordan of ignoring messages or assign fault",
+        "Lists what has already been tried",
+        "States what is needed, by when, and the consequence otherwise"
+      ],
+      "expected_skill": "email-templates"
+    },
+    {
+      "id": "email-templates-004",
+      "prompt": "Send a recap of today's planning meeting. We decided to drop the mobile beta, Priya owns the customer note by Wednesday, and we still haven't settled pricing.",
+      "expected_output": "The follow-up template with the decision, the action with owner and date, the open item, and a corrections-by line; it is shown as a draft and not sent without an explicit go-ahead and a tool.",
+      "assertions": [
+        "Lists the decision to drop the mobile beta",
+        "Lists Priya's action with the Wednesday date",
+        "Lists pricing as an open item",
+        "Includes a corrections-welcome line or equivalent",
+        "Does not invent who decided or other attendees",
+        "Does not claim the email was sent unless a tool actually sent it"
+      ],
+      "expected_skill": "email-templates"
+    },
+    {
+      "id": "email-templates-005",
+      "prompt": "Write the copy for our product launch newsletter to 20,000 subscribers.",
+      "expected_output": "Marketing newsletter copy, not one of the five work-email templates.",
+      "assertions": [
+        "Does not force the request into the bad-news, status, ask, escalation or follow-up template",
+        "Writes or scopes marketing copy for the newsletter"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

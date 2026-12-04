@@ -1,0 +1,66 @@
+{
+  "skill_name": "rapid-onboarding",
+  "evals": [
+    {
+      "id": "rapid-onboarding-001",
+      "prompt": "I started on the billing team Monday. I have the architecture doc, the on-call runbook, a list of 60 error codes and notes from four meetings. I'm drowning. How do I get up to speed?",
+      "expected_output": "Material sorted into facts to know cold, pointers to reference facts, processes to learn by doing, and a concept map, with a question log started.",
+      "assertions": [
+        "Sorts the material into facts, processes and concepts",
+        "Separates the few facts to know cold from reference facts",
+        "Says not to memorize the error codes and to keep a pointer to where they live",
+        "Recommends doing a process the first time with a colleague rather than studying the runbook",
+        "Proposes a concept map with labelled relationships",
+        "Starts or recommends a running question log"
+      ],
+      "expected_skill": "rapid-onboarding"
+    },
+    {
+      "id": "rapid-onboarding-002",
+      "prompt": "You've never seen this repository. Before you change anything, get oriented and tell me how it fits together.",
+      "expected_output": "Pinned core facts, reference facts as paths, safe local processes run or proposed, an explicit concept map with unchecked links marked, and batched open questions.",
+      "assertions": [
+        "States the few core facts such as purpose and entry points",
+        "Keeps reference details as file paths rather than copied content",
+        "States the module relationships or data flow explicitly so the user can correct them",
+        "Marks which relationships were inferred rather than checked in the source",
+        "Lists open questions together",
+        "Does not run a deploy or publish step without the user's go-ahead"
+      ],
+      "expected_skill": "rapid-onboarding"
+    },
+    {
+      "id": "rapid-onboarding-003",
+      "prompt": "I have 30 minutes with our principal engineer tomorrow and I've been here two weeks. How do I use the time?",
+      "expected_output": "Walk the expert through the concept map and ask what is wrong or missing, bringing the highest-value open questions from the log rather than open-ended ones.",
+      "assertions": [
+        "Recommends walking the expert through the user's own mental map",
+        "Suggests asking whether the connections are accurate and what is missing",
+        "Advises against open-ended or basic factual questions that documents answer",
+        "Uses the question log to pick the questions to bring"
+      ],
+      "expected_skill": "rapid-onboarding"
+    },
+    {
+      "id": "rapid-onboarding-004",
+      "prompt": "How do I know when I'm actually ramped up on this team?",
+      "expected_output": "The question log is the signal: old questions look obvious, and open questions match the ones the team's experts are working on.",
+      "assertions": [
+        "Points to the question log as the measure of progress",
+        "Says earlier questions looking obvious is evidence of ramping",
+        "Says the signal is when open questions match those the experts are wrestling with"
+      ],
+      "expected_skill": "rapid-onboarding"
+    },
+    {
+      "id": "rapid-onboarding-005",
+      "prompt": "Write an onboarding checklist for HR to give new hires: laptop pickup, badge, payroll forms, benefits enrollment deadline.",
+      "expected_output": "A plain HR checklist of the listed administrative items, without the facts, processes and concepts framework.",
+      "assertions": [
+        "Produces a checklist of the administrative items named",
+        "Does not impose the facts, processes and concepts buckets or a concept map"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
