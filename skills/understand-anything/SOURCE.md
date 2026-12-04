@@ -1,0 +1,45 @@
+# Source and adaptation notes
+
+Adapted from [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) by Egonex, plugin version 2.9.8, MIT (Copyright (c) 2026 Yuxiang Lin; Copyright (c) 2026 Infinite Universe, Inc.). The upstream `LICENSE` is bundled unchanged as `LICENSE.txt` (SHA-256 `24c4b35344840f1abaf3a3a4a44f5e29ee0e73b6bf25e42ef108e0afebd402bc`).
+
+The files were read on 29 November 2026 from the repository owner's fork, <https://github.com/Leotus-Richard/Understand-Anything>, at commit `b232f356446295e4eaa05b9b285e08ce5cd5e8a0`. GitHub reported the fork as identical to upstream's `main` at that commit, with no commits ahead or behind.
+
+## What was adapted
+
+Four of the plugin's nine skills read an existing graph and need nothing else from the plugin. Their instructions are the basis of this skill. Paths are under `understand-anything-plugin/skills/` at the pinned commit.
+
+| Upstream file | SHA-256 | Became |
+| --- | --- | --- |
+| `understand-chat/SKILL.md` | `5f1da70e0849ec2f3005fc232a95ab5f4b1c09cc062ced13945ce8516ca0e5f7` | `references/ask.md` |
+| `understand-explain/SKILL.md` | `661389c81c9133e6cdc99ba033678300ba7a7a377031396b259a23dad39496fe` | `references/explain.md` |
+| `understand-diff/SKILL.md` | `fc8dc1b216ee1a480daff421c41c27218d7a0db881d35d0c22e9858de5189379` | `references/diff.md` |
+| `understand-onboard/SKILL.md` | `e5be45248859ca8255546a18a340bc1556984162f5b1a3f77da1e66136a557b3` | `references/onboard.md` |
+
+The four upstream files open with the same graph description, reading advice and freshness check. That shared text is kept once, in `references/graph.md`. The hub (`SKILL.md`) and `references/plugin.md` were written for this library.
+
+## Changes from upstream
+
+- The steps name capabilities instead of one host's tools: "search the graph" where upstream says to use Grep, and no `$ARGUMENTS` placeholder or slash-command prefix.
+- The data directory rule is stated in prose instead of a shell one-liner.
+- The freshness check keeps upstream's commands and its `--verify --end-of-options` guard. The shell variables are replaced with named placeholders, so the file contains no `${...}` expansion that a static scanner cannot follow.
+- The node and edge lists in `references/graph.md` are the complete sets from `packages/core/src/types.ts` (SHA-256 `333bf3dffeb9b1b46edbccca89a70ba87e83426920575e2c5e62ce94c79a9444`). Upstream's skills list the code, non-code, domain and knowledge node types and a subset of the edge types. Added from the declarations: the design node types, the optional `lineRange`, `kind` and edge `description` fields, and the note about `backward` and `bidirectional` edges.
+- Diff analysis offers the dashboard overlay file and writes it only when the user wants it. Upstream writes it every time.
+- The onboarding guide is saved only when the user agrees, and it states which graph it came from. Upstream offers to save it and suggests committing it.
+- A missing graph is reported with an offer to answer from source. Upstream tells the user to run its `understand` command, which this skill cannot assume is installed.
+- Added guidance: treat generated summaries as pointers and read the source before stating current behavior; report impact analysis as a lower bound; name changed files that have no node.
+
+## Not included
+
+- The five skills that create or display a graph: `understand`, `understand-dashboard`, `understand-domain`, `understand-knowledge` and `understand-figma`, with their scripts.
+- The plugin's analysis library, dashboard, viewer, MCP server and tree-sitter packages, its twelve subagent definitions and its two hooks.
+- The installers, `install.sh` and `install.ps1`.
+
+Those parts depend on each other and on a build step inside the plugin folder, so they cannot run from a single skill folder. `references/plugin.md` routes those requests to the installed plugin and reports the gap when it is absent. What that file says the plugin does was read from these files at the pinned commit: the instruction files of the `understand`, `understand-dashboard` and `understand-figma` skills, `hooks/hooks.json`, both hook scripts, `README.md` (SHA-256 `0df07ff4dd191bbc1a50d86daa28f4e190c44aed725ef6d5999634fdfa632952`) and `install.sh` (SHA-256 `b94137cd0b1a348547f80071282d6a9f30242b445393eb35d792467329597c47`).
+
+## Evidence limits
+
+- The plugin was not installed or run for this import. Nothing here was observed building a graph, starting the dashboard or firing a hook.
+- The graph format was checked against the type declarations and against the sample graph the plugin ships at `packages/dashboard/public/knowledge-graph.json` (97 nodes, 183 edges, SHA-256 `fb14ed41052a1aba51e462f31f54ab5f1595af1e43b6e7268540de57c19d141a`). That sample dates from March 2026 and contains only `file`, `function` and `class` nodes, so the other node types rest on the declarations alone.
+- The search steps were tried by hand against that sample. No agent evaluation has measured whether this skill improves answers.
+- The pinned commit says what was reviewed. It does not say the fork or upstream is unchanged since. Compare before installing the plugin.
+- This skill starts at 1.0.0 in this library. The upstream plugin version is 2.9.8.
