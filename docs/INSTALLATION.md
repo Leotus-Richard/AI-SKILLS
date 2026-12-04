@@ -197,4 +197,4 @@ To cut a release:
 1. Set `version` in `package.json` and `package-lock.json` to the new version in a pull request, and merge it.
 2. Tag that commit `v<version>` and push the tag. The workflow stops if the tag and the version in `package.json` differ.
 
-Consumers install by tag, for example `npx --yes github:Leotus-Richard/AI-SKILLS#v0.4.0 --skill <name>`. This automation does not install skills for consumers or certify host-specific behavior.
+Consumers install by tag, for example `npx --yes github:Leotus-Richard/AI-SKILLS#v0.5.0 --skill <name>`. This automation does not install skills for consumers or certify host-specific behavior.
