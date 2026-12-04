@@ -35,6 +35,28 @@ test('installing a skill adds what it requires, at any depth, and nothing option
   assert.deepEqual(resolveInstallSet(library, ['interview', 'map-maker', 'interview']).skills, ['interview', 'map-maker', 'glossary']);
 });
 
+test('each website skill installs with exactly the skills it requires', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
+  const expected = {
+    'web-design-system-and-brand-tokens': [],
+    'website-build-and-polish': ['web-design-system-and-brand-tokens'],
+    'inclusive-forms-and-ui-patterns': ['web-design-system-and-brand-tokens'],
+    'web-performance-and-media-craft': [],
+    'web-aeo-and-agent-readiness': ['a2ui-catalog-builder'],
+    'premium-web-craft-polish': [],
+    'website-audit-master': [],
+  };
+  for (const [name, required] of Object.entries(expected)) {
+    assert.deepEqual(resolveInstallSet(registry.skills, [name]).skills, [name, ...required], `${name} should install with ${required.join(', ') || 'nothing else'}`);
+    assert.deepEqual(contradictionsWithin(registry.contradictions, [name, ...required]), [], `${name} and what it requires should not contradict each other`);
+  }
+  // Installing all seven adds only the one skill outside the set that one of them requires.
+  const all = resolveInstallSet(registry.skills, Object.keys(expected));
+  assert.deepEqual(all.added, [{ name: 'a2ui-catalog-builder', reason: 'required by web-aeo-and-agent-readiness' }]);
+  // None of the seven is on either side of a recorded contradiction.
+  for (const name of Object.keys(expected)) assert.deepEqual(opposingSkills(registry.contradictions, name), []);
+});
+
 test('related skills come along only when asked, one level deep, with what they require', () => {
   const plan = resolveInstallSet(library, ['retro'], { withRelated: true });
   assert.deepEqual(plan.skills, ['retro', 'interview', 'glossary']);

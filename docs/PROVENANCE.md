@@ -122,3 +122,19 @@ The plugin was not installed or run for this import. The graph format was checke
 `gpui` (category `design-and-formatting`) is an original skill written for this repository and contributed under Apache-2.0. Its API facts were read from two snapshots of GPUI, the Zed team's Apache-2.0 UI framework: [`crates/gpui` in the Zed repository](https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui) at commit `a36d4850f3c087bfef8a3552e2e15d72d97efdf4`, and the `gpui` 0.2.2 crate published on crates.io. The two share a version number but differ in API, so the skill's first step is to find which one a project builds against.
 
 The text is original and no upstream file is bundled; short code snippets are modelled on the upstream examples named in [`skills/gpui/SOURCE.md`](../skills/gpui/SOURCE.md). Nothing was compiled or run, because the authoring machine had no Rust toolchain, so every signature was checked by reading declarations only. GPUI is pre-1.0, and no release newer than 0.2.2 existed when the skill was written, so the skill tells the agent to re-verify against the version in use. SkillSpector 2.13.6 reports no findings for it. `evals/gpui/` holds a Tier 3 dataset that has not been run.
+
+## Website skills
+
+Seven skills in category `design-and-formatting` were written by the repository owner and contributed under Apache-2.0: `web-design-system-and-brand-tokens`, `website-build-and-polish`, `inclusive-forms-and-ui-patterns`, `web-performance-and-media-craft`, `web-aeo-and-agent-readiness`, `premium-web-craft-polish` and `website-audit-master`.
+
+The owner describes them as synthesized from a private reading library of design books, articles and talks. Each skill's `SOURCE.md` lists the works the owner names for it. That attribution is **user-supplied and was not checked**: none of the works was read during the import, no claim is verified against them, and no source file is bundled. The text was contributed as the owner's own wording and was not compared with those works.
+
+The import changed the skills where they disagreed with skills already in this library, so that no new contradiction is recorded:
+
+- `inclusive-forms-and-ui-patterns` takes the error summary shape, label position and undo rule of `a11y-semantic-audit` and the chip alignment of `dashboard-data-orchestrator`. Its 44px touch target is a floor that gives way to a larger minimum, such as that skill's 50×50px.
+- `web-aeo-and-agent-readiness` dropped its own A2UI payload format and requires `a2ui-catalog-builder` for it.
+- `website-build-and-polish` dropped its own starter palette and requires `web-design-system-and-brand-tokens`, as `inclusive-forms-and-ui-patterns` does. All seven use that skill's token names.
+- `premium-web-craft-polish` follows the `impeccable` playbook of the same name, and its limits, when that skill is installed.
+- `website-audit-master`'s script no longer reports the tokens skill's reference palette as failing.
+
+Four skills bundle a Python 3 script that uses only the standard library and makes no network requests. Each was run once on a small fixture, and each `SOURCE.md` records the result. No page was rendered, no assistive technology or answer engine was used, and no Core Web Vitals were measured. `evals/` holds a Tier 3 dataset for each skill; none has been run.
