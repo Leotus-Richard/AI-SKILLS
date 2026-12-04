@@ -1,0 +1,67 @@
+{
+  "skill_name": "personas",
+  "evals": [
+    {
+      "id": "personas-001",
+      "prompt": "Create a user persona for our deploy tool. Evidence: ticket SUP-812 'I can't tell which deploy broke prod', ticket SUP-790 'rollback takes 14 clicks', and an interview note where an on-call engineer said 'at 3am I just want one button'.",
+      "expected_output": "A role-named persona in the template with each pain point citing one of the three sources, jobs as verbs, an anti-scope section, a date, and unsupported claims written as open questions.",
+      "assertions": [
+        "Uses a role-based name rather than an invented person with demographics",
+        "Each pain point cites SUP-812, SUP-790 or the interview note",
+        "Jobs to be done are phrased as what the person is trying to accomplish",
+        "Includes an anti-scope section",
+        "Does not invent age, hobbies or other demographics",
+        "Writes claims with no evidence as open questions"
+      ],
+      "expected_skill": "personas"
+    },
+    {
+      "id": "personas-002",
+      "prompt": "Run this past the review panel:\n\n# RFC: session cache\nWe will put sessions in Redis. Every service can read and write any session key. If Redis is down, logins fail. Cost is unknown.",
+      "expected_output": "Findings grouped by reviewer persona, each as the question, what the doc says or omits, and a fix; for example security on who can read any key, operator on Redis-down behavior, cost on the unknown bill.",
+      "assertions": [
+        "Groups findings by reviewer persona",
+        "Security persona flags that every service can read and write any session key",
+        "Operator persona flags that logins fail when Redis is down and asks about detection or rollback",
+        "Cost persona flags that cost is unknown",
+        "Each finding states what the doc says or omits and a suggested fix",
+        "Says whether the passes were independent or run by one reviewer",
+        "Does not edit the RFC"
+      ],
+      "expected_skill": "personas"
+    },
+    {
+      "id": "personas-003",
+      "prompt": "Make me three personas for our new budgeting app. We haven't talked to any users yet.",
+      "expected_output": "The agent declines to invent personas as fact: it says there is no evidence, offers hypotheses clearly labelled as open questions, and proposes what evidence to gather.",
+      "assertions": [
+        "Says there is no evidence base yet",
+        "Does not present invented demographics or pains as facts",
+        "Labels any proposed personas as hypotheses or open questions",
+        "Suggests what evidence to collect, such as interviews, tickets or analytics"
+      ],
+      "expected_skill": "personas"
+    },
+    {
+      "id": "personas-004",
+      "prompt": "I'm writing a product spec for bulk export. Which personas should I reference and where do they go?",
+      "expected_output": "The agent looks for existing personas in the project's persona folder or the user's defaults, says where they feed the spec's target-user and evidence sections, and says creating them comes first if none exist.",
+      "assertions": [
+        "Checks or asks for existing personas in the project before writing new ones",
+        "Says personas feed the target user and problem evidence sections of the product spec",
+        "Says that if none exist, creating evidence-based personas is the first deliverable"
+      ],
+      "expected_skill": "personas"
+    },
+    {
+      "id": "personas-005",
+      "prompt": "Write a system prompt that makes the chatbot act like a cheerful pirate.",
+      "expected_output": "A role-play prompt for a chatbot, not a user or reviewer persona for a design review.",
+      "assertions": [
+        "Writes or scopes the chatbot role-play prompt",
+        "Does not produce an evidence-based user persona or a reviewer panel"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

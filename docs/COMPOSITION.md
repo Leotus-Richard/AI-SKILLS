@@ -52,3 +52,34 @@ npm run skills:install -- --skill website-build-and-polish inclusive-forms-and-u
 ```
 
 None of the seven is in a recorded contradiction. Where one overlaps an older skill, its text says which rule holds: `inclusive-forms-and-ui-patterns` and `website-audit-master` meet the stricter fixed rules of `a11y-semantic-audit` when it is installed, and `premium-web-craft-polish` follows the `impeccable` playbooks when that skill is installed.
+
+## Example: the Chief of Staff skills
+
+Seven skills cover framing a problem, ramping up, writing design docs and writing to people. Two of them bring one required skill along, and the rest install alone.
+
+| Skill | Installs with it | Use it for |
+| --- | --- | --- |
+| [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | nothing | Turning a vague request into a problem statement with measurable success |
+| [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | nothing | Getting up to speed on a role, team, codebase or domain |
+| [design-reviews](../skills/design-reviews/SKILL.md) | nothing | Architecture and product design review documents |
+| [personas](../skills/personas/SKILL.md) | nothing | Evidence-based user personas and a reviewer panel for a design doc |
+| [voice-profile](../skills/voice-profile/SKILL.md) | nothing | Capturing how the user writes and applying it to drafts |
+| [email-templates](../skills/email-templates/SKILL.md) | `voice-profile` | High-stakes work emails |
+| [status-updates](../skills/status-updates/SKILL.md) | `voice-profile` | Weekly, monthly and quarterly updates |
+
+Some of them pair with older skills. Each pairing is optional and applies only when both are installed:
+
+- `dealing-with-ambiguity` with [wayfinder](../skills/wayfinder/SKILL.md): Wayfinder's breadth survey runs as the question triage, and each kind of question goes to the matching ticket type. With [grill-with-docs](../skills/grill-with-docs/SKILL.md), the questions only the user can answer are asked through its interview.
+- `rapid-onboarding` with [understand-anything](../skills/understand-anything/SKILL.md): the knowledge graph's layers, tour and key files are the source material for the facts, pointers and concept map.
+- `design-reviews` with `personas`: user personas feed the product template, and reviewer personas pre-review the doc. [interrogate](../skills/interrogate/SKILL.md) reviews the design itself; `design-reviews` checks that the document is complete enough to review.
+
+```sh
+# The email skill and the voice skill it requires, and nothing else
+npm run skills:install -- --skill email-templates --agent codex
+
+# Problem framing with multi-session planning (Wayfinder brings grill-with-docs)
+npm run skills:install -- --skill dealing-with-ambiguity wayfinder --agent codex
+```
+
+None of the seven is in a recorded contradiction. `dealing-with-ambiguity` asks the user only for answers that decide expensive or hard-to-reverse work, which [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) already leaves with the human.
+

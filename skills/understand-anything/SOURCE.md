@@ -47,3 +47,7 @@ Those parts depend on each other and on a build step inside the plugin folder, s
 ## Changes in 1.1.0 (30 November 2026)
 
 Step 3 of the workflow and `references/plugin.md` now offer a source-based answer first, run a plugin command only for a request the user made, and wait for the user's go-ahead before a command's first run. The description also names the older `.understand-anything/` folder, which `references/graph.md` already handled.
+
+## Changes in 1.2.0 (4 December 2026)
+
+The workflow names `rapid-onboarding` as an optional companion: when it is installed and the user is ramping up on the project, the graph's layers, tour and key files serve as that skill's source material. Without it nothing changes. This is the library's own text, not the plugin's.
