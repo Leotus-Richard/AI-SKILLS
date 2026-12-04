@@ -37,3 +37,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 Nothing was rendered, and no markup was tested with a keyboard, a screen reader or zoom. The five-pass check is a procedure for the agent to run; the import did not run it. The changed rules were compared by reading with `a11y-semantic-audit` 2.0.0 and `dashboard-data-orchestrator` 2.0.0.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/dashboards-and-data-ui.md`, `references/ethical-consent-and-privacy-ux.md`, `references/forms-and-wizards.md`, `references/inclusive-components.md`, `references/mobile-touch-and-a11y-testing.md`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+An `## Instructions` section listing Steps 1 to 4 was added and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. In `references/forms-and-wizards.md` the phone-format examples were reworded, because the PII check read one of them as a real number. The rule is the same.

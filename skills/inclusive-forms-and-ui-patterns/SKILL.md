@@ -2,7 +2,7 @@
 name: inclusive-forms-and-ui-patterns
 description: "Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft)."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -20,6 +20,17 @@ engineering invariants across HTML, CSS, ARIA, touch ergonomics, and privacy eth
 
 It covers HTML rendered in a browser, in any web framework. Its element and ARIA rules do not
 apply to native interfaces that have no HTML.
+
+---
+
+## Instructions
+
+Use Steps 1 to 4 in order, then the Deliverable Output Checklist:
+
+1. Route the task to its pattern track or tracks, and load only the matching reference.
+2. Apply the universal invariants and the invariants of each selected track.
+3. Check the anti-pattern table before writing code.
+4. Implement, then verify as Step 4 describes.
 
 ---
 
@@ -160,7 +171,7 @@ Every implementation produced by this skill MUST include:
 
 ---
 
-## Example
+## Examples
 
 **Request:** "Our three-step quote form loses people on step 3. The submit button is in the summary
 column on the right and errors only show as red borders. Fix it."

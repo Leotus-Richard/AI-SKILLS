@@ -30,3 +30,7 @@ SHA-256 of each file in the toolkit archive:
 ## Changes in 1.1.0 (30 November 2026)
 
 Added a Contradictions section that says which guidance applies when `principle-never-block-on-the-human`, `principle-sequence-verifiable-units` or `principle-outcome-oriented-execution` is also installed. The closing paragraph now names `agile-work-hierarchy` as this library's work-tracking skill.
+
+## Changes in 1.2.0 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text.

@@ -7,3 +7,7 @@ The pull request template in `assets/pull-request-template.md` is the owner's: D
 The workflow, examples, gotchas and troubleshooting in `SKILL.md` were drafted on the same day at the owner's request, around that template. Two rules come from how this repository's own pull requests are written: say what was verified and what was not, and never tick a box for something that did not happen.
 
 `evals/pull-request/` holds the Tier 3 cases for this skill. No live evaluation has run yet.
+
+## Changes in 1.0.1 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The steps are unchanged.

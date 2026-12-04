@@ -73,7 +73,7 @@ const HeavyChart = lazy(() => import('./HeavyChart'));
   font-family: 'CustomFont';
   src: url('/fonts/custom.woff2') format('woff2');
   font-display: swap; /* Show fallback immediately */
-  unicode-range: U+0020-007F; /* Basic Latin only */
+  unicode-range: U+20-7F; /* Basic Latin only */
 }
 ```
 

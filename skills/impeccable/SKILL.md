@@ -4,7 +4,7 @@ description: "Design, review or refine frontend interfaces using Impeccable's pr
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
@@ -22,7 +22,7 @@ Read `references/portability.md` at task start. Preserve the user's brief, conte
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Identify the named surface and requested mode: planning, evaluation, refinement or implementation. Read supplied PRODUCT.md, DESIGN.md, surface briefs and representative tokens/components/assets manually from the authorized local project. Missing DESIGN.md is not proof of greenfield scope; do not run the native context helper automatically.
 2. Read `references/commands.json` and choose one owning playbook under `references/upstream/reference/`. For no explicit command, read `references/upstream/reference/routing.md` for menu intent, recommend two or three relevant choices from actual local evidence, and wait; omit its automatic script calls. For a new/replacement surface read `references/upstream/reference/new-work.md`; do not redesign a refinement request.
@@ -41,6 +41,12 @@ The command catalog gives exact conditional playbook paths. Read native platform
 ## Default output and failures
 
 Return the requested local brief, evidence-linked review or scoped UI change with actual verification limits. Stop at unknown direction/authority. Browser live mode, pin shortcuts, hooks, native helper execution, image-provider calls and update checks are not enabled by this portable package.
+
+## Examples
+
+Request: "Critique the settings page in this project. Don't change anything yet."
+
+Expected result: the page's source is read, along with the project's PRODUCT.md and DESIGN.md where they exist. One owning playbook is chosen from the command catalog. Findings are listed with location and severity, with technical observations kept apart from visual judgment. Checks that could not be run, for example because no browser was available, are labelled as not run. No file is edited, because this is an evaluation-only task.
 
 ## Contradictions
 

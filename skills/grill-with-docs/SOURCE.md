@@ -23,3 +23,7 @@ Front-loaded the description's "Use when" trigger and shortened it; added `metad
 ## Changes in 1.1.0 (30 November 2026)
 
 Added a Contradictions section that says which guidance applies when `principle-never-block-on-the-human` or `interrogate` is also installed. The pointer to Wayfinder now names the `wayfinder` skill. This is the library's own text, not Matt Pocock's.
+
+## Changes in 1.2.0 (4 December 2026)
+
+A four-step `## Usage` section was added and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The method and formats are unchanged.

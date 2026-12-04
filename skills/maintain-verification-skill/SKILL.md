@@ -2,7 +2,7 @@
 name: maintain-verification-skill
 description: "Refresh an existing local verification skill and feature map against observed app behavior."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -20,7 +20,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Find the selected verification skill; if absent, use the `create-verification-skill` skill rather than inventing a target.
 2. Inspect source feature surfaces and existing proof instructions.
@@ -38,6 +38,12 @@ Corrected local feature map, proof and unresolved drift.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "The app's login moved to a new page. Update our verification skill."
+
+Expected result: the existing verification skill and its feature map are found and read, along with the changed login source. One launch, doctor, drive, capture and cleanup pass runs against an owned local instance. The login steps in the feature map are corrected to what the run showed, and the captured evidence is kept after cleanup. Features that could not be driven are listed as unresolved drift. When the project does not have such a skill yet, the reply says so and uses `create-verification-skill` first.
 
 ## Required skill
 
