@@ -2,7 +2,7 @@
 name: show-me-your-work
 description: "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -34,7 +34,7 @@ When this implementation task explicitly includes local commits and a `commit-wo
 
 ## Default output
 
-When reviewing tracked work and a `work-tracking` skill is installed, use it to reference canonical work IDs and actual completionEvidence. Report failed/missing checks without inventing done states; local export plans and proposed snapshots are not proof of publication.
+When reviewing tracked work and a work-tracking skill is installed (in this library, `agile-work-hierarchy`), use it to reference canonical work IDs and the completion evidence actually recorded. Report failed/missing checks without inventing done states; local export plans and proposed snapshots are not proof of publication.
 
 Decision TSV, verified pointers and an attention/limitations summary.
 
@@ -48,7 +48,7 @@ When appending a decision, run `bash references/upstream/scripts/log.sh <logfile
 
 ## Conditional skill dependencies
 
-- `work-tracking`: if a skill of that name is installed, read it when reviewing canonical completion evidence or exported tracker representations.
+- A work-tracking skill, such as `agile-work-hierarchy` from this library: if one is installed, read it when reviewing canonical completion evidence or exported tracker representations.
 
 - `unslop`: when the workflow requires this discipline, read the installed skill of that name, or the bundled copy at `references/upstream/related/unslop/unslop.md`.
 

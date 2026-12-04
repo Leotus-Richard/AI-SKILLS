@@ -2,7 +2,7 @@
 name: "wayfinder"
 description: "Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
 ---
 
@@ -162,6 +162,12 @@ Return this alongside the latest register at a session boundary. It is a compact
 - Required evidence or attachments: <what the next conversation must receive>
 - Suggested next session: <charting or one named ticket; no claim of auto-resume>
 ```
+
+## Contradictions
+
+- The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. A HITL ticket is the exception: the human's decision is its resolution, so ask and wait. AFK research may proceed.
+- The `agile-work-hierarchy` skill, when installed, keeps delivery work as an Epic or Milestone, Features, User Stories and Tasks. Decision tickets are not part of that tree, and a task ticket here is not one of its Tasks: it only unblocks a decision. Keep the map and its tickets out of the delivery hierarchy. When the route is clear, hand the settled decisions to that skill to plan the work.
+- The `prototype` skill, when installed, builds a runnable throwaway artifact. A prototype ticket here defaults to the cheapest example that answers the question, often an outline or a walkthrough. Use the `prototype` skill for it only when the user asks for runnable code.
 
 ## Provenance and adaptation
 

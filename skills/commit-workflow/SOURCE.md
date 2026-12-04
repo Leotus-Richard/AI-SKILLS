@@ -26,3 +26,7 @@ SHA-256 of each file in the toolkit archive:
 - `references/identity.md`: `183686e91c9d51d42dd6c71b964e906adcba798aefb6e525a3e48b3fad1f8012` (changed as above)
 - `references/policy.md`: `f1e587b821c7ba348f04dabba4ab52d4376a0dc810b794a12d42bb28961659ee` (changed as above)
 - `assets/message.txt`: `00c13d6a46c7d18e094f4f3bd335c2f39e6c37dc82b1ae0fb8695152e4dc04fb` (unchanged)
+
+## Changes in 1.1.0 (30 November 2026)
+
+Added a Contradictions section that says which guidance applies when `principle-never-block-on-the-human`, `principle-sequence-verifiable-units` or `principle-outcome-oriented-execution` is also installed. The closing paragraph now names `agile-work-hierarchy` as this library's work-tracking skill.

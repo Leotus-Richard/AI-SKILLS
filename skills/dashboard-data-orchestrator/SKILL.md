@@ -2,7 +2,7 @@
 name: dashboard-data-orchestrator
 description: "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -22,7 +22,7 @@ When constructing analytical dashboards, reporting views, or data tables, apply 
 
 ## 2. Progressive Disclosure & The "Invisible UI"
 - **Protect the Primary Workspace**: Do not overwhelm the main display by exposing all actions simultaneously. Limit default visible controls to the primary task.
-- **Secondary Actions in Contextual Drawers/Popovers**: Tuck secondary actions (exporting, cloning, raw payload inspection) into hover states, action menus (`...`), or sliding contextual drawers.
+- **Secondary Actions in Contextual Drawers/Popovers**: Tuck secondary actions (exporting, cloning, raw payload inspection) into action menus (`...`) or sliding contextual drawers. Hover may reveal a shortcut to them on pointer devices, but every action must also be reachable by keyboard and by touch.
 - **Affordance & Tooltips**:
   - Every icon-only button must include an explicit, accessible tooltip and `aria-label`.
   - Technical abbreviations, metric acronyms (e.g., CAC, LTV, MRR), and system metrics must provide contextual definitions on hover/focus.

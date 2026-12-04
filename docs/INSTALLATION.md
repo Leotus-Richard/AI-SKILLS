@@ -92,6 +92,19 @@ npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --ag
 
 This needs Git and Node.js 22.20.0 or newer on the machine, as the Skills CLI does.
 
+## Skills that contradict each other
+
+A few skills give different guidance on the same point on purpose, because each serves its own goal. One says to proceed without asking on reversible work, for example, and another runs an interview whose output is the user's answers. Both can be installed together. The pairs are recorded under `contradictions` in `registry/skills.json`, and the [catalog](CATALOG.md#contradictions) lists each one with the rule that says which guidance applies when.
+
+Each skill in a contradiction carries that rule in its own `SKILL.md`, so an agent with both installed can tell which guidance to follow. The install command also prints the rule when one selection holds skills from both sides:
+
+```sh
+npm run skills:install -- --skill principle-never-block-on-the-human grill-with-docs --agent codex
+# Contradiction (Asking the user or proceeding): principle-never-block-on-the-human and grill-with-docs give different guidance on purpose. Proceed without asking on reversible choices ...
+```
+
+The notice does not stop the install. It covers the skills named in that command and the skills they require, from a checkout or through `npx`. It cannot see skills an earlier command installed, and the Skills CLI run directly prints nothing, so check the catalog before adding a skill to a project that already has some.
+
 ## Use a local checkout
 
 Clone the repository and install its locked development dependencies:

@@ -18,3 +18,7 @@ The bundled LICENSE.txt preserves the Apache-2.0 contribution terms. Documentati
 ## Revision on 24 November 2026
 
 Front-loaded the description's "Use when" trigger and shortened it; added `metadata` (author, tags) and Prerequisites, Limitations, and Troubleshooting sections drawn from the skill's existing guidance. Guided by SkillEvaluator 1.0.1 Tier 1 findings; no new capability is claimed. Moved the example into an Examples section and added an Available Scripts table. `scripts/validate-plan.mjs` builds strings with `+` instead of template literals so SkillSpector's static parser can inspect the whole file; its output is unchanged (compared on library calls and every CLI exit path).
+
+## Changes in 1.1.0 (30 November 2026)
+
+Added a Contradictions section: Wayfinder decision tickets stay outside this hierarchy. The opening paragraph now names the `graph-engineering` skill where it said "Graph Engineering".

@@ -1,6 +1,7 @@
 // Skill-to-skill dependencies, declared per skill in registry/skills.json:
 //   requires: skills the workflow sends the agent to; installed with the skill.
 //   related:  skills the text names as optional companions; not installed by default.
+// Contradictions between skills are declared once for the library; see further down.
 // See docs/INSTALLATION.md and docs/VERSIONING.md.
 
 export const INSTALL_SOURCE = 'Leotus-Richard/AI-SKILLS';
@@ -78,12 +79,113 @@ export function findNamedSkills(text, names, self) {
   }).sort();
 }
 
+// Contradictions are declared once for the whole library, at the top of registry/skills.json:
+//   contradictions: [{ id, topic, sides: [[skill, ...], [skill, ...]], rule }]
+// The two sides give different guidance on purpose, each for its own goal. `rule` says which
+// guidance applies when. Skills on the same side do not contradict each other.
+const CONTRADICTION_ID = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const TOPIC_MAX = 80;
+const RULE_MIN = 20;
+const RULE_MAX = 500;
+
+const isSide = value => Array.isArray(value) && value.length > 0 && value.every(name => typeof name === 'string');
+
+// The entries that have the declared shape, with each side sorted, ordered by id.
+export function listContradictions(contradictions) {
+  if (!Array.isArray(contradictions)) return [];
+  return contradictions
+    .filter(entry => entry && typeof entry === 'object' && typeof entry.id === 'string' && typeof entry.topic === 'string' &&
+      typeof entry.rule === 'string' && Array.isArray(entry.sides) && entry.sides.length === 2 && entry.sides.every(isSide))
+    .map(entry => ({ id: entry.id, topic: entry.topic, sides: entry.sides.map(side => [...side].sort()), rule: entry.rule }))
+    .sort((a, b) => (a.id < b.id ? -1 : a.id > b.id ? 1 : 0));
+}
+
+// Every skill that sits on the other side of a contradiction `name` takes part in.
+export function opposingSkills(contradictions, name) {
+  const found = new Set();
+  for (const { sides } of listContradictions(contradictions)) {
+    sides.forEach((side, index) => {
+      if (side.includes(name)) for (const other of sides[1 - index]) found.add(other);
+    });
+  }
+  found.delete(name);
+  return [...found].sort();
+}
+
+// The contradictions a set of skills brings together: at least one skill from each side.
+// Each returned side holds only the skills that are in the set.
+export function contradictionsWithin(contradictions, skillNames) {
+  const chosen = new Set(skillNames);
+  return listContradictions(contradictions)
+    .map(entry => ({ ...entry, sides: entry.sides.map(side => side.filter(name => chosen.has(name))) }))
+    .filter(entry => entry.sides.every(side => side.length));
+}
+
+export function contradictionNotice(entry) {
+  return `Contradiction (${entry.topic}): ${entry.sides[0].join(', ')} and ${entry.sides[1].join(', ')} give different guidance on purpose. ${entry.rule}`;
+}
+
+// `skills` are the registry entries and `texts` maps a skill name to its description and SKILL.md body.
+// An agent reads only the skill text, so each skill has to name the skills it contradicts.
+export function findContradictionIssues(contradictions, skills, texts) {
+  if (contradictions === undefined) return [];
+  if (!Array.isArray(contradictions)) return ['contradictions must be a list'];
+  const issues = [];
+  const known = new Set(skills.map(entry => entry.name));
+  const ids = new Set();
+  contradictions.forEach((entry, index) => {
+    const at = `contradictions[${index}]`;
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry)) { issues.push(`${at} must be an object`); return; }
+    if (typeof entry.id !== 'string' || !CONTRADICTION_ID.test(entry.id)) issues.push(`${at}.id must be a lowercase hyphenated name`);
+    else if (ids.has(entry.id)) issues.push(`${at}.id "${entry.id}" is used twice`);
+    else ids.add(entry.id);
+    const label = typeof entry.id === 'string' ? `contradiction "${entry.id}"` : at;
+    if (typeof entry.topic !== 'string' || !entry.topic.trim() || entry.topic.length > TOPIC_MAX) {
+      issues.push(`${label}: topic must name what the skills disagree on in 1-${TOPIC_MAX} characters`);
+    }
+    const rule = typeof entry.rule === 'string' ? entry.rule.trim() : '';
+    if (rule.length < RULE_MIN || rule.length > RULE_MAX) {
+      issues.push(`${label}: rule must say which guidance applies when, in ${RULE_MIN}-${RULE_MAX} characters`);
+    }
+    if (!Array.isArray(entry.sides) || entry.sides.length !== 2 || !entry.sides.every(isSide)) {
+      issues.push(`${label}: sides must be two non-empty lists of skill names`);
+      return;
+    }
+    const [first, second] = entry.sides;
+    for (const name of [...first, ...second]) {
+      if (!known.has(name)) issues.push(`${label}: "${name}" is not a skill in this library`);
+    }
+    for (const side of entry.sides) {
+      if (new Set(side).size !== side.length) issues.push(`${label}: a side lists a skill twice`);
+    }
+    for (const name of first) {
+      if (second.includes(name)) issues.push(`${label}: "${name}" is on both sides`);
+    }
+    entry.sides.forEach((side, sideIndex) => {
+      for (const name of side) {
+        const text = texts.get(name);
+        if (typeof text !== 'string') continue;
+        const others = entry.sides[1 - sideIndex].filter(other => other !== name && known.has(other));
+        const named = findNamedSkills(text, others, name);
+        for (const other of others) {
+          if (!named.includes(other)) {
+            issues.push(`${name}: ${label} puts it against "${other}", but SKILL.md never names ${other}; say there which guidance applies when both are installed`);
+          }
+        }
+      }
+    });
+  });
+  return issues;
+}
+
 // `texts` maps a skill name to the text an agent always reads: its description and SKILL.md body.
-export function findDependencyIssues(skills, texts) {
+// A skill may name the skills it contradicts without listing them under requires or related.
+export function findDependencyIssues(skills, texts, contradictions = []) {
   const issues = [];
   const names = skills.map(entry => entry.name);
   const known = new Set(names);
   for (const entry of skills) {
+    const opposing = new Set(opposingSkills(contradictions, entry.name));
     const declared = new Map();
     for (const field of ['requires', 'related']) {
       if (!(field in entry)) continue;
@@ -103,8 +205,8 @@ export function findDependencyIssues(skills, texts) {
     if (typeof text !== 'string') continue;
     const named = findNamedSkills(text, names, entry.name);
     for (const name of named) {
-      if (!declared.has(name)) {
-        issues.push(`${entry.name}: SKILL.md names the skill "${name}"; list it under requires or related in registry/skills.json`);
+      if (!declared.has(name) && !opposing.has(name)) {
+        issues.push(`${entry.name}: SKILL.md names the skill "${name}"; list it under requires or related in registry/skills.json, or under contradictions when the two disagree`);
       }
     }
     for (const [name, field] of declared) {

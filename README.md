@@ -2,7 +2,7 @@
 
 A personal library of portable agent skills for Agile work planning, workflow design, enterprise agent architecture, and decision documentation.
 
-Skills live in a flat `skills/<name>/` layout. The [catalog](docs/CATALOG.md) groups them by workload and links to their instructions, references, and provenance. The [registry](registry/skills.json) records category and source metadata; descriptions stay in each `SKILL.md`.
+Skills live in a flat `skills/<name>/` layout. The [catalog](docs/CATALOG.md) groups them by workload and links to their instructions, references, and provenance. The [registry](registry/skills.json) records category and source metadata, the skills a skill requires or names as related, and the skills that contradict each other on purpose; descriptions stay in each `SKILL.md`. [Using skills together](docs/COMPOSITION.md) explains those links.
 
 ## Use a skill
 
