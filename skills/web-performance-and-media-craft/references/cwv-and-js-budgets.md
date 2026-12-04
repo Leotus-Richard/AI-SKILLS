@@ -106,9 +106,9 @@ caching and subsetting control.
   font-weight: 400 700;
   font-style: normal;
   font-display: swap;
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA,
-    U+02DC, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215,
-    U+FEFF, U+FFFD;
+  /* Latin, punctuation and symbol blocks. Narrow this to the exact list in
+     the font's own Latin subset when the foundry publishes one. */
+  unicode-range: U+00??, U+01??, U+02??, U+20??, U+21??, U+22??, U+FEFF, U+FFFD;
 }
 
 /* Metric-matched fallback prevents CLS when BrandSans swaps in */

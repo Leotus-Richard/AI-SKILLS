@@ -36,3 +36,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 `scripts/audit_html.py` was run with Python 3 on a fixture of two HTML pages and the tokens skill's reference `tokens.css`. Before the change it reported 13 failures, six of them the false contrast pairs. After it, it reported 7 failures, all real defects planted in the fixture, and both theme scopes passing AA. `--json` and `--strict` were exercised. The rubric was not applied to a live site.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/rubric-pillar-5-aeo-readiness.md`, `references/rubric-pillars-1-2-copy-craft.md`, `references/rubric-pillars-3-4-ux-perf-ethics.md`, `scripts/audit_html.py`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+An `## Available Scripts` table with the script's arguments was added, with a line for hosts that provide a `run_script` tool. The workflow heading now starts with `Instructions:` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. In `scripts/audit_html.py` the contrast grading moved into a `_grade_contrast` helper to cut nesting from seven levels to four. The output was compared before and after on a fixture with failing, warning and passing pairs and was identical.

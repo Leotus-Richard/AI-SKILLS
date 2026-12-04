@@ -1,8 +1,8 @@
 ---
 name: principle-build-the-lever
-description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
+description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -12,6 +12,8 @@ metadata:
 When the work isn't trivial, build the tool that does it instead of doing it by hand.
 
 A codemod, generator, or script does the work the same way every time and reruns for free. The tool is one artifact a reviewer can read and rerun to check the work. Hand-done changes can only be re-verified by redoing them. A deterministic script turns "trust me" into "run this".
+
+## Instructions
 
 Default to building the lever. Skip it only when the task is trivial, a couple of obvious edits you can see at a glance.
 
@@ -29,5 +31,11 @@ Distinct from Encode Lessons in Structure (the **principle-encode-lessons-in-str
 **Contradictions:** the **principle-guard-the-context-window** skill, when installed, says to route bulk to subagents. Build the lever first. Subagents are for the bulk a script cannot handle, and only where the user and the host allow them.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: A function gains a required argument and has 140 call sites across 60 files.
+
+Applying the principle: The first call site is changed by hand to learn the recipe. A codemod is then written, run on that same file, and its output diffed against the hand edit. It then runs over the rest in one pass. The codemod is in the diff, so the reviewer reads one script and reruns it instead of checking 140 edits.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

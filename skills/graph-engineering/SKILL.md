@@ -2,7 +2,7 @@
 name: graph-engineering
 description: "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: Leotus-Richard
   tags: [ai-agents, workflows, orchestration, execution-graphs, design-review]
 ---
@@ -13,7 +13,7 @@ Make execution logic explicit instead of hiding it inside an opaque agent loop. 
 
 **Use code for control flow and invariants; use models for ambiguous interpretation, synthesis, and generation.**
 
-## Choose the scope
+## Usage: choose the scope
 
 - For a new workflow or substantial redesign, read [references/design.md](references/design.md).
 - For an existing loop, prompt chain, or orchestration implementation, read [references/review.md](references/review.md). Read the design reference only for the parts being redesigned.

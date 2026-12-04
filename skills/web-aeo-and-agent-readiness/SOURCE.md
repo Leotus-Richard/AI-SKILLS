@@ -31,3 +31,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 `scripts/generate_llms_txt.py` was run with Python 3 on a two-page fixture. It wrote an `llms.txt` with two links, and `--validate` on that file reported PASS with no errors or warnings. No answer engine was queried, the crawler names in the `robots.txt` examples were not checked against current vendor documentation, and the Astro and Next.js templates were not built.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/aeo-content-and-comparison-pages.md`, `references/aeo-eval-prompt-battery.md`, `references/agentic-ui-a2ui-and-system1.md`, `references/llms-txt-and-markdown-twins.md`, `scripts/generate_llms_txt.py`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+An `## Available Scripts` table with the script's arguments was added, with a line for hosts that provide a `run_script` tool. The workflow heading now starts with `Instructions:` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The description's `/llms.txt or /llms-full.txt` became `an llms.txt or llms-full.txt file`, because SkillSpector read the leading slash as a slash command, and 'general copywriting' became 'copywriting'.

@@ -2,7 +2,7 @@
 name: create-verification-skill
 description: "Generate and execute a project-local verification skill for a local app; not remote deployment or installation."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -20,7 +20,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Inspect how the local app starts, how to drive it, how to observe behavior and how to isolate owned instances.
 2. Reuse existing local tests/control tools; use control-ui or control-cli only when applicable.
@@ -36,6 +36,12 @@ Proven local verification skill, feature map, preserved evidence, ownership/clea
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "Make a verification skill for this local web app, so we can check the checkout flow after changes."
+
+Expected result: a project-local skill with launch, doctor, drive, capture and cleanup commands. A feature map covers three to five real features, such as sign-in, add to cart and checkout, each with its observable end state. One end-to-end run of launch, doctor, one feature, capture and cleanup was executed, and its evidence is kept after cleanup. Anything that was not executed is labelled as an assumption. Nothing is installed or deployed.
 
 ## Conditional skill dependencies
 

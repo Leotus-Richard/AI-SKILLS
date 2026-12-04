@@ -2,7 +2,7 @@
 name: agile-work-hierarchy
 description: "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Leotus-Richard
   tags: [agile, backlog, planning, work-items, linear, github-issues, azure-devops, jira]
 ---
@@ -10,6 +10,14 @@ metadata:
 # Agile Work Hierarchy
 
 Turn goals into a typed work hierarchy and a separate dependency graph. Apply the bounded nodes, explicit edges, validation gates, and resumable mutations of the `graph-engineering` skill to Agile planning. This is a library convention chosen by the user, not a claim that all Agile methods or trackers use these definitions. It works without another skill installed.
+
+## Usage
+
+Use the sections below in this order:
+
+1. Read the canonical hierarchy. Every later step depends on its kinds and containment rules.
+2. Plan the graph, then select a platform projection.
+3. Create or reconcile work, then deliver and verify.
 
 ## Canonical hierarchy
 

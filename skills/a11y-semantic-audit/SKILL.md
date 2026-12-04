@@ -2,7 +2,7 @@
 name: a11y-semantic-audit
 description: "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -10,6 +10,15 @@ metadata:
 # A11y Semantic Audit — Inclusive Component & Semantic HTML Directives
 
 When authoring or modifying interface components or templates, execute the following mandatory checks. Standard semantic HTML elements must always be prioritized over custom `<div>` / ARIA hacks.
+
+---
+
+## Instructions
+
+1. Use the four numbered sections below as the checklist for each component, form or view the task touches.
+2. When writing or changing a component, apply every rule that fits it as you write.
+3. When asked for an audit, report each violation with its location, the rule it breaks and the fix. Leave the code unchanged unless the user asked for fixes.
+4. Read the Contradictions section before applying these rules to an established design or to an interface with no HTML.
 
 ---
 
@@ -56,6 +65,14 @@ When authoring or modifying interface components or templates, execute the follo
 - **Catastrophe Reversibility (Undo over Modals)**:
   - When a destructive action (deletion, archiving) can be undone, avoid an intrusive confirmation modal (*"Are you sure?"*). Execute it at once and show a persistent, non-modal **Undo notification banner**.
   - When it cannot be undone (permanent deletion, sending a message, moving money), keep a confirmation that names the action and its consequence.
+
+---
+
+## Examples
+
+Request: "Audit this signup form component for accessibility."
+
+Expected result: findings such as these, each with its location, the rule and the fix. The submit control is a `<div>` with a click handler and should be `<button type="submit">` (section 1). The email field uses its placeholder as its label and needs a `<label>` above it (section 2). Validation errors appear only inline, with no error summary at the top that links to each field (section 2). The close icon is 24×24px, below the 50×50px minimum (section 4). The code is not changed, because an audit was requested.
 
 ---
 

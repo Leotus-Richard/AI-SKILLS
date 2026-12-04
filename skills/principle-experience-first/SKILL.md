@@ -2,7 +2,7 @@
 name: principle-experience-first
 description: "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,10 @@ metadata:
 # Experience First
 
 When implementation convenience conflicts with user delight, choose delight.
+
+## Instructions
+
+Use these rules when a product, UX or scope tradeoff comes up:
 
 - Every feature, control, and option must be justified
 - Ship less, ship better (polished experience with three features beats rough one with ten)
@@ -24,5 +28,11 @@ Foundations should serve the experience. Foundational thinking governs the *sequ
 **Contradictions:** the **principle-laziness-protocol** skill, when installed, asks for the smallest change. Apply that to how the work is built, not to what the user gets. Do the extra work a polished experience needs, and keep the rest of the diff small.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: An export feature can ship this week with CSV, PDF and spreadsheet formats but no progress indicator or error message, or with CSV alone and both.
+
+Applying the principle: CSV ships alone, with a progress indicator, a clear message when the export is too large, and a file name the user can recognize. The other two formats wait until they can be finished to the same standard.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

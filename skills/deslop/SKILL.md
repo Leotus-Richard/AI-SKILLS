@@ -2,7 +2,7 @@
 name: deslop
 description: "Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Cursor (Team Kit)"
   tags: [engineering-practice]
 ---
@@ -20,12 +20,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Read the selected diff and the source style checklist.
 2. Identify abnormal wrappers, speculative helpers, redundant trusted-internal guards and comments that restate code.
 3. Preserve required boundary validation, security and user behavior.
-4. Propose or apply only changes within the current scope and rerun the relevant local checks.
+4. Propose or apply only changes within the current scope and run the relevant local checks again.
 
 ## Contradictions
 
@@ -42,6 +42,12 @@ Smaller coherent diff or review findings with actual verification.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "Clean up the generated code in this diff before I review it."
+
+Expected result: the diff is read against the style checklist. A wrapper function with one caller is inlined, comments that restate the next line are removed, and a null check on a value the boundary already validated is removed. The input validation in the request handler stays, and so does an assertion that states an internal invariant. The relevant local tests are run again and their result is reported. Nothing outside the diff is touched and nothing is committed.
 
 ## Upstream resources
 

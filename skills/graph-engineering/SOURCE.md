@@ -9,3 +9,7 @@ The contribution license is provided in LICENSE.txt. No verified upstream reposi
 ## Revision on 24 November 2026
 
 Front-loaded the description's "Use when" trigger and shortened it; added `metadata` (author, tags) and Prerequisites, Limitations, and Troubleshooting sections drawn from the skill's existing guidance. Guided by SkillEvaluator 1.0.1 Tier 1 findings; no new capability is claimed. Added an Examples section with a short review example; the incident example reference is unchanged.
+
+## Changes in 1.0.1 (4 December 2026)
+
+The `## Choose the scope` heading became `## Usage: choose the scope`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.

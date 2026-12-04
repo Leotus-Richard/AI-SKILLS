@@ -2,7 +2,7 @@
 name: web-performance-and-media-craft
 description: "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -25,7 +25,7 @@ block Interaction to Next Paint (INP).
 | LCP/INP/CLS diagnostic playbooks, WOFF2 font loading, islands/partial hydration, 3rd-party facades, budgets | `references/cwv-and-js-budgets.md` |
 | Automated static check for asset bytes, formats, `width`/`height`, lazy hero, and missing `alt` | `scripts/check_media_budget.py` |
 
-## 5-Step Performance & Media Workflow
+## Instructions: 5-Step Performance & Media Workflow
 
 Execute in sequence when preparing a site for production, or jump to the bottleneck flagged by
 field data (CrUX / RUM) or Lighthouse.
@@ -126,6 +126,14 @@ BMP/TIFF, `loading="lazy"` on first/LCP `<img>`, missing `width`/`height`, missi
 all `WARN` items (large PNGs >100KB, missing `fetchpriority="high"` on LCP image, non-AVIF/WebP hero,
 intrinsic width >2400px).
 
+## Available Scripts
+
+| Script | Purpose | Arguments |
+| --- | --- | --- |
+| `scripts/check_media_budget.py` | Checks markup and image assets under a directory against the media budgets: file size, format, `width` and `height`, a lazy-loaded hero, and missing `alt`. Reads only. | `--root DIR`, `--hero-limit-kb N`, `--general-limit-kb N`, `--png-limit-kb N`, `--max-width PX`, `--json`, `--strict` (non-zero exit on warnings too). |
+
+Run it with `python3` and the script's full path. In a host that provides a `run_script` tool, pass that tool the same script path and arguments.
+
 ## Quick-Triage Diagnostic Matrix (Symptom → Fix)
 
 Use this table to jump straight to the right engineering layer when diagnosing slow pages:
@@ -160,7 +168,7 @@ Before signing off on performance and media optimization, verify every item:
 - [ ] Webfonts are self-hosted WOFF2 (`<= 100 KB`), subsetted, and metric-matched to prevent FOUT shifts
 - [ ] Heavy embeds (YouTube, chat widgets) use click-to-load facades and non-critical JS is deferred or island-hydrated
 
-## Example
+## Examples
 
 **Request:** "Our landing page scores 48 on mobile Lighthouse. The hero is a 2.1 MB PNG and the
 text jumps when the fonts load."

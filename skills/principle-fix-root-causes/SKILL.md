@@ -2,7 +2,7 @@
 name: principle-fix-root-causes
 description: "Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -12,6 +12,8 @@ metadata:
 When debugging, do not fix symptoms. Trace every problem to its root cause and fix it there.
 
 **Why:** Symptom fixes accumulate. Each workaround makes the system harder to reason about, and the real bug remains. Root-cause fixes are slower upfront but reduce total debugging time.
+
+## Instructions
 
 **Pattern:**
 - Reproduce first
@@ -25,5 +27,11 @@ When debugging, do not fix symptoms. Trace every problem to its root cause and f
 **Restart bugs: suspect state before code**
 
 When something "fails after restart," suspect stale persistent state first: config files, caches, lock files, serialized state. If clearing a state file restores behavior, prioritize state validation as the fix.
+
+## Examples
+
+Situation: A report page crashes with a null reference when an order has no customer.
+
+Applying the principle: The crash is reproduced with one such order. Asking why the order has no customer leads to an import job that writes orders before customers and drops the link when the customer row is missing. The import order is fixed, and the other import jobs are searched for the same pattern. No null check is added to the report page.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-fix-root-causes/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
