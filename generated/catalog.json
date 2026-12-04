@@ -369,6 +369,37 @@
       "contentSha256": "f5359d8da0ed6a6f4af1e4b62df40a08eb44c1eb013e212e90964adbd6b3a879"
     },
     {
+      "name": "gpui",
+      "version": "1.0.0",
+      "description": "Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Written for this repository and contributed under Apache-2.0. API facts were read from GPUI source (Apache-2.0): the Zed repository at commit a36d4850f3c087bfef8a3552e2e15d72d97efdf4 and the published gpui 0.2.2 crate. Snippets are modelled on upstream examples; no upstream file is bundled. Nothing was compiled or run.",
+        "urls": [
+          "https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui",
+          "https://crates.io/crates/gpui/0.2.2"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-30",
+          "expectedBehavior": "Finds which GPUI a Rust project builds against (published 0.2.2, a Zed git revision, or a fork) before writing code, then sets up, extends or reviews the app with that version's API: entities and views that call cx.notify, elements styled from div(), actions with key contexts and focus, and tasks that are stored or detached. Diagnoses common compile errors and runtime symptoms from its troubleshooting tables. Does not install toolchains or packages unasked, and reports what was built or run versus only read.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/gpui",
+      "fileCount": 10,
+      "uncompressedBytes": 68651,
+      "contentSha256": "e16e38fd8e773b7533e529577af821ece5e2a72b3ecc2f04af31f28f8d9792cb"
+    },
+    {
       "name": "graph-engineering",
       "version": "1.0.0",
       "description": "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work.",
@@ -1827,6 +1858,40 @@
       "fileCount": 7,
       "uncompressedBytes": 22562,
       "contentSha256": "805960d9c427583e1d862e699074c379ac77fd1af75e5e85aaa7b2584595277d"
+    },
+    {
+      "name": "understand-anything",
+      "version": "1.0.0",
+      "description": "Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (.ua/knowledge-graph.json). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
+      "category": "engineering-practice",
+      "license": "MIT",
+      "requires": [],
+      "related": [
+        "how-it-works"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Understand-Anything 2.9.8 by Egonex, read from the repository owner's fork, which was identical to upstream at this commit. Portable adaptation of its four graph-reading skills (chat, explain, diff, onboard). The graph-building pipeline, dashboard, subagents, hooks, scripts and installers are not included; upstream MIT notice retained.",
+        "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+        "urls": [
+          "https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills",
+          "https://github.com/Egonex-AI/Understand-Anything"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-30",
+          "expectedBehavior": "Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/understand-anything",
+      "fileCount": 9,
+      "uncompressedBytes": 28106,
+      "contentSha256": "4cfde82fb665b98fdf5a5cd2d6de048be6a838d214cb10bda36d81d064cbe54e"
     },
     {
       "name": "wayfinder",

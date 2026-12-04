@@ -1,0 +1,858 @@
+{
+  "source": {
+    "title": "Domain-Grouped Agentic Skills Library: Cross-Notebook Analysis, 44-Skill Specification, and Turnkey Google Drive Implementation",
+    "captured": "2026-11-30",
+    "kind": "Shared Gemini report"
+  },
+  "note": "Extracted from the ten domain tables of the report. Proposed by the report; none of these skills exists in this repository. A business name and its filing figures were removed from one entry.",
+  "summary": {
+    "domains": 10,
+    "skills": 44,
+    "skills_per_domain": {
+      "D0": 4,
+      "D1": 5,
+      "D2": 4,
+      "D3": 5,
+      "D4": 4,
+      "D5": 5,
+      "D6": 4,
+      "D7": 4,
+      "D8": 4,
+      "D9": 5
+    },
+    "by_model_tier": {
+      "WORKHORSE": 9,
+      "HEAVY": 18,
+      "THINKING": 17
+    },
+    "by_autonomy_tier": {
+      "L3-RECOMMEND": 11,
+      "L2-ANALYZE": 31,
+      "L4-CHANGE": 2
+    },
+    "skills_with_local_enrichment_note": 9
+  },
+  "domains": [
+    {
+      "id": "D0",
+      "slug": "meta",
+      "title": "Meta-Skills and Skill Lifecycle Engineering",
+      "drive_folder": "00_Meta_Skills_Lifecycle",
+      "summary": "This domain operationalizes the meta-engineering flywheel: converting recurring human corrections and tacit methodologies (\"skillify\") into progressive-disclosure SKILL.md modules, auditing repository readiness for autonomous coding agents, and gating every change through static security and live lift benchmarks.",
+      "skills": [
+        {
+          "name": "create-and-maintain-skill",
+          "triggers": [
+            "/create-skill",
+            "/update-skill",
+            "/skillify"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "WORKHORSE",
+          "description": "Use when packaging reusable prompts, workflows, or leading words into agentskills.io SKILL.md modules, updating library.yaml, or mining transcripts for repeated corrections.",
+          "grounded_frameworks": "agentskills.io frontmatter & 3-stage progressive disclosure; abilities vs. procedures; leading words (leitworts: \"tracer bullet\", \"deep modules\", \"grill me relentlessly\"); transcript mining & \"skillify\" extraction; AGENTS.md ~100-line map rule",
+          "bundled_files": [
+            "scripts/validate_frontmatter.py",
+            "assets/SKILL_TEMPLATE.md",
+            "references/leading-words-catalog.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "evaluate-skill-ci",
+          "triggers": [
+            "/eval-skill",
+            "/harness-eval"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "WORKHORSE",
+          "description": "Use when validating agent skills with NVIDIA SkillEvaluator Tiers 1-3, running Harness 2 Propose-Probe-Compose loops, or gating skill PRs with SkillSpector and HarnessCheck.",
+          "grounded_frameworks": "NVIDIA SkillEvaluator v1.2.0 (quality-check, harness-check, tier1 --no-llm, tier2 dedup, tier3 Docker/Harbor lift, SkillSpector 2.13.6, Gitleaks, Bandit, Semgrep, pip-audit); Harness² Propose-Probe-Compose (INV/DOM editors, 8 editable components, Experience Library)",
+          "bundled_files": [
+            "scripts/run_tier1_gate.sh",
+            "assets/pre-commit-config.yaml",
+            "references/harness2-probe-protocol.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "audit-repo-agent-readiness",
+          "triggers": [
+            "/repo-readiness",
+            "/understand-repo"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when auditing a repository across 81 agent-readiness criteria, mapping codebases into interactive knowledge graphs, or promoting AGENTS.md prose rules to ActPlane OS hooks.",
+          "grounded_frameworks": "81-criteria / 8-pillar Repo Readiness Assessment (1–5 maturity); Understand-Anything 6-agent pipeline (tree-sitter file-analyzer, /understand-diff, /understand-onboard); AGENT.md/AGENTS.md convention; ActPlane OS-enforceable policies (arXiv:2606.25189, 21-task/61-rule validation)",
+          "bundled_files": [
+            "scripts/check_repo_signals.py",
+            "references/actplane-policy-boundary.md"
+          ],
+          "local_enrichment_note": "[U] enrich 81-item checklist from local source"
+        },
+        {
+          "name": "extract-decision-skill",
+          "triggers": [
+            "/grill-to-skill",
+            "/extract-taste"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when interviewing a founder, operator, or engineer with 20 adaptive questions to compile personal decision criteria, vision, taste, and refusal boundaries into a SKILL.md playbook.",
+          "grounded_frameworks": "20-question sequential \"Grill Me\" → SKILL.md workflow; adversarial interviewer loop (\"grill me relentlessly\"); Vision skill repo homework + HTML artifact review loop; capturing personal methodology and refusal boundaries",
+          "bundled_files": [
+            "assets/20-question-rubric.md",
+            "references/vision-review-loop.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "slug": "architecture",
+      "title": "Enterprise Agent Architecture and Knowledge Planes",
+      "drive_folder": "01_Enterprise_Agent_Architecture",
+      "summary": "This domain codifies architectural design prior to writing runtime code—decoupling governed enterprise knowledge from agent execution, formalizing W3C and vendor ontologies, and selecting the right orchestration substrate.",
+      "skills": [
+        {
+          "name": "design-two-plane-agent",
+          "triggers": [
+            "/two-plane-blueprint",
+            "/30-design-questions"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when architecting enterprise agents by decoupling Domain Knowledge and Agent Capability planes, mapping agent scopes and maturity tiers, or separating AI execution from human decisions.",
+          "grounded_frameworks": "Two-Plane Architecture (Domain Knowledge Plane vs. Agent Capability Plane); Agentic OS 6-step task flow & 120k–150k Smart Zone; Personal/Team/Project/Functional/Org scopes; Knowledge Agent progression (Retrieval → Document Intelligence → Scientific Research L4); Outcome → AI Does → Human Does split; 30 Design Questions scoping",
+          "bundled_files": [
+            "assets/two-plane-adr-template.md",
+            "references/agent-scope-matrix.md"
+          ],
+          "local_enrichment_note": "[U] enrich full 30 Design Questions checklist locally"
+        },
+        {
+          "name": "model-domain-ontology",
+          "triggers": [
+            "/model-ontology",
+            "/semantic-ladder"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when building W3C RDF/RDFS/OWL/SKOS ontologies, running the Ontology vs Semantic Layer Decision Test, binding cross-system entities, or defining type-checked Action Types.",
+          "grounded_frameworks": "Glossary → Taxonomy (SKOS) → Ontology (RDF 1.1 Turtle, RDFS, OWL 2) → Knowledge Graph ladder; Open-World Assumption; multi-system data bindings; Semantic Layer (dbt/DAX) vs. Ontology (entities/links/Action Types); Palantir, Microsoft Fabric IQ, Databricks Genie/Unity Catalog, Snowflake Semantic Views (~100k token guidance & base-table SELECT); FIBO (EDM Council) & Schema.org; 2-signal Decision Rule",
+          "bundled_files": [
+            "scripts/validate_turtle.py",
+            "assets/ontology-decision-test.md",
+            "references/vendor-ontology-matrix.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "design-hybrid-rag-authority",
+          "triggers": [
+            "/hybrid-retrieval",
+            "/authority-rag"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when designing T0-T5 source-authority registries, hybrid vector and GraphRAG retrieval pipelines, JIT top-K Knowledge Packs, and epistemic conflict resolution across live and stale sources.",
+          "grounded_frameworks": "Strict T0–T5 authority precedence (T0 Live APIs > T1 Policy > T2 Benchmarks/Docs > T3 Runbooks > T4 Tickets > T5 Chat, preventing stale-doc or chat override); GraphRAG (Edge et al. 2024) & RAG (Lewis et al. 2020); Chroma/FAISS & MTEB embeddings; JIT top-K retrieval & cached Knowledge Packs; [V]/[I]/[B]/[U] epistemic tagging",
+          "bundled_files": [
+            "assets/t0-t5-authority-registry.yaml",
+            "references/rag-conflict-resolution.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "select-agent-framework",
+          "triggers": [
+            "/compare-frameworks",
+            "/select-sdk"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when choosing between Microsoft Agent Framework, LangGraph, CrewAI, or Spring AI Embabel GOAP, applying Anthropic workflow patterns, and designing SLM plus LLM specialist routing.",
+          "grounded_frameworks": "Anthropic Augmented LLM & workflows (Prompt Chaining, Routing, Parallelization, Evaluator-Optimizer); Spring AI ChatClient + Embabel GOAP (github.com/embabel/embabel-agent); MAF (YAML agents, Skills, Go harness.AgentConfig, DevUI); LangGraph (explicit graph) vs. CrewAI (role/goal teams); SLM edge specialists + LLM orchestrator; MCP & A2A Agent Cards",
+          "bundled_files": [
+            "assets/sdk-selection-scorecard.md",
+            "references/slm-llm-routing-patterns.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "architect-multi-agent-patterns",
+          "triggers": [
+            "/clean-agent-architecture",
+            "/sense-plan-act"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when applying Gang of Four patterns, Python DDD layouts, Sense-Model-Plan-Act control loops, deterministic workflow nodes, and harness-vs-sandbox separation to multi-agent runtimes.",
+          "grounded_frameworks": "GoF composition patterns for agents; Python DDD layout (app/, domain/, adapters/, infrastructure/, tests/); sense -> model -> plan -> act base loop; Single Agent vs. Agent Team vs. Deterministic Graph Workflow (e.g., deterministic date resolver node); Chain-of-Agents conflict resolution & tool error recovery; Harness (control plane) vs. Sandbox (compute plane)",
+          "bundled_files": [
+            "assets/ddd-agent-scaffold.yaml",
+            "references/tool-error-recovery.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "slug": "data-search-ml",
+      "title": "Data, Search and Applied ML Engineering",
+      "drive_folder": "02_Data_Search_Applied_ML",
+      "summary": "Surfaced via cross-notebook synthesis across Agentic SDLC, Thinking in Platforms, and Career Advancement, this domain consolidates hybrid search relevance, Microsoft Fabric lakehouse automation, GCP/Kubernetes GPU infrastructure, and human-in-the-loop ML operations.",
+      "skills": [
+        {
+          "name": "engineer-ai-powered-search",
+          "triggers": [
+            "/ai-search",
+            "/hybrid-ltr"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when engineering hybrid BM25 and vector search with RRF, Semantic Knowledge Graphs, SDBN click models with beta priors, automated LTR, cross-encoders, or DSPy query optimization.",
+          "grounded_frameworks": "treygrainger/ai-powered-search stack (Python, PySpark, Docker, OpenSearch); BM25 + dense embeddings + Reciprocal Rank Fusion (RRF); Semantic Knowledge Graphs (SKGs) for query expansion & category disambiguation; SDBN click models with beta_grade (prior_weight=10, prior_grade=0.2); Automated LTR; cross-encoders vs. bi-encoders; DSPy (stanfordnlp/dspy) prompt optimization",
+          "bundled_files": [
+            "scripts/compute_sdbn_beta.py",
+            "references/skg-and-rrf-patterns.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "build-fabric-onelake-analytics",
+          "triggers": [
+            "/fabric-lakehouse",
+            "/semantic-link"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "WORKHORSE",
+          "description": "Use when building Microsoft Fabric Medallion Lakehouses on OneLake, governed Spark or T-SQL notebooks, Semantic Link Labs Direct Lake workflows, Fabric IQ, or Azure Document Intelligence.",
+          "grounded_frameworks": "Fabric Bronze → Silver → Gold Delta Lakehouses & OneLake shortcuts; Spark/T-SQL notebooks (Markdown TOC, Locked vs. Frozen cells, co-editing); microsoft/semantic-link-labs (sempy_labs Direct Lake migration, Model/Report BPA, Vertipaq/Delta Analyzer, TOM edits, Incremental Refresh); Fabric IQ ontologies; Azure Document Intelligence (azure-ai-formrecognizer) layout extraction",
+          "bundled_files": [
+            "scripts/fabric_bpa_audit.py",
+            "references/sempy-labs-golden-paths.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "operate-gcp-aiml-idp-and-gpu-clusters",
+          "triggers": [
+            "/aiml-idp",
+            "/volcano-gpu"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when architecting 6-plane GCP AI/ML IDPs with Vertex AI, GKE, and Kubeflow IAP, or operating multi-tenant Kubernetes GPU clusters with Volcano gang-scheduling and AI inference routing.",
+          "grounded_frameworks": "6-Plane GCP AI/ML IDP (platformengineering.org, Dec 2025: Backstage/Humanitec, GKE, Vertex AI Metadata & Model Registry, GCS, Cloud SQL, Kafka, OPA, Secrets Manager, Kubeflow IAP); multi-tenant 6,000-GPU NVIDIA B200 architecture (15 tenants, practitioner experience); CNCF Volcano (PodGroup/minAvailable gang-scheduling, fair-share queues, preemption); multi-provider AI inference routing (on-prem GPU + Azure OpenAI + Fireworks.ai)",
+          "bundled_files": [
+            "assets/volcano-podgroup.yaml",
+            "assets/gcp-6plane-golden-paths.md",
+            "references/gpu-deadlock-runbook.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "orchestrate-hitl-ml-and-finetuning",
+          "triggers": [
+            "/hitl-ml",
+            "/rag-vs-finetune"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when designing human-in-the-loop active learning pipelines, deciding RAG vs LoRA/DoRA/DPO fine-tuning, auditing ML reproducibility, running Evidently drift checks, or scraping web data.",
+          "grounded_frameworks": "Active learning & annotation QA (rmunro/pytorch_active_learning, interannotator agreement, expert review); RAG vs. domain-specific fine-tuning (LoRA, DoRA, DPO, Hugging Face TRL/Colab, catastrophic forgetting); 5-point ML Reproducibility Audit (provenance, seeds, splits, metrics, applicability domain); Evidently drift monitoring (evidentlyai/evidently); requests+BeautifulSoup+AI schema normalization & 4-source news blend (NewsAPI, WNN, Google News RSS, GDELT)",
+          "bundled_files": [
+            "assets/reproducibility-audit-template.md",
+            "references/rag-vs-finetune-matrix.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D3",
+      "slug": "sdlc-platform",
+      "title": "Agentic SDLC, Software Factories and Platform Engineering",
+      "drive_folder": "03_Agentic_SDLC_Software_Factories",
+      "summary": "This domain encodes your 6-phase Agentic SDLC and Toyota Production System software factory—turning codebases into agent-legible assembly lines governed by deterministic sensors, pull-based dispatch, and DORA 2025.1 capabilities.",
+      "skills": [
+        {
+          "name": "grill-and-model-domain",
+          "triggers": [
+            "/grill-me",
+            "/grill-with-docs",
+            "/model-domain"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when running adversarial requirement interviews, drafting EARS specs and ADRs, establishing ubiquitous language in CONTEXT.md and CLAUDE.md, or allocating AI vs human outcomes.",
+          "grounded_frameworks": "Phase 2 ASDLC (/grill-me, /grill-with-docs); Wai-Gaya flat-hierarchy debate & 30 Design Questions; EARS (Easy Approach to Requirements Syntax) testable requirements; domain entity vocabulary in CONTEXT.md/CLAUDE.md & Git-tracked docs/adr/*.md; Outcome → AI Does → Human Does allocation model (described as a revised McKinsey model in the Agentic SDLC transcript)",
+          "bundled_files": [
+            "assets/ears-spec-template.md",
+            "assets/adr-template.md",
+            "references/ubiquitous-language-guide.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "wayfinder-dag-planner",
+          "triggers": [
+            "/wayfinder",
+            "/prototype",
+            "/dag-plan"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "THINKING",
+          "description": "Use when decomposing epics into parallel ticket DAGs synced to Linear or Jira, running 2-hour disposable prototypes, slicing vertical tracer bullets, or triaging backlogs with RICE.",
+          "grounded_frameworks": "Phase 3 ASDLC /wayfinder DAG decomposition ([RESEARCH], [GRILL], [PROTOTYPE], [IMPLEMENT]); under-2-hour throwaway /prototype code sandboxes (React/Teams UI); vertical tracer bullets (DB → API → UI); RICE backlog triage & Linear/Slack automated issue creation",
+          "bundled_files": [
+            "scripts/validate_dag_cycles.py",
+            "assets/tracer-slice-template.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "exec-plan-tdd-slice",
+          "triggers": [
+            "/exec-plan",
+            "/tdd-slice"
+          ],
+          "autonomy_tier": "L4-CHANGE",
+          "model_tier": "WORKHORSE",
+          "description": "Use when executing one thin engineering slice using the 7-field Exec Plan, anti-tautological Red-Green TDD proofs, Playwright visual QA, Harness Lock CI, and intent-first review guides.",
+          "grounded_frameworks": "7-field Standardised Exec Plan (milestone, slice, proving test, lint, expected red, files in scope, validation evidence); 18-step slice lifecycle; Test-Driven Generation (anti-tautological Red → Green logs); Playwright/DevTools CLI/curl verification; Harness Lock CI blocking non-human edits to test/lint/CI configs; Linear Diffs/Guides thematic PR review & Risk Scores 1–4",
+          "bundled_files": [
+            "scripts/verify_red_green_log.py",
+            "assets/7-field-exec-plan.md",
+            "references/harness-lock-ci.yml"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "operate-tps-agent-factory",
+          "triggers": [
+            "/afk-factory",
+            "/tps-worker"
+          ],
+          "autonomy_tier": "L4-CHANGE",
+          "model_tier": "HEAVY",
+          "description": "Use when running unattended AFK software factories with zero-key sandboxes, 12 TPS and Honda controls, WorkSource marker labels, 30-min takt caps, and Foreman-Implementer-Checker topologies.",
+          "grounded_frameworks": "12 TPS & Honda Principles (Jidoka, Andon, JIT/Pull, Heijunka, Poka-Yoke, Kaizen, Muda/Mura/Muri, 5S, Standardised Work, SMED, Genchi Genbutsu / Sangen Shugi, Hansei & Three Joys); zero-key Linux microVM/Git worktree Genba; WorkSource labels (ready-for-agent, agent-working, blocked-on-human, stop); MaxItemsPerTick=1, 30-min takt; Foreman → Implementer → Reviewer/Checker (routing failures back to the same Builder agent, cited in your Agentic Flywheel blueprint as 38% cheaper, max 2 rounds); Warp/Linear agent_session_created triggers",
+          "bundled_files": [
+            "assets/tps-12-principles-checklist.md",
+            "assets/linear-delegation-automation.md",
+            "references/5s-repo-discipline.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "assess-agentic-maturity-and-dora",
+          "triggers": [
+            "/maturity-audit",
+            "/dora-ai",
+            "/code-garden"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when benchmarking DORA 2025.1 AI Capabilities and agentic maturity, fixing Review Bottleneck pathologies, scheduling Code Gardening, or planning Azure Marketplace SaaS launches.",
+          "grounded_frameworks": "DORA 2025.1 AI Capabilities Model (7 AI capabilities: Clear AI Stance 3-bucket framework, Healthy Data, AI-Accessible Internal Data, Version Control, Small Batches, User-Centric Focus, Quality Internal Platforms; 5 DORA metrics including Deployment Rework Rate); blast-radius maturity calibration; Pathology M2 mitigation; Phase 6 Code Gardening (AST scanners, weekly buffered refactor queue); Production Readiness Scoring; Azure Marketplace SaaS Launch Plan",
+          "bundled_files": [
+            "assets/dora-7-capabilities-scorecard.md",
+            "assets/ai-stance-3-buckets.md",
+            "references/code-gardening-cron.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D4",
+      "slug": "observability-evals",
+      "title": "Observability, Evaluation and Reliability Operations",
+      "drive_folder": "04_Observability_Evals_Reliability",
+      "summary": "In an agentic factory, verification is the sensor; a controller that outruns its sensor only ships defects faster. This domain unifies 2026 OpenTelemetry GenAI instrumentation, three-tier promotion gates, sub-90ms runtime reflex monitors, and evidence-first incident root cause analysis.",
+      "skills": [
+        {
+          "name": "plan-otel-genai-tracing",
+          "triggers": [
+            "/plan-otel",
+            "/weaver-check"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "WORKHORSE",
+          "description": "Use when designing OpenTelemetry gen_ai.* span schemas, validating emitted telemetry with Weaver live-check Rego advisors, or debugging platform auth failures in KQL and Datadog.",
+          "grounded_frameworks": "OpenTelemetry GenAI Semantic Conventions (Sept 2026): spans (invoke_agent → chat → execute_tool), attributes (gen_ai.request.model, gen_ai.usage.*, gen_ai.agent.*, gen_ai.evaluation.*), histograms (gen_ai.client.operation.duration, gen_ai.client.token.usage), native VS Code/Codex/Claude Code OTel; Weaver (weaver registry live-check, --advice-policies, --report-only, Rego missing_attribute/type_mismatch/span_status_ok_set_by_instrumentation, 7-step agent instrumentation loop); Azure KQL Front Door/WAF & Datadog",
+          "bundled_files": [
+            "scripts/run_weaver_live_check.sh",
+            "assets/otel-genai-span-spec.yaml",
+            "references/kql-auth-debug-queries.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "build-agentic-eval-harness",
+          "triggers": [
+            "/build-eval-harness",
+            "/golden-evals"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when building Three-Tier Promotion Gates with 16-case golden adversarial suites, canonical planning workflow evals, domain grounding checks, and Braintrust, Langfuse, or Phoenix scoring.",
+          "grounded_frameworks": "Three-Tier Promotion Gates (Tier 1 deterministic fail-to-zero; Tier 2 calibrated model judge on 16-case golden suite with adversarial traps; Tier 3 human 20% sample ≥90% agreement within 1 pt, 10 consecutive passes, mean ≥8.5/10, min ≥7.0, 1-week shadow ≤30% human edits); canonical planning workflow tests; ShopBot domain-organized grounding verification; lnassery/ai-evaluations; Braintrust/Langfuse/Arize Phoenix; BLEU/ROUGE/MixEval",
+          "bundled_files": [
+            "scripts/score_three_tier_gate.py",
+            "assets/16-case-golden-suite.json",
+            "references/human-judge-calibration.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "redteam-and-reflex-monitor",
+          "triggers": [
+            "/redteam-agent",
+            "/reflex-guard"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when deploying sub-90ms Reflex per-turn drift and jailbreak classifiers, configuring output stream emission filters, or red-teaming OWASP LLM01, ASI01, and Unicode skill injections.",
+          "grounded_frameworks": "MorphLLM sub-90ms \"Reflex\" per-turn classifier writing looping/drift/jailbreak labels onto OTel gen_ai.* spans; OWASP LLM01:2025/2026 Prompt Injection & OWASP Agentic Top 10 ASI01 Goal Hijack (Dec 2025); MITRE ATLAS AML.T0051, CWE-1427, NIST AI 100-2 E2025 (NISTAML.015/018); CSA invisible Unicode/homoglyph skill injection defense; output stream token-muda & .env/.har redaction filters",
+          "bundled_files": [
+            "scripts/scan_unicode_injection.py",
+            "assets/owasp-asi01-redteam-cases.yaml",
+            "references/reflex-otel-hook.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "run-rca-and-reflexion",
+          "triggers": [
+            "/rca-reflexion",
+            "/incident-rca"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when performing evidence-first microservice root cause analysis using RCAtlas flexible harness baselines, alert-fingerprinting triage, Google SRE forensics, or Hansei post-run reflection.",
+          "grounded_frameworks": "RCAtlas (arXiv:2610.35767, 90 validated cases, PR@1 & RR scoring, flexible harness baseline); FaultInsight hyperscale host fault analysis; Alert-Fingerprinting triage deduplicating signals before worker dispatch (OpenAI software factory pattern); Google SRE debugging logs, \"Negative Results Are Magic,\" forensic imaging, recovery timelines; Hansei reflection & transcript mining",
+          "bundled_files": [
+            "assets/sre-forensics-timeline.md",
+            "references/rcatlas-flexible-baseline.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D5",
+      "slug": "governance-verticals",
+      "title": "Security, Governance, Supply Chain and Regulated Verticals",
+      "drive_folder": "05_Security_Governance_Verticals",
+      "summary": "This domain converts compliance from a late-stage blocker into enforceable platform guardrails—covering zero-trust MCP gateways, automated SPARTA/SBOM supply-chain security, BFSI SR 26-2 and FINRA supervision, HIPAA healthcare architectures, and ethical/explainable AI audits.",
+      "skills": [
+        {
+          "name": "design-zero-trust-mcp-gateway",
+          "triggers": [
+            "/zero-trust-mcp",
+            "/policy-hook"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when securing MCP servers with Managed Identity, OAuth 2.1 intent-scoped proxies, OPA runtime hooks, zero-key sandboxes, and cross-case persistent memory isolation.",
+          "grounded_frameworks": "Privilege separation (control-plane harness vs. zero-key compute sandbox stripping *KEY*/*TOKEN*/*SECRET*); OAuth 2.1 + PKCE MCP proxies & Azure Managed Identity zero-secret auth; Capability-on-Demand Gateway (Intent -> Capability -> Minimal MCP Subset -> Pre-Exec Hook -> Exec); OPA + Azure Key Vault / Google Secrets Manager; read-only MCP endpoints (/mcp/readonly); ClaimAssist 3.0 cross-claim persistent memory & third-party PII leakage defense",
+          "bundled_files": [
+            "assets/opa-mcp-policy.rego",
+            "references/claimassist-memory-isolation.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "automate-supply-chain-and-threat-modeling",
+          "triggers": [
+            "/threat-model",
+            "/sbom-aibom"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when automating threat modeling with SPARTA, MITRE ATT&CK, and IriusRisk/Jira, generating CycloneDX SBOM/AI-BOM/DBoM provenance, enforcing SLSA, or scanning containers with Trivy.",
+          "grounded_frameworks": "SPARTA (KU Leuven DistriNet DFD threat elicitation with STRIDE & LINDDUN catalogs, sparta-cli/sparta-ci); MITRE ATT&CK attack-path mapping & IriusRisk/Jira (40% reduction in time-to-remediate critical threats in your F5 Networks track record); CycloneDX SBOM & ML-BOM/AI-BOM; Digital Bill of Materials (DBoM) channels; SLSA v1.2 / provenance v1 attestations (slsa.dev); Docker Scout, Trivy, Qualys, Azure Defender container scanning",
+          "bundled_files": [
+            "scripts/generate_aibom_checklist.py",
+            "assets/sparta-ci-pipeline.md",
+            "references/slsa-provenance-guide.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "govern-bfsi-agent-sdlc",
+          "triggers": [
+            "/bfsi-sdlc",
+            "/mrm-gate"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when governing banking, insurance, or fintech agentic workflows under SR 26-2 component tiering, FINRA Rule 3110 and Notice 24-09 supervision, PCI-DSS baselines, and backtest discipline.",
+          "grounded_frameworks": "Post-SR 26-2 4-component governance pattern (FluxForce AI / AIM Consulting pattern: In-Scope Statistical Scoring Model under SR 26-2 MRM → Deterministic Policy Rules under IT change control → Bounded Evidence-Gathering Agent → Generative Drafting with inline citations; non-delegable human Investigator/Compliance Officer/MLRO ownership); FINRA Rule 3110 & Notice 24-09 supervisory advisory/claims co-pilots; PCI-DSS & CIS Level 1 baselines (BECU); quantitative backtest discipline (Harvey & Liu; López de Prado mlfinlab)",
+          "bundled_files": [
+            "assets/sr26-2-component-matrix.md",
+            "references/finra-3110-supervisory-gate.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "architect-healthcare-fhir-sdlc",
+          "triggers": [
+            "/healthcare-fhir-sdlc",
+            "/hipaa-agent"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when building HIPAA BAA healthcare agent platforms, Azure Health Data Services clinical summarization with PHI-aware telemetry, clinical human-in-the-loop gates, or BioNeMo pipelines.",
+          "grounded_frameworks": "HIPAA Security Rule & BAA boundaries; Azure Health Data Services HIPAA hosting + Azure OpenAI clinical summarization with PHI-aware telemetry, RBAC enforcement, and automated compliance workflows; non-delegable clinical human-in-the-loop sign-off; BioNeMo 3-layer drug-discovery blueprint (Foundation / NIM / Blueprint) & TDC toxicity datasets",
+          "bundled_files": [
+            "assets/hipaa-phi-telemetry-checklist.md",
+            "references/azure-health-reference.md"
+          ],
+          "local_enrichment_note": "[U] enrich FHIR R4.0.1 / CMS-0057-F / Synthea specs from local notebook"
+        },
+        {
+          "name": "audit-agent-ethics-and-xai",
+          "triggers": [
+            "/ethics-xai-audit",
+            "/nist-ai-rmf"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when auditing agent fairness, Captum explainability, NIST AI RMF 1.0 and 600-1 risk categories, EU AI Act guardrails, SAFE incident reporting, and ethical alignment checkpoints.",
+          "grounded_frameworks": "Ethical Reasoning & Explainable Agents (accountability, fairness, transparency, Ethical Consistency Theorem, EUCompliantAgent, ethical checkpoints, HR assistant case study); Captum generative interpretability; bias audit literature (ProPublica, Obermeyer, Ranjan survey); NIST AI RMF 1.0 (Govern/Map/Measure/Manage) & NIST AI 600-1 (July 2024, 12 GenAI risk categories); EU AI Act Art. 15(5); SAFE incident disclosure process",
+          "bundled_files": [
+            "assets/nist-600-1-audit-matrix.md",
+            "assets/safe-incident-record.yaml",
+            "references/ethical-checkpoint-patterns.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D6",
+      "slug": "smb-flywheel",
+      "title": "Small-Business Consulting, TOC and Productized Delivery",
+      "drive_folder": "06_SMB_Consulting_TOC_Flywheel",
+      "summary": "This domain powers Cloud Byte Consulting LLC's commercial delivery line—combining Theory of Constraints (TOC), Toyota Production System gates, persona-calibrated deliverables, FTC-compliant AI pilots, and long-horizon autonomous business workflows.",
+      "skills": [
+        {
+          "name": "diagnose-smb-toc-race",
+          "triggers": [
+            "/toc-diagnose",
+            "/smb-intake"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when running Cloud Byte Consulting N0-N4 SMB intake, Gate G1/G2 deterministic filer_id verification, TOC+RACE capacity diagnosis, [V]/[I]/[B]/[U] tagging, and 5 falsifiable hypotheses.",
+          "grounded_frameworks": "N0 webhook + N1 Light SLM → H1 human screening & single-client Notion isolation → Gate G1 fail-closed (Needs Info) → N2 claim + N3a–e parallel research → Gate G2 deterministic filer_id == client_id Poka-Yoke → N4 Thinking Model TOC+RACE diagnosis (Reach/Acquire/Convert/Expand + Capacity); [V]/[I]/[B]/[U] epistemic tags; 5 falsifiable hypotheses; [business name removed] reference case ([filing figures removed])",
+          "bundled_files": [
+            "scripts/verify_g2_filer_id.py",
+            "assets/toc-race-5-hypotheses.md",
+            "references/business-name-removed-reference-case.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "render-smb-persona-report",
+          "triggers": [
+            "/render-smb-report",
+            "/smb-persona"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "WORKHORSE",
+          "description": "Use when producing standardized N5 internal SWOT playbooks and Muri-free N6 customer deliverables for personas P1-P5 under Gate G3 plain-language and question-only sensitivity rules.",
+          "grounded_frameworks": "N5 standardized internal report/SWOT/playbook + N6 persona rendering: P1 Field Owner (default, 0–4 staff: ≤5 numbers, ≤3 actions, ≤15-word sentences, 1-page phone-first), P2 Front Office (5–19 staff: 1-pg ROI + office playbook), P3 Numbers Owner (20–49 staff: 10–14 slide deck), P4 Practice Lead (governance memo + \"What We Will Not Do\"), P5 Main Street (1-pg 3-competitor scorecard, 3 actions <30 min); Gate G3 banned-terms & question-only sensitivity check (max 2 repairs → Escalated); N7/H2/H3 human send gate & sanitized Hansei lesson",
+          "bundled_files": [
+            "scripts/validate_g3_p1_caps.py",
+            "assets/p1-to-p5-templates.md",
+            "references/sensitivity-question-rules.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "provision-smb-ai-pilots",
+          "triggers": [
+            "/provision-pilot",
+            "/smb-review-engine"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when matching a confirmed SMB constraint to FTC-compliant Review Engine, First-Reply Assistant, Local Document Assistant, or Hybrid Notes-to-Action pilots using Goal Factoring.",
+          "grounded_frameworks": "Goal Factoring (deterministic Code vs. Model drafting split); 4 Golden Path SMB Pilots: (1) Reach → FTC/Google Policy-Compliant Review Engine (non-gated deterministic eligibility, separate complaint task, 1-link/schema validator, human approval on all sends & ≤3-star replies); (2) Acquire/Convert → Cloud First-Reply Assistant (1-hr qualification window); (3) Knowledge → Local Document Assistant (local hardware, ACLs); (4) Admin/Capacity → Hybrid Notes-to-Action Workflow",
+          "bundled_files": [
+            "scripts/validate_review_eligibility.py",
+            "assets/pilot-catalog-specs.yaml",
+            "references/ftc-google-review-policy.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "run-business-audit-and-diligence",
+          "triggers": [
+            "/business-audit",
+            "/deal-checker",
+            "/100-niches"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when executing long-horizon business audits, 100-niche discovery swarms, epistemic P&L deal checks, legacy spreadsheet web-app rebuilds, investor red-teams, or hardware BOM prototypes.",
+          "grounded_frameworks": "Long-horizon Fable 5.2 workflows from your Agentic Flywheel podcast transcript: 10–12 hr business audit (running log + top 10 revenue changes with evidence); fixed-price productized freelance scoping (host citing an Anthropic blog freelance benchmark rise from 21% to 41%); 100-niche sub-agent swarm; 12-yr spreadsheet → web app + 1-pg guide; epistemic \"I don't know\" P&L deal checker (verified/unverified/suspicious + 15 questions); Computer Use legacy invoicing reconciliation; Investor Red-Team critique; Content Tsunami; Vibe Manufacturing hardware prototyping (BOM, circuit, firmware, enclosure — Plain One example)",
+          "bundled_files": [
+            "assets/diligence-audit-prompts.md",
+            "references/vibe-manufacturing-bom-checklist.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D7",
+      "slug": "product-design-gtm",
+      "title": "Product Craft, Design Systems and GTM Systems",
+      "drive_folder": "07_Product_Design_BrandOS_GTM",
+      "summary": "The second newly consolidated domain pairs the Design Systems craft from Agentic SDLC with BrandOS MCP governance, UX/WCAG conversion auditing, AI defensibility moats, and Linear/Lovable product discipline from Byte cloud.",
+      "skills": [
+        {
+          "name": "architect-purpose-directed-design-system",
+          "triggers": [
+            "/design-system",
+            "/pattern-audit"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "HEAVY",
+          "description": "Use when creating purpose-directed UI pattern libraries, color and typography audits, CSS custom-property theming, semantic HTML/ARIA blueprints, and pattern governance workflows.",
+          "grounded_frameworks": "3-step Purpose-Directed Inventory (key behaviors → group by purpose at uniform granularity → Specificity Scale & content structure sketches); Google Docs MVP pattern library (WeWork Plasma); FutureLearn purpose grouping, Shopify Polaris card-sort mental models, IBM Carbon, Nordnet Atomic/BEM; ~90% module reuse target & 3-step new-component proposal process (DLS); :root CSS custom-property theming; semantic HTML (<dl>, <table>, ARIA)",
+          "bundled_files": [
+            "assets/pattern-proposal-template.md",
+            "assets/color-audit-sheet.csv",
+            "references/semantic-html-aria-rules.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "govern-brandos-creative-mcp",
+          "triggers": [
+            "/brandos-mcp",
+            "/flora-creative"
+          ],
+          "autonomy_tier": "L3-RECOMMEND",
+          "model_tier": "WORKHORSE",
+          "description": "Use when governing visual assets via Flora BrandOS MCP vaults, enforcing asset-pulling over hallucinated regeneration, batching concurrent renders, and auditing outputs against guidelines.",
+          "grounded_frameworks": "Flora (flora.ai, formerly florafauna.ai) hosted MCP (https://agents.flora.ai/mcp, OAuth 2.1 + PKCE); BrandOS canonical vault (logos, fonts, hex codes, imagery, voice) enforcing asset pulling over regeneration; vendor-reported concurrent batching (6 items in 15.8s vs. ~150s serial) and staged script-to-video gates (clips costing 30–90x keyframes); mid-2026 third-party API review limits (technique execution only, poll-only, no batch endpoint, 1 active key/account); brand PDF visual QA & Figma/Drive/Supabase routing",
+          "bundled_files": [
+            "assets/brandos-mcp-setup.md",
+            "references/flora-api-constraints.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "audit-ux-accessibility-and-conversion",
+          "triggers": [
+            "/ux-audit",
+            "/wcag-conversion"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "WORKHORSE",
+          "description": "Use when auditing landing pages for above-the-fold conversion clarity, WCAG AA/AAA contrast with WebAIM WAVE, footer goal alignment, form ergonomics, Core Web Vitals LCP, and mobile UX.",
+          "grounded_frameworks": "Cloud Byte Consulting P0–P2 UX/Conversion Rubric (P0 founder identity/photo/credentials on /about; P1 outcome-first hero subhead, WCAG AA 4.5:1 / AAA 7:1 contrast in tokens.css, footer goal alignment removing conflicting full-time-role links; P2 checkbox grid alignment, nav CTA placement, minimalist schematics); WebAIM WAVE & Microsoft Accessibility Checker; Core Web Vitals LCP page-grouping diagnosis; mobile-first ergonomics (WURFL MOVR)",
+          "bundled_files": [
+            "scripts/check_wcag_contrast.py",
+            "assets/ux-conversion-audit-rubric.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "design-gtm-moats-and-rapid-prototypes",
+          "triggers": [
+            "/ai-moats",
+            "/rapid-gtm-prototype"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when evaluating 7 AI defensibility moats, prototyping lead-capture and AI-triage apps in Lovable, closing PM-executive Chapter 10 context gaps, or implementing Linear-style craft reviews.",
+          "grounded_frameworks": "7 AI Defensibility Moats (system of record, acting/moving money vs. reporting, unchecked authoritative output, regulated approved provider, multi-seat network effect, data learning loop, infrastructure-burden moat); manual-first automation test; Lovable rapid lead-capture + AI relevance triage + human-approved reply workflow; PM Artist/Scientist/GM archetypes & Chapter 10 context-gap questions (vs. HiPPO); Linear small-craft retention philosophy",
+          "bundled_files": [
+            "assets/7-ai-moats-scorecard.md",
+            "references/chapter-10-stakeholder-script.md"
+          ],
+          "local_enrichment_note": null
+        }
+      ]
+    },
+    {
+      "id": "D8",
+      "slug": "thinking-learning",
+      "title": "Cognitive Mastery, Thinking Systems and Writing",
+      "drive_folder": "08_Cognitive_Mastery_Thinking_Writing",
+      "summary": "This domain operationalizes AI-Powered Thinking and Self-Education Mastery and the conceptual-learning chapters of Strategic Frameworks as repeatable cognitive workflows designed to strengthen human judgment rather than outsource it to homogenized AI prose.",
+      "skills": [
+        {
+          "name": "design-alter-curriculum",
+          "triggers": [
+            "/study-plan",
+            "/socratic-tutor",
+            "/actor-read"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when designing self-education curricula synced to Google Docs and Calendar, running Bloom 2-Sigma Socratic tutoring, applying RemNote spaced repetition, or doing ACTOR spy-mission reading.",
+          "grounded_frameworks": "Claude + Zapier → Google Docs/Calendar 6-week curriculum execution; AI Librarian source triage (citing Stanford's 7,800-student study where 82% of middle schoolers missed sponsored content in your AI-Powered Thinking transcript) & NotebookLM grounded Studio call-in podcasts; Bloom 2-Sigma Socratic voice tutor (\"one question at a time, don't lecture, find the gap\"); RemNote learn-test loop & @ connected concept web (Notion + NotebookLM + RemNote); ACTOR 5-move active reading (Aim as spy vs. tourist); Workspace teach quiz-and-primary-source loop",
+          "bundled_files": [
+            "assets/6-week-curriculum-template.md",
+            "references/socratic-tutor-prompts.md"
+          ],
+          "local_enrichment_note": "[U] enrich full ALTER/TRAP acronyms from local notebook"
+        },
+        {
+          "name": "think-first-principles-dare",
+          "triggers": [
+            "/dare",
+            "/first-principles"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when breaking complex problems down via first-principles interrogation and the AIM (Actor-Input-Mission) decomposition-only prompt penalized for premature advice or standard playbooks.",
+          "grounded_frameworks": "4 First-Principles questions (\"What do I know for sure? What am I assuming? What else could produce this? What can I test?\"); AIM prompt architecture (Actor, Input, Mission); Decompose-only thought-partner guardrail penalized for introducing premature advice, solutions, assumptions, or conventional playbooks (\"phone + story\" vs. studio/agency)",
+          "bundled_files": [
+            "assets/aim-decompose-prompt.md"
+          ],
+          "local_enrichment_note": "[U] enrich verbatim DARE steps A/R/E prompts from local notebook"
+        },
+        {
+          "name": "diagnose-system-dart",
+          "triggers": [
+            "/mental-model",
+            "/systems-audit"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when building <=12-box conceptual mental models with labeled causal links, maintaining Socratic Questions Documents, or tracing hidden dependencies across multi-component systems.",
+          "grounded_frameworks": "Conceptual Mental Model construction (central concept + ≤12 high-level abstraction boxes + labeled causal edges: depends on, activates, is a type of + rapid expert correction loop); cross-domain structural transfer (Books → Prime Video catalogs); Socratic Questions Document (never delete, mark answered, progress map matching expert questions); symptom-vs-root-cause systems diagnosis",
+          "bundled_files": [
+            "assets/mental-model-template.md",
+            "assets/questions-doc-template.md"
+          ],
+          "local_enrichment_note": "[U] enrich DART/Cynefin/Cobra Effect rules from local notebook"
+        },
+        {
+          "name": "craft-voice-edge-content",
+          "triggers": [
+            "/voice-write",
+            "/chief-of-staff",
+            "/mental-brakes"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when eliminating AI slop via the VOICE 5-step verified writing system, cross-model claim verification, ACT Personal Chief of Staff design, or the 4 Mental Brakes for high performers.",
+          "grounded_frameworks": "VOICE 5-Step AI Writing System: Verified (extract every claim/stat/quote → verified/unverified/disputed + primary URLs + cross-model Claude/Gemini/ChatGPT verification), Owned (countering cultural homogenization illustrated by Cornell's 118-person US/India experiment cited in your transcript), Insightful, Clear, Engaging (human taste/judgment, \"Move 37\"); ACT Personal Chief of Staff (Autonomous, Continuous, Tailored — 1 deep agent vs. 10 interns); 4 Mental Brakes (perfectionism, overwhelm, existential loneliness)",
+          "bundled_files": [
+            "assets/voice-verification-prompt.md",
+            "references/act-chief-of-staff-blueprint.md"
+          ],
+          "local_enrichment_note": "[U] enrich EDGE/CARE/4Fs details from local notebook"
+        }
+      ]
+    },
+    {
+      "id": "D9",
+      "slug": "career-leadership",
+      "title": "Career Strategy, Leadership and Interview Mastery",
+      "drive_folder": "09_Career_Leadership_Interviews",
+      "summary": "Tailored to staff-plus engineering progression, executive communication, and hiring in the 2026 AI era, this domain synthesizes Career Advancement, Strategic Frameworks, and workforce-judgment findings from Agentic SDLC.",
+      "skills": [
+        {
+          "name": "accelerate-career-and-visibility",
+          "triggers": [
+            "/ramp-fast",
+            "/bar-raiser",
+            "/value-loop"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when applying Amazon Bar Raiser promotion evidence principles, maintaining Notion Brag Books, building reusable engineering value loops, or cultivating the 4 durable AI-era skills.",
+          "grounded_frameworks": "Amazon Bar Raiser promotion principles (Principle 1: measurable up-and-to-the-right evidence planned before starting; Principle 2: duck-typing next-level scope without waiting for permission; I-statements with top-down context); Engineering Value Loop (generalize one-off fixes into shared systems); 4 AI-era durable skills (Verification, Judgment/decision log, Managing Agents/Meta-Work, Communication — citing Anthropic's fall 2025–spring 2026 meta-work rise from 10% to 22% and PwC's 2026 AI Jobs Barometer 2.4M postings / 7x traditionally senior skills from the Agentic SDLC transcript); Notion Brag Book; T-shaped growth under constraints",
+          "bundled_files": [
+            "assets/brag-book-template.md",
+            "assets/promotion-evidence-checklist.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "tailor-ats-resume-and-portfolio",
+          "triggers": [
+            "/ats-resume",
+            "/skills-matrix"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "WORKHORSE",
+          "description": "Use when tailoring single-column ATS-safe resumes with keyword mapping over stuffing, building decision-log judgment portfolios, or mapping team Skills Matrices and self-evaluations.",
+          "grounded_frameworks": "ATS-Safe Resume Engineering (boring single-column layout, selectable-text PDF <2.5 MB, no skill bars; tailored keyword mapping cited in your Career Advancement transcript as yielding 84% higher interview rates vs. stuffing); 3-step AI resume tailoring (extract employer pains → extract skills/keywords → rewrite quantified impact bullets); Judgment-First Portfolio (written spec + decision log + walkthroughable tests); Team Skills Matrix (gptmaker.dev/book/SkillsMatrix) & 5 self-eval deep-analysis prompts",
+          "bundled_files": [
+            "assets/ats-tailoring-prompt.md",
+            "assets/team-skills-matrix.csv",
+            "references/decision-log-template.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "coach-tech-interviews",
+          "triggers": [
+            "/mock-interview",
+            "/interview-prep-2026"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when coaching modern technical interviews combining timed coding pattern drills, Failure Logs, Granola mock-interview note synthesis, AI-fluency code reading, and Bar Raiser behavioral stories.",
+          "grounded_frameworks": "Pre- vs. Post-AI Interview constancy (Formation: problem-solving process, communication, senior taste/judgment over memorization); 400+ problem pattern internalization (sliding window, two pointers, BFS/DFS, DP; strict 30-min medium / 45-min hard caps + Failure Log); AI-era code reading & verification drills; Granola AI meeting notepad & pre/during/post-interview recipes; Bar Raiser top-down context + I-statement behavioral storytelling",
+          "bundled_files": [
+            "assets/coding-failure-log.csv",
+            "assets/granola-interview-recipes.md",
+            "references/bar-raiser-story-rubric.md"
+          ],
+          "local_enrichment_note": null
+        },
+        {
+          "name": "plan-career-roadmap-and-negotiation",
+          "triggers": [
+            "/career-roadmap",
+            "/salary-negotiate"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "HEAVY",
+          "description": "Use when planning internal-mobility career growth strategies, calibrating PNW platform/AI compensation bands, mapping cloud/AI certifications, or preparing Harvard DCE salary negotiations.",
+          "grounded_frameworks": "LinkedIn Top Companies 2026 (April 2026) internal-mobility playbook (e.g., Bank of America internal fills); Harvard DCE Salary Negotiation preparation, market research, and practice framework; PNW Platform/AI posted market anchors (Seattle/Bellevue/Redmond roles ranging $110k–$200k across AI Data Platform and Senior Platform listings); Google Professional ML Engineer & Azure AI Engineer Associate certifications; Harvard DCE AI product-development upskilling",
+          "bundled_files": [
+            "assets/negotiation-prep-sheet.md",
+            "references/pnw-market-comp-anchors.md"
+          ],
+          "local_enrichment_note": "[U] enrich AIHR 5Ps/9-Box/Skill-Will frameworks from local notebook"
+        },
+        {
+          "name": "develop-executive-presence-and-influence",
+          "triggers": [
+            "/exec-presence",
+            "/ethical-leader",
+            "/stakeholder-align"
+          ],
+          "autonomy_tier": "L2-ANALYZE",
+          "model_tier": "THINKING",
+          "description": "Use when building executive communication clarity, applying Harvard DCE ethical leadership principles, closing stakeholder context gaps, or cultivating cross-disciplinary taste and agency.",
+          "grounded_frameworks": "Executive clarity (translating abstract systems like Kubernetes bin-packing into plain language); Harvard DCE Ethical Leadership framework; closing senior-leader \"Chapter 10\" context gaps; 1-minute non-technical trade-off explanation drill & pre-code PR description discipline; AI-era leadership bundle (deep expertise, wide cross-disciplinary fluency, agency, taste, vision)",
+          "bundled_files": [
+            "assets/tradeoff-brief-template.md",
+            "references/executive-clarity-drills.md"
+          ],
+          "local_enrichment_note": "[U] enrich Bates Executive Presence & Remitly Principal Bar locally"
+        }
+      ]
+    }
+  ]
+}

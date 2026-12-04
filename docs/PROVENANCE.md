@@ -108,3 +108,17 @@ The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilo
 
 `negative-space-programming` (category `engineering-practice`) is an original skill by the repository owner, written in their private Notion Skills database and contributed under Apache-2.0. The author's text is kept; the import adds repository sections drawn from it and fixes one word in the bundled TypeScript example so it loads under Node.js type stripping. Details are in [`skills/negative-space-programming/SOURCE.md`](../skills/negative-space-programming/SOURCE.md).
 
+
+## Understand Anything
+
+`understand-anything` (category `engineering-practice`) adapts [Understand-Anything](https://github.com/Egonex-AI/Understand-Anything) by Egonex, plugin version 2.9.8, under MIT (Copyright (c) 2026 Yuxiang Lin; Copyright (c) 2026 Infinite Universe, Inc.), with its license bundled. The files were read from the repository owner's [fork](https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0) at commit `b232f356446295e4eaa05b9b285e08ce5cd5e8a0`, which was identical to upstream at that commit.
+
+The plugin has nine skills. Four of them only read a knowledge graph the plugin has already written: chat, explain, diff and onboard. This skill is a portable adaptation of those four, with their shared graph description kept once. The other five build or display a graph. They depend on the plugin's analysis library, subagent definitions, hooks, dashboard and a build step inside the plugin folder, so they cannot run from one skill folder and are **not included**. The skill hands those requests to the installed plugin and reports the gap when it is absent.
+
+The plugin was not installed or run for this import. The graph format was checked against the plugin's type declarations and its bundled sample graph, and what the skill says the plugin does was read from its files at the pinned commit. [`skills/understand-anything/SOURCE.md`](../skills/understand-anything/SOURCE.md) lists the upstream files with their SHA-256, each change from upstream and the evidence limits. SkillSpector 2.13.6 reports no findings for it.
+
+## GPUI
+
+`gpui` (category `design-and-formatting`) is an original skill written for this repository and contributed under Apache-2.0. Its API facts were read from two snapshots of GPUI, the Zed team's Apache-2.0 UI framework: [`crates/gpui` in the Zed repository](https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui) at commit `a36d4850f3c087bfef8a3552e2e15d72d97efdf4`, and the `gpui` 0.2.2 crate published on crates.io. The two share a version number but differ in API, so the skill's first step is to find which one a project builds against.
+
+The text is original and no upstream file is bundled; short code snippets are modelled on the upstream examples named in [`skills/gpui/SOURCE.md`](../skills/gpui/SOURCE.md). Nothing was compiled or run, because the authoring machine had no Rust toolchain, so every signature was checked by reading declarations only. GPUI is pre-1.0, and no release newer than 0.2.2 existed when the skill was written, so the skill tells the agent to re-verify against the version in use. SkillSpector 2.13.6 reports no findings for it. `evals/gpui/` holds a Tier 3 dataset that has not been run.
