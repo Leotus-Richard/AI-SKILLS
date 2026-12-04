@@ -654,8 +654,8 @@
       ],
       "path": "skills/inclusive-forms-and-ui-patterns",
       "fileCount": 8,
-      "uncompressedBytes": 77674,
-      "contentSha256": "7e2bb10cc68e0e76196ec7e1b0b2c7ea0de8eee777f8e4f8b0cdb4ba23233494"
+      "uncompressedBytes": 77769,
+      "contentSha256": "a63fffe292a415ef1e386577c7af0c7a376c39746a52e7843c046478744be881"
     },
     {
       "name": "interrogate",
@@ -2228,7 +2228,7 @@
     {
       "name": "web-performance-and-media-craft",
       "version": "1.0.0",
-      "description": "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive <picture> and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO.",
+      "description": "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
@@ -2250,8 +2250,8 @@
       ],
       "path": "skills/web-performance-and-media-craft",
       "fileCount": 6,
-      "uncompressedBytes": 68125,
-      "contentSha256": "5d9d8560fa0993fc880a56e10af415443621e2fbb2e7573471cc43e2b1e82b53"
+      "uncompressedBytes": 68265,
+      "contentSha256": "f2b95eb1e2569678adbbebb3be6804f3f335fd9fba6d6d9ba16150f37c11df23"
     },
     {
       "name": "website-audit-master",
@@ -2286,8 +2286,8 @@
       ],
       "path": "skills/website-audit-master",
       "fileCount": 7,
-      "uncompressedBytes": 113847,
-      "contentSha256": "678b29280b92df472b337d430dfd653c01b2fce76f6d455107ee63c43f8debc2"
+      "uncompressedBytes": 114059,
+      "contentSha256": "3d181e01f8527aaba6f26cb8c30b3f68633feb2e5981ab6921419e4c17e00927"
     },
     {
       "name": "website-build-and-polish",
@@ -2322,8 +2322,8 @@
       ],
       "path": "skills/website-build-and-polish",
       "fileCount": 6,
-      "uncompressedBytes": 57884,
-      "contentSha256": "6df2d355780cca1fcb4805c232798b5f514c393951850849409011d50a47bb3b"
+      "uncompressedBytes": 57984,
+      "contentSha256": "58134b094d94fdea227c6933fc24561dd64603f232e9a4a1c821b634d75a00eb"
     }
   ],
   "contradictions": [

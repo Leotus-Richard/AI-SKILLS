@@ -129,9 +129,9 @@ Always structure your report in this exact order so the user (or an implementati
 - **[P0-1] <Title>** — Target: `<file/page>` (Point #X)
   - **Why it costs buyers:** 1–2 sentences grounded in buyer behavior or WCAG/CWV impact.
   - **Before -> After Copy Rewrite** *(when messaging/CTA/proof)* or **Exact Patch** *(HTML/CSS/tokens)*:
-    ```css
+    ~~~css
     /* exact drop-in fix */
-    ```
+    ~~~
 
 ### P1 — High-Impact Conversion, Craft & AEO Upgrades (Fix Next)
 *(5-section flow, In-the-Pool framing, 3–4 step Client-Side Plan, named results proof, shadcn de-slopping, alignment, llms.txt, JSON-LD)*
