@@ -8,81 +8,81 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
-| [a11y-semantic-audit](../skills/a11y-semantic-audit/SKILL.md) | 2.0.0 | Apache-2.0 | Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit. |
-| [a2ui-catalog-builder](../skills/a2ui-catalog-builder/SKILL.md) | 2.0.0 | Apache-2.0 | Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces. |
-| [agentic-design-lint](../skills/agentic-design-lint/SKILL.md) | 1.0.1 | Apache-2.0 | Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests. |
-| [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | 2.0.0 | Apache-2.0 | Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards. |
-| [gpui](../skills/gpui/SKILL.md) | 1.1.0 | Apache-2.0 | Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs. |
-| [impeccable](../skills/impeccable/SKILL.md) | 2.1.0 | Apache-2.0 | Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing. |
-| [inclusive-forms-and-ui-patterns](../skills/inclusive-forms-and-ui-patterns/SKILL.md) | 1.0.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft). |
-| [latex](../skills/latex/SKILL.md) | 2.0.0 | Apache-2.0 | Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support. |
-| [premium-web-craft-polish](../skills/premium-web-craft-polish/SKILL.md) | 1.0.0 | Apache-2.0 | Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
-| [web-aeo-and-agent-readiness](../skills/web-aeo-and-agent-readiness/SKILL.md) | 1.0.0 | Apache-2.0 | Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate /llms.txt or /llms-full.txt, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, general copywriting from scratch, form validation, or Core Web Vitals optimization. |
-| [web-design-system-and-brand-tokens](../skills/web-design-system-and-brand-tokens/SKILL.md) | 1.0.0 | Apache-2.0 | Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows. |
-| [web-performance-and-media-craft](../skills/web-performance-and-media-craft/SKILL.md) | 1.0.0 | Apache-2.0 | Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO. |
-| [website-audit-master](../skills/website-audit-master/SKILL.md) | 1.0.0 | Apache-2.0 | Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens). |
-| [website-build-and-polish](../skills/website-build-and-polish/SKILL.md) | 1.0.0 | Apache-2.0 | Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
+| [a11y-semantic-audit](../skills/a11y-semantic-audit/SKILL.md) | 2.1.0 | Apache-2.0 | Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit. |
+| [a2ui-catalog-builder](../skills/a2ui-catalog-builder/SKILL.md) | 2.1.0 | Apache-2.0 | Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces. |
+| [agentic-design-lint](../skills/agentic-design-lint/SKILL.md) | 1.1.0 | Apache-2.0 | Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests. |
+| [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | 2.1.0 | Apache-2.0 | Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards. |
+| [gpui](../skills/gpui/SKILL.md) | 1.1.1 | Apache-2.0 | Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs. |
+| [impeccable](../skills/impeccable/SKILL.md) | 2.2.0 | Apache-2.0 | Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing. |
+| [inclusive-forms-and-ui-patterns](../skills/inclusive-forms-and-ui-patterns/SKILL.md) | 1.1.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft). |
+| [latex](../skills/latex/SKILL.md) | 2.1.0 | Apache-2.0 | Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support. |
+| [premium-web-craft-polish](../skills/premium-web-craft-polish/SKILL.md) | 1.0.1 | Apache-2.0 | Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
+| [web-aeo-and-agent-readiness](../skills/web-aeo-and-agent-readiness/SKILL.md) | 1.1.0 | Apache-2.0 | Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization. |
+| [web-design-system-and-brand-tokens](../skills/web-design-system-and-brand-tokens/SKILL.md) | 1.1.0 | Apache-2.0 | Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows. |
+| [web-performance-and-media-craft](../skills/web-performance-and-media-craft/SKILL.md) | 1.1.0 | Apache-2.0 | Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO. |
+| [website-audit-master](../skills/website-audit-master/SKILL.md) | 1.1.0 | Apache-2.0 | Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens). |
+| [website-build-and-polish](../skills/website-build-and-polish/SKILL.md) | 1.0.1 | Apache-2.0 | Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness). |
 
 ## engineering-practice (13)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
-| [bug-report](../skills/bug-report/SKILL.md) | 1.0.0 | Apache-2.0 | Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed. |
-| [commit-workflow](../skills/commit-workflow/SKILL.md) | 1.1.0 | Apache-2.0 | Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work. |
-| [create-verification-skill](../skills/create-verification-skill/SKILL.md) | 3.0.0 | MIT | Generate and execute a project-local verification skill for a local app; not remote deployment or installation. |
-| [deslop](../skills/deslop/SKILL.md) | 2.1.0 | MIT | Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries. |
-| [how-it-works](../skills/how-it-works/SKILL.md) | 2.0.1 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
-| [interrogate](../skills/interrogate/SKILL.md) | 2.1.0 | MIT | Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real. |
-| [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.0.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
-| [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.1.0 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
-| [prototype](../skills/prototype/SKILL.md) | 2.1.0 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
-| [pull-request](../skills/pull-request/SKILL.md) | 1.0.0 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
-| [retro](../skills/retro/SKILL.md) | 2.0.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
-| [show-me-your-work](../skills/show-me-your-work/SKILL.md) | 2.1.0 | MIT | Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review. |
+| [bug-report](../skills/bug-report/SKILL.md) | 1.0.1 | Apache-2.0 | Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed. |
+| [commit-workflow](../skills/commit-workflow/SKILL.md) | 1.2.0 | Apache-2.0 | Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work. |
+| [create-verification-skill](../skills/create-verification-skill/SKILL.md) | 3.1.0 | MIT | Generate and execute a project-local verification skill for a local app; not remote deployment or installation. |
+| [deslop](../skills/deslop/SKILL.md) | 2.2.0 | MIT | Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries. |
+| [how-it-works](../skills/how-it-works/SKILL.md) | 2.1.0 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
+| [interrogate](../skills/interrogate/SKILL.md) | 2.2.0 | MIT | Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real. |
+| [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.1.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
+| [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.1.1 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
+| [prototype](../skills/prototype/SKILL.md) | 2.2.0 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
+| [pull-request](../skills/pull-request/SKILL.md) | 1.0.1 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
+| [retro](../skills/retro/SKILL.md) | 2.1.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
+| [show-me-your-work](../skills/show-me-your-work/SKILL.md) | 2.2.0 | MIT | Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review. |
 | [understand-anything](../skills/understand-anything/SKILL.md) | 1.2.0 | MIT | Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
 
 ## engineering-principles (24)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
-| [principle-attack-the-premise](../skills/principle-attack-the-premise/SKILL.md) | 2.0.0 | MIT | Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it. |
-| [principle-boundary-discipline](../skills/principle-boundary-discipline/SKILL.md) | 2.1.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
-| [principle-build-the-lever](../skills/principle-build-the-lever/SKILL.md) | 2.1.0 | MIT | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun. |
-| [principle-encode-lessons-in-structure](../skills/principle-encode-lessons-in-structure/SKILL.md) | 2.0.0 | MIT | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text. |
-| [principle-exhaust-the-design-space](../skills/principle-exhaust-the-design-space/SKILL.md) | 2.1.0 | MIT | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing. |
-| [principle-experience-first](../skills/principle-experience-first/SKILL.md) | 2.1.0 | MIT | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones. |
-| [principle-explain-the-number](../skills/principle-explain-the-number/SKILL.md) | 2.0.0 | MIT | Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think. |
-| [principle-fix-root-causes](../skills/principle-fix-root-causes/SKILL.md) | 2.0.0 | MIT | Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes. |
-| [principle-foundational-thinking](../skills/principle-foundational-thinking/SKILL.md) | 2.0.0 | MIT | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious. |
-| [principle-guard-the-context-window](../skills/principle-guard-the-context-window/SKILL.md) | 2.1.0 | MIT | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. |
-| [principle-laziness-protocol](../skills/principle-laziness-protocol/SKILL.md) | 2.1.0 | MIT | Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem. |
-| [principle-make-operations-idempotent](../skills/principle-make-operations-idempotent/SKILL.md) | 2.0.0 | MIT | Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs. |
-| [principle-migrate-callers-then-delete-legacy-apis](../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 2.0.0 | MIT | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
-| [principle-minimize-reader-load](../skills/principle-minimize-reader-load/SKILL.md) | 2.0.0 | MIT | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope. |
-| [principle-model-the-domain](../skills/principle-model-the-domain/SKILL.md) | 2.0.0 | MIT | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
-| [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) | 2.1.0 | MIT | Apply when tempted to ask 'should I do X?' on reversible work. |
-| [principle-outcome-oriented-execution](../skills/principle-outcome-oriented-execution/SKILL.md) | 2.1.0 | MIT | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code. |
-| [principle-prove-it-works](../skills/principle-prove-it-works/SKILL.md) | 2.0.0 | MIT | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.' |
-| [principle-redesign-from-first-principles](../skills/principle-redesign-from-first-principles/SKILL.md) | 2.1.0 | MIT | Apply when integrating a new requirement into an existing design. |
-| [principle-separate-before-serializing-shared-state](../skills/principle-separate-before-serializing-shared-state/SKILL.md) | 2.0.0 | MIT | Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant. |
-| [principle-sequence-verifiable-units](../skills/principle-sequence-verifiable-units/SKILL.md) | 2.1.0 | MIT | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer. |
-| [principle-subtract-before-you-add](../skills/principle-subtract-before-you-add/SKILL.md) | 2.0.0 | MIT | Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base. |
-| [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.0.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
-| [principle-type-system-discipline](../skills/principle-type-system-discipline/SKILL.md) | 2.1.0 | MIT | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas. |
+| [principle-attack-the-premise](../skills/principle-attack-the-premise/SKILL.md) | 2.1.0 | MIT | Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it. |
+| [principle-boundary-discipline](../skills/principle-boundary-discipline/SKILL.md) | 2.2.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
+| [principle-build-the-lever](../skills/principle-build-the-lever/SKILL.md) | 2.2.0 | MIT | Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun. |
+| [principle-encode-lessons-in-structure](../skills/principle-encode-lessons-in-structure/SKILL.md) | 2.1.0 | MIT | Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text. |
+| [principle-exhaust-the-design-space](../skills/principle-exhaust-the-design-space/SKILL.md) | 2.2.0 | MIT | Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing. |
+| [principle-experience-first](../skills/principle-experience-first/SKILL.md) | 2.2.0 | MIT | Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones. |
+| [principle-explain-the-number](../skills/principle-explain-the-number/SKILL.md) | 2.1.0 | MIT | Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured anything but the work you think. |
+| [principle-fix-root-causes](../skills/principle-fix-root-causes/SKILL.md) | 2.1.0 | MIT | Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes. |
+| [principle-foundational-thinking](../skills/principle-foundational-thinking/SKILL.md) | 2.1.0 | MIT | Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious. |
+| [principle-guard-the-context-window](../skills/principle-guard-the-context-window/SKILL.md) | 2.2.0 | MIT | Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads. |
+| [principle-laziness-protocol](../skills/principle-laziness-protocol/SKILL.md) | 2.2.0 | MIT | Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem. |
+| [principle-make-operations-idempotent](../skills/principle-make-operations-idempotent/SKILL.md) | 2.1.0 | MIT | Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs. |
+| [principle-migrate-callers-then-delete-legacy-apis](../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 2.1.0 | MIT | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
+| [principle-minimize-reader-load](../skills/principle-minimize-reader-load/SKILL.md) | 2.1.0 | MIT | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope. |
+| [principle-model-the-domain](../skills/principle-model-the-domain/SKILL.md) | 2.1.0 | MIT | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
+| [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) | 2.2.0 | MIT | Apply when tempted to ask 'should I do X?' on reversible work. |
+| [principle-outcome-oriented-execution](../skills/principle-outcome-oriented-execution/SKILL.md) | 2.2.0 | MIT | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code. |
+| [principle-prove-it-works](../skills/principle-prove-it-works/SKILL.md) | 2.1.0 | MIT | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.' |
+| [principle-redesign-from-first-principles](../skills/principle-redesign-from-first-principles/SKILL.md) | 2.2.0 | MIT | Apply when integrating a new requirement into an existing design. |
+| [principle-separate-before-serializing-shared-state](../skills/principle-separate-before-serializing-shared-state/SKILL.md) | 2.1.0 | MIT | Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant. |
+| [principle-sequence-verifiable-units](../skills/principle-sequence-verifiable-units/SKILL.md) | 2.2.0 | MIT | Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer. |
+| [principle-subtract-before-you-add](../skills/principle-subtract-before-you-add/SKILL.md) | 2.1.0 | MIT | Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base. |
+| [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.1.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
+| [principle-type-system-discipline](../skills/principle-type-system-discipline/SKILL.md) | 2.2.0 | MIT | Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas. |
 
 ## workflow (14)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
-| [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.1.0 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
+| [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.0 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.0.0 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-reviews](../skills/design-reviews/SKILL.md) | 1.0.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
-| [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.0.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
+| [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.1.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
 | [email-templates](../skills/email-templates/SKILL.md) | 1.0.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
-| [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.0 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
-| [graph-engineering](../skills/graph-engineering/SKILL.md) | 1.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
-| [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.1.0 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder. |
-| [orchestrate](../skills/orchestrate/SKILL.md) | 2.1.0 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
+| [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
+| [graph-engineering](../skills/graph-engineering/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
+| [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.2.0 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder. |
+| [orchestrate](../skills/orchestrate/SKILL.md) | 2.2.0 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
 | [personas](../skills/personas/SKILL.md) | 1.0.0 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
 | [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.0.0 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
 | [status-updates](../skills/status-updates/SKILL.md) | 1.0.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
@@ -150,71 +150,71 @@ Some skills give different guidance on the same point on purpose, because each s
 
 Every live evaluation (`skill-eval.yml`) of each skill's current version, newest first, from `registry/skills.json`. A result speaks only for the models it names: the same skill can help one model and not another. Lift is the Tier 3 score with the skill minus the score without it.
 
-- **a11y-semantic-audit** 2.0.0: not yet tested with a model
-- **a2ui-catalog-builder** 2.0.0: not yet tested with a model
-- **agentic-design-lint** 1.0.1: not yet tested with a model
-- **agile-work-hierarchy** 1.1.0: not yet tested with a model
-- **bug-report** 1.0.0: not yet tested with a model
-- **commit-workflow** 1.1.0: not yet tested with a model
-- **create-verification-skill** 3.0.0: not yet tested with a model
-- **dashboard-data-orchestrator** 2.0.0: not yet tested with a model
+- **a11y-semantic-audit** 2.1.0: not yet tested with a model
+- **a2ui-catalog-builder** 2.1.0: not yet tested with a model
+- **agentic-design-lint** 1.1.0: not yet tested with a model
+- **agile-work-hierarchy** 1.2.0: not yet tested with a model
+- **bug-report** 1.0.1: not yet tested with a model
+- **commit-workflow** 1.2.0: not yet tested with a model
+- **create-verification-skill** 3.1.0: not yet tested with a model
+- **dashboard-data-orchestrator** 2.1.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.0.0: not yet tested with a model
 - **design-reviews** 1.0.0: not yet tested with a model
-- **deslop** 2.1.0: not yet tested with a model
-- **domain-modeling** 2.0.0: not yet tested with a model
+- **deslop** 2.2.0: not yet tested with a model
+- **domain-modeling** 2.1.0: not yet tested with a model
 - **email-templates** 1.0.0: not yet tested with a model
-- **enterprise-agent-architecture** 1.0.0: not yet tested with a model
-- **gpui** 1.1.0: not yet tested with a model
-- **graph-engineering** 1.0.0: not yet tested with a model
-- **grill-with-docs** 1.1.0: not yet tested with a model
-- **how-it-works** 2.0.1: not yet tested with a model
-- **impeccable** 2.1.0: not yet tested with a model
-- **inclusive-forms-and-ui-patterns** 1.0.0: not yet tested with a model
-- **interrogate** 2.1.0: not yet tested with a model
-- **latex** 2.0.0: not yet tested with a model
-- **maintain-verification-skill** 3.0.0: not yet tested with a model
-- **negative-space-programming** 1.1.0: not yet tested with a model
-- **orchestrate** 2.1.0: not yet tested with a model
+- **enterprise-agent-architecture** 1.0.1: not yet tested with a model
+- **gpui** 1.1.1: not yet tested with a model
+- **graph-engineering** 1.0.1: not yet tested with a model
+- **grill-with-docs** 1.2.0: not yet tested with a model
+- **how-it-works** 2.1.0: not yet tested with a model
+- **impeccable** 2.2.0: not yet tested with a model
+- **inclusive-forms-and-ui-patterns** 1.1.0: not yet tested with a model
+- **interrogate** 2.2.0: not yet tested with a model
+- **latex** 2.1.0: not yet tested with a model
+- **maintain-verification-skill** 3.1.0: not yet tested with a model
+- **negative-space-programming** 1.1.1: not yet tested with a model
+- **orchestrate** 2.2.0: not yet tested with a model
 - **personas** 1.0.0: not yet tested with a model
-- **premium-web-craft-polish** 1.0.0: not yet tested with a model
-- **principle-attack-the-premise** 2.0.0: not yet tested with a model
-- **principle-boundary-discipline** 2.1.0: not yet tested with a model
-- **principle-build-the-lever** 2.1.0: not yet tested with a model
-- **principle-encode-lessons-in-structure** 2.0.0: not yet tested with a model
-- **principle-exhaust-the-design-space** 2.1.0: not yet tested with a model
-- **principle-experience-first** 2.1.0: not yet tested with a model
-- **principle-explain-the-number** 2.0.0: not yet tested with a model
-- **principle-fix-root-causes** 2.0.0: not yet tested with a model
-- **principle-foundational-thinking** 2.0.0: not yet tested with a model
-- **principle-guard-the-context-window** 2.1.0: not yet tested with a model
-- **principle-laziness-protocol** 2.1.0: not yet tested with a model
-- **principle-make-operations-idempotent** 2.0.0: not yet tested with a model
-- **principle-migrate-callers-then-delete-legacy-apis** 2.0.0: not yet tested with a model
-- **principle-minimize-reader-load** 2.0.0: not yet tested with a model
-- **principle-model-the-domain** 2.0.0: not yet tested with a model
-- **principle-never-block-on-the-human** 2.1.0: not yet tested with a model
-- **principle-outcome-oriented-execution** 2.1.0: not yet tested with a model
-- **principle-prove-it-works** 2.0.0: not yet tested with a model
-- **principle-redesign-from-first-principles** 2.1.0: not yet tested with a model
-- **principle-separate-before-serializing-shared-state** 2.0.0: not yet tested with a model
-- **principle-sequence-verifiable-units** 2.1.0: not yet tested with a model
-- **principle-subtract-before-you-add** 2.0.0: not yet tested with a model
-- **principle-test-behavior-not-implementation** 2.0.0: not yet tested with a model
-- **principle-type-system-discipline** 2.1.0: not yet tested with a model
-- **prototype** 2.1.0: not yet tested with a model
-- **pull-request** 1.0.0: not yet tested with a model
+- **premium-web-craft-polish** 1.0.1: not yet tested with a model
+- **principle-attack-the-premise** 2.1.0: not yet tested with a model
+- **principle-boundary-discipline** 2.2.0: not yet tested with a model
+- **principle-build-the-lever** 2.2.0: not yet tested with a model
+- **principle-encode-lessons-in-structure** 2.1.0: not yet tested with a model
+- **principle-exhaust-the-design-space** 2.2.0: not yet tested with a model
+- **principle-experience-first** 2.2.0: not yet tested with a model
+- **principle-explain-the-number** 2.1.0: not yet tested with a model
+- **principle-fix-root-causes** 2.1.0: not yet tested with a model
+- **principle-foundational-thinking** 2.1.0: not yet tested with a model
+- **principle-guard-the-context-window** 2.2.0: not yet tested with a model
+- **principle-laziness-protocol** 2.2.0: not yet tested with a model
+- **principle-make-operations-idempotent** 2.1.0: not yet tested with a model
+- **principle-migrate-callers-then-delete-legacy-apis** 2.1.0: not yet tested with a model
+- **principle-minimize-reader-load** 2.1.0: not yet tested with a model
+- **principle-model-the-domain** 2.1.0: not yet tested with a model
+- **principle-never-block-on-the-human** 2.2.0: not yet tested with a model
+- **principle-outcome-oriented-execution** 2.2.0: not yet tested with a model
+- **principle-prove-it-works** 2.1.0: not yet tested with a model
+- **principle-redesign-from-first-principles** 2.2.0: not yet tested with a model
+- **principle-separate-before-serializing-shared-state** 2.1.0: not yet tested with a model
+- **principle-sequence-verifiable-units** 2.2.0: not yet tested with a model
+- **principle-subtract-before-you-add** 2.1.0: not yet tested with a model
+- **principle-test-behavior-not-implementation** 2.1.0: not yet tested with a model
+- **principle-type-system-discipline** 2.2.0: not yet tested with a model
+- **prototype** 2.2.0: not yet tested with a model
+- **pull-request** 1.0.1: not yet tested with a model
 - **rapid-onboarding** 1.0.0: not yet tested with a model
-- **retro** 2.0.0: not yet tested with a model
-- **show-me-your-work** 2.1.0: not yet tested with a model
+- **retro** 2.1.0: not yet tested with a model
+- **show-me-your-work** 2.2.0: not yet tested with a model
 - **status-updates** 1.0.0: not yet tested with a model
 - **understand-anything** 1.2.0: not yet tested with a model
 - **voice-profile** 1.0.0: not yet tested with a model
 - **wayfinder** 2.2.0: not yet tested with a model
-- **web-aeo-and-agent-readiness** 1.0.0: not yet tested with a model
-- **web-design-system-and-brand-tokens** 1.0.0: not yet tested with a model
-- **web-performance-and-media-craft** 1.0.0: not yet tested with a model
-- **website-audit-master** 1.0.0: not yet tested with a model
-- **website-build-and-polish** 1.0.0: not yet tested with a model
+- **web-aeo-and-agent-readiness** 1.1.0: not yet tested with a model
+- **web-design-system-and-brand-tokens** 1.1.0: not yet tested with a model
+- **web-performance-and-media-craft** 1.1.0: not yet tested with a model
+- **website-audit-master** 1.1.0: not yet tested with a model
+- **website-build-and-polish** 1.0.1: not yet tested with a model
 
 ## Version history
 
@@ -222,35 +222,42 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### a11y-semantic-audit
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions section that says how to use the four numbered sections when writing a component and when auditing one, and an Examples section with one worked audit. In an audit the code is left unchanged unless the user asked for fixes. The directives themselves are unchanged.
 - **2.0.0** (2026-11-30, major): The undo rule now applies only to destructive actions that can be undone. An action that cannot be undone keeps a confirmation that names the action and its consequence. Existing users: a design that relied on undo for an irreversible action no longer passes. Adds a Contradictions section: with impeccable installed, apply the fixed rules to new components and report them against an established design; with gpui installed, the HTML and ARIA rules do not apply to GPUI code.
 - **1.0.0** (2026-11-29, initial): When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals.
 
 ### a2ui-catalog-builder
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions section that says in what order to use the four numbered sections and what to check at the end, and an Examples section with one worked request and result. The directives themselves are unchanged.
 - **2.0.0** (2026-11-30, major): States that the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer now applies only to actions that can be undone; an action that cannot, such as moving money or starting a deployment, keeps an explicit approval step. Existing users: an irreversible action card needs that approval step. Names enterprise-agent-architecture, now listed as related, for approval rules.
 - **1.0.0** (2026-11-29, initial): When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer.
 
 ### agentic-design-lint
 
+- **1.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **1.0.1** (2026-11-30, patch): Limits now says that minimum-touch-target also passes 48px utilities and any padding class, so a pass does not show that the 50 by 50 pixel rule in a11y-semantic-audit is met. The rules and the workflow file behave as before.
 - **1.0.0** (2026-11-29, initial): Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics.
 
 ### agile-work-hierarchy
 
+- **1.2.0** (2026-12-04, minor): Adds a Usage section that gives the order in which to use the existing sections. No rule, script, plan format or output changed.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: with wayfinder installed, its decision tickets are planning records that stay outside this hierarchy, and a Wayfinder task ticket is not a Task. Names the graph-engineering skill as the source of its node, edge and gate vocabulary, now listed as related. Hierarchy rules, adapters and the validator are unchanged.
 - **1.0.0** (2026-11-24, initial): Plans, reviews, or reconciles Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy with independent Bugs and separate dependency edges. Drafts by default and changes a tracker only with authorization; the bundled validator checks plan structure (exit 0 valid, 1 violations, 2 usage error).
 
 ### bug-report
 
+- **1.0.1** (2026-12-04, patch): The Workflow section is now headed Instructions. The steps and everything else are unchanged.
 - **1.0.0** (2026-11-24, initial): Writes a bug report from what was observed, using the repository's own issue template when it has one and the bundled one otherwise: a summary of the bug, numbered steps to reproduce it, the expected behavior and why, the environment with versions read from the system, screenshots, and additional notes. Writes "unknown" where a fact is missing instead of inventing it, takes secrets out of logs, says when something is a feature request, and sends a security weakness to private reporting. Files a report only when asked.
 
 ### commit-workflow
 
+- **1.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: a commit still needs its authority when principle-never-block-on-the-human is installed; no failing-test-only commit when principle-sequence-verifiable-units is installed; planned breakage from principle-outcome-oriented-execution stays in the working tree until the checks pass. Names agile-work-hierarchy as this library's work-tracking skill. The commit rules are unchanged.
 - **1.0.0** (2026-11-24, initial): Prepares small, tested commits one slice at a time: a structured message with Why and the checks that actually passed, the identity the requester confirmed for both author and committer, and no co-author trailer or agent credit. Checks run on the exact staged tree before the commit and again on the commit itself. It grants no authority to commit, push or rewrite history, and it stops and asks when a repository convention conflicts with its rules.
 
 ### create-verification-skill
 
+- **3.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **3.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **2.0.0** (2026-11-24, major): No longer carries a copy of maintain-verification-skill under references/upstream/related/; it names that skill as an optional follow-up for upkeep. Existing users who read the bundled copy should install maintain-verification-skill. control-ui and control-cli stay bundled, and generating and proving a verification skill is unchanged.
 - **1.0.1** (2026-11-24, patch): Behavior unchanged. SOURCE.md now records the SHA-256 of each upstream file whose link targets were adjusted at import, so the bundled copy can be verified.
@@ -258,6 +265,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### dashboard-data-orchestrator
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions section that says in what order to use the four numbered sections, for building and for review, and an Examples section with one worked request and result. The directives themselves are unchanged.
 - **2.0.0** (2026-11-30, major): Secondary actions go in action menus or contextual drawers. Hover may reveal a shortcut on pointer devices, but every action must also be reachable by keyboard and by touch. Existing users: a dashboard whose secondary actions appear only on hover no longer follows this skill. The other directives are unchanged.
 - **1.0.0** (2026-11-29, initial): When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone.
 
@@ -271,12 +279,14 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### deslop
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 4 now says to run the local checks again where it said rerun. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: with negative-space-programming installed, a fail-fast assertion that states an internal invariant is not removed as a redundant guard. Guards that substitute a default, skip work or repeat a boundary check are still removed. Scope and workflow are unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries.
 
 ### domain-modeling
 
+- **2.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs.
 
@@ -286,62 +296,74 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### enterprise-agent-architecture
 
+- **1.0.1** (2026-12-04, patch): The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.
 - **1.0.0** (2026-11-24, initial): Guides design and review of governed enterprise AI agents through the eight pillars, source authority tiers, hybrid retrieval and risk-tiered governance. Produces design documents or ranked reviews that separate proposed controls from implemented ones, and checks framework claims against current documentation.
 
 ### gpui
 
+- **1.1.1** (2026-12-04, patch): The Workflow section is now headed Instructions and Example is now Examples. The references name each other by file name instead of linking, so each one is a single link from SKILL.md. No guidance changed.
 - **1.1.0** (2026-11-30, minor): Says the skill covers GPUI's mechanics and points to impeccable, now listed as related, for visual design decisions. Adds a Contradictions section: with a11y-semantic-audit installed, its HTML and ARIA rules do not apply to GPUI code, and only the rules that do not depend on HTML carry over. The GPUI workflow and references are unchanged.
 - **1.0.0** (2026-11-30, initial): Finds which GPUI a Rust project builds against (published 0.2.2, a Zed git revision, or a fork) before writing code, then sets up, extends or reviews the app with that version's API: entities and views that call cx.notify, elements styled from div(), actions with key contexts and focus, and tasks that are stored or detached. Diagnoses common compile errors and runtime symptoms from its troubleshooting tables. Does not install toolchains or packages unasked, and reports what was built or run versus only read.
 
 ### graph-engineering
 
+- **1.0.1** (2026-12-04, patch): The 'Choose the scope' section is now headed 'Usage: choose the scope'. Its content and everything else are unchanged.
 - **1.0.0** (2026-11-24, initial): Turns agent workflows into explicit execution graphs (node contracts, routers, gates, bounded loops, checkpoints) or reviews existing ones, leading with ranked findings. Recommends a plain script when a graph is not needed and stays framework-neutral unless one is chosen.
 
 ### grill-with-docs
 
+- **1.2.0** (2026-12-04, minor): Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: principle-never-block-on-the-human does not apply to the interview, and interrogate is the skill for reviewing an existing design or diff without the user. Names the wayfinder skill for multi-session planning, now listed as related. The interview method, glossary and ADR formats are unchanged.
 - **1.0.0** (2026-11-24, initial): Interviews the user in dependency-aware rounds with recommendations to settle a plan or design in one session, maintaining a domain glossary and qualifying ADRs. Points multi-session planning to Wayfinder and does not treat the interview as authorization to implement.
 
 ### how-it-works
 
+- **2.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 2 now says to use the templates it tells the agent to read. Trigger, scope and outputs are unchanged.
 - **2.0.1** (2026-11-30, patch): The description no longer points to a why skill, which is not in this library. It now says the skill explains behavior from the source code and is not for the history of why the code was written that way. Behavior is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Explain local subsystem behavior, ownership and runtime flow; use why for historical motivation.
 
 ### impeccable
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps.
 
 ### inclusive-forms-and-ui-patterns
 
+- **1.1.0** (2026-12-04, minor): Adds an Instructions section that lists Steps 1 to 4 in order, and Example is now Examples. The forms reference describes the accepted phone formats in different words; the parsing rule is the same.
 - **1.0.0** (2026-12-03, initial): Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run.
 
 ### interrogate
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.
 
 ### latex
 
+- **2.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.0.0** (2026-11-24, major): No longer reads references/local-execution-contract.md, which is removed. The skill only formats math, and its own steps already cover what applied from that file. Existing users: nothing to change. The formatting rules and delimiters are unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.
 
 ### maintain-verification-skill
 
+- **3.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **3.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **2.0.0** (2026-11-24, major): Uses the create-verification-skill skill when the project does not have a verification skill yet, and no longer carries a copy of it under references/upstream/related/. Existing users: create-verification-skill must be installed too; the installer adds it and the upload ZIP includes it. The maintenance pass itself is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Refresh an existing local verification skill and feature map against observed app behavior.
 
 ### negative-space-programming
 
+- **1.1.1** (2026-12-04, patch): The Workflow section is now headed Instructions. The steps and everything else are unchanged.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section. With principle-type-system-discipline installed, fix the type first and assert only what types cannot express. With principle-boundary-discipline installed, keep input validation at the boundary and do not repeat it inside. With deslop installed, assertions that state an invariant are kept. Used alone, the workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Identifies the invariant a code path relies on and enforces it with a throwing assertion placed before mutation or side effects, with a message naming the value and the expected condition. Keeps expected user and network errors in normal error handling, and never substitutes a silent default for a violated invariant.
 
 ### orchestrate
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion.
@@ -352,141 +374,167 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### premium-web-craft-polish
 
+- **1.0.1** (2026-12-04, patch): The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged.
 - **1.0.0** (2026-12-03, initial): On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page.
 
 ### principle-attack-the-premise
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.
 
 ### principle-boundary-discipline
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.
 
 ### principle-build-the-lever
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'a skill that subagents follow' where it read 'a skill your subagents follow'. It triggers on the same requests, and the rules are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-guard-the-context-window installed, build the lever before routing bulk to subagents, which are for work a script cannot handle and only where the user and the host allow them. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill your subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.
 
 ### principle-encode-lessons-in-structure
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.
 
 ### principle-exhaust-the-design-space
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds one sentence: where another skill in this library caps design candidates at two, build two and ask before building a third. Elsewhere the principle still asks for two or three competing prototypes.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.
 
 ### principle-experience-first
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.
 
 ### principle-explain-the-number
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'anything but the work you think' where it read 'something other than the work you think'. It triggers on the same requests, and the rules are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The benchmark checklist moves to references/benchmark-checklist.md. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured something other than the work you think.
 
 ### principle-fix-root-causes
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes.
 
 ### principle-foundational-thinking
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.
 
 ### principle-guard-the-context-window
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-build-the-lever installed, check first whether one script can process every unit; send to subagents only the bulk a script cannot handle, and only where the user and the host allow subagents. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.
 
 ### principle-laziness-protocol
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.
 
 ### principle-make-operations-idempotent
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.
 
 ### principle-migrate-callers-then-delete-legacy-apis
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.
 
 ### principle-minimize-reader-load
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.
 
 ### principle-model-the-domain
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.
 
 ### principle-never-block-on-the-human
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph. The principle covers how to carry out work the user already authorized and does not widen that authority. With grill-with-docs or wayfinder installed, ask and wait where the user's answer is the output. With commit-workflow installed, stop for commit approval, a missing identity or a failing check. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when tempted to ask 'should I do X?' on reversible work.
 
 ### principle-outcome-oriented-execution
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.
 
 ### principle-prove-it-works
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The 'Script the check when you can' heading moves one level down, under Instructions. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'
 
 ### principle-redesign-from-first-principles
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest change is the default, and a redesign is for a requirement that changes what the design assumes. Used alone, the principle is unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when integrating a new requirement into an existing design.
 
 ### principle-separate-before-serializing-shared-state
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.
 
 ### principle-sequence-verifiable-units
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: inside a migration phase declared under principle-outcome-oriented-execution, the unit is the phase; with commit-workflow installed, the failing test is not committed on its own but together with its fix, with the observed failure named. Without those skills the principle is unchanged, including failing test first.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.
 
 ### principle-subtract-before-you-add
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.
 
 ### principle-test-behavior-not-implementation
 
+- **2.1.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined.
 
 ### principle-type-system-discipline
 
+- **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged.
 - **2.0.0** (2026-11-24, major): SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.
 - **1.0.0** (2026-11-24, initial): Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.
 
 ### prototype
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: when the question comes from a wayfinder prototype ticket, follow that ticket's default of an outline, diagram or walkthrough unless the user asked for runnable code. Used on its own, the skill still builds a runnable throwaway artifact.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.1** (2026-11-24, patch): Behavior unchanged. SOURCE.md now records the SHA-256 of each upstream file whose link targets were adjusted at import, so the bundled copy can be verified.
@@ -494,6 +542,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### pull-request
 
+- **1.0.1** (2026-12-04, patch): The Workflow section is now headed Instructions. The steps and everything else are unchanged.
 - **1.0.0** (2026-11-24, initial): Writes a pull request title and description from the actual diff, using the repository's own template when it has one and the bundled one otherwise: what changed and why, the type of change, runnable steps to test it, steps to validate the outcome with what the reviewer should see, a checklist ticked only for what was done, with a reason beside each unticked box, and notes on what is left for a future change. Flags a diff that mixes unrelated changes. Opens a pull request only when asked.
 
 ### rapid-onboarding
@@ -502,11 +551,13 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### retro
 
+- **2.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 1 now says to use only the supplied session evidence, as the Scope section already required. Trigger, scope and outputs are unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes.
 
 ### show-me-your-work
 
+- **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library, and refers to recorded completion evidence in plain words. The decision trail is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.
@@ -534,22 +585,27 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### web-aeo-and-agent-readiness
 
+- **1.1.0** (2026-12-04, minor): Adds an Available Scripts table for scripts/generate_llms_txt.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The description says 'an llms.txt or llms-full.txt file' without the leading slashes and drops the word 'general'; it triggers on the same requests.
 - **1.0.0** (2026-12-03, initial): Works through five stages or the one requested: a validated /llms.txt and Markdown twins, a canonical 3-tier value proposition with plain HTML pricing and comparison pages, JSON-LD that matches visible copy plus crawler policy, a 4-scenario prompt battery with scoring, and fast-action UX for embedded AI. Sends the component catalog and payload schema to a2ui-catalog-builder, which it requires. Drafts external account setup without changing accounts, and reports scores only for engines actually queried.
 
 ### web-design-system-and-brand-tokens
 
+- **1.1.0** (2026-12-04, minor): Adds an Available Scripts table for scripts/verify_tokens.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The workflow, the token rules and the script are unchanged.
 - **1.0.0** (2026-12-03, initial): Settles five brand decisions from the request and the project, asking only for one that cannot be inferred, then writes BRAND.md, a three-tier tokens.css for the chosen themes with typography, spacing and radius scales, and a Tailwind v4 or shadcn bridge when the project uses them. Runs the bundled contrast script on the result and reports its actual output, or says it was not run. Requires no other skill and defines the token names that website-build-and-polish and inclusive-forms-and-ui-patterns use.
 
 ### web-performance-and-media-craft
 
+- **1.1.0** (2026-12-04, minor): Adds an Available Scripts table for scripts/check_media_budget.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The font-face example in the budgets reference writes its unicode-range as wildcard blocks. The workflow and the script are unchanged.
 - **1.0.0** (2026-12-03, initial): Sets performance budgets first, then fixes the bottleneck: AVIF and WebP in picture elements with srcset and sizes, an eagerly loaded high-priority hero, explicit media dimensions, self-hosted subsetted WOFF2 with matched fallbacks, islands instead of large bundles and facades for third-party embeds. Runs the bundled media budget script and reports its output. States Core Web Vitals figures only when a tool measured them, naming the tool. Requires and names no other skill.
 
 ### website-audit-master
 
+- **1.1.0** (2026-12-04, minor): Adds an Available Scripts table for scripts/audit_html.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. In the script, contrast grading moves into a helper function; its arguments, output and exit codes are unchanged.
 - **1.0.0** (2026-12-03, initial): Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed.
 
 ### website-build-and-polish
 
+- **1.0.1** (2026-12-04, patch): The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged.
 - **1.0.0** (2026-12-03, initial): Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run.
 
 ## Provenance

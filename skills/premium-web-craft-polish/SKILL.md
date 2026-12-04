@@ -2,7 +2,7 @@
 name: premium-web-craft-polish
 description: "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness)."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -11,7 +11,7 @@ metadata:
 
 Surgical **post-build** visual elevation, editorial art direction, and micro-interaction craft for websites and web apps that already have working copy and structure—replacing generic AI or template sameness with quiet, unmistakable human craft.
 
-## When to Use & Scope Boundaries
+## Usage & Scope Boundaries
 
 - **Use this skill when:**
   - The user already has a built site, landing page, or React/Astro/HTML codebase (especially from Lovable, v0, Bolt, Cursor, or default shadcn/Tailwind) and wants it visually elevated to look bespoke and human-crafted.
@@ -143,7 +143,7 @@ Always report back in three crisp sections:
 2. **Concrete Before/After Changes:** Specific token overrides, grid/alignment fixes, copy trims, and micro-interaction patches made (with file paths).
 3. **Hardening Sign-Off:** Confirmation of viewport, contrast, copy-parity, and reduced-motion verification. Say which items were checked in a rendered page and which were only read from the code.
 
-## Example
+## Examples
 
 **Request:** "This landing page came out of an AI builder and looks like every other one. Copy and structure are fine. Make it look like ours."
 

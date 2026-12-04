@@ -684,6 +684,28 @@ def extract_css_var_scopes(css_text: str) -> Dict[str, Dict[str, str]]:
     return scopes
 
 
+def _grade_contrast(role: str, ratio: float) -> Tuple[str, str, str]:
+    """Grade one foreground/background pair.
+
+    Returns (status, WCAG level label, reason). The reason is empty for a pass
+    and otherwise ends the finding message.
+    """
+    if role == "text":
+        if ratio < 4.5:
+            return "FAIL", "Fail (<4.5:1 AA)", "fails WCAG AA 4.5:1 normal text."
+    elif ratio < 3.0:
+        return "FAIL", "Fail (<3.0:1 UI)", "fails WCAG 3.0:1 UI/large-text floor."
+    elif ratio < 4.5:
+        return (
+            "WARN",
+            "UI/Large Only (3.0:1+)",
+            "passes 3:1 UI/large text but fails 4.5:1 normal link/body text.",
+        )
+    if ratio < 7.0:
+        return "PASS", "AA (4.5:1+)", ""
+    return "PASS", "AAA (7.0:1+)", ""
+
+
 def audit_css_contrast(
     css_text: str, display_path: str
 ) -> Tuple[List[Finding], List[ContrastResult]]:
@@ -725,49 +747,20 @@ def audit_css_contrast(
                     continue
                 ratio = round(wcag_contrast_ratio(fg_rgba, bg_rgba), 2)
 
-                if role == "text":
-                    if ratio < 4.5:
-                        status, level = "FAIL", "Fail (<4.5:1 AA)"
-                        scope_fails += 1
-                        findings.append(
-                            Finding(
-                                "FAIL",
-                                "css-contrast",
-                                display_path,
-                                f"[{scope_name}] {fg_var} ({fg_hex}) on {bg_var} ({bg_hex}) = {ratio}:1 — fails WCAG AA 4.5:1 normal text.",
-                            )
+                status, level, reason = _grade_contrast(role, ratio)
+                if status == "FAIL":
+                    scope_fails += 1
+                elif status == "WARN":
+                    scope_warns += 1
+                if reason:
+                    findings.append(
+                        Finding(
+                            status,
+                            "css-contrast",
+                            display_path,
+                            f"[{scope_name}] {fg_var} ({fg_hex}) on {bg_var} ({bg_hex}) = {ratio}:1 — {reason}",
                         )
-                    elif ratio < 7.0:
-                        status, level = "PASS", "AA (4.5:1+)"
-                    else:
-                        status, level = "PASS", "AAA (7.0:1+)"
-                else:  # accent
-                    if ratio < 3.0:
-                        status, level = "FAIL", "Fail (<3.0:1 UI)"
-                        scope_fails += 1
-                        findings.append(
-                            Finding(
-                                "FAIL",
-                                "css-contrast",
-                                display_path,
-                                f"[{scope_name}] {fg_var} ({fg_hex}) on {bg_var} ({bg_hex}) = {ratio}:1 — fails WCAG 3.0:1 UI/large-text floor.",
-                            )
-                        )
-                    elif ratio < 4.5:
-                        status, level = "WARN", "UI/Large Only (3.0:1+)"
-                        scope_warns += 1
-                        findings.append(
-                            Finding(
-                                "WARN",
-                                "css-contrast",
-                                display_path,
-                                f"[{scope_name}] {fg_var} ({fg_hex}) on {bg_var} ({bg_hex}) = {ratio}:1 — passes 3:1 UI/large text but fails 4.5:1 normal link/body text.",
-                            )
-                        )
-                    elif ratio < 7.0:
-                        status, level = "PASS", "AA (4.5:1+)"
-                    else:
-                        status, level = "PASS", "AAA (7.0:1+)"
+                    )
 
                 results.append(
                     ContrastResult(

@@ -2,7 +2,7 @@
 name: agentic-design-lint
 description: "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -23,7 +23,7 @@ Enforce design invariants mechanically instead of relying on review. The rules t
 | `agentic-design/tabular-numeric-alignment` | suggestion | `<td>` or `<th>` whose text holds a currency amount or a comma-grouped number but whose `className` lacks `text-right` and `align` is not `right` |
 | `agentic-design/minimum-touch-target` | suggestion | `<button>` or `<IconButton>` with a `w-*` or `h-*` utility class and none of `min-h-[50px]`, `min-h-[48px]`, `min-h-12`, `min-h-14`, `p-*`, `py-3`, `h-12`, `h-14` |
 
-## Workflow
+## Instructions
 
 1. Confirm the target project lints JSX/TSX with ESLint and find its config file. Do not change linters or add one the user did not ask for.
 2. Copy `assets/eslint-plugin-agentic-design.cjs` into the project, for example under `tools/eslint/`. The `.cjs` extension keeps it loadable when `package.json` sets `"type": "module"`.
@@ -50,6 +50,12 @@ Enforce design invariants mechanically instead of relying on review. The rules t
 4. Make sure `eslint` is a dev dependency in the project's lockfile. The workflow runs `./node_modules/.bin/eslint` after `npm ci`, so it fails rather than downloading an unpinned ESLint.
 5. Copy `assets/design-invariants.yml` to `.github/workflows/` and adjust the paths filter to the project's source layout. Adding a workflow is a change to the repository's CI, so make it only when the user asked for the gate.
 6. Run ESLint locally on the source tree and report the findings per rule. Report which commands ran and what they printed. A workflow file that exists is not evidence that CI passed.
+
+## Examples
+
+Request: "Add the design lint gate to this React project's CI."
+
+Expected result: the project's ESLint flat config is found. The plugin file is copied under `tools/eslint/` and registered as `agentic-design` with the four rules. `eslint` is confirmed as a dev dependency in the lockfile. The workflow is copied to `.github/workflows/` with its paths filter adjusted. ESLint is run locally, and the findings are reported per rule with the command and what it printed. The reply says the rules are heuristics, that a pass does not show the 50×50px rule is met, and it does not claim that CI passed.
 
 ## Limits
 

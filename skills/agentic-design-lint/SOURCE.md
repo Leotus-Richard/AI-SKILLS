@@ -19,3 +19,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `assets/eslint-plugin-age
 ## Changes in 1.0.1 (30 November 2026)
 
 Limits now says that `minimum-touch-target` also passes 48px utilities and any padding class. The plugin and the workflow file are unchanged.
+
+## Changes in 1.1.0 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text.

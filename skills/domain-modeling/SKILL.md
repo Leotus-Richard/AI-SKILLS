@@ -2,7 +2,7 @@
 name: domain-modeling
 description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Matt Pocock"
   tags: [workflow]
 ---
@@ -20,7 +20,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Locate the glossary/context map and relevant ADRs. Use the bundled glossary and ADR formats.
 2. Resolve overloaded terminology with concrete scenarios. Separate domain meaning from implementation details.
@@ -35,6 +35,12 @@ Resolved glossary terms, invariants, contradictions, and warranted ADRs.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "We use 'account' for both the billing entity and the login. Sort that out in the glossary."
+
+Expected result: the glossary and the related ADRs are read first. Two concrete scenarios show the two meanings, and the reply proposes one term for each, for example Account for billing and Login for credentials, each with a one-line definition and the synonyms to avoid. Places where the code contradicts the stated rule are listed with file references instead of being silently resolved. The glossary is edited only if editing was authorized; otherwise the entries are proposed. No ADR is written, because a renamed term is easy to reverse.
 
 ## Upstream resources
 

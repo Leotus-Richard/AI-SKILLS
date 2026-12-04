@@ -14,3 +14,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`.
 ## Changes in 2.0.0 (24 November 2026)
 
 The toolkit's shared `references/local-execution-contract.md` is removed. It was the same 4.7 KB file in every toolkit skill, and it named skills and a manifest that are not in this library. This skill only formats math, and its own steps already cover the parts of that file that applied, so nothing replaces it.
+
+## Changes in 2.1.0 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text.

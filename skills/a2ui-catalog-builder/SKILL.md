@@ -2,7 +2,7 @@
 name: a2ui-catalog-builder
 description: "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -12,6 +12,15 @@ metadata:
 When building interfaces where artificial intelligence or autonomous agents generate user interfaces, eliminate unstructured markdown chat streams. Enforce the **A2UI protocol** and **System 1 Action Autocomplete** to render native, secure, interactive components.
 
 These directives govern the product's runtime agents: the ones that emit interface specifications for end users while the product runs. They do not restrict a coding agent that writes the application's source, which includes the catalog's own components.
+
+---
+
+## Instructions
+
+1. Use sections 1 and 2 to define the catalog: the registered components, their typed properties, and the JSON specification an agent may emit.
+2. Add server-side macros (section 3) where an agent would otherwise repeat component boilerplate.
+3. Use section 4 to decide which actions get an inline action card with undo, and which keep an explicit approval step.
+4. Check the result: no agent output path can deliver HTML, JSX or script to the client, and every component an agent may reference is in the catalog.
 
 ---
 
@@ -76,3 +85,11 @@ Every A2UI interface must be composed from a versioned, strictly typed component
 - **Action-Oriented Anticipation**: Rather than waiting for conversational back-and-forth, monitor live user inputs, keystrokes, and workspace state to proactively render progressive action cards.
 - **Micro-Decision Cards**: When intent confidence exceeds threshold (e.g., matching a candidate profile, scheduling a meeting, triggering a deployment), render a pre-populated action card directly inline with keyboard-accessible approval toggles.
 - **Instant Reversibility**: When an action can be undone, pair its card with an immediate undo buffer instead of an intrusive modal confirmation. An action that cannot be undone, such as moving money or starting a deployment, keeps an explicit approval step that names the action and its consequence. The `enterprise-agent-architecture` skill, when installed, sets the approval rules for such high-risk actions.
+
+---
+
+## Examples
+
+Request: "Our support agent replies with long markdown. Design the A2UI surface for refund requests."
+
+Expected result: a catalog entry for a `RefundCard` component with typed properties (order, amount, reason, actions). An example JSON specification references it by name, with a `catalogId` and a version. A macro such as `{"macro": "ReviewRefund", "orderId": 1182}` is expanded on the server. Issuing the refund cannot be undone, so its card keeps an explicit approval step that names the amount. Adding an internal note can be undone, so it gets an undo buffer instead. The agent emits no HTML or script.

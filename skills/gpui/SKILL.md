@@ -4,7 +4,7 @@ description: "Use when building, extending or reviewing a native desktop UI in R
 license: Apache-2.0
 compatibility: "Compiling needs a Rust toolchain and GPUI's platform build dependencies. API notes were read from gpui 0.2.2 and Zed commit a36d4850; none of the examples were compiled."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -38,7 +38,7 @@ This skill covers GPUI's mechanics, not visual design. For decisions about layou
 - To compile: a current stable Rust toolchain and the platform's build dependencies. See [setup and versions](references/setup-and-versions.md).
 - To see a window: a desktop session. Without one, limit claims to what compiles and what tests show.
 
-## Workflow
+## Instructions
 
 1. **Identify the GPUI in use.** Read `Cargo.toml` and `Cargo.lock` for the `gpui` source: the crates.io release, a git revision of the Zed repository, or a fork. The published 0.2.2 and current Zed source differ in the entry point, focus calls and async return types. [Setup and versions](references/setup-and-versions.md) lists the differences and how to tell the two apart.
 2. **Set up or check the project.** Dependency lines, platform features and the `main` function for that version. For a new app, start from the [counter example](references/example-counter.md) and change it.
@@ -59,7 +59,7 @@ This skill covers GPUI's mechanics, not visual design. For decisions about layou
 - A key binding fires only when focus is inside an element whose key context matches and which handles the action.
 - The crate ships elements, not widgets: no ready-made button or text field. Compose them from `div()`, or use a component crate the project already depends on.
 
-## Example
+## Examples
 
 Request: "Add a Reset button and a `ctrl-r` shortcut to this GPUI counter."
 

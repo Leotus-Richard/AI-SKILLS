@@ -2,7 +2,7 @@
 
 Causes below were derived from declarations and upstream examples in gpui 0.2.2 and Zed commit `a36d4850`. None was reproduced by compiling or running. Treat each row as the first thing to check, then confirm it against the project.
 
-Before anything else, confirm which GPUI the project builds against. See [setup and versions](setup-and-versions.md). Many "this API does not exist" errors are code written for the other version.
+Before anything else, confirm which GPUI the project builds against. See setup and versions, `setup-and-versions.md`. Many "this API does not exist" errors are code written for the other version.
 
 ## Compile errors
 
@@ -16,7 +16,7 @@ Before anything else, confirm which GPUI the project builds against. See [setup 
 | A type is rejected by `set_global` or `global` | It does not implement the marker trait | Add an empty `impl Global` for it |
 | A handler closure has the wrong type for `on_click` or `on_action` | Element handlers receive the event, the window and `&mut App`; the closure expects view state | Wrap it in `cx.listener(...)`. A method passed by name must take `&mut self`, the event by reference, `&mut Window` and `&mut Context` of the view |
 | `#[derive(Action)]` complains about `Deserialize` or `JsonSchema` | The derive needs both unless told otherwise | Derive them, or add `no_json` in the `action` attribute |
-| Type mismatch on `?`, `.ok()` or `.unwrap()` after `entity.update` or `cx.update` in async code | The two versions disagree on which async calls return a `Result` | Use the table in [async and tasks](async-and-tasks.md) |
+| Type mismatch on `?`, `.ok()` or `.unwrap()` after `entity.update` or `cx.update` in async code | The two versions disagree on which async calls return a `Result` | Use the table in async and tasks, `async-and-tasks.md` |
 | Wrong number of arguments to `window.focus` or `handle.focus` | The Zed-source line added a context argument | Match the form for the version in use |
 | Lifetime errors inside a `cx.spawn` closure | The closure is not an async closure | Write it as `async move`, then the argument list, then the body |
 | A warning that a `Task` or `Subscription` is unused | The value is dropped immediately, which cancels it | This is a real bug. Store the value or call `.detach()` |

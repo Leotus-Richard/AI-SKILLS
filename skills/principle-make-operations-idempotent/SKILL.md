@@ -2,7 +2,7 @@
 name: principle-make-operations-idempotent
 description: "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -12,6 +12,8 @@ metadata:
 Design operations so they converge to the correct state regardless of how many times they run or where they start from. Every state-mutating operation should answer: "What happens if this runs twice? What happens if the previous run crashed halfway?"
 
 **Why:** Commands, lifecycle operations, and processing loops run where crashes, restarts, and retries are normal. If partial state changes the next run's outcome, every restart becomes a debugging session.
+
+## Instructions
 
 **The pattern:**
 - Convergent startup: scan for existing state, clean stale artifacts, adopt live sessions
@@ -25,5 +27,11 @@ Design operations so they converge to the correct state regardless of how many t
 3. Does re-execution converge to the same end state?
 
 If any answer is "it depends on what state was left behind," the operation needs a reconciliation step.
+
+## Examples
+
+Situation: A deploy script creates a release directory, copies files and switches a symlink. After it crashed half-way, the next run failed because the directory already existed.
+
+Applying the principle: The script is changed to converge: it cleans or reuses a partial release directory, copies by content, and switches the symlink atomically as the last step. In a test it is run twice in a row and killed at each step, and every rerun ends in the same state.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-make-operations-idempotent/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

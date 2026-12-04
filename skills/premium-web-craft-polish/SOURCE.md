@@ -30,3 +30,7 @@ This attribution is **user-supplied and was not checked**. None of these works w
 Nothing was rendered. The CSS and TypeScript in the references were read, not run, and the easing and timing values are the owner's. The verb tables were not compared line by line with the Impeccable playbooks; the rule above settles any difference in favour of the playbook when both are installed.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/art-direction-and-editorial-grids.md`, `references/impeccable-steering-verbs.md`, `references/linear-micro-interactions.md`.
+
+## Changes in 1.0.1 (4 December 2026)
+
+`## When to Use & Scope Boundaries` became `## Usage & Scope Boundaries` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.

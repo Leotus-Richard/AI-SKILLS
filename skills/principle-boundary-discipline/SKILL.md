@@ -2,7 +2,7 @@
 name: principle-boundary-discipline
 description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -12,6 +12,8 @@ metadata:
 Place validation, type narrowing, and error handling at system boundaries. Trust internal code unconditionally. Business logic lives in pure functions. The shell is thin and mechanical.
 
 **Why:** Scattered validation is noisy, redundant, and gives a false sense of safety. Keep logic out of framework wiring so it can be tested without the framework.
+
+## Instructions
 
 **The pattern:**
 - **At boundaries** (CLI args, config files, external APIs, network protocols): validate, return errors, handle defensively.
@@ -39,5 +41,11 @@ Code organization:
 **Contradictions:** the **negative-space-programming** skill, when installed, asserts internal invariants at the point the code relies on them. That is not the validation this principle keeps at the boundary. Do not repeat boundary validation inside the system. Do keep an assertion that stops on a broken internal assumption.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: A CLI reads a YAML config and passes it through four functions, each of which checks again that `timeout` is a positive number.
+
+Applying the principle: The config is parsed once at load into a typed `Config` whose `timeout` is already validated, and a bad file is rejected there with a message that names the field. The four inner checks are deleted. The scheduling logic becomes a pure function that takes a `Config` and is tested without the CLI.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

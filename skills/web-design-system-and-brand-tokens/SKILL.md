@@ -2,7 +2,7 @@
 name: web-design-system-and-brand-tokens
 description: "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -33,7 +33,7 @@ Load only the reference file needed for the current step:
 
 ---
 
-## Core 5-Step Workflow
+## Instructions: Core 5-Step Workflow
 
 ### Step 1: Brand Context Intake (5 Decisions)
 
@@ -136,6 +136,14 @@ and say that the script was not run.
 
 ---
 
+## Available Scripts
+
+| Script | Purpose | Arguments |
+| --- | --- | --- |
+| `scripts/verify_tokens.py` | Checks WCAG 2.1 contrast ratios for the color custom properties in a CSS file, or for explicit pairs. Reads only. | `css_file` (optional when every `--pair` is a hex literal), `--pair BG:FG` (repeatable), `--theme NAME`, `--large-only` (3.0:1 threshold), `--json`. |
+
+Run it with `python3` and the script's full path. In a host that provides a `run_script` tool, pass that tool the same script path and arguments.
+
 ## Non-Negotiable Token Invariants
 
 Every deliverable produced by this skill MUST satisfy these hard floors before handoff:
@@ -170,7 +178,7 @@ When completing a request with this skill, deliver and verify:
 
 ---
 
-## Example
+## Examples
 
 **Request:** "Set up the visual foundation for our Kubernetes consultancy site. Dark-first, calm
 and technical, no purple gradients. We use Tailwind v4 and shadcn/ui."

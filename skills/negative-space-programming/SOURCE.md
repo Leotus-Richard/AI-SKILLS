@@ -14,3 +14,7 @@ Checked at import: `assets/morph-foo.ts` was loaded with Node.js 26.13.1 (built-
 ## Changes in 1.1.0 (30 November 2026)
 
 Added a Contradictions section that says which guidance applies when `principle-type-system-discipline`, `principle-boundary-discipline` or `deslop` is also installed.
+
+## Changes in 1.1.1 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The steps are unchanged.
