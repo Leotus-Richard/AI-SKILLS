@@ -34,3 +34,7 @@ Added a Contradictions section that says which guidance applies when `principle-
 ## Changes in 1.2.0 (4 December 2026)
 
 The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text.
+
+## Changes in 1.3.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

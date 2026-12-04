@@ -2,7 +2,7 @@
 name: principle-type-system-discipline
 description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -31,5 +31,18 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A function `transfer(from: string, to: string, amount: number)` was called once with the two account IDs swapped.
 
 Applying the principle: `AccountId` becomes a branded type that only a parser at the boundary can create, and the function takes `{ from: AccountId; to: AccountId; amount: Cents }`. A raw string no longer compiles as an account, and the named fields remove the positional mix-up.
+
+## Prerequisites
+
+Nothing to install. It needs a language with a static type system, and its compiler or type checker.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| Contradictory field combinations compile | The variants are a bag of optional fields | Model them as a sum type |
+| Two IDs are swapped and nothing complains | Both are plain strings | Give each its own branded type or newtype |
+| A cast hides a runtime crash | The compiler could not prove the fact | Validate, narrow or refine the model |
+| A new variant goes unhandled | The match is not exhaustive | Use the language's exhaustive-match idiom, so compilation fails |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

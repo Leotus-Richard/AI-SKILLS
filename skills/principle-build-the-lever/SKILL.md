@@ -2,7 +2,7 @@
 name: principle-build-the-lever
 description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -37,5 +37,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A function gains a required argument and has 140 call sites across 60 files.
 
 Applying the principle: The first call site is changed by hand to learn the recipe. A codemod is then written, run on that same file, and its output diffed against the hand edit. It then runs over the rest in one pass. The codemod is in the diff, so the reviewer reads one script and reruns it instead of checking 140 edits.
+
+## Prerequisites
+
+Nothing to install. It needs a task that is more than a couple of obvious edits, and a place to keep a script, codemod or generator.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The principle was cited and the diff has no tool in it | The work was done by hand | Build the codemod, script, generator or delegate skill, or do not cite the principle |
+| The lever became a framework | It was built for cases that do not exist | Build the smallest script that does or proves the job |
+| The tool's output differs from the hand-done unit | The recipe was not learned first | Do one unit by hand, rerun the tool on that unit and diff the two |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

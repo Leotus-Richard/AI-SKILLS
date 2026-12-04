@@ -2,7 +2,7 @@
 name: deslop
 description: "Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Cursor (Team Kit)"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- The diff or the files selected for cleanup.
+- The project's local check commands, to run after the changes.
+- Nothing to install. The style checklist comes with the skill.
 
 ## Instructions
 
@@ -48,6 +54,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "Clean up the generated code in this diff before I review it."
 
 Expected result: the diff is read against the style checklist. A wrapper function with one caller is inlined, comments that restate the next line are removed, and a null check on a value the boundary already validated is removed. The input validation in the request handler stays, and so does an assertion that states an internal invariant. The relevant local tests are run again and their result is reported. Nothing outside the diff is touched and nothing is committed.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A check fails after the cleanup | A removed guard or helper was still needed | Restore it, then find what depends on it before removing it again |
+| It is unclear whether a guard is redundant | The boundary that validates the value was not found | Trace the value to its boundary. Keep the guard when the boundary has no such check |
+| An assertion looks like generated clutter | It states an internal invariant and fails fast | Keep it, as the Contradictions section says |
+| The cleanup grew beyond the selected diff | Nearby code has the same patterns | Stay inside the selected scope and report the rest as findings |
 
 ## Upstream resources
 

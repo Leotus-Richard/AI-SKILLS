@@ -2,7 +2,7 @@
 name: principle-never-block-on-the-human
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -34,5 +34,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: While fixing a bug, the agent finds two reasonable names for a new helper, and an unrelated test that fails.
 
 Applying the principle: It picks the name that matches the module's convention, fixes the bug, and reports the choice and the unrelated failure in its summary without stopping to ask. It does ask before force-pushing the branch, because that cannot be undone.
+
+## Prerequisites
+
+Nothing to install. It applies to work the user already authorized, and does not widen what was authorized.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The agent asks "should I do X?" about reversible work | It waits for approval it does not need | Do it, show the result and explain why |
+| An irreversible action ran before the user confirmed it | The principle was applied too widely | A force-push, deleting production data and an external message still need confirmation |
+| The agent answered a question that was the user's to answer | Another skill's scope said to ask and wait | Ask and wait wherever a skill's scope says to |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-never-block-on-the-human/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

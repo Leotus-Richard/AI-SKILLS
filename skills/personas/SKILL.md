@@ -2,7 +2,7 @@
 name: personas
 description: "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -136,6 +136,12 @@ one only when it is installed.
   from each stakeholder's concerns. For a full pre-review, run both and keep
   their findings separate.
 
+## Prerequisites
+
+- For user personas: evidence, such as tickets, support threads, interview notes or analytics.
+- For a pre-review: the design doc to review.
+- Nothing to install. A place to save a persona is needed only when the user wants it kept.
+
 ## Limitations
 
 - A reviewer persona is a set of standing questions. It does not stand in
@@ -143,3 +149,12 @@ one only when it is installed.
   supplies them.
 - A user persona is only as good as its evidence. With thin evidence it is
   mostly open questions.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A user persona is mostly open questions | The evidence is thin | Leave them as questions and say what evidence would answer each |
+| No persona file is found | Neither the project nor the per-user folder has one | Say so. Creating one, with evidence, is the first deliverable |
+| Pre-review findings repeat what the doc already answers | The standing questions were listed without reading the doc | Drop the findings the doc answers, and point each remaining one at the part of the doc it is about |
+| The passes were not independent | The host has no subagents, or the user did not allow them | Say the passes ran one after another by the same reviewer |

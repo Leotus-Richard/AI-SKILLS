@@ -2,7 +2,7 @@
 name: a2ui-catalog-builder
 description: "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -14,6 +14,12 @@ When building interfaces where artificial intelligence or autonomous agents gene
 These directives govern the product's runtime agents: the ones that emit interface specifications for end users while the product runs. They do not restrict a coding agent that writes the application's source, which includes the catalog's own components.
 
 ---
+
+## Prerequisites
+
+- The product's client component library or design system. The catalog registers components that already exist on the client.
+- The actions the runtime agent may trigger, and which of them cannot be undone.
+- Nothing to install. The catalog schema and the macro expander are written in the project's own stack.
 
 ## Instructions
 
@@ -93,3 +99,12 @@ Every A2UI interface must be composed from a versioned, strictly typed component
 Request: "Our support agent replies with long markdown. Design the A2UI surface for refund requests."
 
 Expected result: a catalog entry for a `RefundCard` component with typed properties (order, amount, reason, actions). An example JSON specification references it by name, with a `catalogId` and a version. A macro such as `{"macro": "ReviewRefund", "orderId": 1182}` is expanded on the server. Issuing the refund cannot be undone, so its card keeps an explicit approval step that names the amount. Adding an internal note can be undone, so it gets an undo buffer instead. The agent emits no HTML or script.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| An agent response contains HTML, JSX or script | The output path accepts free text | Accept only JSON that validates against the catalog schema, and reject the rest on the server |
+| The agent references a component that does not render | The component is not in the catalog, or the catalog version differs | Add it to the catalog with typed properties, or correct `catalogId` and the version |
+| Agent output is long and repeats boilerplate | No macro covers the pattern | Add a server-side macro and have the agent emit the compact intent |
+| An action that cannot be reversed ran before anyone approved it | It was given an undo buffer where an approval step was needed | Keep the explicit approval step for every action that cannot be undone |

@@ -3,7 +3,7 @@ name: commit-workflow
 description: "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work."
 compatibility: "Git. The project's own check commands must be known; this skill does not guess them."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -13,6 +13,12 @@ metadata:
 ## Scope
 
 Read `references/policy.md` before preparing commits. Commit only within specifically authorized repository/task scope and the host's confirmation policy. This skill adds behavior; it does not grant authority to commit, push, merge, sign, amend, rebase or change Git settings. If the repository's own convention requires an attribution line this skill forbids, stop and ask the user instead of overriding either rule.
+
+## Prerequisites
+
+- A Git repository, and authority to commit within the task's scope.
+- The requester's confirmed author and committer identity.
+- The project's check commands (tests, lint, build), so the staged tree can be verified.
 
 ## Instructions
 
@@ -44,6 +50,16 @@ Expected result: only the files of the retry fix are staged, and the README edit
 - The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. A commit is not covered by it. A commit still needs the authority described under Scope, and a missing identity or a failing check still blocks it.
 - The `principle-sequence-verifiable-units` skill, when installed, describes committing a failing test first and the fix on top. This skill's rule holds: no red commit. Watch the test fail, then commit the test and the fix together as one green slice, and name the observed failure under Tests.
 - The `principle-outcome-oriented-execution` skill, when installed, accepts planned breakage inside a declared migration phase. That breakage stays in the working tree. Commit at the phase's verification boundary, when the checks pass.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The commit is blocked for a missing identity | No name and email were confirmed for the requester | Ask the user. Do not use the agent's identity or infer one from a login |
+| The evidence is stale | HEAD or the index changed after the checks ran | Run the checks again on the exact staged tree |
+| A hook changed the tree or the message | A pre-commit or commit-msg hook rewrote files | Stop and repair through a separately authorized follow-up. Keep the hook on |
+| The slice is over 10 files or 300 changed lines | Unrelated purposes are mixed, or the change is mechanical | Split it by purpose, or record the approved exception |
+| Checks still fail after two repair rounds | The slice is not ready | Stop and report with the evidence. A red slice is not committed |
 
 ## Resources and dependencies
 

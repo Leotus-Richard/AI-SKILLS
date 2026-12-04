@@ -2,7 +2,7 @@
 name: dashboard-data-orchestrator
 description: "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -12,6 +12,12 @@ metadata:
 When constructing analytical dashboards, reporting views, or data tables, apply these directives to ensure clarity and avoid amateur layout flaws.
 
 ---
+
+## Prerequisites
+
+- The data each table, card or chart shows: its columns, types and units.
+- The view's primary task, so default actions can be told apart from secondary ones.
+- Nothing to install.
 
 ## Instructions
 
@@ -61,3 +67,12 @@ When constructing analytical dashboards, reporting views, or data tables, apply 
 Request: "Build the invoices table for the billing dashboard."
 
 Expected result: the amount and quantity columns are right-aligned with `font-variant-numeric: tabular-nums`. Customer names are left-aligned and the status badge is centered. Export and duplicate sit in a row menu that is reachable by keyboard and by touch, not only on hover. The invoice ID is a copy chip. With no invoices, the table says why it is empty and offers a "Create invoice" call to action. Red, amber and green appear only on status.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| Numbers in a column do not line up | The figures are proportional, or the column is left-aligned | Right-align the column and set `font-variant-numeric: tabular-nums` |
+| A secondary action cannot be reached by keyboard or on a touch screen | It is revealed only on hover | Put it in a row menu or drawer that keyboard and touch can open |
+| Status colors cannot be told from decoration | Saturated colors are used for borders or chart fills | Keep red, amber and green for status and alert thresholds |
+| An empty table gives no next step | It shows only "No data found" | Say why it is empty and what will fill it, and offer the primary action |

@@ -2,7 +2,7 @@
 name: principle-minimize-reader-load
 description: "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -31,5 +31,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: Finding where a price is computed means following a controller, a service, a manager and a helper, each with one caller, plus a module-level `currentDiscount` that three functions mutate.
 
 Applying the principle: The manager and the helper are inlined into the service, since neither changes the abstraction. `currentDiscount` becomes a value that one function computes and returns. A new reader can now answer where the price comes from, and what can change it, from one file.
+
+## Prerequisites
+
+Nothing to install. It needs the code a reader has to understand, and a question to trace through it.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A wrapper has one caller | It is speculative indirection | Inline it |
+| A new layer repeats the methods and arguments of the layer below | It does not change the abstraction | Collapse the pass-through layer |
+| A reader cannot say what can change a value | The state is scoped too widely | Prefer returns over mutation and locals over fields, and derive instead of sync |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-minimize-reader-load/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

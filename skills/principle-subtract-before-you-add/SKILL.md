@@ -2,7 +2,7 @@
 name: principle-subtract-before-you-add
 description: "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -29,5 +29,17 @@ Use this order whenever a system changes:
 Situation: A new export format is to be added to a module that still carries two unused formats and a validator nothing calls.
 
 Applying the principle: The unused formats and the dead validator are deleted first, and the tests are confirmed green. The new format is then built on the smaller module, with no validation beyond what its spec requires.
+
+## Prerequisites
+
+Nothing to install. It needs the system as it is and its observed usage.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| New code sits on top of dead code | Construction came first | Remove first, then build |
+| A guard handles a case nobody has seen | It was added on speculation | Design for observed usage and delete it |
+| A reference file holds nothing new | It was left as a stub | Delete it |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-subtract-before-you-add/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

@@ -29,3 +29,7 @@ The plugin has four more skills (`chief-of-staff-setup`, `workstream`, `impress-
 No profile was built from real samples for this import. The text was read and adapted; it was not run against a model, and no evaluation has measured whether it changes an agent's output. `evals/voice-profile/evals.json` holds a dataset for that, not yet run.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
+
+## Changes in 1.1.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
