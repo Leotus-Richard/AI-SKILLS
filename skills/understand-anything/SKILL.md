@@ -4,7 +4,7 @@ description: "Answer questions about a codebase, explain a file or function, ass
 license: MIT
 compatibility: "Needs file search and, for freshness and diff checks, git. Building or refreshing the graph, the dashboard, and domain, wiki and Figma analysis need the upstream plugin, installed separately."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Egonex (Understand-Anything)"
   tags: [engineering-practice]
 ---
@@ -57,6 +57,12 @@ Expected result: the changed files, taken from git. The graph nodes for those fi
 - A stale-graph warning is present when the check found project changes.
 - Nothing was written, installed or sent that the user did not ask for.
 
+## Prerequisites
+
+- A knowledge graph written by the Understand-Anything plugin, in the project's data directory. This skill does not create it.
+- The project's source files, to check what the graph says.
+- `git`, for the check that the graph is current and for the diff mode.
+
 ## Limitations
 
 - No graph building, refreshing, dashboard, domain, wiki or Figma analysis. Those are the plugin's.
@@ -64,6 +70,16 @@ Expected result: the changed files, taken from git. The graph nodes for those fi
 - Impact analysis follows direct links only, so it understates wide effects.
 - The format in `references/graph.md` was checked against plugin version 2.9.8. A graph from another version may differ: check that a field exists before relying on it.
 - The mode workflows were checked against the plugin's sample graph, not measured on live tasks.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| No `knowledge-graph.json` is found | The plugin has not analyzed the project | Say so, and offer an answer from the source, labelled as not graph-based |
+| The graph is older than the code | Commits or edits landed after the analysis | Warn before the answer, name what changed, and read the changed files |
+| A field the reference describes is missing | The graph came from another plugin version | Check that a field exists before relying on it |
+| The impact list looks short | Only direct links were followed | Say the list is a lower bound |
+| A node summary contradicts the source | The summary was written from an earlier state of the code | Go by the source, and say the graph is stale for that file |
 
 ## Provenance
 

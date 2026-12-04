@@ -2,7 +2,7 @@
 name: inclusive-forms-and-ui-patterns
 description: "Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft)."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -22,6 +22,12 @@ It covers HTML rendered in a browser, in any web framework. Its element and ARIA
 apply to native interfaces that have no HTML.
 
 ---
+
+## Prerequisites
+
+- The `web-design-system-and-brand-tokens` skill, which installs with this one, and the project's `tokens.css`.
+- The HTML, JSX or template of the form or component.
+- For the five verification passes: a browser, and a screen reader where one is available.
 
 ## Instructions
 
@@ -206,3 +212,12 @@ a visible label above it and an inline message. The notes list the passes that w
 - `website-audit-master`, `website-build-and-polish`, `web-performance-and-media-craft` and
   `premium-web-craft-polish` are optional companions for the work this skill's description rules
   out. Hand off only to one that is installed; otherwise say what work remains.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| Components render with missing colors | The project has no token file, so the custom properties are undefined | Run the `web-design-system-and-brand-tokens` workflow first |
+| A verification pass could not be run | The session has no browser or screen reader | Say which passes were run and with what, and which were reasoned from the code |
+| The 44px floor conflicts with a 50×50px house rule | `a11y-semantic-audit` is also installed | Meet 50×50px in new components. Keep 44px only for an existing design the user has not asked to change |
+| The interface is native and has no HTML | The element and ARIA rules assume a browser | Do not apply them. This skill covers HTML rendered in a browser |

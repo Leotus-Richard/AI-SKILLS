@@ -2,7 +2,7 @@
 name: principle-fix-root-causes
 description: "Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -33,5 +33,18 @@ When something "fails after restart," suspect stale persistent state first: conf
 Situation: A report page crashes with a null reference when an order has no customer.
 
 Applying the principle: The crash is reproduced with one such order. Asking why the order has no customer leads to an import job that writes orders before customers and drops the link when the customer row is missing. The import order is fixed, and the other import jobs are searched for the same pattern. No null check is added to the report page.
+
+## Prerequisites
+
+Nothing to install. It needs a way to reproduce the problem and to read the actual error, log or state.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The crash is gone and nobody knows why | A guard silenced the symptom | Take the guard back out, reproduce, and ask "why" until the cause is found |
+| The bug returns somewhere else | Only one instance was fixed | Search for the same pattern and fix every instance |
+| It fails only after a restart | Persistent state is stale | Check config files, caches, lock files and serialized state before the code |
+| The investigation is stuck | The cause is being guessed | Instrument it: add logging and read the actual error |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-fix-root-causes/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

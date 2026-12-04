@@ -2,7 +2,7 @@
 name: principle-model-the-domain
 description: "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -35,5 +35,17 @@ The sign that you skipped this is a new feature that grows an existing if/else c
 Situation: An upload has `isUploading`, `isDone` and `hasError` booleans, and a new pause feature would add a fourth.
 
 Applying the principle: The booleans are replaced with one state type: idle, uploading with progress, paused with an offset, done with a URL, failed with an error. Transitions go through one function. A state such as done-and-failed can no longer be built, and several if-chains are deleted.
+
+## Prerequisites
+
+Nothing to install. It needs to be known what the code must never allow, and how the data is read.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A feature adds one more branch to an if/else chain | The domain lives in conditionals | Encode it in a structure: a state machine, a typed model or a lookup table |
+| Two booleans must stay in sync | Invalid combinations can be represented | Replace them with one state type |
+| A new abstraction adds indirection and removes nothing | It was forced | Prefer the boring code when the shape is already clear and local |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-model-the-domain/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

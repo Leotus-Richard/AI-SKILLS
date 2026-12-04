@@ -2,7 +2,7 @@
 name: principle-make-operations-idempotent
 description: "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -33,5 +33,17 @@ If any answer is "it depends on what state was left behind," the operation needs
 Situation: A deploy script creates a release directory, copies files and switches a symlink. After it crashed half-way, the next run failed because the directory already existed.
 
 Applying the principle: The script is changed to converge: it cleans or reuses a partial release directory, copies by content, and switches the symlink atomically as the last step. In a test it is run twice in a row and killed at each step, and every rerun ends in the same state.
+
+## Prerequisites
+
+Nothing to install. It needs to be known what state each operation leaves behind, and what happens when it runs twice or stops half-way.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The second run fails or repeats work | The operation assumes a clean start | Scan for existing state first and converge on it |
+| A stale lock blocks every later run | The lock cannot tell that its owner is gone | Record the owner's process ID and detect a stale lock |
+| The outcome depends on what a crash left behind | There is no reconciliation step | Add one that cleans stale artifacts and adopts what is live |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-make-operations-idempotent/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

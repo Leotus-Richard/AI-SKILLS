@@ -2,7 +2,7 @@
 name: principle-boundary-discipline
 description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -47,5 +47,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A CLI reads a YAML config and passes it through four functions, each of which checks again that `timeout` is a positive number.
 
 Applying the principle: The config is parsed once at load into a typed `Config` whose `timeout` is already validated, and a bad file is rejected there with a message that names the field. The four inner checks are deleted. The scheduling logic becomes a pure function that takes a `Config` and is tested without the CLI.
+
+## Prerequisites
+
+Nothing to install. It needs to be known where data enters the system: CLI arguments, config files, external APIs and network protocols.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| One value is validated in several layers | The boundary's validation is not trusted | Validate once at the boundary, parse into a typed value, and remove the inner checks |
+| Business logic cannot be tested without the framework | The logic lives in framework wiring | Extract it into a pure function that the shell calls |
+| A wire or storage type shows up in the public surface | The boundary's own representation was re-exported | Expose domain concepts, and keep transport, storage and framework types inside |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

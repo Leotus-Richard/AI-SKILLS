@@ -2,7 +2,7 @@
 name: show-me-your-work
 description: "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- A task directory the agent owns, for the log.
+- `bash`, for the bundled helper script that appends rows.
+- Nothing else to install.
 
 ## Instructions
 
@@ -51,6 +57,16 @@ Expected result: one TSV log in a task directory the agent owns, started from th
 ## Decision log helper
 
 When appending a decision, run `bash references/upstream/scripts/log.sh <logfile> <phase> <decision> <why> <evidence> <result>`. It timestamps and sanitizes TSV cells. Give each writer an owned log; merge only at a read boundary if parallel execution is authorized.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The helper script does not run | `bash` is missing, or the path was not resolved from this skill's folder | Give the script's full path. Without `bash`, append rows by hand in the template's format and say so |
+| A row is wrong | It was logged before the result was known | Add a new row that supersedes it. Do not edit history |
+| The log is noise | Every command was logged | Log decisions, gates, iterations and pivots only |
+| Two writers damaged one log | Parallel work appended to the same file | Give each writer an owned log and merge at a read boundary |
+| The audit cannot cover the whole run | Transcript coverage is unavailable | Report what the trail does not cover |
 
 ## Conditional skill dependencies
 

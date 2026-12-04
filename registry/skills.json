@@ -179,6 +179,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section that says how to use the four numbered sections when writing a component and when auditing one, and an Examples section with one worked audit. In an audit the code is left unchanged unless the user asked for fixes. The directives themselves are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -213,6 +219,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections and what to check at the end, and an Examples section with one worked request and result. The directives themselves are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -248,6 +260,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -347,6 +365,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -399,6 +423,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "3.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -430,6 +460,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections, for building and for review, and an Examples section with one worked request and result. The directives themselves are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -457,6 +493,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "On a vague request, lists the questions, answers what the code, documents and conversation answer, and returns three lists: known, found with sources, and still open. Asks the user only the remaining questions, batched and ranked. Proposes a problem statement with a measurable success criterion. Waits for a yes before expensive or hard-to-reverse work; otherwise states its assumptions, takes the interpretation cheapest to reverse and proceeds."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -485,6 +527,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Drafts an architecture or product design review from the matching template, with evidence taken from the user's material, non-goals, two or three alternatives, and missing facts as numbered open questions with owners. Leaves the decision log empty until something is decided. When reviewing a doc, reports gaps in problem clarity, non-goals, alternatives and decision log before the design, and does not edit the doc unless asked."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -529,6 +577,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 4 now says to run the local checks again where it said rerun. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -567,6 +621,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -592,6 +652,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Picks one of five templates by intent: bad news early, status ping, ask, blameless escalation or meeting follow-up. Fills it only from facts the user gave or pointed to and lists the rest as placeholders. Applies the user's voice profile through voice-profile, or says none was applied. Shows the draft and does not send it unless the user explicitly asks."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -763,6 +829,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 2 now says to use the templates it tells the agent to read. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -809,6 +881,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -845,6 +923,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section that lists Steps 1 to 4 in order, and Example is now Examples. The forms reference describes the accepted phone formats in different words; the parsing rule is the same."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -886,6 +970,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -917,6 +1007,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -964,6 +1060,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "3.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1071,6 +1173,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1097,6 +1205,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Writes a user persona from the template with a source cited for every claim, an anti-scope section and a date, and writes unsupported claims as open questions. Pre-reviews a design doc through the reviewer personas and reports findings by persona as question, what the doc says or omits, and fix, leaving out what the doc already answers. Says whether the passes were independent and does not edit the doc unless asked."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1131,6 +1245,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1172,6 +1292,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1213,6 +1339,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1259,6 +1391,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'a skill that subagents follow' where it read 'a skill your subagents follow'. It triggers on the same requests, and the rules are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1294,6 +1432,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1335,6 +1479,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1376,6 +1526,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1414,6 +1570,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The description now reads 'anything but the work you think' where it read 'something other than the work you think'. It triggers on the same requests, and the rules are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1449,6 +1611,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1484,6 +1652,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1525,6 +1699,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1566,6 +1746,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1601,6 +1787,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1636,6 +1828,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1674,6 +1872,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1709,6 +1913,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1750,6 +1960,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1791,6 +2007,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1829,6 +2051,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The 'Script the check when you can' heading moves one level down, under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1870,6 +2098,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1905,6 +2139,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1950,6 +2190,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -1985,6 +2231,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -2020,6 +2272,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -2065,6 +2323,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
         }
       ],
       "evaluations": []
@@ -2115,6 +2379,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2168,6 +2438,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Sorts onboarding material into facts to know cold, pointers to reference facts, processes to learn by doing, and a concept map with labelled relationships, and keeps a question log. In an unfamiliar codebase, pins the few core facts, runs safe local processes, states the concept map for correction and marks links it did not check. Uses the understand-anything graph as source material when that skill and a graph are present."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2205,6 +2481,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 1 now says to use only the supplied session evidence, as the Scope section already required. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2251,6 +2533,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2276,6 +2564,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Writes a weekly, monthly or quarterly update in the template for that cadence and states the period. Takes done, in-flight and blocked items from the tracker, repository history or pasted text without changing them. Gives every blocker a mitigation and an ask, flags gaps instead of inventing items, metrics or dates, applies the user's voice profile through voice-profile or says none was applied, and does not post the update."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2315,6 +2609,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2337,6 +2637,12 @@
           "date": "2026-12-04",
           "bump": "initial",
           "expectedBehavior": "Finds voice-profile.md at a path the user or agent instructions give, in the host's per-user folder, or by asking; builds it from 10 to 20 real samples with quoted phrases, per-audience differences, before/after rewrites and a date. Applies it to drafts, folds the user's edits back in with dated notes, and with no profile drafts in plain prose and says so. Reads mailboxes or chats only with consent, stores style and not content, and sends nothing."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2392,6 +2698,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2420,6 +2732,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Available Scripts table for scripts/generate_llms_txt.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The description says 'an llms.txt or llms-full.txt file' without the leading slashes and drops the word 'general'; it triggers on the same requests."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2451,6 +2769,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Available Scripts table for scripts/verify_tokens.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The workflow, the token rules and the script are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2476,6 +2800,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Available Scripts table for scripts/check_media_budget.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. The font-face example in the budgets reference writes its unicode-range as wildcard blocks. The workflow and the script are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2510,6 +2840,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Available Scripts table for scripts/audit_html.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. In the script, contrast grading moves into a helper function; its arguments, output and exit codes are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2545,6 +2881,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
         }
       ],
       "evaluations": []

@@ -37,3 +37,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/emotional-and
 ## Changes in 1.0.1 (4 December 2026)
 
 `## When to Use & Scope Boundaries` became `## Usage & Scope Boundaries` and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.
+
+## Changes in 1.1.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

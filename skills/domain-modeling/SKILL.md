@@ -2,7 +2,7 @@
 name: domain-modeling
 description: "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Matt Pocock"
   tags: [workflow]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- The project's glossary or context map and its ADRs, or permission to start them.
+- The code or the scenarios that the terms describe.
+- Nothing to install. The glossary and ADR formats come with the skill.
 
 ## Instructions
 
@@ -41,6 +47,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "We use 'account' for both the billing entity and the login. Sort that out in the glossary."
 
 Expected result: the glossary and the related ADRs are read first. Two concrete scenarios show the two meanings, and the reply proposes one term for each, for example Account for billing and Login for credentials, each with a one-line definition and the synonyms to avoid. Places where the code contradicts the stated rule are listed with file references instead of being silently resolved. The glossary is edited only if editing was authorized; otherwise the entries are proposed. No ADR is written, because a renamed term is easy to reverse.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The project has no glossary | Nobody wrote one | Propose a first one from the terms in use, and write it only when editing is authorized |
+| The code contradicts a stated rule | Implementation and intent differ | List the places with file references and ask which behavior is intended |
+| One term is used for two things | The term is overloaded | Show a concrete scenario for each meaning and propose one term per meaning |
+| A decision does not merit an ADR | It is easy to reverse, or it had no real alternative | Keep it in the summary. An ADR is for a hard-to-reverse, surprising decision |
 
 ## Upstream resources
 

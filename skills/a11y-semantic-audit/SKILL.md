@@ -2,7 +2,7 @@
 name: a11y-semantic-audit
 description: "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -12,6 +12,12 @@ metadata:
 When authoring or modifying interface components or templates, execute the following mandatory checks. Standard semantic HTML elements must always be prioritized over custom `<div>` / ARIA hacks.
 
 ---
+
+## Prerequisites
+
+- The component, form or view to write or audit: its HTML, JSX or template source.
+- For rendered behavior (focus order, announcements, target size): a browser or a screen reader. Without one, report those items as read from the code.
+- Nothing to install.
 
 ## Instructions
 
@@ -80,3 +86,12 @@ Expected result: findings such as these, each with its location, the rule and th
 
 - The `impeccable` skill, when installed, works within a product's established design and uses platform minimums, such as 44×44px touch targets on the web. The directives here are stricter house rules. Apply them to new components. In an established design, report where it falls short and name the rule behind each finding (50px here, 44px platform minimum), and change the established pattern only when the user asked for this audit or for the fix.
 - The `gpui` skill, when installed, builds native Rust interfaces with no HTML. The element and ARIA rules here do not apply to GPUI code. Apply only the rules that do not depend on HTML: every action reachable from the keyboard, persistent labels, large enough targets and undo for reversible destructive actions.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A rule cannot be applied because the interface has no HTML | The target is a native interface, such as GPUI | Apply only the rules that do not depend on HTML, as the Contradictions section says |
+| The 50×50px rule conflicts with an existing design's 44px targets | The product has an established design that uses platform minimums | Report the gap and name both rules. Change the pattern only when the user asked for the fix |
+| Focus order or screen reader output could not be checked | The session has no browser or assistive technology | Say which checks were run and which were read from the code |
+| An audit turned into code changes | The request was for a report | List each fix as a proposal and leave the code unchanged unless the user asked for fixes |

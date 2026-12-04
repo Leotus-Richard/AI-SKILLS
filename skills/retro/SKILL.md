@@ -2,7 +2,7 @@
 name: retro
 description: "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- Session evidence: the transcript, logs or artifacts the user supplies or points to.
+- The project's lint, check and test commands, to read before proposing a replacement.
+- Nothing to install.
 
 ## Instructions
 
@@ -41,6 +47,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "Look back at this session and tell me what would have made it go faster."
 
 Expected result: a ranked list drawn from the session's actual evidence. Each item says what happened (for example, the full test suite ran four times because no single-test command was documented), the proposed fix, whether that fix is an executable guardrail or a written standard, and what it costs. A mechanical mistake gets a lint or script proposal instead of more prose. Gaps in the evidence are listed. Nothing is changed unless the user asks.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| There is little to analyze | The session evidence was not supplied | Ask for it, and list the gap. Do not reconstruct the session from memory |
+| Every proposal is another written rule | Mechanical mistakes were treated as judgment calls | Propose a lint, a check or a script for a mechanical mistake |
+| A proposal duplicates an existing check | The project's commands were not inspected | Read them first and propose a change to the existing check |
+| Recommendations were implemented unasked | The request was for a retrospective | Keep recommendations apart from changes, and change nothing until the user asks |
 
 ## Conditional skill dependencies
 

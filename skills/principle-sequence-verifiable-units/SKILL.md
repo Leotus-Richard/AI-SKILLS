@@ -2,7 +2,7 @@
 name: principle-sequence-verifiable-units
 description: "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -32,5 +32,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: Forty modules need the same API rename.
 
 Applying the principle: The branch is rebased onto a clean trunk and the test suite is confirmed green. Each module is changed and its tests are run before the next one starts, so the first failure points at one module. The work is delivered as a stack whose order a reviewer can replay.
+
+## Prerequisites
+
+Nothing to install. It needs a check that can run after each unit, and a known-good state to start from.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A break is found after a batch | Several changes were made before checking | Verify each change before starting the next |
+| A check fails for a reason unrelated to the change | The base was not clean | Rebase onto clean trunk first, so each check measures one change |
+| A unit is too large to check | It holds more than one change | Split it until each unit ends in a state that can be checked |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-sequence-verifiable-units/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

@@ -2,7 +2,7 @@
 name: prototype
 description: "Create a disposable local logic or UI prototype to settle a named design question; not production implementation."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -19,6 +19,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- A named decision for the prototype to answer.
+- A local scratch location the agent owns.
+- Nothing to install beyond what the project already has.
 
 ## Instructions
 
@@ -49,6 +55,15 @@ Report the missing input or capability; do not fabricate evidence or broaden the
 Request: "Should the retry queue be per user or global? Build something quick so we can see how each behaves."
 
 Expected result: a clearly marked throwaway script that models both variants with in-memory data, starts with one command and prints the queue state after each step. It is exercised with a burst from one user and steady load from the others, and the observed difference is reported. The decision is recorded as chosen or pending, with what to delete and what could be promoted later. No production code changes and nothing is pushed.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The prototype does not answer the question | The decision was never named | Name the decision first and build only what answers it |
+| The prototype grew toward production | Polish or persistence was added | Remove what does not answer the decision and mark the artifact as throwaway |
+| The choice depends on feel | The criteria are subjective | Show the variants and ask the user to choose |
+| The question came from a `wayfinder` ticket | That ticket type defaults to an outline, a diagram or a walkthrough | Follow that default unless the user asked for runnable code |
 
 ## Upstream resources
 
