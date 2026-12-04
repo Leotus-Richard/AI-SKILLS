@@ -26,3 +26,7 @@ Front-loaded the description's "Use when" trigger; added `metadata.author` and `
 ## Revision on 24 November 2026 (2.0.0)
 
 Versions before 2.0.0 carried a copy of the `grill-with-docs` method at `references/grill-with-docs.md`. Every sentence of that copy was also in the `grill-with-docs` skill, so each edit had to be made twice. The copy is removed. `registry/skills.json` now lists `grill-with-docs` under `requires`, the installer adds it with this skill, and the upload ZIP carries it under `required-skills/`. The four links to the copy now name the skill.
+
+## Changes in 2.1.0 (30 November 2026)
+
+Added a Contradictions section that says which guidance applies when `principle-never-block-on-the-human`, `agile-work-hierarchy` or `prototype` is also installed. This is the library's own text, not Matt Pocock's.

@@ -1,21 +1,4 @@
-# Skill overlap and composition
-
-## GPUI and Understand Anything
-
-| Skill | Use on its own | What it contributes when paired |
-| --- | --- | --- |
-| [GPUI](../../../skills/gpui/SKILL.md) | Build or review native Rust UI against the GPUI source pinned by the project. Start with Cargo metadata and inspect the relevant views, entities and input handlers. | Turn source-verified file and symbol leads into a version-appropriate implementation or review. |
-| [Understand Anything](../../../skills/understand-anything/SKILL.md) | Answer codebase questions, explain modules, assess diff impact or onboard readers from an existing Understand-Anything graph. Check graph freshness and verify claims against source. | Identify candidate owners, callers and affected files before or after a GPUI change. |
-
-For example, when changing keyboard focus in an existing GPUI app, use the graph if present to locate the view and callers, then use GPUI to check action binding and focus APIs against the pinned version. Hand off file paths, symbols, and any stale-graph findings. With no graph, locate the view and callers from source and continue the GPUI workflow. For a general codebase explanation, use Understand Anything on its own or [how-it-works](../../../skills/how-it-works/SKILL.md) for a source-first explanation.
-
-From a checkout, select either name independently or use both:
-
-```sh
-npm run skills:install -- --skill gpui understand-anything --agent codex
-```
-
-## Overlap with the research library
+# Overlap between the research proposals and the catalog
 
 These are the closest overlaps in the [proposal index](proposed-skills.json). The catalog skills own the reusable jobs listed below. The research provides possible inputs for later, narrower adaptations.
 

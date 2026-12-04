@@ -15,3 +15,7 @@ Changes at import:
 `tests/agentic-design-lint.test.mjs` runs each rule's visitor against hand-built JSX AST nodes. It has not been run inside ESLint itself, against a real parser, or in GitHub Actions.
 
 Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `assets/eslint-plugin-agentic-design.cjs`, `assets/design-invariants.yml`.
+
+## Changes in 1.0.1 (30 November 2026)
+
+Limits now says that `minimum-touch-target` also passes 48px utilities and any padding class. The plugin and the workflow file are unchanged.

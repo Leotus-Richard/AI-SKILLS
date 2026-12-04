@@ -2,7 +2,7 @@
 name: negative-space-programming
 description: "Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [assertions, invariants, fail-fast, code-review]
 ---
@@ -71,6 +71,12 @@ Expected result: an assertion on `foo.bar` before it is used, with a message tha
 
 - Validation of user input and other external data belongs at the system boundary and uses normal error handling. Assertions cover what internal code relies on after that.
 - A fail-fast assertion states an invariant and stops when it is false. That differs from a defensive guard that silently substitutes a default or skips work. When a review removes redundant guards, keep the assertions that enforce a stated invariant.
+
+## Contradictions
+
+- The `principle-type-system-discipline` skill, when installed, treats a runtime assertion as a sign that a type is too weak. In a statically typed language, try that first: make the field required, or split the type so the bad state cannot be built. Assert only what the type system cannot express, or where you cannot change the type.
+- The `principle-boundary-discipline` skill, when installed, says to trust internal code and not validate again. An assertion is not validation. It does not handle bad input; it stops on a broken internal assumption. Keep input validation at the boundary and do not repeat it inside.
+- The `deslop` skill, when installed, removes redundant guards. A fail-fast assertion that states an invariant stays. A guard that only substitutes a default or skips work goes.
 
 ## Prerequisites
 

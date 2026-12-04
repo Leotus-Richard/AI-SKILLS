@@ -21,3 +21,7 @@ Other changes at import:
 ## Changes in 2.0.0 (24 November 2026)
 
 The toolkit's shared `references/local-execution-contract.md` is removed. It was the same 4.7 KB file in every toolkit skill, and it named skills and a manifest that are not in this library. The limits that govern this skill are now a short list under Scope in `SKILL.md`. Left out as general practice rather than limits: its alias table, its dependency-reading and failure-handling vocabulary, and its reminders to keep output formats and build the smallest correct solution. Its commit rules are not copied here. They belong to the separate `commit-workflow` skill, which this skill uses when it is installed.
+
+## Changes in 2.1.0 (30 November 2026)
+
+Added a Contradictions section that says which rules apply when `a11y-semantic-audit` is also installed. The two mentions of a `work-tracking` skill now name `agile-work-hierarchy`. This is the library's own text, not Impeccable's.

@@ -2,7 +2,7 @@
 name: agentic-design-lint
 description: "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests."
 metadata:
-  version: "1.0.0"
+  version: "1.0.1"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -53,4 +53,4 @@ Enforce design invariants mechanically instead of relying on review. The rules t
 
 ## Limits
 
-The rules are syntactic heuristics. They read string literal attributes only, so a `className` built from an expression, a utility library such as `clsx`, or a styled component is not seen. `require-explicit-form-labels` accepts any `id`; it does not look for a matching `<label htmlFor>` or where that label sits. `minimum-touch-target` understands Tailwind-style class names only. Treat a clean run as "no listed pattern found", not as an accessibility audit.
+The rules are syntactic heuristics. They read string literal attributes only, so a `className` built from an expression, a utility library such as `clsx`, or a styled component is not seen. `require-explicit-form-labels` accepts any `id`; it does not look for a matching `<label htmlFor>` or where that label sits. `minimum-touch-target` understands Tailwind-style class names only. It also passes 48px utilities (`min-h-[48px]`, `min-h-12`, `h-12`) and any padding class, so a pass does not show that the 50×50px rule in `a11y-semantic-audit` is met. Treat a clean run as "no listed pattern found", not as an accessibility audit.

@@ -2,7 +2,7 @@
 name: a11y-semantic-audit
 description: "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit."
 metadata:
-  version: "1.0.0"
+  version: "2.0.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -54,5 +54,12 @@ When authoring or modifying interface components or templates, execute the follo
 - **Bounded Interactive Shapes**: Interactive elements must feature clear, bounded containers (visible borders or contrasting surface fills). Never leave interactive controls as floating, unbounded text.
 - **Minimum 50×50px Hit Targets**: Touch targets must occupy at least **50×50px** of clickable/tappable area (via padding or physical dimensions) to accommodate finger-tap imprecision.
 - **Catastrophe Reversibility (Undo over Modals)**:
-  - Destructive actions (deletions, archiving) should avoid intrusive confirmation modals (*"Are you sure?"*).
-  - Implement immediate execution paired with a persistent, non-modal **Undo notification banner**.
+  - When a destructive action (deletion, archiving) can be undone, avoid an intrusive confirmation modal (*"Are you sure?"*). Execute it at once and show a persistent, non-modal **Undo notification banner**.
+  - When it cannot be undone (permanent deletion, sending a message, moving money), keep a confirmation that names the action and its consequence.
+
+---
+
+## Contradictions
+
+- The `impeccable` skill, when installed, works within a product's established design and uses platform minimums, such as 44×44px touch targets on the web. The directives here are stricter house rules. Apply them to new components. In an established design, report where it falls short and name the rule behind each finding (50px here, 44px platform minimum), and change the established pattern only when the user asked for this audit or for the fix.
+- The `gpui` skill, when installed, builds native Rust interfaces with no HTML. The element and ARIA rules here do not apply to GPUI code. Apply only the rules that do not depend on HTML: every action reachable from the keyboard, persistent labels, large enough targets and undo for reversible destructive actions.

@@ -2,7 +2,7 @@
 name: "grill-with-docs"
 description: "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, design-review, interviewing, domain-modeling, adr, glossary]
 ---
@@ -13,7 +13,7 @@ Adapted from Matt Pocock's `grill-with-docs`, `grilling`, and `domain-modeling` 
 
 ## Purpose and scope
 
-Use a structured interview to turn a fuzzy plan, design, or decision into a shared understanding, while capturing agreed vocabulary and qualifying architectural decisions as they emerge. Use this for a change that can be settled in one working session. Use Wayfinder for a larger effort with unresolved decisions across sessions.
+Use a structured interview to turn a fuzzy plan, design, or decision into a shared understanding, while capturing agreed vocabulary and qualifying architectural decisions as they emerge. Use this for a change that can be settled in one working session. Use the `wayfinder` skill for a larger effort with unresolved decisions across sessions.
 
 This is a planning and documentation method. An interview does not itself authorize implementation or changes to external systems.
 
@@ -136,6 +136,11 @@ The glossary and ADRs are not a full specification. Other answers otherwise rema
 
 For each artifact, distinguish text prepared for saving from a file actually created or updated. Where no repository write tool is available, provide clearly titled copyable document blocks or downloadable files supported by the current environment.
 
+
+## Contradictions
+
+- The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. It does not apply to this interview. The user's answers are the output, so ask and wait for them.
+- The `interrogate` skill, when installed, also stress-tests a design, but by reviewing it without the user. Use this skill when the user wants to be questioned or the decisions are still theirs to make. Use `interrogate` when they want findings on a design or diff that already exists.
 
 ## Prerequisites
 

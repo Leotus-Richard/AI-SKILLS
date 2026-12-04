@@ -3,7 +3,7 @@ import { lstat, mkdir, readFile, readdir, writeFile } from 'node:fs/promises';
 import { dirname, isAbsolute, join, relative, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseDocument } from 'yaml';
-import { installCommand, requiredClosure } from './dependencies.mjs';
+import { installCommand, listContradictions, requiredClosure } from './dependencies.mjs';
 
 export const CATALOG_SCHEMA_VERSION = 1;
 export const GENERATED_CATALOG_PATHS = ['generated/catalog.json', 'docs/CATALOG.md'];
@@ -158,7 +158,9 @@ export async function createCatalog(repoRoot) {
       contentSha256: hashSkillFiles(files),
     });
   }
-  return { schemaVersion: CATALOG_SCHEMA_VERSION, skills };
+  // Left out when the registry records none, so a library without contradictions keeps the same catalog.
+  const contradictions = listContradictions(registry.contradictions);
+  return { schemaVersion: CATALOG_SCHEMA_VERSION, skills, ...(contradictions.length ? { contradictions } : {}) };
 }
 
 function sortedNames(value) {
@@ -248,6 +250,7 @@ export function renderCatalogMarkdown(catalog, { linkMode = 'source' } = {}) {
   }
   lines.pop();
   lines.push('', ...renderDependencies(catalog, linkMode));
+  if (catalog.contradictions?.length) lines.push('', ...renderContradictions(catalog, linkMode));
   lines.push('', '## Tested with', '', 'Every live evaluation (`skill-eval.yml`) of each skill\'s current version, newest first, from `registry/skills.json`. A result speaks only for the models it names: the same skill can help one model and not another. Lift is the Tier 3 score with the skill minus the score without it.', '');
   for (const skill of catalog.skills) {
     const records = skill.evaluations ?? [];
@@ -301,6 +304,25 @@ function renderDependencies(catalog, linkMode) {
     lines.push(line);
   }
   if (lines.length === 4) lines.push('No skill names another skill.');
+  return lines;
+}
+
+function renderContradictions(catalog, linkMode) {
+  const code = names => names.map(name => `\`${name}\``).join(', ');
+  const lines = [
+    '## Contradictions',
+    '',
+    'Some skills give different guidance on the same point on purpose, because each serves its own goal. They are recorded under `contradictions` in `registry/skills.json`. ' +
+    'Each skill named here says in its `SKILL.md` which guidance applies when the other is also installed.' +
+    (linkMode === 'archive'
+      ? ''
+      : ' `npm run skills:install` prints the rule when one command selects both sides; see [installation](INSTALLATION.md#skills-that-contradict-each-other).') +
+    ' Skills on the same side do not contradict each other.',
+    '',
+  ];
+  for (const entry of catalog.contradictions) {
+    lines.push(`- **${markdownCell(entry.topic)}**: ${code(entry.sides[0])} against ${code(entry.sides[1])}. ${markdownCell(entry.rule)}`);
+  }
   return lines;
 }
 

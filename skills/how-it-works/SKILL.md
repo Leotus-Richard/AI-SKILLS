@@ -1,8 +1,8 @@
 ---
 name: how-it-works
-description: "Explain local subsystem behavior, ownership and runtime flow; use why for historical motivation."
+description: "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way."
 metadata:
-  version: "2.0.0"
+  version: "2.0.1"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---

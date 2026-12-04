@@ -2,7 +2,7 @@
 name: principle-never-block-on-the-human
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -16,5 +16,13 @@ The human supervises asynchronously. Agents must stay unblocked. Make reasonable
 - Irreversible actions (force-push, delete production data, send external messages) still require confirmation.
 - Reversible actions (write code, edit notes, split tasks) should proceed without blocking.
 - Product direction comes from the human. Execution should not block.
+
+**Contradictions:** this principle covers how to carry out work the user already authorized. It does not widen what was authorized.
+
+- The **grill-with-docs** and **wayfinder** skills, when installed, ask the user and wait, because the user's answer is what they produce. Ask and wait there.
+- The **commit-workflow** skill, when installed, stops for commit approval, a missing identity or a failing check. Stop there too.
+- Where another skill's scope says to ask before a step, ask before that step.
+
+Skills named here are optional. Apply this principle without them when they are not installed.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-never-block-on-the-human/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
