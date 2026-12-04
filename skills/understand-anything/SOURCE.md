@@ -50,4 +50,4 @@ Step 3 of the workflow and `references/plugin.md` now offer a source-based answe
 
 ## Changes in 1.2.0 (4 December 2026)
 
-The workflow names `rapid-onboarding` as an optional companion: when it is installed and the user is ramping up on the project, the graph's layers, tour and key files serve as that skill's source material. Without it nothing changes. This is the library's own text, not the plugin's.
+The workflow names `rapid-onboarding` as an optional companion: when it is installed and the user is ramping up on the project, the graph's layers, tour and key files serve as that skill's source material. Without it nothing changes. The Workflow heading became Instructions and the Example heading became Examples; the steps under them are the same. This is the library's own text, not the plugin's.

@@ -2008,7 +2008,7 @@
           "version": "1.2.0",
           "date": "2026-12-04",
           "bump": "minor",
-          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The modes, the freshness check and the rule to read the source before stating a fact are unchanged."
+          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged."
         }
       ],
       "evaluations": []
@@ -2085,7 +2085,7 @@
           "version": "2.2.0",
           "date": "2026-12-04",
           "bump": "minor",
-          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Ticket types, session rules and contradictions are unchanged."
+          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged."
         }
       ],
       "evaluations": []

@@ -33,7 +33,7 @@ This skill applies to the selected task only and works locally.
 | An onboarding guide for new team members | The graph | `references/onboard.md` |
 | The graph built or refreshed, the dashboard, business domain flows, a wiki knowledge base or a Figma file analyzed | The plugin | `references/plugin.md` |
 
-## Workflow
+## Instructions
 
 1. Pick one mode from the table. When the request fits none, say what this skill covers and stop.
 2. Read `references/graph.md`. Locate the data directory and `knowledge-graph.json`.
@@ -44,7 +44,7 @@ This skill applies to the selected task only and works locally.
 
 The `rapid-onboarding` skill, when installed, sorts what a newcomer must learn into facts to know cold, pointers to reference material, processes to learn by doing, and a concept map. When the user is ramping up on the project rather than asking one question, use the graph's layers, tour and key files as that skill's source material. Without it, the onboarding mode's guide stands alone.
 
-## Example
+## Examples
 
 Request: "What could break if I merge my branch? The project has a `.ua/` folder."
 

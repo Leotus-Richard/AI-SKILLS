@@ -305,7 +305,7 @@
     {
       "name": "dealing-with-ambiguity",
       "version": "1.0.0",
-      "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting things. Turns ambiguity into a defined problem statement before any solution work starts.",
+      "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -334,8 +334,8 @@
       ],
       "path": "skills/dealing-with-ambiguity",
       "fileCount": 3,
-      "uncompressedBytes": 20617,
-      "contentSha256": "41d995ca497fea700a3e61fd8d45dd2c935c7ff615dea0e3317aa21f0a78c227"
+      "uncompressedBytes": 20806,
+      "contentSha256": "aedfcbf795d2e8cf9ae056adbdc10c9d93849801b6ba7ba76388f65d9ad35809"
     },
     {
       "name": "design-reviews",
@@ -370,8 +370,8 @@
       ],
       "path": "skills/design-reviews",
       "fileCount": 3,
-      "uncompressedBytes": 20783,
-      "contentSha256": "6d70a5d5f4005946179f022848fd62558aac2e3f9e66c2ec9fd80a80d80b5d1a"
+      "uncompressedBytes": 20874,
+      "contentSha256": "c346a612ade9ac536f9754f20a42cce212905e2bb5ff3492bb663279b61eb9d5"
     },
     {
       "name": "deslop",
@@ -489,8 +489,8 @@
       ],
       "path": "skills/email-templates",
       "fileCount": 3,
-      "uncompressedBytes": 18732,
-      "contentSha256": "35f0ade618e380aeeb6d8d10f0ea8c00ab08268140880e1be7866d946fdbb51b"
+      "uncompressedBytes": 18823,
+      "contentSha256": "16375ace8f9fafe9edf638feb2896d8ec348642e1108bcb1efe28eb5756f7b30"
     },
     {
       "name": "enterprise-agent-architecture",
@@ -997,8 +997,8 @@
       ],
       "path": "skills/personas",
       "fileCount": 3,
-      "uncompressedBytes": 20361,
-      "contentSha256": "defc75d4b5f721adc0233977dd33f5b042d6751b1c78eb33e432a63de640206c"
+      "uncompressedBytes": 20582,
+      "contentSha256": "83c3501f29b914384f4401eee1454ad9944128e148b2f60f0caa63b1f983cfb6"
     },
     {
       "name": "premium-web-craft-polish",
@@ -2147,8 +2147,8 @@
       ],
       "path": "skills/rapid-onboarding",
       "fileCount": 3,
-      "uncompressedBytes": 19993,
-      "contentSha256": "52d63786093a9c82d073b54be51614c068f3fae90caf998f5e73a7568a1437e3"
+      "uncompressedBytes": 20084,
+      "contentSha256": "d47389cf08b7317bb56cf693368bd41166a3f316d005670fcd0e28e29dc4f603"
     },
     {
       "name": "retro",
@@ -2268,8 +2268,8 @@
       ],
       "path": "skills/status-updates",
       "fileCount": 3,
-      "uncompressedBytes": 19321,
-      "contentSha256": "67e233823524c4ac41e6f25412a673ebce59760422f487a3b8040154143a04dd"
+      "uncompressedBytes": 19412,
+      "contentSha256": "473cb26dab07c88862ad4a4a3bc3a6609f80e61d439c98b090ac939feca29546"
     },
     {
       "name": "understand-anything",
@@ -2309,19 +2309,19 @@
         {
           "bump": "minor",
           "date": "2026-12-04",
-          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.",
+          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.",
           "version": "1.2.0"
         }
       ],
       "path": "skills/understand-anything",
       "fileCount": 9,
-      "uncompressedBytes": 29637,
-      "contentSha256": "e474a73bb1d6d00e464c23096d36550236c94dc4a77ef31612a902a8818be59d"
+      "uncompressedBytes": 29759,
+      "contentSha256": "6a70b86f605e8cf16672c12c6ffc12e142a657cd49db6431e5a4527aaa472502"
     },
     {
       "name": "voice-profile",
       "version": "1.0.0",
-      "description": "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me', 'in my voice', match my style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf.",
+      "description": "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -2346,8 +2346,8 @@
       ],
       "path": "skills/voice-profile",
       "fileCount": 3,
-      "uncompressedBytes": 19804,
-      "contentSha256": "4fb34b910c0f430582b5dbc6b17216e01036617b35732ca807f29f4a048975ea"
+      "uncompressedBytes": 20453,
+      "contentSha256": "4718b608cbd7c4a49d4eb94a71f682f699edb64abef601789845c158be720c86"
     },
     {
       "name": "wayfinder",
@@ -2402,14 +2402,14 @@
         {
           "bump": "minor",
           "date": "2026-12-04",
-          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Ticket types, session rules and contradictions are unchanged.",
+          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged.",
           "version": "2.2.0"
         }
       ],
       "path": "skills/wayfinder",
       "fileCount": 4,
-      "uncompressedBytes": 23215,
-      "contentSha256": "5e43be531feb1f0dce2d3a62877e32347122dcd0e49936d53042669b11f71bad"
+      "uncompressedBytes": 23788,
+      "contentSha256": "e989cb7d21d8828c47a7c9bb49dc6538ec52eb1ecc80426e9927f4274bb99f97"
     },
     {
       "name": "web-aeo-and-agent-readiness",

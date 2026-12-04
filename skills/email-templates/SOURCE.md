@@ -16,6 +16,7 @@ The source names no book, article or talk for its method. Whether it draws on on
 - The skill requires `voice-profile`, as the source's text did through a link.
 - The source filled templates through the plugin's `workstream` skill, which is not in this library. The skill now fills them from the conversation, the user's files, and a tracker or mailbox only when the user points to one and a tool is available. Missing facts become listed placeholders.
 - The rule against sending without explicit approval is kept and spelled out: the draft is shown, and sending is the user's action unless they ask for this draft to be sent.
+- The source's "As an agent" section is headed "Instructions for an agent".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported
