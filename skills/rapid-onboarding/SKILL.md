@@ -72,7 +72,7 @@ themselves, not just their answers. The list is:
   team's experts are also wrestling with. At that point, you're the person
   others sync with to ramp up.
 
-## As an agent
+## Instructions for an agent
 
 When dropped into an unfamiliar codebase or domain:
 
@@ -96,7 +96,7 @@ map from their material, and start their question log. Keep the notes where
 the user asks. When nothing persists between sessions, return the notes in
 the reply for the user to save.
 
-## Example
+## Examples
 
 Request: "I just joined the payments team. Here are the architecture doc,
 the on-call runbook and my notes from three meetings. Help me get up to

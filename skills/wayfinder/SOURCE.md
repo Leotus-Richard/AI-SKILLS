@@ -33,4 +33,4 @@ Added a Contradictions section that says which guidance applies when `principle-
 
 ## Changes in 2.2.0 (4 December 2026)
 
-Step 2 of charting a map names `dealing-with-ambiguity` as an optional companion: when it is installed, the breadth survey runs as that skill's question triage, and each kind of question goes to the matching ticket type or to Not yet specified. Without it the step is unchanged. This is the library's own text, not Matt Pocock's.
+Step 2 of charting a map names `dealing-with-ambiguity` as an optional companion: when it is installed, the breadth survey runs as that skill's question triage, and each kind of question goes to the matching ticket type or to Not yet specified. Without it the step is unchanged. A short Usage section now says which mode to use, the Example heading became Examples, and `metadata.tags` was added; the earlier reason for leaving tags out, a 16,000-character read limit, no longer held because `SKILL.md` had already passed it. This is the library's own text, not Matt Pocock's.

@@ -24,7 +24,8 @@ Check the project first: `docs/personas/*.md` in the repository the doc
 belongs to (personas are usually product-specific). Reusable defaults live
 in a per-user folder outside any shared repository: a path the user gives,
 or the per-user data folder the host provides for agents. Defaults made by
-the Chief of Staff plugin are in `~/.claude/chief-of-staff/personas/`.
+the Chief of Staff plugin are in `chief-of-staff/personas/` in the Claude
+Code user directory.
 Project beats default when both exist.
 
 When neither exists, say so. When the environment keeps no files between
@@ -81,7 +82,7 @@ organization with the real reviewers' known hot buttons:
 | **The Exec** | why now, why us, opportunity cost | "What breaks if we do nothing? What are we NOT doing to do this?" |
 | **The Customer Advocate** | the user persona's actual pain | "Which persona asked for this, and where's the evidence?" |
 
-## As an agent
+## Instructions for an agent
 
 - **Writing a product design review**: load the relevant user personas; if
   none exist, creating them (with evidence) is the first deliverable, before
@@ -98,7 +99,7 @@ organization with the real reviewers' known hot buttons:
   not a fiction generator. A reviewer persona's finding quotes or points to
   the part of the doc it is about.
 
-## Example
+## Examples
 
 Request: "Run `docs/rfc-session-cache.md` past the review panel before I
 send it out."

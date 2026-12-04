@@ -17,6 +17,7 @@ The source names no book, article or talk for its method. Whether it draws on on
 - The "absorb complexity" rule is kept without its link to the plugin's `world-class-engineer-habits` skill, which is not in this library.
 - Drafting takes evidence from the user's and the project's material first and asks the user for what cannot be found. The source said to interview the user first. Reviewing is stated to be a report that does not edit the doc.
 - The skill names `dealing-with-ambiguity`, `personas`, `grill-with-docs` and `interrogate` as optional companions and says where each one's job ends.
+- The source's "As an agent" section is headed "Instructions for an agent".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

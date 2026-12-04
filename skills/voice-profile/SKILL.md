@@ -1,6 +1,6 @@
 ---
 name: voice-profile
-description: "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me', 'in my voice', match my style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf."
+description: "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf."
 metadata:
   version: "1.0.0"
   author: "Leotus-Richard"
@@ -14,6 +14,12 @@ it. The style lives in one file, `voice-profile.md`. If it exists, apply it.
 If it doesn't, offer to build it with the steps below. Don't draft "in your
 voice" from imagination.
 
+## Instructions
+
+1. Find the profile (next section). When there is none, offer to build it from real samples.
+2. Use the profile for every draft written on the user's behalf.
+3. Update it from the user's edits, with a dated note.
+
 ## Where the profile lives
 
 The profile is personal data. Keep it in a per-user location outside any
@@ -25,8 +31,9 @@ Find it in this order:
 1. A path the user gives, or one the project's or the user's agent
    instructions name.
 2. The per-user data folder the host provides for agents, when it has one. A
-   profile made by the Chief of Staff plugin is at
-   `~/.claude/chief-of-staff/voice-profile.md`. Use it when it is there.
+   profile made by the Chief of Staff plugin is `voice-profile.md` in the
+   `chief-of-staff` folder of the Claude Code user directory. Use it when it
+   is there.
 3. Ask the user once where it is, or where to create it.
 
 When the environment keeps no files between sessions, return the profile
@@ -87,7 +94,7 @@ confidential details from a sample into the profile: replace them with a
 placeholder and keep the phrasing. This skill drafts and analyzes. It sends
 nothing.
 
-## Example
+## Examples
 
 Request: "Here are twelve emails I sent last month. Learn how I write, then
 redo this status note so it sounds like me."

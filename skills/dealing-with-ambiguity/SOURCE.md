@@ -15,6 +15,8 @@ The source names no book, article or talk for its method. Whether it draws on on
 - The agent rules say when to wait for the user: get a yes before work that is expensive or hard to reverse, and otherwise state the assumptions, take the interpretation that is cheapest to reverse and proceed. The source said to get a yes before building anything expensive, and to proceed on stated assumptions only when forced to. The change keeps the skill from disagreeing with `principle-never-block-on-the-human`, so no contradiction is recorded.
 - A rule was added that every found item names its source and a guess is listed as unknown.
 - The skill names `grill-with-docs`, `wayfinder` and `principle-never-block-on-the-human` as optional companions and says how each fits.
+- The source's "As an agent" section is headed "Instructions for an agent".
+- The description says stakeholders want conflicting "outcomes" where the source said "things".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

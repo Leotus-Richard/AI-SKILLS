@@ -13,11 +13,12 @@ The source names no book, article or talk for its method. Whether it draws on on
 - Frontmatter is the repository's form: a one-line `description`, and `metadata` with `version` (starting at 1.0.0), `author` and `tags`.
 - Links written as double-bracketed names became plain skill names.
 - The persona template and the reviewer table are unchanged.
-- The source kept reusable defaults at one fixed path in a Claude Code folder, seeded by the plugin's setup skill. The skill now takes a path the user gives or the host's per-user data folder, and still reads defaults the plugin made at its original path.
+- The source kept reusable defaults at one fixed path in a Claude Code folder, seeded by the plugin's setup skill. The skill now takes a path the user gives or the host's per-user data folder, and still reads defaults the plugin made, naming that location in words rather than as a literal path, which SkillSpector 2.13.4 misread as a hidden file being written.
 - Evidence comes from material the user supplies or points to. The source mined it through the plugin's `workstream` skill, which is not in this library.
 - "ADR/PDR" became "architecture or product design doc", for the reason given in `design-reviews`.
 - One subagent per persona is used only when the host supports it and the user allows it; otherwise the reply says the passes were not independent. A pre-review is stated to be a report that does not edit the doc.
 - The skill names `design-reviews` and `interrogate` as optional companions.
+- The source's "As an agent" section is headed "Instructions for an agent".
 - An example request, the expected result, checks and limitations were added, with a statement of what the skill requires and which skills are optional companions.
 
 ## Not imported

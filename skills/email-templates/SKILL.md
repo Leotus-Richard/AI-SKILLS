@@ -94,7 +94,7 @@ Open items:
 Corrections welcome by <date>, then this stands as the record.
 ```
 
-## As an agent
+## Instructions for an agent
 
 1. Pick the template by intent. When two fit, say which you chose and why.
 2. Fill it from real data: the conversation, files the user supplies, and a
@@ -108,7 +108,7 @@ Corrections welcome by <date>, then this stands as the record.
 4. Show the draft. Do not send it. Sending is the user's action, unless they
    explicitly ask you to send this draft and a tool for it is available.
 
-## Example
+## Examples
 
 Request: "The data migration will slip a week because the vendor's export
 is late. Draft the email to my director."
