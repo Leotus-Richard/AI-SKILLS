@@ -115,7 +115,7 @@ cx.update_global::<Theme, _>(|theme, _cx| theme.accent = gpui::red());
 - `cx.open_window(options, |window, cx| ...)` returns a `Result` holding a `WindowHandle` typed by the root view.
 - `handle.update(cx, |root, window, cx| ...)` runs code against the root view and its window. It returns a `Result`, because the window may be closed.
 - `cx.windows()` lists open windows. `window.remove_window()` closes the current one.
-- `cx.on_window_closed(...)` runs after a window closes. See [setup and versions](setup-and-versions.md) for the callback's arguments in each version and for quit behavior.
+- `cx.on_window_closed(...)` runs after a window closes. See setup and versions, `setup-and-versions.md`, for the callback's arguments in each version and for quit behavior.
 - `cx.quit()` ends the app.
 
 ## Re-entrancy

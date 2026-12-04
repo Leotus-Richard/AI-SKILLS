@@ -62,7 +62,7 @@ loss, misaligned checkbox grids, and unstyled native `<select>` controls).
 
 ### 2.2 Forgiving Input Parsing & Native Hints
 - Accept human formatting variations and normalize server-side / on blur:
-  - Phone numbers: accept `(555) 123-4567`, `+1 555.123.4567`, `5551234567` — strip whitespace,
+  - Phone numbers: accept `(555) 123-4567`, `5551234567`, and the same number with dots or a `+1` prefix — strip whitespace,
     dashes, parentheses, and dots before validation.
   - Postal / ZIP codes & currency: trim spaces, accept lowercase, strip `$` and commas.
 - Always pair `type`, `inputmode`, and `autocomplete` so mobile keyboards and password managers

@@ -2,7 +2,7 @@
 name: principle-migrate-callers-then-delete-legacy-apis
 description: "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,8 @@ metadata:
 # Migrate Callers Then Delete Legacy APIs
 
 When we decide a new API is the right design, migrate callers and remove the old API in the same refactor wave instead of preserving compatibility layers.
+
+## Instructions
 
 **Rule:**
 - Do not keep legacy API paths only because internal callers still exist
@@ -23,5 +25,11 @@ When we decide a new API is the right design, migrate callers and remove the old
 - The new API is part of a simplification or refactor initiative
 
 Keeping both old and new APIs creates dual-path complexity, slows cleanup, and makes the codebase feel append-only.
+
+## Examples
+
+Situation: In an internal service, `fetchUser(id)` is replaced by `users.get(id)`, and eleven callers still use the old function.
+
+Applying the principle: The eleven callers are listed and migrated in the same change. The old function is deleted, and so are the tests that only checked its internals. No wrapper that forwards the old name to the new one is left behind.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

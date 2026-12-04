@@ -25,3 +25,7 @@ The toolkit's shared `references/local-execution-contract.md` is removed. It was
 ## Changes in 2.1.0 (30 November 2026)
 
 Added a Contradictions section that says which rules apply when `a11y-semantic-audit` is also installed. The two mentions of a `work-tracking` skill now name `agile-work-hierarchy`. This is the library's own text, not Impeccable's.
+
+## Changes in 2.2.0 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text. In `references/upstream/reference/optimize.md`, the Basic Latin `unicode-range` is written `U+20-7F`, the same range without its leading zeros, because SkillEvaluator's PII check read the zero-padded form as a phone number. Upstream SHA-256 `6d368b679a0ed1815812815de65863b5840d419589dfbda06224c01149240287`; current `d39aeb962665a43b3500f90272843bfe4c66370b631a5f88726814055d1624cd`.

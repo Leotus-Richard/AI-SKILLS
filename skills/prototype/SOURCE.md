@@ -23,3 +23,7 @@ The toolkit's shared `references/local-execution-contract.md` is removed. It was
 ## Changes in 2.1.0 (30 November 2026)
 
 Added a Contradictions section: a question that comes from a `wayfinder` prototype ticket follows that ticket's default form. This is the library's own text, not Matt Pocock's.
+
+## Changes in 2.2.0 (4 December 2026)
+
+The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text.

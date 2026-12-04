@@ -2,7 +2,7 @@
 name: principle-type-system-discipline
 description: "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,8 @@ metadata:
 # Type System Discipline
 
 Make the compiler reject impossible states, mismatched primitives, and unhandled variants. Prefer defining errors and special cases out of existence over proliferating handlers. For TypeScript syntax, use a TypeScript-specific skill if one is installed. This library does not include one.
+
+## Instructions
 
 - **Make illegal states unrepresentable.** Model variants as sum types (discriminated unions, enums with payloads, sealed classes), not as a bag of optional fields where contradictory combinations compile. `{ completed: boolean; completedAt?: Date }` admits `completed: true` with no date. Derive the boolean from `completedAt`, or model `{ kind: 'open' } | { kind: 'done'; at: Date }`. If you can write a comment explaining when a combination of fields is valid, split it into a sum type.
 - **Types are constructions, not restrictions.** Build the type up from the values you want instead of carving them out of a looser type with checks. A non-empty list is a head plus a rest. A valid time range is a start plus a duration. Choose the shape that cannot build the illegal value and expose the interface callers need on top.
@@ -23,5 +25,11 @@ Make the compiler reject impossible states, mismatched primitives, and unhandled
 **Contradictions:** the **negative-space-programming** skill, when installed, adds fail-fast assertions for internal invariants. Fix the type first where the language can express the condition. Keep an assertion only for what the type system cannot express, or for a type you cannot change. Such an assertion is a check that runs, not a cast, so it does not lie to the compiler.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: A function `transfer(from: string, to: string, amount: number)` was called once with the two account IDs swapped.
+
+Applying the principle: `AccountId` becomes a branded type that only a parser at the boundary can create, and the function takes `{ from: AccountId; to: AccountId; amount: Cents }`. A raw string no longer compiles as an account, and the named fields remove the positional mix-up.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

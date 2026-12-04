@@ -16,3 +16,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Changes in 2.0.0 (30 November 2026)
 
 Added a paragraph saying the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer in section 4 now applies only to actions that can be undone, with an explicit approval step for the rest, and names the `enterprise-agent-architecture` skill.
+
+## Changes in 2.1.0 (4 December 2026)
+
+A short `## Instructions` section and an `## Examples` section with one worked request and result were added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The numbered directives are unchanged.

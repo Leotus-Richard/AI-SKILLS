@@ -2,14 +2,14 @@
 name: latex
 description: "Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
 
 # LaTeX Response Formatting
 
-## Workflow
+## Instructions
 
 1. Identify the actual output destination. When a specific renderer's conventions matter, such as KaTeX in the GitHub Copilot app, check that renderer's documentation.
 2. Follow the active host/user's delimiter rules. For this toolkit's default chat output use `\( ... \)` inline and `\[ ... \]` for display math, with display delimiters on their own lines. Do not assume Copilot, GitHub and every app/CLI use identical math rendering.
@@ -21,6 +21,12 @@ metadata:
 ## Default output
 
 The requested content with correctly scoped math formatting and unchanged semantics. No persistent app preference, automatic publication or invented compatibility claims.
+
+## Examples
+
+Request: "Give me the quadratic formula inline and the Gaussian integral as a display equation." The reply goes to this toolkit's default chat output.
+
+Expected result: the first is written inline as `\( x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \)`. The second is display math, with `\[` and `\]` each on its own line around `\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}`. In the reply neither sits inside a code fence; they are shown as code here only because this is a literal source example. Symbols and signs are unchanged, and the reply does not say the math rendered unless that was checked on the host.
 
 ## Reference and provenance
 

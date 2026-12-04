@@ -2,7 +2,7 @@
 name: show-me-your-work
 description: "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -20,7 +20,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Initialize the bundled TSV template in an owned task directory; use `references/upstream/scripts/log.sh` for sanitized rows.
 2. Log decisions, gates, iterations and pivots with actual evidence pointers, not every command.
@@ -41,6 +41,12 @@ Decision TSV, verified pointers and an attention/limitations summary.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "Keep a decision log while you port the parser to the new tokenizer."
+
+Expected result: one TSV log in a task directory the agent owns, started from the bundled template. Rows are appended through the helper script at decision points: the approach chosen, each unit finished with its test result, a revert and what triggered it. Each row points to evidence such as a commit or a test output. A wrong row is superseded by a new row, not edited. At the end the reply summarizes the trail, says what it could not cover, and says whether anyone independent reviewed it. The log stays local unless the user asks to commit it.
 
 ## Decision log helper
 

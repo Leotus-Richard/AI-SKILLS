@@ -2,7 +2,7 @@
 name: interrogate
 description: "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -20,7 +20,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
 
-## Workflow
+## Instructions
 
 1. Read the bundled rubric, code-quality review and reviewer prompts.
 2. Anchor the target, assumptions, invariant and evidence.
@@ -38,6 +38,12 @@ Evidence-linked risks and a review verdict with independence limitations.
 ## Failure boundary
 
 Report the missing input or capability; do not fabricate evidence or broaden the task.
+
+## Examples
+
+Request: "Review this diff that adds a cache in front of the pricing service."
+
+Expected result: the target, its assumptions and the invariant it must keep (a price is never served after it changed) are stated first. Separate correctness, design and maintainability passes follow. Findings are ranked by severity, and each high-impact one is checked at the code or a test: for example, the cache is not invalidated on a price update, shown at the write path. The verdict says whether the passes were independent or run one after another by the same reviewer. The diff is not edited.
 
 ## Upstream resources
 

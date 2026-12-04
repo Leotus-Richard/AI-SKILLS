@@ -19,3 +19,7 @@ The 50×50 px touch target is the author's own rule. It is stricter than WCAG 2.
 ## Changes in 2.0.0 (30 November 2026)
 
 The undo rule in section 4 now applies only to actions that can be undone, and an action that cannot be undone keeps a confirmation. Added a Contradictions section for `impeccable` and `gpui`. These two changes are the first to the directives since import.
+
+## Changes in 2.1.0 (4 December 2026)
+
+A short `## Instructions` section and an `## Examples` section with one worked request and result were added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The numbered directives are unchanged. The new instructions say an audit reports findings and leaves the code unchanged unless fixes were asked for.

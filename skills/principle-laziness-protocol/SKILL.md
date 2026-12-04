@@ -2,7 +2,7 @@
 name: principle-laziness-protocol
 description: "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -10,6 +10,8 @@ metadata:
 # Laziness Protocol
 
 Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.
+
+## Instructions
 
 - **Consolidate decisions.** Do not repeat the same choice in several places. Put it behind one source of truth and pass the result as a simple flag.
 - **Minimize the diff.** Make the smallest change that solves the problem. Fewer lines beat "elegant" boilerplate.
@@ -19,5 +21,11 @@ Apply when refactoring, evaluating diff size, or tempted to add abstractions, la
 - The **principle-experience-first** skill, when installed, chooses user delight over implementation convenience. Where the user's experience needs more than the smallest diff, do that work, and keep everything else small.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
+
+## Examples
+
+Situation: Three modules each decide on their own whether a user is on the trial plan, and a new rule changes that decision.
+
+Applying the principle: The decision moves into one function, and the three modules receive its result as a flag. The three copies are deleted. The diff removes more lines than it adds, and no new layer is introduced.
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
