@@ -638,6 +638,36 @@
       "evaluations": []
     },
     {
+      "name": "inclusive-forms-and-ui-patterns",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [
+        "web-design-system-and-brand-tokens"
+      ],
+      "related": [
+        "a11y-semantic-audit",
+        "dashboard-data-orchestrator",
+        "premium-web-craft-polish",
+        "web-performance-and-media-craft",
+        "website-audit-master",
+        "website-build-and-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import the error summary, the confirmation dialog example and status chip alignment were changed to agree with a11y-semantic-audit and dashboard-data-orchestrator, and a host-specific plugin reference was removed. No markup was rendered or tested with assistive technology."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "interrogate",
       "category": "engineering-practice",
       "license": "MIT",
@@ -829,6 +859,34 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "premium-web-craft-polish",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "related": [
+        "impeccable",
+        "inclusive-forms-and-ui-patterns",
+        "web-aeo-and-agent-readiness",
+        "web-design-system-and-brand-tokens",
+        "web-performance-and-media-craft",
+        "website-audit-master",
+        "website-build-and-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. The steering verb names come from Impeccable's vocabulary; the text is the owner's and no Impeccable file is bundled. At import the CSS was moved to the token names of web-design-system-and-brand-tokens and the skill was made to follow the impeccable skill's playbooks and limits when that skill is installed. No CSS was rendered."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page."
         }
       ],
       "evaluations": []
@@ -1836,6 +1894,129 @@
           "date": "2026-11-30",
           "bump": "minor",
           "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "web-aeo-and-agent-readiness",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [
+        "a2ui-catalog-builder"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's generate_llms_txt.py (Python 3, standard library only). At import the skill's own A2UI payload format was removed in favour of a2ui-catalog-builder, which it now requires, the worked example was given a fictional company name, and external account steps were limited to drafting. The script was run on a two-page fixture; no answer engine was queried and the traffic figure is unverified."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Works through five stages or the one requested: a validated /llms.txt and Markdown twins, a canonical 3-tier value proposition with plain HTML pricing and comparison pages, JSON-LD that matches visible copy plus crawler policy, a 4-scenario prompt battery with scoring, and fast-action UX for embedded AI. Sends the component catalog and payload schema to a2ui-catalog-builder, which it requires. Drafts external account setup without changing accounts, and reports scores only for engines actually queried."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "web-design-system-and-brand-tokens",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "related": [
+        "inclusive-forms-and-ui-patterns",
+        "premium-web-craft-polish",
+        "website-audit-master",
+        "website-build-and-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's verify_tokens.py (Python 3, standard library only). At import host-specific names were removed and the intake step was changed to infer and state assumptions before asking. The script was run on the bundled reference tokens.css and reported 32 of 32 pairs passing AA; the fonts, Tailwind bridge and shadcn overrides were not built or rendered."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Settles five brand decisions from the request and the project, asking only for one that cannot be inferred, then writes BRAND.md, a three-tier tokens.css for the chosen themes with typography, spacing and radius scales, and a Tailwind v4 or shadcn bridge when the project uses them. Runs the bundled contrast script on the result and reports its actual output, or says it was not run. Requires no other skill and defines the token names that website-build-and-polish and inclusive-forms-and-ui-patterns use."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "web-performance-and-media-craft",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's check_media_budget.py (Python 3, standard library only). At import the worked example was given a fictional company name and the skill was made to say that the script checks markup and file sizes and does not measure Core Web Vitals. The script was run on a small fixture; no page was profiled."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Sets performance budgets first, then fixes the bottleneck: AVIF and WebP in picture elements with srcset and sizes, an eagerly loaded high-priority hero, explicit media dimensions, self-hosted subsetted WOFF2 with matched fallbacks, islands instead of large bundles and facades for third-party embeds. Runs the bundled media budget script and reports its output. States Core Web Vitals figures only when a tool measured them, naming the tool. Requires and names no other skill."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "website-audit-master",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "related": [
+        "a11y-semantic-audit",
+        "inclusive-forms-and-ui-patterns",
+        "premium-web-craft-polish",
+        "web-aeo-and-agent-readiness",
+        "web-design-system-and-brand-tokens",
+        "web-performance-and-media-craft",
+        "website-build-and-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's audit_html.py (Python 3, standard library only). At import the script stopped pairing on-fill text tokens such as --ink-on-accent with page backgrounds, which had reported the reference palette of web-design-system-and-brand-tokens as failing, and the rubric's token names were aligned with that skill. The script was run on a small fixture; the rubric was not applied to a live site."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "website-build-and-polish",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [
+        "web-design-system-and-brand-tokens"
+      ],
+      "related": [
+        "inclusive-forms-and-ui-patterns",
+        "premium-web-craft-polish",
+        "web-aeo-and-agent-readiness",
+        "web-performance-and-media-craft",
+        "website-audit-master"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import its own starter palette was removed in favour of web-design-system-and-brand-tokens, which it now requires, and its CSS was moved to that skill's token names. No page was built or rendered."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-03",
+          "bump": "initial",
+          "expectedBehavior": "Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run."
         }
       ],
       "evaluations": []
