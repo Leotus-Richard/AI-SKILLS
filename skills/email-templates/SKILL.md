@@ -2,7 +2,7 @@
 name: email-templates
 description: "Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -139,9 +139,24 @@ after the draft. The email is shown and not sent.
 
 This skill names no other skill.
 
+## Prerequisites
+
+- The `voice-profile` skill, which is installed with this one.
+- The facts the email carries: what happened, the ask, the dates and the names.
+- A mailbox or tracker tool only when the user points to one. Drafting needs none.
+
 ## Limitations
 
 - The templates are for work email and messages. They are not legal, HR or
   customer-contract wording.
 - A template cannot tell whether the recommendation in it is right. That
   judgment is the user's.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The draft has placeholders such as `<date>` | The fact was not in the material supplied | Ask the user for it. A placeholder is never filled with a guess |
+| The draft does not sound like the user | There is no voice profile, or it is thin | Say that no profile was applied, or build one with `voice-profile` from real samples |
+| The draft runs past one screen | Detail that belongs in a doc is in the email | Move the detail to a linked doc and keep the ask and the TL;DR |
+| Two templates fit | The message delivers bad news and also asks for a decision | Choose by the main intent, and say which template was used and why |

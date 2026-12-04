@@ -2,12 +2,18 @@
 name: latex
 description: "Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
 
 # LaTeX Response Formatting
+
+## Prerequisites
+
+- The output destination and its math renderer, when known.
+- The expression to format.
+- Nothing to install. Full TeX compilation is outside this skill.
 
 ## Instructions
 
@@ -27,6 +33,15 @@ The requested content with correctly scoped math formatting and unchanged semant
 Request: "Give me the quadratic formula inline and the Gaussian integral as a display equation." The reply goes to this toolkit's default chat output.
 
 Expected result: the first is written inline as `\( x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a} \)`. The second is display math, with `\[` and `\]` each on its own line around `\int_{-\infty}^{\infty} e^{-x^2} \, dx = \sqrt{\pi}`. In the reply neither sits inside a code fence; they are shown as code here only because this is a literal source example. Symbols and signs are unchanged, and the reply does not say the math rendered unless that was checked on the host.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| Math shows as raw source | The delimiters do not match the destination's renderer | Use the delimiters the host or the user specifies |
+| A command does not render | The renderer supports a subset of LaTeX | Use the supported subset, or state the limitation |
+| Currency or shell text turned into math | A dollar sign was read as a delimiter | Leave currency, shell and code strings as they are |
+| The math sits in a code block and is not rendered | It was fenced as code | Keep renderable math outside code fences and inline code |
 
 ## Reference and provenance
 

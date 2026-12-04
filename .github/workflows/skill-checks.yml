@@ -122,6 +122,10 @@ jobs:
       ENFORCE: ${{ vars.SKILL_TIER1_ENFORCE == 'true' }}
       MIN_SCORE: ${{ vars.SKILL_MIN_SCORE || '70' }}
       BASE_SHA: ${{ github.event.pull_request.base.sha }}
+      # Every skill keeps its license and provenance notes at its root, and
+      # scripts/validate.mjs requires them there. Tier 1 otherwise reports each
+      # as an unexpected file. Names are added to the evaluator's own list.
+      SKILLEVALUATOR_SCHEMA_ALLOWED_DIRS: LICENSE.txt,SOURCE.md,NOTICE.md
     steps:
       # The runner context isn't available in job-level env, so set the path here.
       - name: Set report directory

@@ -2,7 +2,7 @@
 name: principle-experience-first
 description: "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -34,5 +34,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: An export feature can ship this week with CSV, PDF and spreadsheet formats but no progress indicator or error message, or with CSV alone and both.
 
 Applying the principle: CSV ships alone, with a progress indicator, a clear message when the export is too large, and a file name the user can recognize. The other two formats wait until they can be finished to the same standard.
+
+## Prerequisites
+
+Nothing to install. It needs to be known who consumes the work: the end user, the colleague who imports it, or the next maintainer.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The diff balloons in the name of delight | Polish was applied to everything | Do the extra work the experience needs and keep the rest of the diff small |
+| Ten rough features shipped | Scope was not cut | Ship fewer features, each one polished |
+| A feature has no justification | It was added because it was easy | Remove it, or tie it to the central workflow |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

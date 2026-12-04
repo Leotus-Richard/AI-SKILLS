@@ -2,7 +2,7 @@
 name: principle-attack-the-premise
 description: "Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -34,5 +34,17 @@ Skills named here are optional. Apply this principle without them when they are 
 Situation: A job queue keeps backing up on two of eight workers. A retry policy and then a larger worker pool were tried, and the same backlog alert fired after each.
 
 Applying the principle: Both fixes assumed the load was spread evenly, so that premise is written down and a script counts queued jobs per worker on each run. The same two workers hold most of the backlog every time, because jobs are hashed by tenant and two tenants dominate. The hash key is changed so that no worker draws the heavy tenants on every run. No rebalancer is added.
+
+## Prerequisites
+
+Nothing to install. It needs at least two failed fixes that share a premise, and a way to count the imbalance per actor on each run.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A third fix is started before the premise is written down | The fixes look different from each other | Stop. Write the one sentence that every failed fix assumed |
+| The census is even across actors | The premise is not the cause | Look for the cause elsewhere and keep the census as evidence |
+| The asymmetry is compensated for and stays | A balancing step was added on top | Rotate, randomize or move the role, so no actor holds it on every run |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

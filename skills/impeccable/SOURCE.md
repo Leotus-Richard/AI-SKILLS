@@ -29,3 +29,7 @@ Added a Contradictions section that says which rules apply when `a11y-semantic-a
 ## Changes in 2.2.0 (4 December 2026)
 
 The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text. In `references/upstream/reference/optimize.md`, the Basic Latin `unicode-range` is written `U+20-7F`, the same range without its leading zeros, because SkillEvaluator's PII check read the zero-padded form as a phone number. Upstream SHA-256 `6d368b679a0ed1815812815de65863b5840d419589dfbda06224c01149240287`; current `d39aeb962665a43b3500f90272843bfe4c66370b631a5f88726814055d1624cd`.
+
+## Changes in 2.3.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

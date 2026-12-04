@@ -2,7 +2,7 @@
 name: principle-test-behavior-not-implementation
 description: "Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -30,5 +30,17 @@ Keep relation checks across table rows (a key in two tables, a parent that exist
 Situation: A test for `formatPrice` asserts `expect(formatPrice(1999)).toBeDefined()`.
 
 Applying the principle: That test would pass if the function returned any value at all. It is rewritten to call the function with one concrete input and assert the literal output: `expect(formatPrice(1999)).toBe('$19.99')`.
+
+## Prerequisites
+
+Nothing to install. It needs the project's test runner and the code under test.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A test passes when the function returns `undefined` | The assertion is loose | Call the subject with one concrete input and assert the literal output |
+| A test only checks that a mock was called | It asserts the call, not the payload | Assert the payload the mock received |
+| The expected value comes from the code under test | The test restates the implementation | Write the expected value as a literal |
 
 _Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-test-behavior-not-implementation/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

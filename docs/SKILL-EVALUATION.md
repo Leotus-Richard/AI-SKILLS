@@ -178,3 +178,22 @@ A local Tier 1 run over all 65 skills, with SkillEvaluator 1.0.1 and the baselin
 
 One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `show-me-your-work` keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
 
+## Tier 1 low findings closed on 2026-12-04
+
+Three low findings from the same run were closed in that day's later versions.
+
+**Prerequisites and Troubleshooting.** 57 skills had neither section, and each absence cost five points on the reliability score. Every skill now has both. A workflow skill lists the inputs, tools and access it needs, and a table of failures it can really hit. The 24 principle skills need nothing installed, so their Prerequisites section is one line, and their Troubleshooting table lists the common ways the principle is misapplied, each corrected from the principle's own rules. That text is this library's, not upstream's, and each `SOURCE.md` says so.
+
+**`LICENSE.txt` and `SOURCE.md` at the skill root.** Tier 1 reported both as unexpected files in all 65 skills, and `NOTICE.md` in `impeccable`. The layout stays as it is:
+
+- A license at the root of a package is the common convention, and `scripts/validate.mjs`, the archive build and their tests require both files there.
+- Moving them into `references/` would be a version bump for all 65 skills, would change every in-skill pointer to `LICENSE.txt`, and would place a license among the files an agent is told to read.
+
+The Tier 1 job in `skill-checks.yml` sets `SKILLEVALUATOR_SCHEMA_ALLOWED_DIRS` to `LICENSE.txt,SOURCE.md,NOTICE.md`, which adds those names to the evaluator's list of expected entries. The variable is meant for folder names, but the check compares names only. Set the same variable for a local run to get the result CI gets:
+
+```sh
+SKILLEVALUATOR_SCHEMA_ALLOWED_DIRS=LICENSE.txt,SOURCE.md,NOTICE.md skillevaluator tier1 skills/<name> --no-llm
+```
+
+One related finding is accepted and stays visible. The Hermes harness check reports, as information, that Hermes loads only a skill's `references/`, `templates/`, `assets/` and `scripts/` folders. On that host the license and provenance notes do not travel with the skill. The notes remain in this repository and in every archive built from it.
+

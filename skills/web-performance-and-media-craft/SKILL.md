@@ -2,7 +2,7 @@
 name: web-performance-and-media-craft
 description: "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -24,6 +24,12 @@ block Interaction to Next Paint (INP).
 | AVIF/WebP `<picture>`, `srcset`/`sizes`, LCP hero preload, CLS=0 dimensions, LQIP, SVG cleanup | `references/image-optimization-playbook.md` |
 | LCP/INP/CLS diagnostic playbooks, WOFF2 font loading, islands/partial hydration, 3rd-party facades, budgets | `references/cwv-and-js-budgets.md` |
 | Automated static check for asset bytes, formats, `width`/`height`, lazy hero, and missing `alt` | `scripts/check_media_budget.py` |
+
+## Prerequisites
+
+- Python 3 for `scripts/check_media_budget.py`. It needs no packages.
+- The site's source or built output, with its image files.
+- For the image recipes: the image tools as dev dependencies in the project's lockfile. For a Core Web Vitals number: a measuring tool such as Lighthouse, or field data.
 
 ## Instructions: 5-Step Performance & Media Workflow
 
@@ -192,3 +198,12 @@ This skill works by itself, requires no other skill and names none. Its markup r
 `<details>` and `<dialog>` before JavaScript widgets, explicit media dimensions, `alt` on every
 image) agree with the accessibility skills in this library, so it can be installed beside them.
 
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The script exits non-zero | It found an `ERROR`, or a `WARN` with `--strict` | Fix each reported item and run it again |
+| The script cannot be found | It was run from the project with a relative path | Give the script's full path inside this skill's folder |
+| An image command is not found | The tool is not installed in the project | Add it as a dev dependency with the user's go-ahead, so the lockfile pins the version |
+| There is no LCP, INP or CLS number | The script checks markup and file sizes only | Measure with a tool and name it, or say that nothing was measured |
+| Python 3 is not available | The environment has no interpreter | Check the same items by hand and say the script was not run |

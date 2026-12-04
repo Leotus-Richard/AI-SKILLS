@@ -2,7 +2,7 @@
 name: web-aeo-and-agent-readiness
 description: "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -28,6 +28,12 @@ which installs with this one.
 | 4-scenario AEO eval prompt battery, multi-model scoring, dark-traffic attribution | `references/aeo-eval-prompt-battery.md` |
 | Embedded AI UX: native components instead of chat walls, System 1 and System 2 speeds, simplicity | `references/agentic-ui-a2ui-and-system1.md` |
 | Scaffold or validate `/llms.txt` from a local site directory | `scripts/generate_llms_txt.py` |
+
+## Prerequisites
+
+- Python 3 for `scripts/generate_llms_txt.py`. It needs no packages.
+- The site's source or built output directory, and its public base URL.
+- The `a2ui-catalog-builder` skill, which installs with this one, for embedded agent UI.
 
 ## Instructions: 5-Stage Agent-Readiness Workflow
 
@@ -206,3 +212,13 @@ no embedded AI feature.
 - `a2ui-catalog-builder` is required and installs with this skill. Stage 5 sends the catalog and
   payload design to it, and this skill keeps to the UX around it. Nothing else is required.
 - Stages 1 to 4 need no other skill.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The script cannot be found | It was run from the project with a relative path | Give the script's full path inside this skill's folder |
+| `--validate` reports a problem | The `llms.txt` is malformed, or an entry is broken | Fix each reported item and validate again before calling the work complete |
+| Python 3 is not available | The environment has no interpreter | Check `llms.txt` by hand against the format in the references, and say the script was not run |
+| The draft lists pages that should not be public | The root directory holds drafts or private routes | Point `--root` at the built public output and review the draft before saving it |
+| Facts in `llms.txt` or JSON-LD differ from the page | They were written separately from the page | Take every claim and price from the visible page |

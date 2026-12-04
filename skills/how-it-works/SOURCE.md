@@ -26,3 +26,7 @@ The description no longer says "use why for historical motivation". `why` is a p
 ## Changes in 2.1.0 (4 December 2026)
 
 The `## Workflow` heading became `## Instructions` and an `## Examples` section with one worked request and result was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. This is the library's own text. Step 2 now says to use the templates it names.
+
+## Changes in 2.2.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

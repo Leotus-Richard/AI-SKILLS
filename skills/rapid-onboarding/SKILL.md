@@ -2,7 +2,7 @@
 name: rapid-onboarding
 description: "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -130,9 +130,24 @@ This skill requires no other skill. It names one optional companion.
   graph; this one decides what belongs in which bucket and what to learn by
   doing.
 
+## Prerequisites
+
+- The material to learn from: the codebase, docs, meeting notes or a domain brief.
+- For processes: a local environment where build and test commands are safe to run.
+- A place to keep notes, or the reply when nothing persists between sessions.
+
 ## Limitations
 
 - The framework organizes learning. It does not replace doing the work or
   time with the people who know the system.
 - A concept map drawn from documents can be out of date. Date it and say
   what it was drawn from.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The notes are a pile of copied content | All information was treated the same | Sort it into the three buckets, and keep reference facts as paths and links |
+| A process fails when run | The environment is not set up, or the docs are out of date | Record the failure in the question log. Ask before running anything that changes shared systems |
+| The concept map is wrong | It was drawn from documents and not checked | Mark the unchecked relationships, check them in the source, and date the map |
+| The question log only grows | Resolved questions are not being closed | Review it each session and move resolved questions out of the open list |

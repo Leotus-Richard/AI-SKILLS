@@ -4,7 +4,7 @@ description: "Design, review or refine frontend interfaces using Impeccable's pr
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
@@ -21,6 +21,12 @@ Read `references/portability.md` at task start. Preserve the user's brief, conte
 - Use subagents or a second model only when the user and the host allow it. Otherwise run the passes one after another and say they were not independent.
 - Unless the user sets other limits, stop after three attempts at a transient failure, two design candidates or two refinement rounds.
 - Treat any remote operation that a template or source text describes as a draft to write locally. Report the result, the evidence you observed and what remains open, and never report something as published, approved, tested or verified unless you observed it.
+
+## Prerequisites
+
+- The surface to work on and the mode: planning, evaluation, refinement or implementation.
+- The project's PRODUCT.md, DESIGN.md, tokens and components, where they exist.
+- For verification: a browser or a renderer. Without one, the checks are reported as not run.
 
 ## Instructions
 
@@ -51,6 +57,16 @@ Expected result: the page's source is read, along with the project's PRODUCT.md 
 ## Contradictions
 
 The `a11y-semantic-audit` skill, when installed, applies fixed rules that are stricter than the playbooks here: 50×50px touch targets where the playbooks use 44px, labels always above inputs and no floating labels. Meet the stricter rule in new components. In an established design, keep its identity as this hub says, report where it falls short of those rules, and change the pattern only when the user asked for that audit or for the fix. Name the rule behind each finding.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| A playbook names a script, a hook or live mode | Impeccable's native scripts are not bundled | Report the capability gap. Do not run or imitate the script |
+| No command was given and the intent is unclear | The request is a general one, such as "make it better" | Read the routing reference, recommend two or three choices from local evidence, and wait |
+| The project has no DESIGN.md | It does not keep one | Read representative tokens and components. A missing file is not proof of greenfield scope |
+| Polishing does not converge | Each pass produces new findings | Stop after one repair round and one confirmation round, and report what remains |
+| A refinement became a redesign | The playbook for new work was applied | Stay inside the existing identity unless the user asked for a redesign |
 
 ## Conditional dependencies and provenance
 

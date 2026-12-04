@@ -41,3 +41,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`, `references/dashboards-an
 ## Changes in 1.1.0 (4 December 2026)
 
 An `## Instructions` section listing Steps 1 to 4 was added and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. In `references/forms-and-wizards.md` the phone-format examples were reworded, because the PII check read one of them as a real number. The rule is the same.
+
+## Changes in 1.2.0 (4 December 2026)
+
+`## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.

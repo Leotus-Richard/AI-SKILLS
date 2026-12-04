@@ -2,7 +2,7 @@
 name: status-updates
 description: "Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -142,9 +142,25 @@ draft. Nothing is posted.
 
 This skill names no other skill.
 
+## Prerequisites
+
+- The `voice-profile` skill, which is installed with this one.
+- The period's work items: a tracker, the repository history or what the user pastes.
+- A tracker or chat tool only when the environment has one and the request covers it.
+
 ## Limitations
 
 - An update is only as complete as the tracker. Work that was never recorded
   will be missing: ask the user what the record leaves out.
 - The skill reports status. It does not judge whether the goals were the
   right ones.
+
+## Troubleshooting
+
+| Symptom | Cause | Solution |
+| --- | --- | --- |
+| The update misses work the user did | It was never recorded in the tracker | Ask the user what the record leaves out |
+| A goal has no metric | None was found in the sources | Flag the gap and ask what to cite. Do not invent a number |
+| A weekly update philosophizes, or a quarterly one lists tasks | The altitude does not match the cadence | Rewrite at the cadence's altitude: activity, change or meaning |
+| A blocker stands alone | It has no mitigation or ask | Add both, or ask the user for them |
+| The draft does not sound like the user | There is no voice profile | Say that no profile was applied, or build one with `voice-profile` |
