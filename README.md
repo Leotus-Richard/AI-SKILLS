@@ -24,6 +24,14 @@ npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent 
 
 The [catalog](docs/CATALOG.md#dependencies) lists each skill's requirements, and `npm run skills:install` does the same from a checkout.
 
+npm 12 and newer refuse to fetch a package from Git by default, so that command stops with `EALLOWGIT` there. Add `--allow-git=root` before the package:
+
+```sh
+npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code
+```
+
+[Installation](docs/INSTALLATION.md#with-npm-12-or-newer) says what the flag does and how to install without it.
+
 The CLI also supports agents such as `claude-code` and `cursor`. Installation is project-scoped by default; `--global` selects the user scope, and `--copy` uses independent files instead of links. See [installation](docs/INSTALLATION.md) for local checkout commands, updates, Windows considerations, and Perplexity imports.
 
 These are reusable skill files. This repository does not promise native plugin registration, a hosted tool server, or identical tool capabilities across agents. Installing instructions is separate from having the files, tools, account access, and context that a task requires.
