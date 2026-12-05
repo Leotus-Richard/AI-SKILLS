@@ -27,7 +27,7 @@ The [catalog](CATALOG.md) is the repository's browsing view. Do not confuse sour
 Choose a named skill and target agent explicitly:
 
 ```sh
-npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill graph-engineering --agent codex
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill agent-workflow-graphs --agent codex
 ```
 
 For another supported agent, substitute `--agent claude-code` or `--agent cursor`. The CLI also accepts more than one target, for example `--agent codex claude-code`. These names select the CLI's supported agent layouts; they do not install those agents or enable an account feature.
@@ -41,7 +41,7 @@ npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill grill-with-docs --ag
 The CLI normally offers linked installation. Use `--copy` when independent files are preferred or symlink support is unavailable, including some Windows configurations:
 
 ```sh
-npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill interrogate --agent cursor --copy
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill adversarial-review --agent cursor --copy
 ```
 
 Copies do not change when you edit the repository checkout; update installed skills deliberately. Avoid `--all` unless you intend to select every skill and every available agent. The external [CLI command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md#skills-add) defines source formats, flags, authentication, and installation methods.
@@ -71,6 +71,15 @@ npm run skills:install -- --skill wayfinder --agent codex --copy
 | `--source <path or owner/repo>` | Installs from somewhere other than this checkout |
 
 Skills listed under `related` are optional. The text names them as companions or alternatives, and the skill works without them, so they are not installed unless you ask. `--with-related` goes one level only: it adds the named skills' related skills, not those skills' own related skills.
+
+A skill that was renamed keeps its former names in the registry. `npm run skills:install` accepts a former name, installs the skill under its current name and says so:
+
+```sh
+npm run skills:install -- --skill interrogate --agent codex --copy
+# interrogate is now named adversarial-review.
+```
+
+The Skills CLI does not read the registry, so `npx skills add` needs the current name. The [catalog](CATALOG.md#former-names) lists both. An installed copy keeps its old folder name until you remove it and install the skill again.
 
 An upload ZIP cannot install anything, so each ZIP carries the skills it requires under `required-skills/`, and its `SKILL.md` ends with a list of where they are.
 
@@ -119,15 +128,15 @@ npm run skills:list
 The repository scripts run the pinned local CLI:
 
 ```sh
-npm run skills:install -- --skill graph-engineering --agent codex --copy
+npm run skills:install -- --skill agent-workflow-graphs --agent codex --copy
 npm run skills:check
-npm run skills:update -- graph-engineering --project
+npm run skills:update -- agent-workflow-graphs --project
 ```
 
 `skills:install` also adds the skills the named ones require. These commands operate in the checkout's current project scope unless a scope option says otherwise. To install the checkout's skills into a different project, run the CLI from that target project and give the skill directory as a source:
 
 ```sh
-npx --yes skills@1.7.4 add ../AI-SKILLS/skills --skill graph-engineering --agent codex --copy
+npx --yes skills@1.7.4 add ../AI-SKILLS/skills --skill agent-workflow-graphs --agent codex --copy
 ```
 
 Adjust the source path to the actual checkout location. Keep canonical source changes under `skills/`; local agent installation directories and this repository's installation lock are ignored.
@@ -139,7 +148,7 @@ From the project where the skills were installed:
 ```sh
 npx --yes skills@1.7.4 list --agent codex
 npx --yes skills@1.7.4 check
-npx --yes skills@1.7.4 update graph-engineering --project
+npx --yes skills@1.7.4 update agent-workflow-graphs --project
 ```
 
 Use `--global` for an intentionally global update. `check` is a read-only availability check; `update` changes installed skill files. Neither command regenerates this repository's catalog or updates its source skills. Review relevant upstream/source changes before relying on a changed workflow.

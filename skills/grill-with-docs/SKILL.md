@@ -2,7 +2,7 @@
 name: "grill-with-docs"
 description: "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder."
 metadata:
-  version: "1.3.0"
+  version: "1.3.1"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, design-review, interviewing, domain-modeling, adr, glossary]
 ---
@@ -149,7 +149,7 @@ For each artifact, distinguish text prepared for saving from a file actually cre
 ## Contradictions
 
 - The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. It does not apply to this interview. The user's answers are the output, so ask and wait for them.
-- The `interrogate` skill, when installed, also stress-tests a design, but by reviewing it without the user. Use this skill when the user wants to be questioned or the decisions are still theirs to make. Use `interrogate` when they want findings on a design or diff that already exists.
+- The `adversarial-review` skill, when installed, also stress-tests a design, but by reviewing it without the user. Use this skill when the user wants to be questioned or the decisions are still theirs to make. Use `adversarial-review` when they want findings on a design or diff that already exists.
 
 ## Prerequisites
 

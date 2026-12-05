@@ -142,6 +142,8 @@ export async function createCatalog(repoRoot) {
     const version = typeof metadata.metadata?.version === 'string' ? metadata.metadata.version : null;
     skills.push({
       name: metadata.name,
+      // Left out when the skill was never renamed, so its catalog entry stays the same.
+      ...(Array.isArray(entry.aliases) && entry.aliases.length ? { aliases: sortedNames(entry.aliases) } : {}),
       version,
       description: metadata.description,
       category: entry.category,
@@ -249,6 +251,13 @@ export function renderCatalogMarkdown(catalog, { linkMode = 'source' } = {}) {
     lines.push('');
   }
   lines.pop();
+  const renamed = catalog.skills.filter(skill => skill.aliases?.length);
+  if (renamed.length) {
+    lines.push('', '## Former names', '', 'A renamed skill keeps its old name under `aliases` in `registry/skills.json`. The repository installer accepts an old name and installs the skill under its current one.', '', '| Former name | Current name |', '| --- | --- |');
+    for (const [alias, name] of renamed.flatMap(skill => skill.aliases.map(alias => [alias, skill.name])).sort((a, b) => compareText(a[0], b[0]))) {
+      lines.push(`| \`${alias}\` | \`${name}\` |`);
+    }
+  }
   lines.push('', ...renderDependencies(catalog, linkMode));
   if (catalog.contradictions?.length) lines.push('', ...renderContradictions(catalog, linkMode));
   lines.push('', '## Tested with', '', 'Every live evaluation (`skill-eval.yml`) of each skill\'s current version, newest first, from `registry/skills.json`. A result speaks only for the models it names: the same skill can help one model and not another. Lift is the Tier 3 score with the skill minus the score without it.', '');

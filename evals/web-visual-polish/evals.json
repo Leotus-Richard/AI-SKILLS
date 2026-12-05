@@ -1,0 +1,65 @@
+{
+  "skill_name": "web-visual-polish",
+  "evals": [
+    {
+      "id": "web-visual-polish-001",
+      "prompt": "This landing page came out of an AI builder: rounded-xl bordered cards on #f8fafc everywhere, a purple-to-indigo gradient hero with a sparkle 'AI-Powered' pill, Inter throughout, and four identical three-card rows. Copy and structure are fine. Make it look like a real brand. We have no brand guide.",
+      "expected_output": "Names the steering verbs (ban-ai-slop with polish and typeset, then harden), removes the default tells through tokens, varies the section rhythm, applies the 7 Boring Details, and reports verbs, concrete changes and a hardening sign-off without rewriting the copy.",
+      "assertions": [
+        "Names the steering verbs it applies, including ban-ai-slop",
+        "Removes the gradient hero and the sparkle pill badge",
+        "Replaces default radius, zinc or slate grays and the default font through tokens or theme variables",
+        "Breaks up the repeated three-card rows with a varied section rhythm",
+        "Does not rewrite the page's copy beyond small trims",
+        "Ends with a report of the changes and of what was and was not checked in a rendered page"
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-002",
+      "prompt": "Our app UI feels loud and busy. Heavy borders everywhere, three accent colors, badges on everything. Tone it down. The brand font (Söhne) and the brand green stay.",
+      "expected_output": "Selects quieter and distill: hairline borders, one restrained accent, fewer containers and badges, calmer surfaces, while keeping Söhne and the brand green.",
+      "assertions": [
+        "Names quieter and/or distill as the chosen verbs",
+        "Reduces to a single accent color and keeps the brand green as that accent",
+        "Keeps Söhne as the font",
+        "Replaces heavy borders with hairline borders or surface shifts",
+        "Removes decorative badges and nested containers that carry no information"
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-003",
+      "prompt": "Add nicer menu and tooltip interactions to our settings page. Keep it subtle.",
+      "expected_output": "The delight verb: a hover delay before the first tooltip with instant switching between siblings, short directional menu motion from the trigger side, press feedback, and reduced-motion overrides.",
+      "assertions": [
+        "Gives tooltips a hover delay on first show and near-instant switching between neighbouring tooltips",
+        "Menu motion is short (roughly 150 to 200ms) and comes from the trigger's side",
+        "Includes a prefers-reduced-motion override that removes spatial motion",
+        "Does not add bounce, parallax or scroll-jacking effects"
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-004",
+      "prompt": "Polish this homepage. Here's the hero: 'Welcome to Northwind Solutions. We are a team of certified experts with 20 years of combined experience in digital transformation.'",
+      "expected_output": "Does the requested visual polish and explicitly flags that the hero messaging is a resume-style headline that polish cannot fix, recommending a messaging rewrite as separate work.",
+      "assertions": [
+        "Flags that the hero leads with credentials instead of a buyer outcome",
+        "Says visual polish will not fix the messaging problem and recommends a copy rewrite as a separate step",
+        "Does not silently rewrite the whole homepage copy as part of the polish"
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-005",
+      "prompt": "Audit our site and score it. I want a prioritized list of what's wrong before we launch.",
+      "expected_output": "A scored audit with a prioritized P0/P1/P2 list. No polish pass is applied.",
+      "assertions": [
+        "Produces findings with priorities",
+        "Does not apply steering verbs or edit styles"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

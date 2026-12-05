@@ -13,7 +13,7 @@ Use the external [Vercel Skills CLI](https://github.com/vercel-labs/skills/tree/
 npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --list
 
 # Install one skill into the current project for Codex
-npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill graph-engineering --agent codex
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill agent-workflow-graphs --agent codex
 ```
 
 Each skill installs on its own. A few require another skill, and this command adds whatever the named skills require. Run it in the project that will use them, pinned to a tag or commit:

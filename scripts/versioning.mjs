@@ -43,7 +43,7 @@ export function readSkillVersion(text, source = 'SKILL.md') {
  */
 export function findVersionIssues(changed) {
   const issues = [];
-  for (const { name, baseText, headText } of changed) {
+  for (const { name, baseText, headText, renamedFrom } of changed) {
     if (headText === null) continue; // Deleted skills need no version.
     const head = readSkillVersion(headText, `skills/${name}/SKILL.md`);
     if (!parseSemver(head)) {
@@ -57,6 +57,8 @@ export function findVersionIssues(changed) {
     if (!parseSemver(base)) continue; // The base predates versioning; the first label is accepted.
     if (compareSemver(head, base) <= 0) {
       issues.push(`${name}: files changed but metadata.version is ${head}; bump it above ${base} (MAJOR for contract changes, MINOR for additions, PATCH for fixes)`);
+    } else if (renamedFrom && parseSemver(head)[0] === parseSemver(base)[0]) {
+      issues.push(`${name}: renamed from ${renamedFrom} at ${base}, and a rename is a MAJOR change; metadata.version is ${head}`);
     }
   }
   return issues;
