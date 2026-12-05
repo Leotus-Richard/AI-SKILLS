@@ -2,7 +2,7 @@
 
 Adapted from pstack's `principle-type-system-discipline` skill in [cursor/plugins](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack), pinned to commit `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`.
 
-- Upstream file: <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md>
+- Upstream file: `SKILL.md` in <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline>
 - Upstream SHA-256: `2e492cef34bb25a20b9115df61f9ef3a9837e3fda144ffda8079e5f45a1b72e8`. The text was checked against it before conversion.
 
 `SKILL.md` is the upstream text with these changes:
@@ -23,3 +23,7 @@ History:
 - 2.3.0 (4 December 2026): `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). Both are this library's additions, not upstream text. The troubleshooting rows restate the principle's own rules as misapplications and corrections.
 
 The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.
+
+## Changes in 3.0.0 (4 December 2026)
+
+Renamed from `principle-type-system-discipline` to `principle-make-illegal-states-unrepresentable`, so the name states the rule the principle gives. The title is now "Make Illegal States Unrepresentable (Type System Discipline)", which keeps the upstream title in brackets; other principles still call this one "Type System Discipline" in their text. The registry keeps `principle-type-system-discipline` under `aliases`, so the installer still accepts it and prints the current name. The link to the upstream original gives its folder and the file name apart, because SkillSpector reads a path ending in another name and `SKILL.md` as a reference to another installed skill. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.

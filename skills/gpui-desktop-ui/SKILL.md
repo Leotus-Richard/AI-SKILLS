@@ -23,7 +23,7 @@ GPUI is pre-1.0 and changes between versions. The single most useful step is the
 
 Not for web-view desktop apps such as Tauri or Electron, for other Rust UI toolkits, or for choosing between frameworks. If the project uses a fork or a component crate built on GPUI, this skill covers only the upstream API underneath it.
 
-This skill covers GPUI's mechanics, not visual design. For decisions about layout, hierarchy, typography and copy, use the `impeccable` skill when it is installed.
+This skill covers GPUI's mechanics, not visual design. For decisions about layout, hierarchy, typography and copy, use the `web-design-playbooks` skill when it is installed.
 
 ## Scope
 

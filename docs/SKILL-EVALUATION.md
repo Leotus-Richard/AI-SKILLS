@@ -184,7 +184,7 @@ Three low findings from the same run were closed in that day's later versions.
 
 **Prerequisites and Troubleshooting.** 57 skills had neither section, and each absence cost five points on the reliability score. Every skill now has both. A workflow skill lists the inputs, tools and access it needs, and a table of failures it can really hit. The 24 principle skills need nothing installed, so their Prerequisites section is one line, and their Troubleshooting table lists the common ways the principle is misapplied, each corrected from the principle's own rules. That text is this library's, not upstream's, and each `SOURCE.md` says so.
 
-**`LICENSE.txt` and `SOURCE.md` at the skill root.** Tier 1 reported both as unexpected files in all 65 skills, and `NOTICE.md` in `impeccable`. The layout stays as it is:
+**`LICENSE.txt` and `SOURCE.md` at the skill root.** Tier 1 reported both as unexpected files in all 65 skills, and `NOTICE.md` in `web-design-playbooks` (then named `impeccable`). The layout stays as it is:
 
 - A license at the root of a package is the common convention, and `scripts/validate.mjs`, the archive build and their tests require both files there.
 - Moving them into `references/` would be a version bump for all 65 skills, would change every in-skill pointer to `LICENSE.txt`, and would place a license among the files an agent is told to read.

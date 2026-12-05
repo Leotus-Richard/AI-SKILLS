@@ -91,7 +91,7 @@ This skill works by itself and requires no other skill. It names two optional co
 
 ## Contradictions
 
-- The `impeccable` skill, when installed, works within a product's established design and uses platform minimums, such as 44×44px touch targets on the web. The directives here are stricter house rules. Apply them to new components. In an established design, report where it falls short and name the rule behind each finding (50px here, 44px platform minimum), and change the established pattern only when the user asked for this audit or for the fix.
+- The `web-design-playbooks` skill, when installed, works within a product's established design and uses platform minimums, such as 44×44px touch targets on the web. The directives here are stricter house rules. Apply them to new components. In an established design, report where it falls short and name the rule behind each finding (50px here, 44px platform minimum), and change the established pattern only when the user asked for this audit or for the fix.
 - The `gpui-desktop-ui` skill, when installed, builds native Rust interfaces with no HTML. The element and ARIA rules here do not apply to GPUI code. Apply only the rules that do not depend on HTML: every action reachable from the keyboard, persistent labels, large enough targets and undo for reversible destructive actions.
 
 ## Troubleshooting

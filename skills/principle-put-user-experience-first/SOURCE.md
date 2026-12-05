@@ -2,7 +2,7 @@
 
 Adapted from pstack's `principle-experience-first` skill in [cursor/plugins](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack), pinned to commit `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`.
 
-- Upstream file: <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md>
+- Upstream file: `SKILL.md` in <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first>
 - Upstream SHA-256: `58903529d733b1c1a7c9ccf127d45ef3c7d0d9f0b81164a4dc6b80efe6f2912b`. The text was checked against it before conversion.
 
 `SKILL.md` is the upstream text with these changes:
@@ -20,3 +20,7 @@ History:
 - 2.3.0 (4 December 2026): `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). Both are this library's additions, not upstream text. The troubleshooting rows restate the principle's own rules as misapplications and corrections.
 
 The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.
+
+## Changes in 3.0.0 (4 December 2026)
+
+Renamed from `principle-experience-first` to `principle-put-user-experience-first`, so the name states the rule the principle gives. The title is now "Put User Experience First (Experience First)", which keeps the upstream title in brackets; other principles still call this one "Experience First" in their text. The registry keeps `principle-experience-first` under `aliases`, so the installer still accepts it and prints the current name. The link to the upstream original gives its folder and the file name apart, because SkillSpector reads a path ending in another name and `SKILL.md` as a reference to another installed skill. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.

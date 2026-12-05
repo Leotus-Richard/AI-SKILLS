@@ -1,13 +1,13 @@
 ---
-name: principle-build-the-lever
+name: principle-build-the-tool
 description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
 metadata:
-  version: "2.3.0"
+  version: "3.0.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
 
-# Build the Lever
+# Build the Tool (Build the Lever)
 
 When the work isn't trivial, build the tool that does it instead of doing it by hand.
 
@@ -24,7 +24,7 @@ Default to building the lever. Skip it only when the task is trivial, a couple o
 - Applying this principle produces a file. If you cited it and there is no codemod, script, generator, or delegate skill in the diff, you didn't apply it.
 - Commit the lever when the work outlives the session.
 
-The bar is triviality, not repetition. A one-off still earns a lever when the lever is what makes the work checkable. Per the Laziness Protocol (the **principle-laziness-protocol** skill), build the smallest script that does or proves the job, never a framework.
+The bar is triviality, not repetition. A one-off still earns a lever when the lever is what makes the work checkable. Per the Laziness Protocol (the **principle-make-the-smallest-change** skill), build the smallest script that does or proves the job, never a framework.
 
 Distinct from Encode Lessons in Structure (the **principle-encode-lessons-in-structure** skill), which makes a recurring instruction a durable guardrail. This is throughput and reviewability on the work in front of you. For scripting the verification itself, see Prove It Works (the **principle-prove-it-works** skill).
 
@@ -50,4 +50,4 @@ Nothing to install. It needs a task that is more than a couple of obvious edits,
 | The lever became a framework | It was built for cases that do not exist | Build the smallest script that does or proves the job |
 | The tool's output differs from the hand-done unit | The recipe was not learned first | Do one unit by hand, rerun the tool on that unit and diff the two |
 
-_Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+_Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

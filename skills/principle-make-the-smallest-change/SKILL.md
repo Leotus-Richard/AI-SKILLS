@@ -1,13 +1,13 @@
 ---
-name: principle-laziness-protocol
+name: principle-make-the-smallest-change
 description: "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
 metadata:
-  version: "2.3.0"
+  version: "3.0.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
 
-# Laziness Protocol
+# Make the Smallest Change (Laziness Protocol)
 
 Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.
 
@@ -18,7 +18,7 @@ Apply when refactoring, evaluating diff size, or tempted to add abstractions, la
 
 **Contradictions:**
 - The **principle-redesign-from-first-principles** skill, when installed, says not to bolt a new requirement onto an existing design. Follow it when the requirement changes what the design assumes. Make the smallest change when the design's assumptions still hold.
-- The **principle-experience-first** skill, when installed, chooses user delight over implementation convenience. Where the user's experience needs more than the smallest diff, do that work, and keep everything else small.
+- The **principle-put-user-experience-first** skill, when installed, chooses user delight over implementation convenience. Where the user's experience needs more than the smallest diff, do that work, and keep everything else small.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
 
@@ -40,4 +40,4 @@ Nothing to install. It needs the diff or the design under consideration.
 | One decision is made in several places | It has no single source of truth | Put it behind one and pass the result as a simple flag |
 | The user's experience got worse to keep the diff small | Smallness was applied to what the user gets | Do the work the experience needs and keep everything else small |
 
-_Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+_Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
