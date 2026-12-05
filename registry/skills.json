@@ -684,6 +684,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Adds an optional EARS product specification with stable requirement IDs, observable acceptance criteria and a worked handoff to the technical design."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Adds an optional Python checker that flags duplicate IDs, malformed EARS statements, and missing or unmatched acceptance criteria in the documented tables."
         }
       ],
       "evaluations": []

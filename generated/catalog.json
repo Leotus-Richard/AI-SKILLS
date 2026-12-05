@@ -562,7 +562,7 @@
       "aliases": [
         "design-reviews"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -607,12 +607,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Adds an optional EARS product specification with stable requirement IDs, observable acceptance criteria and a worked handoff to the technical design.",
           "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Adds an optional Python checker that flags duplicate IDs, malformed EARS statements, and missing or unmatched acceptance criteria in the documented tables.",
+          "version": "2.2.0"
         }
       ],
       "path": "skills/design-docs",
-      "fileCount": 4,
-      "uncompressedBytes": 25144,
-      "contentSha256": "064ab943ceee1eda4d0ec2ec585ae7ba0d62baee95b2e03367187adc16595e67"
+      "fileCount": 5,
+      "uncompressedBytes": 28522,
+      "contentSha256": "1de1d2f238e74d23d76615cf02f6750af8852fa6cb6a05b1ca46c8a92a118a19"
     },
     {
       "name": "deslop",
