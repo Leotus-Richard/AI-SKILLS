@@ -254,6 +254,34 @@
       "contentSha256": "8047191fbbeac5e28351816bcd27c6fda1a0f310272be1198fe9761b6d779d8c"
     },
     {
+      "name": "ci-failure-triage",
+      "version": "1.0.0",
+      "description": "Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Adapted from the Apache-2.0 CI triage package in the supplied agent-skills-library archive. Its digest and adaptation notes are in SOURCE.md.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Classifies sanitized CI evidence into a seven-field JSON diagnosis with a stable repository/job/error-class key and a manual fallback for inconclusive inputs.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/ci-failure-triage",
+      "fileCount": 4,
+      "uncompressedBytes": 15026,
+      "contentSha256": "bc29bcfa1b4f9f2bbdca0935af35fef3f9619fa01f35f22c50ef1fe8128cdb16"
+    },
+    {
       "name": "commit-workflow",
       "version": "1.4.0",
       "description": "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work.",
