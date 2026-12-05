@@ -2,7 +2,7 @@
 name: personas
 description: "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -129,9 +129,9 @@ The doc is not changed.
 This skill requires no other skill. It names two optional companions. Use
 one only when it is installed.
 
-- **`design-reviews`** has the architecture and product design review
+- **`design-docs`** has the architecture and product design review
   templates these personas feed and pre-review.
-- **`interrogate`** reviews a design or diff for correctness and
+- **`adversarial-review`** reviews a design or diff for correctness and
   maintainability against its own rubric. Reviewer personas check the doc
   from each stakeholder's concerns. For a full pre-review, run both and keep
   their findings separate.

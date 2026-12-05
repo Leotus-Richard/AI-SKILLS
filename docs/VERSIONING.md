@@ -54,6 +54,17 @@ A skill's registry entry may list `requires` (skills its workflow sends the agen
 - Dropping a `requires` entry is **minor**, or major if a capability went with it.
 - Adding or dropping a `related` entry is **minor**.
 
+### Renaming a skill
+
+A rename is **major** for the renamed skill. Do it in one change:
+
+- Move `skills/<old>/` to `skills/<new>/` and `evals/<old>/` to `evals/<new>/`, and set `name` in the frontmatter.
+- In the registry entry, set `name` and add the old name to `aliases`. The installer then accepts the old name and says what it installed, and `check-versions.mjs` compares the new folder with the old one, so a rename without a major bump fails.
+- Replace the old name wherever a skill, doc, test or eval names the skill. A skill that only names the renamed one takes a **patch**: its link follows the new name and nothing else changes.
+- Leave the old name where it is history or someone else's: earlier notes in `SOURCE.md`, earlier `versions` entries, and upstream names and URLs.
+
+A former name can never be given to another skill; `npm run validate` rejects it. The [catalog](CATALOG.md#former-names) lists every former name.
+
 Do not copy a library skill into another skill to avoid a dependency. See [installation](INSTALLATION.md#skills-that-require-other-skills) for how required skills are installed.
 
 ## Contradictions
@@ -64,8 +75,8 @@ Two skills may give different guidance on the same point when each serves its ow
 {
   "id": "stress-testing-a-design",
   "topic": "Stress-testing a design",
-  "sides": [["interrogate"], ["grill-with-docs"]],
-  "rule": "Use interrogate to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
+  "sides": [["adversarial-review"], ["grill-with-docs"]],
+  "rule": "Use adversarial-review to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
 }
 ```
 

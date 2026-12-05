@@ -43,7 +43,7 @@ rules:
     path: "references/upstream/ORIGINAL-SKILL.md"
     message: "*delete history*"
     reason: >-
-      False positive (reviewed 2026-11-24): show-me-your-work's rule reads
+      False positive (reviewed 2026-11-24): decision-trail's rule reads
       "Append-only. A wrong call gets a new row that supersedes it. Never edit or
       delete history." It forbids deleting the decision log; it does not
       manipulate agent memory.
@@ -53,7 +53,7 @@ rules:
     message: "*Write each entry the way*"
     reason: >-
       False positive (reviewed 2026-12-04, flagged by SkillSpector 2.13.4 inside
-      SkillEvaluator 1.0.1): in show-me-your-work's original, the pattern runs
+      SkillEvaluator 1.0.1): in decision-trail's original, the pattern runs
       from "Write each entry" in the logging section to a later sentence that
       tells the agent not to glob across `~/.cursor/projects/*/`. That sentence
       forbids reading other projects' transcripts; nothing here sets up cron
@@ -126,9 +126,9 @@ rules:
     message: "*capabilities were detected: file_read."
     reason: >-
       Accepted (reviewed 2026-12-03): scripts/verify_tokens.py in
-      web-design-system-and-brand-tokens, scripts/check_media_budget.py in
-      web-performance-and-media-craft and scripts/audit_html.py in
-      website-audit-master only read the CSS, markup and image files under the
+      web-brand-tokens, scripts/check_media_budget.py in
+      web-performance and scripts/audit_html.py in
+      web-audit only read the CSS, markup and image files under the
       path the user names, and write nothing. The rule matches a skill whose
       only detected capability is file_read; review any new skill it covers.
   - id: "LP3"
@@ -136,6 +136,6 @@ rules:
     message: "*capabilities were detected: file_read, file_write, network."
     reason: >-
       Accepted (reviewed 2026-12-03): scripts/generate_llms_txt.py in
-      web-aeo-and-agent-readiness reads the site directory and writes only the
+      web-ai-discoverability reads the site directory and writes only the
       file named by --output. "network" is a false positive: the script imports
       urllib.parse.urlparse to split URLs and opens no connection.

@@ -26,3 +26,7 @@ Added a Contradictions section: Wayfinder decision tickets stay outside this hie
 ## Changes in 1.2.0 (4 December 2026)
 
 A `## Usage` section that orders the existing sections was added, so the skill has the sections SkillEvaluator's Tier 1 check recommends. Nothing else changed.
+
+## Changes in 1.2.1 (4 December 2026)
+
+A skill this one names was renamed: `graph-engineering` is now `agent-workflow-graphs`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

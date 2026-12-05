@@ -155,7 +155,7 @@ First local run against `main` (`1ee5bc7`), using the same native SkillEvaluator
 | --- | --- | --- | --- | --- |
 | agile-work-hierarchy | 86.8 (B) | all load | 2 false positives (baselined) | INCOMPLETE |
 | enterprise-agent-architecture | 88.5 (B) | all load | clean | pass |
-| graph-engineering | 88.5 (B) | all load | clean | pass |
+| graph-engineering (now `agent-workflow-graphs`) | 88.5 (B) | all load | clean | pass |
 | grill-with-docs | 89.0 (B) | all load | clean | pass |
 | wayfinder | 91.5 (A) | all load | clean | pass |
 
@@ -174,9 +174,9 @@ Common quality findings across all five skills: no `metadata.author` / `metadata
 
 A local Tier 1 run over all 65 skills, with SkillEvaluator 1.0.1 and the baseline CI uses, reported 140 medium findings in 56 skills. Most were a missing `## Instructions` or `## Examples` heading. After the fixes in that day's versions the same run reports one:
 
-- `gpui`: "Skill name very short". The check wants five characters or more. The name is the framework's own, and renaming a skill is a major change for everyone who installed it, so it stays.
+- `gpui`: "Skill name very short". The check wants five characters or more. The skill was later renamed `gpui-desktop-ui`, which is long enough; the run has not been repeated locally since.
 
-One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `show-me-your-work` keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
+One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `decision-trail` (then `show-me-your-work`) keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
 
 ## Tier 1 low findings closed on 2026-12-04
 

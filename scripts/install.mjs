@@ -29,8 +29,8 @@ const root = resolve(import.meta.dirname, '..');
 export function planInstall(argv, registry) {
   const options = parseInstallArguments(argv);
   // '*' already means every skill, and with no --skill the CLI asks which to install.
-  if (options.all) return { options, skills: ['*'], added: [], contradictions: listContradictions(registry.contradictions) };
-  if (!options.skills.length) return { options, skills: [], added: [], contradictions: [] };
+  if (options.all) return { options, skills: ['*'], added: [], renamed: [], contradictions: listContradictions(registry.contradictions) };
+  if (!options.skills.length) return { options, skills: [], added: [], renamed: [], contradictions: [] };
   const plan = resolveInstallSet(registry.skills, options.skills, { withRelated: options.withRelated });
   return { options, ...plan, contradictions: contradictionsWithin(registry.contradictions, plan.skills) };
 }
@@ -74,7 +74,7 @@ function isMainModule() {
 if (isMainModule()) {
   try {
     const registry = JSON.parse(readFileSync(join(root, 'registry', 'skills.json'), 'utf8'));
-    const { options, skills, added, contradictions } = planInstall(process.argv.slice(2), registry);
+    const { options, skills, added, renamed, contradictions } = planInstall(process.argv.slice(2), registry);
     const checkout = existsSync(join(root, 'skills'));
     const detected = checkout ? null : detectRevision(root);
     // A printed command is for use elsewhere, so it never names this machine's folder.
@@ -85,6 +85,7 @@ if (isMainModule()) {
     if (!checkout && !options.source && !options.ref && !detected) {
       console.error('Could not tell which revision this copy came from, so skills come from the default branch. Pass --ref to pin them.');
     }
+    for (const { from, to } of renamed) console.error(`${from} is now named ${to}.`);
     for (const { name, reason } of added) console.error(`Also installing ${name} (${reason}).`);
     // A notice, not a refusal: the skills still install, and each one's SKILL.md carries the same rule.
     if (options.all && contradictions.length) {

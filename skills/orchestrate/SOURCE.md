@@ -27,3 +27,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.3.1 (4 December 2026)
+
+Skills this one names were renamed: `graph-engineering` is now `agent-workflow-graphs`, `show-me-your-work` is now `decision-trail`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

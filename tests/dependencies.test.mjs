@@ -6,8 +6,8 @@ import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
-  INSTALL_SOURCE, SKILLS_CLI_VERSION, chooseSource, contradictionNotice, contradictionsWithin, findContradictionIssues,
-  findDependencyIssues, findNamedSkills, installCommand, listContradictions, opposingSkills,
+  INSTALL_SOURCE, SKILLS_CLI_VERSION, chooseSource, contradictionNotice, contradictionsWithin, findAliasIssues, findContradictionIssues,
+  findDependencyIssues, findNamedSkills, formerNames, installCommand, listContradictions, opposingSkills,
   parseInstallArguments, requiredClosure, resolveInstallSet, revisionFromLockfile,
 } from '../scripts/dependencies.mjs';
 import { findSkillsCli, planInstall } from '../scripts/install.mjs';
@@ -30,7 +30,7 @@ test('installing a skill adds what it requires, at any depth, and nothing option
     { name: 'interview', reason: 'required by map-maker' },
     { name: 'glossary', reason: 'required by interview' },
   ]);
-  assert.deepEqual(resolveInstallSet(library, ['glossary']), { skills: ['glossary'], added: [] });
+  assert.deepEqual(resolveInstallSet(library, ['glossary']), { skills: ['glossary'], added: [], renamed: [] });
   assert.deepEqual(resolveInstallSet(library, ['retro']).skills, ['retro'], 'a related skill is not installed by default');
   assert.deepEqual(resolveInstallSet(library, ['interview', 'map-maker', 'interview']).skills, ['interview', 'map-maker', 'glossary']);
 });
@@ -38,13 +38,13 @@ test('installing a skill adds what it requires, at any depth, and nothing option
 test('each website skill installs with exactly the skills it requires', () => {
   const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
   const expected = {
-    'web-design-system-and-brand-tokens': [],
-    'website-build-and-polish': ['web-design-system-and-brand-tokens'],
-    'inclusive-forms-and-ui-patterns': ['web-design-system-and-brand-tokens'],
-    'web-performance-and-media-craft': [],
-    'web-aeo-and-agent-readiness': ['a2ui-catalog-builder'],
-    'premium-web-craft-polish': [],
-    'website-audit-master': [],
+    'web-brand-tokens': [],
+    'web-marketing-pages': ['web-brand-tokens'],
+    'web-ui-patterns': ['web-brand-tokens'],
+    'web-performance': [],
+    'web-ai-discoverability': ['a2ui-catalog-builder'],
+    'web-visual-polish': [],
+    'web-audit': [],
   };
   for (const [name, required] of Object.entries(expected)) {
     assert.deepEqual(resolveInstallSet(registry.skills, [name]).skills, [name, ...required], `${name} should install with ${required.join(', ') || 'nothing else'}`);
@@ -52,7 +52,7 @@ test('each website skill installs with exactly the skills it requires', () => {
   }
   // Installing all seven adds only the one skill outside the set that one of them requires.
   const all = resolveInstallSet(registry.skills, Object.keys(expected));
-  assert.deepEqual(all.added, [{ name: 'a2ui-catalog-builder', reason: 'required by web-aeo-and-agent-readiness' }]);
+  assert.deepEqual(all.added, [{ name: 'a2ui-catalog-builder', reason: 'required by web-ai-discoverability' }]);
   // None of the seven is on either side of a recorded contradiction.
   for (const name of Object.keys(expected)) assert.deepEqual(opposingSkills(registry.contradictions, name), []);
 });
@@ -61,7 +61,7 @@ test('each Chief of Staff skill installs with exactly the skills it requires', (
   const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
   const expected = {
     'dealing-with-ambiguity': [],
-    'design-reviews': [],
+    'design-docs': [],
     'email-templates': ['voice-profile'],
     personas: [],
     'rapid-onboarding': [],
@@ -77,6 +77,39 @@ test('each Chief of Staff skill installs with exactly the skills it requires', (
   // The two older skills that name a new one keep their own install sets.
   assert.deepEqual(resolveInstallSet(registry.skills, ['wayfinder']).skills, ['wayfinder', 'grill-with-docs']);
   assert.deepEqual(resolveInstallSet(registry.skills, ['understand-anything']).skills, ['understand-anything']);
+});
+
+test('a former name installs the renamed skill and says so', () => {
+  const renamedLibrary = [
+    { name: 'map-maker', aliases: ['cartographer', 'chart-maker'], requires: ['interview'] },
+    { name: 'interview', aliases: ['grill'] },
+  ];
+  const plan = resolveInstallSet(renamedLibrary, ['cartographer', 'grill', 'cartographer']);
+  assert.deepEqual(plan.skills, ['map-maker', 'interview']);
+  assert.deepEqual(plan.renamed, [{ from: 'cartographer', to: 'map-maker' }, { from: 'grill', to: 'interview' }]);
+  assert.deepEqual(plan.added, [], 'a skill asked for by its former name was asked for');
+  assert.deepEqual(resolveInstallSet(renamedLibrary, ['map-maker']).renamed, []);
+  assert.throws(() => resolveInstallSet(renamedLibrary, ['atlas']), /Unknown skill: atlas/);
+
+  assert.deepEqual(findAliasIssues(renamedLibrary), []);
+  assert.match(findAliasIssues([{ name: 'a-skill', aliases: [] }])[0], /non-empty list/);
+  assert.match(findAliasIssues([{ name: 'a-skill', aliases: ['Not Valid'] }])[0], /invalid former name/);
+  assert.match(findAliasIssues([{ name: 'a-skill', aliases: ['b-skill'] }, { name: 'b-skill' }])[0], /is the name of a skill/);
+  assert.match(findAliasIssues([{ name: 'a-skill', aliases: ['old'] }, { name: 'b-skill', aliases: ['old'] }])[0], /already listed by a-skill/);
+});
+
+test('every former name in the registry installs its skill', () => {
+  const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
+  const former = formerNames(registry.skills);
+  assert.ok(former.size > 0);
+  assert.deepEqual(findAliasIssues(registry.skills), []);
+  for (const [from, to] of former) {
+    const plan = planInstall(['--skill', from], registry);
+    assert.equal(plan.skills[0], to);
+    assert.deepEqual(plan.renamed, [{ from, to }]);
+    assert.ok(existsSync(join(repoRoot, 'skills', to, 'SKILL.md')), `${to} is a skill folder`);
+    assert.ok(!existsSync(join(repoRoot, 'skills', from)), `${from} is no longer a skill folder`);
+  }
 });
 
 test('related skills come along only when asked, one level deep, with what they require', () => {

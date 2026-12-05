@@ -31,6 +31,13 @@ test('a changed skill needs a strictly greater version', () => {
   assert.deepEqual(findVersionIssues([{ name: 'demo', baseText: skill('1.0.0'), headText: null }]), [], 'deletion needs no version');
 });
 
+test('a renamed skill needs a major bump over the version it had under its old name', () => {
+  const renamed = (base, head) => findVersionIssues([{ name: 'new-name', renamedFrom: 'old-name', baseText: skill(base), headText: skill(head) }]);
+  assert.deepEqual(renamed('1.4.2', '2.0.0'), []);
+  assert.match(renamed('1.4.2', '1.5.0')[0], /renamed from old-name at 1.4.2, and a rename is a MAJOR change/);
+  assert.match(renamed('1.4.2', '1.4.2')[0], /bump it above 1.4.2/);
+});
+
 test('version history needs an expected-behavior entry for the current version with a matching bump', () => {
   const history = [entry('1.0.0', 'initial'), entry('1.1.0', 'minor'), entry('2.0.0', 'major'), entry('2.0.1', 'patch')];
   assert.deepEqual(findVersionHistoryIssues('demo', history, '2.0.1'), []);
