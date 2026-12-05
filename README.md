@@ -24,6 +24,8 @@ npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --ag
 
 The [catalog](docs/CATALOG.md#dependencies) lists each skill's requirements, and `npm run skills:install` does the same from a checkout.
 
+npm 12 and newer refuse to fetch a package from Git by default, so that command stops with `EALLOWGIT` there. [Installation](docs/INSTALLATION.md#with-npm-12-or-newer) gives a command that works with npm's defaults.
+
 The CLI also supports agents such as `claude-code` and `cursor`. Installation is project-scoped by default; `--global` selects the user scope, and `--copy` uses independent files instead of links. See [installation](docs/INSTALLATION.md) for local checkout commands, updates, Windows considerations, and Perplexity imports.
 
 These are reusable skill files. This repository does not promise native plugin registration, a hosted tool server, or identical tool capabilities across agents. Installing instructions is separate from having the files, tools, account access, and context that a task requires.
