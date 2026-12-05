@@ -90,7 +90,7 @@ Seven skills cover framing a problem, ramping up, writing design docs and writin
 
 Some of them pair with older skills. Each pairing is optional and applies only when both are installed:
 
-- `dealing-with-ambiguity` with [wayfinder](../skills/wayfinder/SKILL.md): Wayfinder's breadth survey runs as the question triage, and each kind of question goes to the matching ticket type. With [grill-with-docs](../skills/grill-with-docs/SKILL.md), the questions only the user can answer are asked through its interview.
+- `dealing-with-ambiguity` with [recon](../skills/recon/SKILL.md): its breadth survey runs as the question triage, and each kind of question goes to the matching ticket type. With [grill-with-docs](../skills/grill-with-docs/SKILL.md), the questions only the user can answer are asked through its interview.
 - `rapid-onboarding` with [understand-anything](../skills/understand-anything/SKILL.md): the knowledge graph's layers, tour and key files are the source material for the facts, pointers and concept map.
 - `design-docs` with `personas`: user personas feed the product template, and reviewer personas pre-review the doc. [adversarial-review](../skills/adversarial-review/SKILL.md) reviews the design itself; `design-docs` checks that the document is complete enough to review.
 
@@ -98,8 +98,8 @@ Some of them pair with older skills. Each pairing is optional and applies only w
 # The email skill and the voice skill it requires, and nothing else
 npm run skills:install -- --skill email-templates --agent codex
 
-# Problem framing with multi-session planning (Wayfinder brings grill-with-docs)
-npm run skills:install -- --skill dealing-with-ambiguity wayfinder --agent codex
+# Problem framing with multi-session planning (recon brings grill-with-docs)
+npm run skills:install -- --skill dealing-with-ambiguity recon --agent codex
 ```
 
 None of the seven is in a recorded contradiction. `dealing-with-ambiguity` asks the user only for answers that decide expensive or hard-to-reverse work, which [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) already leaves with the human.

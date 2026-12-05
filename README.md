@@ -19,7 +19,7 @@ npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill agent-workflow-graph
 Each skill installs on its own. A few require another skill, and this command adds whatever the named skills require. Run it in the project that will use them, pinned to a tag or commit:
 
 ```sh
-npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --agent claude-code
+npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code
 ```
 
 The [catalog](docs/CATALOG.md#dependencies) lists each skill's requirements, and `npm run skills:install` does the same from a checkout.

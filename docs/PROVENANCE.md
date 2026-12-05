@@ -37,6 +37,8 @@ The contribution's notice and source explanation are in [`skills/agent-workflow-
 
 ### Grill with Docs and Wayfinder
 
+The adaptation of Wayfinder is the `recon` skill in this library.
+
 These skills adapt Matt Pocock's MIT-licensed [skills repository](https://github.com/mattpocock/skills/tree/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa), using source revision:
 
 ```text
@@ -55,7 +57,7 @@ Relevant upstream paths include:
 - `skills/engineering/wayfinder/`
 - Supporting research, prototype, and local-tracker conventions named by the individual `SOURCE.md` files.
 
-See [`skills/grill-with-docs/`](../skills/grill-with-docs/) and [`skills/wayfinder/`](../skills/wayfinder/) for the exact included references and notices. This collection is an adaptation, not a claim that its authors endorse every host integration or later change here.
+See [`skills/grill-with-docs/`](../skills/grill-with-docs/) and [`skills/recon/`](../skills/recon/) for the exact included references and notices. This collection is an adaptation, not a claim that its authors endorse every host integration or later change here.
 
 ## Contribution and redistribution rules
 
@@ -150,6 +152,6 @@ The plugin's other four skills (`chief-of-staff-setup`, `workstream`, `impress-y
 - `design-docs` no longer abbreviates its architecture review as ADR, which in this library is the decision record `grill-with-docs` writes.
 - `dealing-with-ambiguity` waits for the user only before expensive or hard-to-reverse work, so it does not disagree with `principle-never-block-on-the-human`. No contradiction is recorded for any of the seven.
 
-`email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `wayfinder` 2.2.0 and `understand-anything` 1.2.0 each name one of the new skills as an optional companion.
+`email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `recon` 2.2.0 (then named `wayfinder`) and `understand-anything` 1.2.0 each name one of the new skills as an optional companion.
 
 The source names no book, article or talk for its methods, and none was checked. No skill was run against a model. `evals/` holds a dataset for each; none has been run.

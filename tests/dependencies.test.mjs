@@ -75,7 +75,7 @@ test('each Chief of Staff skill installs with exactly the skills it requires', (
   // All seven together need nothing from outside the set.
   assert.deepEqual(resolveInstallSet(registry.skills, Object.keys(expected)).added, []);
   // The two older skills that name a new one keep their own install sets.
-  assert.deepEqual(resolveInstallSet(registry.skills, ['wayfinder']).skills, ['wayfinder', 'grill-with-docs']);
+  assert.deepEqual(resolveInstallSet(registry.skills, ['recon']).skills, ['recon', 'grill-with-docs']);
   assert.deepEqual(resolveInstallSet(registry.skills, ['understand-anything']).skills, ['understand-anything']);
 });
 
@@ -317,11 +317,11 @@ test('a copy fetched by npx has what it needs and pins skills to the commit it c
   assert.equal(existsSync(join(copy.packageRoot, 'skills')), false, 'the fixture has no skills folder, like the real package');
   const run = args => spawnSync(process.execPath, [copy.command, ...args], { cwd: copy.cache, encoding: 'utf8' });
 
-  const pinned = run(['--skill', 'wayfinder', '--agent', 'codex', '--print']);
+  const pinned = run(['--skill', 'recon', '--agent', 'codex', '--print']);
   assert.equal(pinned.status, 0, pinned.stderr);
   assert.equal(pinned.stdout.trim(),
-    `npx --yes skills@${SKILLS_CLI_VERSION} add ${INSTALL_SOURCE}#${sha} --skill wayfinder --skill grill-with-docs --agent codex`);
-  assert.match(pinned.stderr, /Also installing grill-with-docs \(required by wayfinder\)\./);
+    `npx --yes skills@${SKILLS_CLI_VERSION} add ${INSTALL_SOURCE}#${sha} --skill recon --skill grill-with-docs --agent codex`);
+  assert.match(pinned.stderr, /Also installing grill-with-docs \(required by recon\)\./);
 
   // npm starts a package command through a link in node_modules/.bin, not by its real path.
   const link = join(copy.cache, 'node_modules', '.bin', 'ai-skills');
@@ -330,7 +330,7 @@ test('a copy fetched by npx has what it needs and pins skills to the commit it c
   try { symlinkSync(copy.command, link); }
   catch (error) { if (error.code !== 'EPERM') throw error; linked = false; } // Windows without the symlink privilege
   if (linked) {
-    const viaLink = spawnSync(process.execPath, [link, '--skill', 'wayfinder', '--agent', 'codex', '--print'], { cwd: copy.cache, encoding: 'utf8' });
+    const viaLink = spawnSync(process.execPath, [link, '--skill', 'recon', '--agent', 'codex', '--print'], { cwd: copy.cache, encoding: 'utf8' });
     assert.equal(viaLink.stdout, pinned.stdout, 'the command must run when started through the link');
   }
 

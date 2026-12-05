@@ -34,4 +34,4 @@ A four-step `## Usage` section was added and `## Example` became `## Examples`, 
 
 ## Changes in 1.3.1 (4 December 2026)
 
-A skill this one names was renamed: `interrogate` is now `adversarial-review`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+Skills this one names were renamed: `interrogate` is now `adversarial-review`, `wayfinder` is now `recon`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

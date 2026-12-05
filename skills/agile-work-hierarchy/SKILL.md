@@ -82,7 +82,7 @@ Scale the result to the task. A useful plan or review contains:
 
 ## Contradictions
 
-The `wayfinder` skill, when installed, keeps a planning map with decision tickets of four types, one of them called task. Those are planning records, not work items. Do not fit them into this hierarchy, give them parents or count one as a Task. Leave them where that skill keeps them. Once the map's decisions are settled, use them as input for the Epic or Milestone and its Features.
+The `recon` skill, when installed, keeps a planning map with decision tickets of four types, one of them called task. Those are planning records, not work items. Do not fit them into this hierarchy, give them parents or count one as a Task. Leave them where that skill keeps them. Once the map's decisions are settled, use them as input for the Epic or Milestone and its Features.
 
 ## Examples
 

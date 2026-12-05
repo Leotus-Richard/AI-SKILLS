@@ -11,7 +11,7 @@
         [
           "commit-workflow",
           "grill-with-docs",
-          "wayfinder"
+          "recon"
         ]
       ],
       "rule": "Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead."
@@ -61,13 +61,13 @@
       "topic": "What a prototype is",
       "sides": [
         [
-          "wayfinder"
+          "recon"
         ],
         [
           "prototype"
         ]
       ],
-      "rule": "A prototype ticket in a Wayfinder map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code."
+      "rule": "A prototype ticket in a Recon map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code."
     },
     {
       "id": "runtime-assertions",
@@ -129,13 +129,13 @@
       "topic": "Decision tickets and work items",
       "sides": [
         [
-          "wayfinder"
+          "recon"
         ],
         [
           "agile-work-hierarchy"
         ]
       ],
-      "rule": "Wayfinder decision tickets stay outside the Epic-to-Task hierarchy, and a Wayfinder task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy."
+      "rule": "Recon decision tickets stay outside the Epic-to-Task hierarchy, and a Recon task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy."
     },
     {
       "id": "ui-rule-strictness",
@@ -332,7 +332,7 @@
           "version": "1.2.1",
           "date": "2026-12-04",
           "bump": "patch",
-          "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering) by its new name. Behavior is unchanged."
+          "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering) and recon (formerly wayfinder) by their new names. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -467,7 +467,7 @@
       "related": [
         "grill-with-docs",
         "principle-never-block-on-the-human",
-        "wayfinder"
+        "recon"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -489,6 +489,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -800,7 +806,7 @@
       "related": [
         "dealing-with-ambiguity",
         "domain-modeling",
-        "wayfinder"
+        "recon"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -844,7 +850,7 @@
           "version": "1.3.1",
           "date": "2026-12-04",
           "bump": "patch",
-          "expectedBehavior": "Names adversarial-review (formerly interrogate) by its new name. Behavior is unchanged."
+          "expectedBehavior": "Names adversarial-review (formerly interrogate) and recon (formerly wayfinder) by their new names. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -1937,6 +1943,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -2362,6 +2374,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -2421,6 +2439,76 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "recon",
+      "aliases": [
+        "wayfinder"
+      ],
+      "category": "workflow",
+      "license": "MIT",
+      "requires": [
+        "grill-with-docs"
+      ],
+      "related": [
+        "dealing-with-ambiguity",
+        "domain-modeling"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/mattpocock/skills",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md"
+        ],
+        "revision": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+        "notes": "Portable adaptation of Matt Pocock skills. The interview and domain-modeling method is the required grill-with-docs skill; upstream MIT notice retained."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-24",
+          "bump": "initial",
+          "expectedBehavior": "Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-24",
+          "bump": "major",
+          "expectedBehavior": "Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from wayfinder to recon, and the skill calls itself Recon. Existing users install recon and remove the wayfinder folder; the installer still accepts the old name and prints the new one. A map made under the old name is resumed as before, and the tracker labels keep their wayfinder: prefix. The steps, ticket types and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2565,67 +2653,6 @@
         },
         {
           "version": "1.1.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
-        }
-      ],
-      "evaluations": []
-    },
-    {
-      "name": "wayfinder",
-      "category": "workflow",
-      "license": "MIT",
-      "requires": [
-        "grill-with-docs"
-      ],
-      "related": [
-        "dealing-with-ambiguity",
-        "domain-modeling"
-      ],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/mattpocock/skills",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md"
-        ],
-        "revision": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
-        "notes": "Portable adaptation of Matt Pocock skills. The interview and domain-modeling method is the required grill-with-docs skill; upstream MIT notice retained."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-24",
-          "bump": "initial",
-          "expectedBehavior": "Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs."
-        },
-        {
-          "version": "2.0.0",
-          "date": "2026-11-24",
-          "bump": "major",
-          "expectedBehavior": "Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged."
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged."
-        },
-        {
-          "version": "2.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged."
-        },
-        {
-          "version": "2.3.0",
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."

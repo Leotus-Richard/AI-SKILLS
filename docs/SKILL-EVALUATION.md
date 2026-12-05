@@ -157,7 +157,7 @@ First local run against `main` (`1ee5bc7`), using the same native SkillEvaluator
 | enterprise-agent-architecture | 88.5 (B) | all load | clean | pass |
 | graph-engineering (now `agent-workflow-graphs`) | 88.5 (B) | all load | clean | pass |
 | grill-with-docs | 89.0 (B) | all load | clean | pass |
-| wayfinder | 91.5 (A) | all load | clean | pass |
+| wayfinder (now `recon`) | 91.5 (A) | all load | clean | pass |
 
 The baselined false positives are both in `agile-work-hierarchy`:
 
