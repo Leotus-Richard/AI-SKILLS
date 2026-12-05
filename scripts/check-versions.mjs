@@ -12,8 +12,9 @@ const root = resolve(import.meta.dirname, '..');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 function showAtRef(ref, path) {
-  try { return git('show', `${ref}:${path}`); }
-  catch { return null; } // Not present at that ref.
+  // A path that is not at that ref is an expected answer, so Git's message for it is not shown.
+  try { return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); }
+  catch { return null; }
 }
 
 // A renamed skill is compared with the folder it had at the base, found through `aliases`
