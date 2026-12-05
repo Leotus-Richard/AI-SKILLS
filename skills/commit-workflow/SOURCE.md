@@ -38,3 +38,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 1.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.3.1 (4 December 2026)
+
+A skill this one names was renamed: `principle-outcome-oriented-execution` is now `principle-converge-on-the-target`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

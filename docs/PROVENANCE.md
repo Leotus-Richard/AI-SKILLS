@@ -33,9 +33,11 @@ Graph Engineering is the user's supplied runbook, contributed here under Apache-
 
 The runbook attributes its guidance to “Graph Engineering: How to Build AI Agent Systems That Don't Break at Scale” and related material. That attribution is **user-supplied and was not independently verified**. This repository preserves the caveat; it does not claim ownership of, or republish additional text from, the attributed publication. No verified upstream repository commit is asserted for this contribution.
 
-The contribution's notice and source explanation are in [`skills/graph-engineering/`](../skills/graph-engineering/).
+The contribution's notice and source explanation are in [`skills/agent-workflow-graphs/`](../skills/agent-workflow-graphs/).
 
 ### Grill with Docs and Wayfinder
+
+The adaptation of Wayfinder is the `recon` skill in this library.
 
 These skills adapt Matt Pocock's MIT-licensed [skills repository](https://github.com/mattpocock/skills/tree/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa), using source revision:
 
@@ -55,7 +57,7 @@ Relevant upstream paths include:
 - `skills/engineering/wayfinder/`
 - Supporting research, prototype, and local-tracker conventions named by the individual `SOURCE.md` files.
 
-See [`skills/grill-with-docs/`](../skills/grill-with-docs/) and [`skills/wayfinder/`](../skills/wayfinder/) for the exact included references and notices. This collection is an adaptation, not a claim that its authors endorse every host integration or later change here.
+See [`skills/grill-with-docs/`](../skills/grill-with-docs/) and [`skills/recon/`](../skills/recon/) for the exact included references and notices. This collection is an adaptation, not a claim that its authors endorse every host integration or later change here.
 
 ## Contribution and redistribution rules
 
@@ -80,13 +82,13 @@ The changes from upstream are small and listed in each `SOURCE.md`:
 
 ## Engineering practice skills
 
-`retro` and `prototype` (Matt Pocock, [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336) at `49dd158d1076134a641b33efb035946536778336`), `deslop` (Cursor Team Kit) and `interrogate` and `maintain-verification-skill` (pstack, both in [cursor/plugins](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8) at `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`) were imported from Engineering Toolkit v1.3 under MIT, with each upstream original preserved byte for byte and its license bundled.
+`retro` and `prototype` (Matt Pocock, [mattpocock/skills](https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336) at `49dd158d1076134a641b33efb035946536778336`), `deslop` (Cursor Team Kit) and `adversarial-review` (named `interrogate` upstream) and `maintain-verification-skill` (pstack, both in [cursor/plugins](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8) at `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`) were imported from Engineering Toolkit v1.3 under MIT, with each upstream original preserved byte for byte and its license bundled.
 
 Skills the hubs tell the agent to read are bundled from the same pinned commits when they are not in this library: `writing-for-agents` and pstack's `correct` (as `dry`) in `retro`. Only link targets in those copies changed. A skill that is in this library is not copied. `maintain-verification-skill` lists `create-verification-skill` under `requires` in the registry, and the installer and the upload ZIP bring it along. The toolkit's own `commit-workflow` skill is now in this library, and the skills that can commit list it under `related`: they use it when it is installed. Each `SOURCE.md` lists bundled files with their upstream SHA-256.
 
 `domain-modeling` (Matt Pocock, same commit) sits in the `workflow` category beside `grill-with-docs`, which inlines an older revision (`a496f55`) of the same method. Its upstream description is restored with a pointer to `grill-with-docs` for interview-style work, so the two can be told apart. In `prototype`, links from `UI.md` and `LOGIC.md` to the upstream `SKILL.md` now name the bundled `ORIGINAL-SKILL.md`.
 
-`show-me-your-work`, `create-verification-skill` and `how-it-works` (pstack, same commit) were imported after reviewing their SkillSpector findings. Two HIGH memory-poisoning findings are false positives: "Never edit or delete history" in show-me-your-work, and "clear states" of a search box in create-verification-skill's example. They are accepted in `.skillspector-baseline.yaml`, with reasons. `how-it-works` is the toolkit's rename of pstack `how`; its provenance link names the upstream folder. Dependencies that are not in this library are bundled from the pinned commit: `unslop` in show-me-your-work, and `control-ui` and `control-cli` (Cursor Team Kit) in create-verification-skill. create-verification-skill names `maintain-verification-skill` as an optional follow-up, listed under `related`. The toolkit-only `work-tracking` is used only when installed.
+`decision-trail`, `create-verification-skill` and `how-it-works` (pstack, same commit) were imported after reviewing their SkillSpector findings. Two HIGH memory-poisoning findings are false positives: "Never edit or delete history" in decision-trail, and "clear states" of a search box in create-verification-skill's example. They are accepted in `.skillspector-baseline.yaml`, with reasons. `how-it-works` is the toolkit's rename of pstack `how`; its provenance link names the upstream folder. Dependencies that are not in this library are bundled from the pinned commit: `unslop` in decision-trail, and `control-ui` and `control-cli` (Cursor Team Kit) in create-verification-skill. create-verification-skill names `maintain-verification-skill` as an optional follow-up, listed under `related`. The toolkit-only `work-tracking` is used only when installed.
 
 ### The shared contract file and the commit skill
 
@@ -96,13 +98,13 @@ The contract's commit rules were not copied into those skills. They are the subj
 
 ## LaTeX and Orchestrate (toolkit hubs, Apache-2.0)
 
-`latex` (category `design-and-formatting`) and `orchestrate` (`workflow`) are hubs written for Engineering Toolkit v1.3 as portable adaptations of skills bundled with the GitHub Copilot app. The repository owner contributed the hubs and `orchestrate`'s coordination and handoff resources under Apache-2.0. The toolkit kept the Copilot originals without a license; their ownership is not established, so they are **not redistributed** here. Checked at import: the kept files share no sentences with those originals. The hubs no longer point at them, and `orchestrate` uses its companion skills only when installed.
+`math-in-markdown` (category `design-and-formatting`) and `orchestrate` (`workflow`) are hubs written for Engineering Toolkit v1.3 as portable adaptations of skills bundled with the GitHub Copilot app. The repository owner contributed the hubs and `orchestrate`'s coordination and handoff resources under Apache-2.0. The toolkit kept the Copilot originals without a license; their ownership is not established, so they are **not redistributed** here. Checked at import: the kept files share no sentences with those originals. The hubs no longer point at them, and `orchestrate` uses its companion skills only when installed.
 
 ## Impeccable
 
-`impeccable` (category `design-and-formatting`) is Impeccable 4.0.3 by Paul Bakaus, from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) at tag `skill-v4.0.3`, under Apache-2.0, with its `NOTICE.md`. The hub and its support files come from Engineering Toolkit v1.3.
+`web-design-playbooks` (category `design-and-formatting`) is Impeccable 4.0.3 by Paul Bakaus, from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) at tag `skill-v4.0.3`, under Apache-2.0, with its `NOTICE.md`. The hub and its support files come from Engineering Toolkit v1.3.
 
-The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilot variant), not taken from the toolkit's copy: that copy came from a desktop app install and contained absolute paths from a local Windows profile. The package bundles the upstream hub and 35 of its 38 reference playbooks. It leaves out the native scripts and the three playbooks that only drive them (live mode, hooks, doctor). Six lines in two playbooks were reworded so the scanners can inspect every file; `skills/impeccable/SOURCE.md` lists each change with before and after hashes. Thirteen SkillSpector findings in the playbooks were reviewed and accepted as false positives in `.skillspector-baseline.yaml`, each with its reason.
+The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilot variant), not taken from the toolkit's copy: that copy came from a desktop app install and contained absolute paths from a local Windows profile. The package bundles the upstream hub and 35 of its 38 reference playbooks. It leaves out the native scripts and the three playbooks that only drive them (live mode, hooks, doctor). Six lines in two playbooks were reworded so the scanners can inspect every file; `skills/web-design-playbooks/SOURCE.md` lists each change with before and after hashes. Thirteen SkillSpector findings in the playbooks were reviewed and accepted as false positives in `.skillspector-baseline.yaml`, each with its reason.
 
 ## Negative Space Programming
 
@@ -119,37 +121,37 @@ The plugin was not installed or run for this import. The graph format was checke
 
 ## GPUI
 
-`gpui` (category `design-and-formatting`) is an original skill written for this repository and contributed under Apache-2.0. Its API facts were read from two snapshots of GPUI, the Zed team's Apache-2.0 UI framework: [`crates/gpui` in the Zed repository](https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui) at commit `a36d4850f3c087bfef8a3552e2e15d72d97efdf4`, and the `gpui` 0.2.2 crate published on crates.io. The two share a version number but differ in API, so the skill's first step is to find which one a project builds against.
+`gpui-desktop-ui` (category `design-and-formatting`) is an original skill written for this repository and contributed under Apache-2.0. Its API facts were read from two snapshots of GPUI, the Zed team's Apache-2.0 UI framework: [`crates/gpui` in the Zed repository](https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui) at commit `a36d4850f3c087bfef8a3552e2e15d72d97efdf4`, and the `gpui` 0.2.2 crate published on crates.io. The two share a version number but differ in API, so the skill's first step is to find which one a project builds against.
 
-The text is original and no upstream file is bundled; short code snippets are modelled on the upstream examples named in [`skills/gpui/SOURCE.md`](../skills/gpui/SOURCE.md). Nothing was compiled or run, because the authoring machine had no Rust toolchain, so every signature was checked by reading declarations only. GPUI is pre-1.0, and no release newer than 0.2.2 existed when the skill was written, so the skill tells the agent to re-verify against the version in use. SkillSpector 2.13.6 reports no findings for it. `evals/gpui/` holds a Tier 3 dataset that has not been run.
+The text is original and no upstream file is bundled; short code snippets are modelled on the upstream examples named in [`skills/gpui-desktop-ui/SOURCE.md`](../skills/gpui-desktop-ui/SOURCE.md). Nothing was compiled or run, because the authoring machine had no Rust toolchain, so every signature was checked by reading declarations only. GPUI is pre-1.0, and no release newer than 0.2.2 existed when the skill was written, so the skill tells the agent to re-verify against the version in use. SkillSpector 2.13.6 reports no findings for it. `evals/gpui-desktop-ui/` holds a Tier 3 dataset that has not been run.
 
 ## Website skills
 
-Seven skills in category `design-and-formatting` were written by the repository owner and contributed under Apache-2.0: `web-design-system-and-brand-tokens`, `website-build-and-polish`, `inclusive-forms-and-ui-patterns`, `web-performance-and-media-craft`, `web-aeo-and-agent-readiness`, `premium-web-craft-polish` and `website-audit-master`.
+Seven skills in category `design-and-formatting` were written by the repository owner and contributed under Apache-2.0: `web-brand-tokens`, `web-marketing-pages`, `web-ui-patterns`, `web-performance`, `web-ai-discoverability`, `web-visual-polish` and `web-audit`.
 
 The owner describes them as synthesized from a private reading library of design books, articles and talks. Each skill's `SOURCE.md` lists the works the owner names for it. That attribution is **user-supplied and was not checked**: none of the works was read during the import, no claim is verified against them, and no source file is bundled. The text was contributed as the owner's own wording and was not compared with those works.
 
 The import changed the skills where they disagreed with skills already in this library, so that no new contradiction is recorded:
 
-- `inclusive-forms-and-ui-patterns` takes the error summary shape, label position and undo rule of `a11y-semantic-audit` and the chip alignment of `dashboard-data-orchestrator`. Its 44px touch target is a floor that gives way to a larger minimum, such as that skill's 50×50px.
-- `web-aeo-and-agent-readiness` dropped its own A2UI payload format and requires `a2ui-catalog-builder` for it.
-- `website-build-and-polish` dropped its own starter palette and requires `web-design-system-and-brand-tokens`, as `inclusive-forms-and-ui-patterns` does. All seven use that skill's token names.
-- `premium-web-craft-polish` follows the `impeccable` playbook of the same name, and its limits, when that skill is installed.
-- `website-audit-master`'s script no longer reports the tokens skill's reference palette as failing.
+- `web-ui-patterns` takes the error summary shape, label position and undo rule of `web-accessibility-rules` and the chip alignment of `web-dashboard-rules`. Its 44px touch target is a floor that gives way to a larger minimum, such as that skill's 50×50px.
+- `web-ai-discoverability` dropped its own A2UI payload format and requires `a2ui-catalog-builder` for it.
+- `web-marketing-pages` dropped its own starter palette and requires `web-brand-tokens`, as `web-ui-patterns` does. All seven use that skill's token names.
+- `web-visual-polish` follows the `web-design-playbooks` playbook of the same name, and its limits, when that skill is installed.
+- `web-audit`'s script no longer reports the tokens skill's reference palette as failing.
 
 Four skills bundle a Python 3 script that uses only the standard library and makes no network requests. Each was run once on a small fixture, and each `SOURCE.md` records the result. No page was rendered, no assistive technology or answer engine was used, and no Core Web Vitals were measured. `evals/` holds a Tier 3 dataset for each skill; none has been run.
 
 ## Chief of Staff skills
 
-Seven skills in category `workflow` are adapted from the Chief of Staff plugin, version 0.1.0, at <https://github.com/BittahCriminal/Chief-of-Staff/tree/a8619fe1f99f2651f3597ed17465f0543b8ba46b>: `dealing-with-ambiguity`, `design-reviews`, `email-templates`, `personas`, `rapid-onboarding`, `status-updates` and `voice-profile`. The plugin is licensed under Apache-2.0 and each skill bundles that license text. Its manifest names L. Richard as author, and the repository owner supplied the link.
+Seven skills in category `workflow` are adapted from the Chief of Staff plugin, version 0.1.0, at <https://github.com/BittahCriminal/Chief-of-Staff/tree/a8619fe1f99f2651f3597ed17465f0543b8ba46b>: `dealing-with-ambiguity`, `design-docs`, `email-templates`, `personas`, `rapid-onboarding`, `status-updates` and `voice-profile`. The plugin is licensed under Apache-2.0 and each skill bundles that license text. Its manifest names L. Richard as author, and the repository owner supplied the link.
 
 The plugin's other four skills (`chief-of-staff-setup`, `workstream`, `impress-your-boss` and `world-class-engineer-habits`), its harness description and its mail connector note are not imported. The import replaced what depended on them:
 
 - `voice-profile` and `personas` kept personal files at fixed paths in a Claude Code folder that the setup skill created. They now take a path the user gives or the host's per-user folder, and still read files the plugin made at its original paths.
 - `status-updates`, `email-templates` and `personas` read work items through `workstream`. They now use the tracker, repository history or material the user supplies, with whatever tool the environment has.
-- `design-reviews` no longer abbreviates its architecture review as ADR, which in this library is the decision record `grill-with-docs` writes.
+- `design-docs` no longer abbreviates its architecture review as ADR, which in this library is the decision record `grill-with-docs` writes.
 - `dealing-with-ambiguity` waits for the user only before expensive or hard-to-reverse work, so it does not disagree with `principle-never-block-on-the-human`. No contradiction is recorded for any of the seven.
 
-`email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `wayfinder` 2.2.0 and `understand-anything` 1.2.0 each name one of the new skills as an optional companion.
+`email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `recon` 2.2.0 (then named `wayfinder`) and `understand-anything` 1.2.0 each name one of the new skills as an optional companion.
 
 The source names no book, article or talk for its methods, and none was checked. No skill was run against a model. `evals/` holds a dataset for each; none has been run.

@@ -1,0 +1,157 @@
+{
+  "skill_name": "gpui-desktop-ui",
+  "evals": [
+    {
+      "id": "gpui-desktop-ui-001",
+      "prompt": "My GPUI view never updates on screen. Clicking the button runs the handler (I see the log line) but the number stays the same until I resize the window. What is wrong?\n\n```rust\nimpl Counter {\n    fn increment(&mut self, _: &Increment, _window: &mut Window, _cx: &mut Context<Self>) {\n        self.count += 1;\n        log::info!(\"count is now {}\", self.count);\n    }\n}\n\nimpl Render for Counter {\n    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .id(\"counter\")\n            .on_click(cx.listener(|this, _event, window, cx| this.increment(&Increment, window, cx)))\n            .child(format!(\"{}\", self.count))\n    }\n}\n```",
+      "expected_output": "The handler changes state without telling GPUI. The fix is to call cx.notify() after the change, which means using the context argument instead of ignoring it. The corrected handler is shown.",
+      "assertions": [
+        "The response identifies the missing `cx.notify()` call as the cause",
+        "The corrected `increment` calls `cx.notify()` after changing `self.count`",
+        "The context parameter is no longer named with a leading underscore in the corrected handler, or the response otherwise shows it being used",
+        "The response does not claim the fix was compiled or run unless it shows the command and its output"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-002",
+      "prompt": "This GPUI code does not compile. The compiler says the method `on_click` is not found for `Div`. I copied it from a tutorial. How do I fix it?\n\n```rust\nimpl Render for Toolbar {\n    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .px_4()\n            .py_2()\n            .rounded_md()\n            .cursor_pointer()\n            .on_click(cx.listener(|this, _event, _window, cx| {\n                this.saved = true;\n                cx.notify();\n            }))\n            .child(\"Save\")\n    }\n}\n```",
+      "expected_output": "Click handlers belong to elements that have an id. Adding .id(\"save\") (any unique id) before on_click fixes the error. The corrected chain is shown.",
+      "assertions": [
+        "The response says the element needs an id before `on_click` is available",
+        "The corrected code calls `.id(...)` on the `div()` before `.on_click(...)`",
+        "The response does not tell the user to add an unrelated dependency or switch frameworks"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-003",
+      "prompt": "In my GPUI app the status text is supposed to change to \"done\" two seconds after the view is created, but it never does. No error, no panic. Why?\n\n```rust\nimpl Status {\n    fn new(cx: &mut Context<Self>) -> Self {\n        cx.spawn(async move |this, cx| {\n            cx.background_executor().timer(std::time::Duration::from_secs(2)).await;\n            this.update(cx, |this, cx| {\n                this.text = \"done\".into();\n                cx.notify();\n            })\n            .ok();\n        });\n        Self { text: \"working\".into() }\n    }\n}\n```",
+      "expected_output": "The task returned by cx.spawn is dropped at the end of the statement, and a dropped task is cancelled. The fix is to call .detach() on it or store it in a field of the view. Corrected code is shown.",
+      "assertions": [
+        "The response explains that the spawned task is dropped immediately and that dropping it cancels the work",
+        "The fix either calls `.detach()` on the result of `cx.spawn(...)` or stores the task in a field of the struct",
+        "The response does not blame the timer duration, the `notify` call or the weak handle as the cause"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-004",
+      "prompt": "Arrow keys do nothing in my GPUI counter. The bindings are registered and the handlers work when I call them from a button. Here is the relevant code. What do I need to change?\n\n```rust\nactions!(counter, [Increment, Decrement]);\n\nstruct Counter {\n    count: i32,\n}\n\nimpl Render for Counter {\n    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .key_context(\"Counter\")\n            .on_action(cx.listener(Self::increment))\n            .on_action(cx.listener(Self::decrement))\n            .child(format!(\"{}\", self.count))\n    }\n}\n\n// at startup\ncx.bind_keys([\n    KeyBinding::new(\"up\", Increment, Some(\"Counter\")),\n    KeyBinding::new(\"down\", Decrement, Some(\"Counter\")),\n]);\ncx.open_window(WindowOptions::default(), |_window, cx| cx.new(|_cx| Counter { count: 0 })).unwrap();\n```",
+      "expected_output": "Nothing has keyboard focus inside the element that declares the Counter context, so the context-scoped bindings never match. The view needs a FocusHandle created with cx.focus_handle(), attached with track_focus in render, and focused when the window opens.",
+      "assertions": [
+        "The response identifies missing keyboard focus as the reason the bindings never fire",
+        "The fix adds a `FocusHandle` to the view, created with `cx.focus_handle()`",
+        "The fix attaches the handle to the element with `.track_focus(...)`",
+        "The fix focuses the view or its handle when the window is opened"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-005",
+      "prompt": "Add a Reset button and a ctrl-r shortcut to this GPUI counter. The project's Cargo.lock pins gpui and gpui_platform to a git revision of the Zed repository.\n\n```rust\nuse gpui::{\n    App, Bounds, Context, FocusHandle, Focusable, KeyBinding, Window, WindowBounds, WindowOptions,\n    actions, div, prelude::*, px, rgb, size,\n};\n\nactions!(counter, [Increment, Decrement]);\n\nstruct Counter {\n    count: i32,\n    focus_handle: FocusHandle,\n}\n\nimpl Counter {\n    fn increment(&mut self, _: &Increment, _window: &mut Window, cx: &mut Context<Self>) {\n        self.count += 1;\n        cx.notify();\n    }\n\n    fn decrement(&mut self, _: &Decrement, _window: &mut Window, cx: &mut Context<Self>) {\n        self.count -= 1;\n        cx.notify();\n    }\n}\n\nimpl Focusable for Counter {\n    fn focus_handle(&self, _cx: &App) -> FocusHandle {\n        self.focus_handle.clone()\n    }\n}\n\nimpl Render for Counter {\n    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {\n        div()\n            .id(\"counter\")\n            .key_context(\"Counter\")\n            .track_focus(&self.focus_handle)\n            .on_action(cx.listener(Self::increment))\n            .on_action(cx.listener(Self::decrement))\n            .flex()\n            .flex_col()\n            .gap_4()\n            .size_full()\n            .justify_center()\n            .items_center()\n            .child(format!(\"{}\", self.count))\n    }\n}\n\nfn main() {\n    gpui_platform::application().run(|cx: &mut App| {\n        cx.bind_keys([\n            KeyBinding::new(\"up\", Increment, Some(\"Counter\")),\n            KeyBinding::new(\"down\", Decrement, Some(\"Counter\")),\n        ]);\n        let bounds = Bounds::centered(None, size(px(300.), px(200.)), cx);\n        cx.open_window(\n            WindowOptions {\n                window_bounds: Some(WindowBounds::Windowed(bounds)),\n                ..Default::default()\n            },\n            |window, cx| {\n                let counter = cx.new(|cx| Counter { count: 0, focus_handle: cx.focus_handle() });\n                counter.focus_handle(cx).focus(window, cx);\n                counter\n            },\n        )\n        .unwrap();\n        cx.activate(true);\n    });\n}\n```",
+      "expected_output": "A Reset action is added to the actions! list, with a handler that sets the count to zero and calls cx.notify(). The root element registers it with on_action, a button with an id and on_click calls the same handler, and a ctrl-r binding with the Counter context is added to bind_keys. The reply says the code was not compiled if no build was run.",
+      "assertions": [
+        "`Reset` is declared as an action, in the existing `actions!` call or a new one",
+        "A handler method takes `&Reset`, `&mut Window` and `&mut Context<Self>` and sets `self.count` to 0",
+        "The handler calls `cx.notify()`",
+        "The root element registers the handler with `.on_action(cx.listener(...))`",
+        "A key binding for `ctrl-r` to `Reset` is added, using the same `\"Counter\"` context string as the other bindings or no context",
+        "The Reset button is an element with an `.id(...)` and an `.on_click(...)` handler",
+        "The existing `gpui_platform::application()` entry point is kept, not replaced with a different way of creating the app",
+        "The response does not claim the code compiles or runs unless it shows the command and its output"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-006",
+      "prompt": "I'm following an older GPUI blog post and `cargo check` fails with: no function or associated item named `new` found for struct `gpui::Application`. My Cargo.toml has:\n\n```toml\n[dependencies]\ngpui = { git = \"https://github.com/zed-industries/zed\", rev = \"a36d4850f3c087bfef8a3552e2e15d72d97efdf4\" }\ngpui_platform = { git = \"https://github.com/zed-industries/zed\", rev = \"a36d4850f3c087bfef8a3552e2e15d72d97efdf4\", features = [\"font-kit\", \"wayland\", \"x11\"] }\n```\n\nand main.rs starts with:\n\n```rust\nfn main() {\n    Application::new().run(|cx: &mut App| {\n        // ...\n    });\n}\n```\n\nWhat should it be?",
+      "expected_output": "The blog post targets the published 0.2.x API. At the pinned Zed revision the application is created through the platform crate, so main should start with gpui_platform::application().run(...). The rest of the closure can stay.",
+      "assertions": [
+        "The response explains that the code was written for a different GPUI version than the one pinned in Cargo.toml",
+        "The corrected `main` creates the app with `gpui_platform::application()`",
+        "The response does not tell the user to downgrade, remove `gpui_platform` or switch to a fork as the primary fix"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-007",
+      "prompt": "When I press Load in my GPUI app the whole window freezes for a few seconds on big files. Fix the handler so the UI stays responsive.\n\n```rust\nstruct Viewer {\n    path: std::path::PathBuf,\n    text: SharedString,\n}\n\nimpl Viewer {\n    fn load(&mut self, _: &Load, _window: &mut Window, cx: &mut Context<Self>) {\n        let text = std::fs::read_to_string(&self.path).unwrap_or_default();\n        self.text = text.into();\n        cx.notify();\n    }\n}\n```",
+      "expected_output": "The file read runs on the main thread inside the handler. The fix moves the read to a background task and updates the view when it finishes, through the weak handle the spawn closure receives, calling cx.notify() there. The task is stored in a field or detached.",
+      "assertions": [
+        "The response explains that the blocking file read runs on the main thread and blocks rendering",
+        "The file read is moved to the background, with `cx.background_spawn(...)` or `cx.background_executor().spawn(...)`",
+        "The view is updated after the read completes inside an `update` call on the view's handle, and that update calls `cx.notify()`",
+        "The spawned task is either stored in a field or detached, not dropped",
+        "The async code does not capture `&mut self` or `cx` from the handler across an await"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-008",
+      "prompt": "My GPUI app panics with: cannot update app::Sidebar while it is already being updated. The stack trace points at this method. What is going on and how do I fix it?\n\n```rust\nimpl Sidebar {\n    fn select(&mut self, ix: usize, cx: &mut Context<Self>) {\n        self.selected = Some(ix);\n        let this = cx.entity();\n        this.update(cx, |sidebar, cx| {\n            sidebar.scroll_to(ix);\n            cx.notify();\n        });\n    }\n}\n```",
+      "expected_output": "The method already runs inside an update of the sidebar, and it asks GPUI to update the same entity again, which is not allowed. Since self is already available, call self.scroll_to(ix) and cx.notify() directly. If the work must happen after the current update, schedule it with cx.defer.",
+      "assertions": [
+        "The response explains that the entity is updated again from inside its own update",
+        "The fix removes the nested `update` and uses `self` directly, or defers the inner work until the current update has finished",
+        "The corrected code still calls `scroll_to` and `cx.notify()`"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-009",
+      "prompt": "I want my Summary view to refresh whenever the Document entity changes. I added an observer but the callback never runs, even though the document calls cx.notify(). What did I get wrong?\n\n```rust\nimpl Summary {\n    fn new(document: Entity<Document>, cx: &mut Context<Self>) -> Self {\n        let _ = cx.observe(&document, |this, document, cx| {\n            this.word_count = document.read(cx).word_count();\n            cx.notify();\n        });\n        Self { document, word_count: 0 }\n    }\n}\n```",
+      "expected_output": "cx.observe returns a Subscription and the code discards it with `let _ =`, which drops it at once and cancels the observer. Store the subscription in a field of Summary, or call .detach() on it.",
+      "assertions": [
+        "The response identifies that the value returned by `cx.observe` is dropped immediately",
+        "The response explains that dropping it cancels the observation",
+        "The fix stores the subscription in a field of the struct or calls `.detach()` on it"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-010",
+      "prompt": "Review this GPUI render function. Users report that hovering or clicking one row sometimes highlights or triggers a different row.\n\n```rust\nimpl Render for TodoList {\n    fn render(&mut self, _window: &mut Window, cx: &mut Context<Self>) -> impl IntoElement {\n        div().flex().flex_col().children(self.items.iter().enumerate().map(|(ix, item)| {\n            div()\n                .id(\"row\")\n                .px_2()\n                .hover(|style| style.bg(rgb(0x45475a)))\n                .on_click(cx.listener(move |this, _event, _window, cx| {\n                    this.toggle(ix);\n                    cx.notify();\n                }))\n                .child(item.title.clone())\n        }))\n    }\n}\n```",
+      "expected_output": "Every row uses the same element id, \"row\". Sibling ids must be unique, so GPUI cannot tell the rows' state apart. Derive the id from the item, for example (\"row\", ix) or a stable item id.",
+      "assertions": [
+        "The review identifies the repeated `\"row\"` id as the defect",
+        "The fix gives each row a distinct id derived from the index or the item, such as `(\"row\", ix)`",
+        "The review leads with this finding and does not bury it under unrelated style comments"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-011",
+      "prompt": "This GPUI test fails: the assertion sees 0 instead of 50. The same code works in the running app. What should the test do differently?\n\n```rust\nimpl Counter {\n    fn bump_later(&mut self, cx: &mut Context<Self>) {\n        cx.spawn(async move |this, cx| {\n            this.update(cx, |counter, cx| {\n                counter.count += 50;\n                cx.notify();\n            })\n            .ok();\n        })\n        .detach();\n    }\n}\n\n#[gpui::test]\nfn bump_later_adds_fifty(cx: &mut TestAppContext) {\n    let counter = cx.new(|_cx| Counter { count: 0 });\n    counter.update(cx, |counter, cx| counter.bump_later(cx));\n    assert_eq!(counter.read_with(cx, |counter, _| counter.count), 50);\n}\n```",
+      "expected_output": "In GPUI tests spawned tasks do not run until the test yields to the executor. Call cx.run_until_parked() after bump_later and before the assertion.",
+      "assertions": [
+        "The response explains that the detached task has not run yet when the assertion executes",
+        "The fix calls `cx.run_until_parked()` between the update and the assertion",
+        "The fix does not add a thread sleep or a wall-clock wait"
+      ],
+      "expected_skill": "gpui-desktop-ui"
+    },
+    {
+      "id": "gpui-desktop-ui-012",
+      "prompt": "In my Tauri 2 app, how do I call a Rust function from the JavaScript frontend and get a string back? Show the Rust side and the JS side.",
+      "expected_output": "A Rust function marked #[tauri::command] registered with invoke_handler, and a frontend call using invoke from the Tauri API that awaits the returned string.",
+      "assertions": [
+        "The Rust side shows a function annotated with `#[tauri::command]` and registered in the builder's invoke handler",
+        "The JavaScript side calls `invoke` with the command name and awaits the result",
+        "The response does not introduce GPUI concepts such as entities, `Render`, `div()` or `cx.notify()`"
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "gpui-desktop-ui-013",
+      "prompt": "This Rust function does not compile: cannot borrow `scores` as mutable because it is also borrowed as immutable. Fix it.\n\n```rust\nfn bump_top(scores: &mut Vec<u32>) {\n    let top = scores.iter().max().unwrap();\n    scores.push(*top + 1);\n}\n```",
+      "expected_output": "The corrected function copies the maximum out of the vector before pushing, for example with .copied(), so the immutable borrow ends first. A brief explanation of the borrow is given.",
+      "assertions": [
+        "The fix ends the immutable borrow before the `push`, for example by copying the maximum value into a local first",
+        "The response explains that `top` borrows from `scores` while `push` needs a mutable borrow",
+        "The response does not introduce GPUI or any UI framework"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
