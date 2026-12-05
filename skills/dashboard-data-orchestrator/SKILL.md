@@ -2,7 +2,7 @@
 name: dashboard-data-orchestrator
 description: "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -67,6 +67,13 @@ When constructing analytical dashboards, reporting views, or data tables, apply 
 Request: "Build the invoices table for the billing dashboard."
 
 Expected result: the amount and quantity columns are right-aligned with `font-variant-numeric: tabular-nums`. Customer names are left-aligned and the status badge is centered. Export and duplicate sit in a row menu that is reachable by keyboard and by touch, not only on hover. The invoice ID is a copy chip. With no invoices, the table says why it is empty and offers a "Create invoice" call to action. Red, amber and green appear only on status.
+
+## Using this with other skills
+
+This skill works by itself and requires no other skill. It names two optional companions. Use one only when it is installed.
+
+- **`inclusive-forms-and-ui-patterns`** has the markup and CSS for these directives: a dashboard table and an activity timeline, status chips, row action menus, pricing and comparison tables, and faceted filters. Use it when the view has to be built, not only reviewed.
+- **`agentic-design-lint`** turns one of these directives into an ESLint check for JSX and TSX: a table cell that holds a currency amount or a grouped number must be right-aligned. Use it when the user wants that enforced in CI.
 
 ## Troubleshooting
 

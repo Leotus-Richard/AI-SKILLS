@@ -39,3 +39,7 @@ An `## Available Scripts` table with the script's arguments was added, with a li
 ## Changes in 1.2.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.3.0 (4 December 2026)
+
+"Using this with other skills" names `website-audit-master` as an optional companion: it scores a whole site, including AEO readiness, and this skill does the work its report calls for. That skill already named this one for the same hand-off. The five stages and the script are unchanged.

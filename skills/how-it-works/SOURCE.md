@@ -30,3 +30,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.2.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.3.0 (4 December 2026)
+
+A `## Conditional skill dependencies` section names `understand-anything` as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the code to read. That skill already named this one as its fallback when there is no graph. The steps and the rule that claims come from code that was read are unchanged. This is the library's text, not upstream's.

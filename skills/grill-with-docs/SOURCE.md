@@ -27,3 +27,7 @@ Added a Contradictions section that says which guidance applies when `principle-
 ## Changes in 1.2.0 (4 December 2026)
 
 A four-step `## Usage` section was added and `## Example` became `## Examples`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The method and formats are unchanged.
+
+## Changes in 1.3.0 (4 December 2026)
+
+"Start from available evidence" names `dealing-with-ambiguity` as an optional companion for a request that is still vague: its question triage runs before the first round, and only the questions the material cannot answer go to the interview. That skill already named this one for asking those questions. Without it nothing changes. The interview method, the glossary format and the decision-record rules are unchanged.

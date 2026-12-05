@@ -2,7 +2,7 @@
 name: interrogate
 description: "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real."
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -36,6 +36,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 ## Contradictions
 
 The `grill-with-docs` skill, when installed, also stress-tests a design, but by interviewing the user. This skill reviews without the user and returns findings. Use it for a design or diff that already exists. When the decisions are still open and the user wants to be questioned, use `grill-with-docs`, and do not answer its questions yourself.
+
+## Conditional skill dependencies
+
+- `personas` (optional, not bundled): when it is installed and the target is a design document, its reviewer personas, such as security, operator, cost and executive, check the document from each stakeholder's concerns. Run that review as a separate pass and keep its findings apart from this skill's rubric findings. It does not replace the correctness, design and maintainability passes here.
+
+Use the host's actual skill loader for an installed skill. Do not guess host tool names.
 
 ## Default output
 

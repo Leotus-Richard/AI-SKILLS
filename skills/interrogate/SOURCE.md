@@ -29,3 +29,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.4.0 (4 December 2026)
+
+A `## Conditional skill dependencies` section names `personas` as an optional companion for design documents: its reviewer personas run as a separate pass whose findings stay apart from this skill's. That skill already named this one with the same rule. The rubric and the passes are unchanged. This is the library's text, not upstream's.

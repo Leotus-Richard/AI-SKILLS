@@ -10,6 +10,27 @@ Every skill installs and works by itself. Some also name other skills. The regis
 
 Skills with no link between them can still serve one task. What passes between them is ordinary evidence: file paths, symbols, a decision record, a check result. Keep `requires` for a real workflow prerequisite.
 
+## Skills that overlap
+
+Some skills cover the same ground at different depths: a short set of rules and a fuller set of patterns, or a review and the skills that do the work it calls for. Both are kept. Each names the other as a `related` skill and says when to use it, so either installs alone and `--with-related` brings its companion.
+
+| Skill | Companion it names | What the companion adds |
+| --- | --- | --- |
+| [a11y-semantic-audit](../skills/a11y-semantic-audit/SKILL.md) | `inclusive-forms-and-ui-patterns` | The components the rules judge, with markup, CSS and test passes |
+| [a11y-semantic-audit](../skills/a11y-semantic-audit/SKILL.md), [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | `agentic-design-lint` | Some of the rules as ESLint checks in CI |
+| [dashboard-data-orchestrator](../skills/dashboard-data-orchestrator/SKILL.md) | `inclusive-forms-and-ui-patterns` | Markup and CSS for tables, timelines, pricing tables and filters |
+| [how-it-works](../skills/how-it-works/SKILL.md) | `understand-anything` | A knowledge graph for finding the code to read |
+| [interrogate](../skills/interrogate/SKILL.md) | `personas` | Reviewer personas as a separate pass on a design document |
+| [grill-with-docs](../skills/grill-with-docs/SKILL.md) | `dealing-with-ambiguity` | Question triage before the first interview round |
+| [impeccable](../skills/impeccable/SKILL.md) | `premium-web-craft-polish` | Page-level details for a marketing website |
+| [web-performance-and-media-craft](../skills/web-performance-and-media-craft/SKILL.md), [web-aeo-and-agent-readiness](../skills/web-aeo-and-agent-readiness/SKILL.md) | `website-audit-master` | A scored review of the whole site |
+
+Each companion in this table already named the skill in the first column. These links run the other way.
+
+When two skills overlap, do not move text out of one to remove the overlap unless that skill then lists the other under `requires`. A skill has to keep doing its whole job when it is installed alone.
+
+Two website scripts repeat a calculation for the same reason: `audit_html.py` in `website-audit-master` and `verify_tokens.py` in `web-design-system-and-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree, and records the one case where they do not yet: a translucent background colour.
+
 ## Example: GPUI and Understand Anything
 
 | Skill | Use on its own | What it contributes when paired |
