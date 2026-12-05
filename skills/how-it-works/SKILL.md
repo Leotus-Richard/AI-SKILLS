@@ -2,7 +2,7 @@
 name: how-it-works
 description: "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-practice]
 ---
@@ -32,6 +32,12 @@ This skill applies to the selected task only and works locally. Do not activate 
 2. Read the explorer/explainer templates and use them for the steps below. For a complex target, partition two to four independent angles.
 3. Explore local code sequentially or with authorized readonly workers; validate findings at the actual code anchors.
 4. Synthesize Overview, Key Concepts, How It Works, Where Things Live and Gotchas, omitting irrelevant sections.
+
+## Conditional skill dependencies
+
+- `understand-anything` (optional, not bundled): when it is installed and the project holds its knowledge graph (`knowledge-graph.json` under `.ua/` or `.understand-anything/`), use the graph to find the files, layers and callers of the target faster. Then read the code as the steps above say. The explanation still comes from the source, and a graph summary is not evidence of what the code does now.
+
+Use the host's actual skill loader for an installed skill. Do not guess host tool names.
 
 ## Default output
 

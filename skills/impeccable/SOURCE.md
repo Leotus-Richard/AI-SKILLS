@@ -33,3 +33,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.4.0 (4 December 2026)
+
+The hub names `premium-web-craft-polish` as an optional companion for marketing websites. That skill already named this one and defers to these playbooks for the chosen move and its limits; the hub now says what it adds. The upstream playbooks are unchanged.

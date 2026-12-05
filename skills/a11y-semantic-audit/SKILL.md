@@ -2,7 +2,7 @@
 name: a11y-semantic-audit
 description: "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -81,6 +81,13 @@ Request: "Audit this signup form component for accessibility."
 Expected result: findings such as these, each with its location, the rule and the fix. The submit control is a `<div>` with a click handler and should be `<button type="submit">` (section 1). The email field uses its placeholder as its label and needs a `<label>` above it (section 2). Validation errors appear only inline, with no error summary at the top that links to each field (section 2). The close icon is 24×24px, below the 50×50px minimum (section 4). The code is not changed, because an audit was requested.
 
 ---
+
+## Using this with other skills
+
+This skill works by itself and requires no other skill. It names two optional companions. Use one only when it is installed.
+
+- **`inclusive-forms-and-ui-patterns`** builds the components these rules judge: forms and multi-step wizards, tabs, accordions, dialogs, menus, data tables and consent banners, with markup, CSS and five test passes. Use it when a component has to be built or rebuilt, not only checked. Its invariants follow the rules here. Its touch-target floor is 44px, and it defers to the 50×50px rule here for new components, so the two do not conflict.
+- **`agentic-design-lint`** turns three of these rules into ESLint checks for JSX and TSX: no clickable `<div>` or `<span>`, a label for every form field, and a minimum touch-target size. Use it when the user wants the rules enforced in CI. Its checks are heuristics, so keep reviewing against the rules here.
 
 ## Contradictions
 

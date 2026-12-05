@@ -2,7 +2,7 @@
 name: web-aeo-and-agent-readiness
 description: "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -212,6 +212,10 @@ no embedded AI feature.
 - `a2ui-catalog-builder` is required and installs with this skill. Stage 5 sends the catalog and
   payload design to it, and this skill keeps to the UX around it. Nothing else is required.
 - Stages 1 to 4 need no other skill.
+- `website-audit-master`, when installed, scores a whole site against a 20-point rubric whose fifth
+  pillar is AEO readiness, and its script reports whether an `llms.txt` file is present. Use it
+  when the user wants a scored review. Use this skill to do the work its report calls for. It is
+  optional.
 
 ## Troubleshooting
 

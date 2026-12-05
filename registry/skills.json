@@ -185,9 +185,19 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns to build the components these rules judge, and agentic-design-lint to enforce three of the rules in CI. Says that the first skill's 44 pixel touch-target floor defers to the 50 by 50 pixel rule here for new components, as that skill already states. Installed alone, the directives and the audit report are unchanged."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "agentic-design-lint",
+        "inclusive-forms-and-ui-patterns"
+      ]
     },
     {
       "name": "a2ui-catalog-builder",
@@ -466,9 +476,19 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns for the markup and CSS of dashboard tables, timelines, status chips, pricing tables and filters, and agentic-design-lint to enforce right-aligned numeric cells in CI. Installed alone, the four directives and the review output are unchanged."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "agentic-design-lint",
+        "inclusive-forms-and-ui-patterns"
+      ]
     },
     {
       "name": "dealing-with-ambiguity",
@@ -754,6 +774,7 @@
       "category": "workflow",
       "license": "MIT",
       "related": [
+        "dealing-with-ambiguity",
         "domain-modeling",
         "wayfinder"
       ],
@@ -788,6 +809,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names dealing-with-ambiguity as an optional companion: on a request that is still vague, its question triage runs before the first round, and only the questions the material cannot answer go to the interview. Without it, the interview starts from the available evidence as before. The interview method, glossary format and decision-record rules are unchanged."
         }
       ],
       "evaluations": []
@@ -835,9 +862,18 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names understand-anything as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the files, layers and callers of the target, and the code is then read as before. The explanation still comes from the source. Installed alone, nothing changes."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "understand-anything"
+      ]
     },
     {
       "name": "impeccable",
@@ -846,7 +882,8 @@
       "related": [
         "agile-work-hierarchy",
         "commit-workflow",
-        "create-verification-skill"
+        "create-verification-skill",
+        "premium-web-craft-polish"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -887,6 +924,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names premium-web-craft-polish as an optional companion for a marketing website and says what it adds: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The Impeccable playbook stays in charge of the chosen move and its limits. Installed alone, nothing changes."
         }
       ],
       "evaluations": []
@@ -976,9 +1019,18 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names personas as an optional companion for a design document: its reviewer personas run as a separate pass, with findings kept apart from this skill's rubric findings, and they do not replace the correctness, design and maintainability passes. Installed alone, nothing changes."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "personas"
+      ]
     },
     {
       "name": "latex",
@@ -2738,9 +2790,18 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, including AEO readiness, and this skill for the work its report calls for. The five stages, the required a2ui-catalog-builder skill and the llms.txt script are unchanged."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "website-audit-master"
+      ]
     },
     {
       "name": "web-design-system-and-brand-tokens",
@@ -2806,9 +2867,18 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, and this skill for the performance work its report calls for. The workflow, the Core Web Vitals thresholds and the media budget script are unchanged."
         }
       ],
-      "evaluations": []
+      "evaluations": [],
+      "related": [
+        "website-audit-master"
+      ]
     },
     {
       "name": "website-audit-master",
@@ -2846,6 +2916,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged."
         }
       ],
       "evaluations": []
