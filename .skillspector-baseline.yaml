@@ -139,3 +139,15 @@ rules:
       web-ai-discoverability reads the site directory and writes only the
       file named by --output. "network" is a false positive: the script imports
       urllib.parse.urlparse to split URLs and opens no connection.
+  - id: "LP3"
+    path: "SKILL.md"
+    message: "*capabilities were detected: file_write."
+    reason: >-
+      Accepted (reviewed 2026-12-05): scripts/graph_diagram.py in
+      deep-learning reads the one graph file named on the command line and
+      writes one file: diagrams/VIEW.drawio beside that graph, or the file
+      named by --output. It replaces an existing file only when that file is
+      a diagram it wrote that nobody has changed, or when --force is given.
+      It was read in full: standard library only, no subprocess, no network
+      request, no environment access. The rule matches a skill whose only detected capability is
+      file_write; review any new skill it covers.

@@ -567,6 +567,60 @@
       "evaluations": []
     },
     {
+      "name": "deep-learning",
+      "aliases": [
+        "understand-anything"
+      ],
+      "category": "engineering-practice",
+      "license": "MIT",
+      "related": [
+        "how-it-works",
+        "rapid-onboarding"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills",
+          "https://github.com/Egonex-AI/Understand-Anything"
+        ],
+        "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
+        "notes": "Understand-Anything 2.9.8 by Egonex, read from the repository owner's fork, which was identical to upstream at this commit. Portable adaptation of its four graph-reading skills (chat, explain, diff, onboard). The guidance for wiki and design graphs and the diagram script are this library's own, written from the plugin's files. The graph-building pipeline, dashboard, subagents, hooks, scripts and installers are not included; upstream MIT notice retained. Named understand-anything until 2.0.0."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-30",
+          "bump": "initial",
+          "expectedBehavior": "Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-12-05",
+          "bump": "major",
+          "expectedBehavior": "Renamed from understand-anything to deep-learning; the installer still accepts the old name and prints the new one. It now also reads the wiki and Figma design graphs the plugin writes, and labels what a model inferred or what could not be checked against a source. A new diagram mode runs the bundled graph_diagram.py to draw the layers, the tour or a change's direct links as a draw.io file beside the graph, or as Mermaid on request. Questions about a codebase graph are answered as before."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "design-docs",
       "aliases": [
         "design-reviews"
@@ -910,11 +964,17 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Names understand-anything as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the files, layers and callers of the target, and the code is then read as before. The explanation still comes from the source. Installed alone, nothing changes."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-05",
+          "bump": "patch",
+          "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is used to find the code to read, and the explanation still comes from the source."
         }
       ],
       "evaluations": [],
       "related": [
-        "understand-anything"
+        "deep-learning"
       ]
     },
     {
@@ -2451,7 +2511,7 @@
       "category": "workflow",
       "license": "Apache-2.0",
       "related": [
-        "understand-anything"
+        "deep-learning"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -2473,6 +2533,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.1.1",
+          "date": "2026-12-05",
+          "bump": "patch",
+          "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is a source for the concept map and the pointer directory."
         }
       ],
       "evaluations": []
@@ -2614,51 +2680,6 @@
         },
         {
           "version": "1.1.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
-        }
-      ],
-      "evaluations": []
-    },
-    {
-      "name": "understand-anything",
-      "category": "engineering-practice",
-      "license": "MIT",
-      "related": [
-        "how-it-works",
-        "rapid-onboarding"
-      ],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills",
-          "https://github.com/Egonex-AI/Understand-Anything"
-        ],
-        "revision": "b232f356446295e4eaa05b9b285e08ce5cd5e8a0",
-        "notes": "Understand-Anything 2.9.8 by Egonex, read from the repository owner's fork, which was identical to upstream at this commit. Portable adaptation of its four graph-reading skills (chat, explain, diff, onboard). The graph-building pipeline, dashboard, subagents, hooks, scripts and installers are not included; upstream MIT notice retained."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-30",
-          "bump": "initial",
-          "expectedBehavior": "Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked."
-        },
-        {
-          "version": "1.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged."
-        },
-        {
-          "version": "1.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged."
-        },
-        {
-          "version": "1.3.0",
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."

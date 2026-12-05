@@ -1,0 +1,484 @@
+{
+  "version": "1.0.0",
+  "kind": "design",
+  "project": {
+    "name": "Checkout app",
+    "languages": [
+      "figma"
+    ],
+    "frameworks": [],
+    "description": "Figma design file: Checkout app",
+    "analyzedAt": "2026-11-22T14:05:00.000Z",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "page:0:1",
+      "type": "page",
+      "name": "Checkout",
+      "summary": "Checkout",
+      "tags": [
+        "page"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "0:1",
+        "figmaType": "CANVAS"
+      }
+    },
+    {
+      "id": "page:0:2",
+      "type": "page",
+      "name": "Components",
+      "summary": "Components",
+      "tags": [
+        "page"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "0:2",
+        "figmaType": "CANVAS"
+      }
+    },
+    {
+      "id": "screen:1:2",
+      "type": "screen",
+      "name": "Cart",
+      "summary": "Cart",
+      "tags": [
+        "screen"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "1:2",
+        "figmaType": "FRAME",
+        "dimensions": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "screen:1:3",
+      "type": "screen",
+      "name": "Payment",
+      "summary": "Payment",
+      "tags": [
+        "screen"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "1:3",
+        "figmaType": "FRAME",
+        "dimensions": {
+          "width": 390,
+          "height": 844
+        }
+      }
+    },
+    {
+      "id": "componentSet:2:1",
+      "type": "componentSet",
+      "name": "Button",
+      "summary": "Button",
+      "tags": [
+        "componentSet"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "2:1",
+        "figmaType": "COMPONENT_SET"
+      }
+    },
+    {
+      "id": "component:2:2",
+      "type": "component",
+      "name": "Kind=Primary",
+      "summary": "Kind=Primary",
+      "tags": [
+        "component"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "2:2",
+        "figmaType": "COMPONENT"
+      }
+    },
+    {
+      "id": "component:2:3",
+      "type": "component",
+      "name": "Kind=Secondary",
+      "summary": "Kind=Secondary",
+      "tags": [
+        "component"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "2:3",
+        "figmaType": "COMPONENT"
+      }
+    },
+    {
+      "id": "component:2:4",
+      "type": "component",
+      "name": "Price row",
+      "summary": "Price row",
+      "tags": [
+        "component"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "2:4",
+        "figmaType": "COMPONENT"
+      }
+    },
+    {
+      "id": "instance:3:1",
+      "type": "instance",
+      "name": "Button",
+      "summary": "Button",
+      "tags": [
+        "instance"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "3:1",
+        "figmaType": "INSTANCE"
+      }
+    },
+    {
+      "id": "instance:3:2",
+      "type": "instance",
+      "name": "Price row",
+      "summary": "Price row",
+      "tags": [
+        "instance"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "3:2",
+        "figmaType": "INSTANCE"
+      }
+    },
+    {
+      "id": "instance:3:3",
+      "type": "instance",
+      "name": "Button",
+      "summary": "Button",
+      "tags": [
+        "instance"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "3:3",
+        "figmaType": "INSTANCE"
+      }
+    },
+    {
+      "id": "instance:3:4",
+      "type": "instance",
+      "name": "Button",
+      "summary": "Button",
+      "tags": [
+        "instance"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "3:4",
+        "figmaType": "INSTANCE"
+      }
+    },
+    {
+      "id": "instance:3:5",
+      "type": "instance",
+      "name": "Price row",
+      "summary": "Price row",
+      "tags": [
+        "instance"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "nodeId": "3:5",
+        "figmaType": "INSTANCE"
+      }
+    },
+    {
+      "id": "token:color:brand-primary",
+      "type": "token",
+      "name": "Brand/Primary",
+      "summary": "Brand/Primary",
+      "tags": [
+        "token",
+        "color"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "tokenKind": "color"
+      }
+    },
+    {
+      "id": "token:type:body",
+      "type": "token",
+      "name": "Text/Body",
+      "summary": "Text/Body",
+      "tags": [
+        "token",
+        "type"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "tokenKind": "type"
+      }
+    },
+    {
+      "id": "token:effect:card-shadow",
+      "type": "token",
+      "name": "Shadow/Card",
+      "summary": "Shadow/Card",
+      "tags": [
+        "token",
+        "effect"
+      ],
+      "complexity": "simple",
+      "figmaMeta": {
+        "fileKey": "INVENTEDFILEKEY0000",
+        "tokenKind": "effect"
+      }
+    }
+  ],
+  "edges": [
+    {
+      "source": "page:0:1",
+      "target": "screen:1:2",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "page:0:1",
+      "target": "screen:1:3",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "page:0:2",
+      "target": "componentSet:2:1",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "page:0:2",
+      "target": "component:2:4",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "component:2:2",
+      "target": "componentSet:2:1",
+      "type": "variant_of",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "component:2:3",
+      "target": "componentSet:2:1",
+      "type": "variant_of",
+      "direction": "forward",
+      "weight": 0.9
+    },
+    {
+      "source": "screen:1:2",
+      "target": "instance:3:1",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "instance:3:1",
+      "target": "component:2:2",
+      "type": "instance_of",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "screen:1:2",
+      "target": "instance:3:2",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "instance:3:2",
+      "target": "component:2:4",
+      "type": "instance_of",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "screen:1:3",
+      "target": "instance:3:3",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "instance:3:3",
+      "target": "component:2:2",
+      "type": "instance_of",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "screen:1:3",
+      "target": "instance:3:4",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "instance:3:4",
+      "target": "component:2:3",
+      "type": "instance_of",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "screen:1:3",
+      "target": "instance:3:5",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 1.0
+    },
+    {
+      "source": "instance:3:5",
+      "target": "component:2:4",
+      "type": "instance_of",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "component:2:2",
+      "target": "token:color:brand-primary",
+      "type": "uses_token",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "screen:1:3",
+      "target": "token:color:brand-primary",
+      "type": "uses_token",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "component:2:4",
+      "target": "token:type:body",
+      "type": "uses_token",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "screen:1:2",
+      "target": "token:type:body",
+      "type": "uses_token",
+      "direction": "forward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:page:0:1",
+      "name": "Checkout",
+      "description": "Figma page: Checkout",
+      "nodeIds": [
+        "page:0:1",
+        "screen:1:2",
+        "screen:1:3",
+        "instance:3:1",
+        "instance:3:2",
+        "instance:3:3",
+        "instance:3:4",
+        "instance:3:5"
+      ]
+    },
+    {
+      "id": "layer:page:0:2",
+      "name": "Components",
+      "description": "Figma page: Components",
+      "nodeIds": [
+        "page:0:2"
+      ]
+    },
+    {
+      "id": "layer:design-system",
+      "name": "Design System",
+      "description": "Components, variants, and design tokens",
+      "nodeIds": [
+        "componentSet:2:1",
+        "component:2:2",
+        "component:2:3",
+        "component:2:4",
+        "token:color:brand-primary",
+        "token:type:body",
+        "token:effect:card-shadow"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Design System",
+      "description": "Shared components, variants, and tokens the screens are built from.",
+      "nodeIds": [
+        "componentSet:2:1",
+        "component:2:2",
+        "component:2:3",
+        "component:2:4",
+        "token:color:brand-primary",
+        "token:type:body",
+        "token:effect:card-shadow"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Checkout",
+      "description": "Screens on the \"Checkout\" page.",
+      "nodeIds": [
+        "page:0:1",
+        "screen:1:2",
+        "screen:1:3",
+        "instance:3:1",
+        "instance:3:2",
+        "instance:3:3",
+        "instance:3:4",
+        "instance:3:5"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Components",
+      "description": "Screens on the \"Components\" page.",
+      "nodeIds": [
+        "page:0:2"
+      ]
+    }
+  ]
+}

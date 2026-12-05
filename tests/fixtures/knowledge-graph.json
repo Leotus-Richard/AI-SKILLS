@@ -1,0 +1,252 @@
+{
+  "version": "1.0.0",
+  "kind": "codebase",
+  "project": {
+    "name": "orders-service",
+    "description": "An invented project used only by the tests.",
+    "languages": [
+      "typescript"
+    ],
+    "frameworks": [],
+    "analyzedAt": "2026-01-01T00:00:00.000Z",
+    "gitCommitHash": "0000000000000000000000000000000000000000"
+  },
+  "nodes": [
+    {
+      "id": "file:src/api/routes.ts",
+      "type": "file",
+      "name": "routes.ts",
+      "summary": "Sample summary of routes.ts.",
+      "tags": [],
+      "complexity": "moderate",
+      "filePath": "src/api/routes.ts"
+    },
+    {
+      "id": "function:src/api/routes.ts:createOrder",
+      "type": "function",
+      "name": "createOrder",
+      "summary": "Sample summary of createOrder.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "src/api/routes.ts"
+    },
+    {
+      "id": "file:src/api/auth.ts",
+      "type": "file",
+      "name": "auth.ts",
+      "summary": "Sample summary of auth.ts.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "src/api/auth.ts"
+    },
+    {
+      "id": "file:src/domain/order.ts",
+      "type": "file",
+      "name": "order.ts",
+      "summary": "Sample summary of order.ts.",
+      "tags": [],
+      "complexity": "complex",
+      "filePath": "src/domain/order.ts"
+    },
+    {
+      "id": "file:src/domain/pricing.ts",
+      "type": "file",
+      "name": "pricing.ts",
+      "summary": "Sample summary of pricing.ts.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "src/domain/pricing.ts"
+    },
+    {
+      "id": "file:src/domain/events.ts",
+      "type": "file",
+      "name": "events.ts",
+      "summary": "Sample summary of events.ts.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "src/domain/events.ts"
+    },
+    {
+      "id": "file:src/data/order-repo.ts",
+      "type": "file",
+      "name": "order-repo.ts",
+      "summary": "Sample summary of order-repo.ts.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "src/data/order-repo.ts"
+    },
+    {
+      "id": "table:orders",
+      "type": "table",
+      "name": "orders",
+      "summary": "Sample summary of orders.",
+      "tags": [],
+      "complexity": "simple"
+    },
+    {
+      "id": "service:payments",
+      "type": "service",
+      "name": "Payments <gateway> & \"co\"",
+      "summary": "Sample summary of Payments <gateway> & \"co\".",
+      "tags": [],
+      "complexity": "simple"
+    },
+    {
+      "id": "config:package.json",
+      "type": "config",
+      "name": "package.json",
+      "summary": "Sample summary of package.json.",
+      "tags": [],
+      "complexity": "simple",
+      "filePath": "package.json"
+    }
+  ],
+  "edges": [
+    {
+      "source": "file:src/api/routes.ts",
+      "target": "function:src/api/routes.ts:createOrder",
+      "type": "contains",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/api/routes.ts",
+      "target": "file:src/api/auth.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/api/routes.ts",
+      "target": "file:src/domain/order.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "function:src/api/routes.ts:createOrder",
+      "target": "file:src/domain/order.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/api/routes.ts",
+      "target": "file:src/data/order-repo.ts",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/domain/order.ts",
+      "target": "file:src/domain/pricing.ts",
+      "type": "imports",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/domain/order.ts",
+      "target": "file:src/data/order-repo.ts",
+      "type": "calls",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/domain/order.ts",
+      "target": "service:payments",
+      "type": "depends_on",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/domain/events.ts",
+      "target": "file:src/domain/order.ts",
+      "type": "related",
+      "direction": "bidirectional",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/data/order-repo.ts",
+      "target": "table:orders",
+      "type": "reads_from",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/data/order-repo.ts",
+      "target": "table:orders",
+      "type": "writes_to",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "file:src/data/order-repo.ts",
+      "target": "file:src/domain/events.ts",
+      "type": "publishes",
+      "direction": "backward",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:api",
+      "name": "API",
+      "description": "HTTP entry points.",
+      "nodeIds": [
+        "file:src/api/routes.ts",
+        "function:src/api/routes.ts:createOrder",
+        "file:src/api/auth.ts"
+      ]
+    },
+    {
+      "id": "layer:domain",
+      "name": "Domain",
+      "description": "Business rules.",
+      "nodeIds": [
+        "file:src/domain/order.ts",
+        "file:src/domain/pricing.ts",
+        "file:src/domain/events.ts"
+      ]
+    },
+    {
+      "id": "layer:data",
+      "name": "Data",
+      "description": "Storage.",
+      "nodeIds": [
+        "file:src/data/order-repo.ts",
+        "table:orders"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 2,
+      "title": "Follow an order",
+      "description": "From the route to the rules.",
+      "nodeIds": [
+        "file:src/api/routes.ts",
+        "function:src/api/routes.ts:createOrder",
+        "file:src/domain/order.ts"
+      ]
+    },
+    {
+      "order": 1,
+      "title": "Start at the API",
+      "description": "Where requests arrive.",
+      "nodeIds": [
+        "file:src/api/routes.ts",
+        "file:src/api/auth.ts"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Where data lives",
+      "description": "The repository and its table.",
+      "nodeIds": [
+        "file:src/data/order-repo.ts",
+        "table:orders",
+        "file:src/missing.ts"
+      ]
+    }
+  ]
+}

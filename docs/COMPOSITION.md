@@ -19,7 +19,7 @@ Some skills cover the same ground at different depths: a short set of rules and 
 | [web-accessibility-rules](../skills/web-accessibility-rules/SKILL.md) | `web-ui-patterns` | The components the rules judge, with markup, CSS and test passes |
 | [web-accessibility-rules](../skills/web-accessibility-rules/SKILL.md), [web-dashboard-rules](../skills/web-dashboard-rules/SKILL.md) | `web-ui-lint` | Some of the rules as ESLint checks in CI |
 | [web-dashboard-rules](../skills/web-dashboard-rules/SKILL.md) | `web-ui-patterns` | Markup and CSS for tables, timelines, pricing tables and filters |
-| [how-it-works](../skills/how-it-works/SKILL.md) | `understand-anything` | A knowledge graph for finding the code to read |
+| [how-it-works](../skills/how-it-works/SKILL.md) | `deep-learning` | A knowledge graph for finding the code to read |
 | [adversarial-review](../skills/adversarial-review/SKILL.md) | `personas` | Reviewer personas as a separate pass on a design document |
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | `dealing-with-ambiguity` | Question triage before the first interview round |
 | [web-design-playbooks](../skills/web-design-playbooks/SKILL.md) | `web-visual-polish` | Page-level details for a marketing website |
@@ -31,19 +31,19 @@ When two skills overlap, do not move text out of one to remove the overlap unles
 
 Two website scripts repeat a calculation for the same reason: `audit_html.py` in `web-audit` and `verify_tokens.py` in `web-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree.
 
-## Example: GPUI and Understand Anything
+## Example: GPUI and Deep Learning
 
 | Skill | Use on its own | What it contributes when paired |
 | --- | --- | --- |
 | [GPUI](../skills/gpui-desktop-ui/SKILL.md) | Build or review native Rust UI against the GPUI source pinned by the project. Start with Cargo metadata and inspect the relevant views, entities and input handlers. | Turn source-verified file and symbol leads into a version-appropriate implementation or review. |
-| [Understand Anything](../skills/understand-anything/SKILL.md) | Answer codebase questions, explain modules, assess diff impact or onboard readers from an existing Understand-Anything graph. Check graph freshness and verify claims against source. | Identify candidate owners, callers and affected files before or after a GPUI change. |
+| [Deep Learning](../skills/deep-learning/SKILL.md) | Answer questions about a codebase, a wiki or a Figma file, explain one part, assess a change's impact, onboard readers or draw a draw.io diagram, all from an existing Understand-Anything graph. Check graph freshness and verify claims against source. | Identify candidate owners, callers and affected files before or after a GPUI change. |
 
-For example, when changing keyboard focus in an existing GPUI app, use the graph if present to locate the view and callers, then use GPUI to check action binding and focus APIs against the pinned version. Hand off file paths, symbols, and any stale-graph findings. With no graph, locate the view and callers from source and continue the GPUI workflow. For a general codebase explanation, use Understand Anything on its own or [how-it-works](../skills/how-it-works/SKILL.md) for a source-first explanation.
+For example, when changing keyboard focus in an existing GPUI app, use the graph if present to locate the view and callers, then use GPUI to check action binding and focus APIs against the pinned version. Hand off file paths, symbols, and any stale-graph findings. With no graph, locate the view and callers from source and continue the GPUI workflow. For a general codebase explanation, use Deep Learning on its own or [how-it-works](../skills/how-it-works/SKILL.md) for a source-first explanation.
 
 From a checkout, select either name independently or use both:
 
 ```sh
-npm run skills:install -- --skill gpui-desktop-ui understand-anything --agent codex
+npm run skills:install -- --skill gpui-desktop-ui deep-learning --agent codex
 ```
 
 ## Example: the website skills
@@ -91,7 +91,7 @@ Seven skills cover framing a problem, ramping up, writing design docs and writin
 Some of them pair with older skills. Each pairing is optional and applies only when both are installed:
 
 - `dealing-with-ambiguity` with [recon](../skills/recon/SKILL.md): its breadth survey runs as the question triage, and each kind of question goes to the matching ticket type. With [grill-with-docs](../skills/grill-with-docs/SKILL.md), the questions only the user can answer are asked through its interview.
-- `rapid-onboarding` with [understand-anything](../skills/understand-anything/SKILL.md): the knowledge graph's layers, tour and key files are the source material for the facts, pointers and concept map.
+- `rapid-onboarding` with [deep-learning](../skills/deep-learning/SKILL.md): the knowledge graph's layers, tour and key files are the source material for the facts, pointers and concept map.
 - `design-docs` with `personas`: user personas feed the product template, and reviewer personas pre-review the doc. [adversarial-review](../skills/adversarial-review/SKILL.md) reviews the design itself; `design-docs` checks that the document is complete enough to review.
 
 ```sh
