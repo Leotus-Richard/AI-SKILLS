@@ -106,7 +106,7 @@ This needs Git and Node.js 22.20.0 or newer on the machine, as the Skills CLI do
 npm 12 refuses to fetch a package from Git unless you allow it, so the `npx --yes github:...` command above stops with `EALLOWGIT`. Add `--allow-git=root` before the package:
 
 ```sh
-npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --agent claude-code --copy
+npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code --copy
 ```
 
 `root` allows Git for the package you name on that command and for nothing it depends on. It applies to that one command and changes no setting.
@@ -116,15 +116,15 @@ There are two ways to install without the flag. The Skills CLI is not affected b
 Name the required skills yourself, pinned to a tag or commit. The [catalog](CATALOG.md#dependencies) lists what each skill requires:
 
 ```sh
-npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --skill grill-with-docs --agent claude-code --copy
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --skill grill-with-docs --agent claude-code --copy
 ```
 
 Or have a checkout of this repository work out that command for you, then run the line it prints in your project:
 
 ```sh
-npm run skills:install -- --skill wayfinder --agent claude-code --copy --ref <tag or commit> --print
-# Also installing grill-with-docs (required by wayfinder).
-# npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --skill grill-with-docs --agent claude-code --copy
+npm run skills:install -- --skill recon --agent claude-code --copy --ref <tag or commit> --print
+# Also installing grill-with-docs (required by recon).
+# npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --skill grill-with-docs --agent claude-code --copy
 ```
 
 The Skills CLI run directly prints no contradiction notice, so check the [catalog](CATALOG.md#contradictions) when you install skills from both sides of one.
