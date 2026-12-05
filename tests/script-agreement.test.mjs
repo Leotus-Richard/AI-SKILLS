@@ -1,7 +1,7 @@
-// A skill has to work when it is installed alone, so the website skills do not share code:
-// website-audit-master and web-design-system-and-brand-tokens each carry a WCAG contrast
-// calculation, and website-audit-master looks for the llms.txt that
-// web-aeo-and-agent-readiness generates. These tests keep the copies in step.
+// A skill has to work when it is installed alone, so the website skills do not share code.
+// The audit skill and the brand-tokens skill each carry a WCAG contrast calculation, and the
+// audit looks for the llms.txt that the AI-discoverability skill generates. These tests keep
+// the copies in step.
 // They run the bundled Python scripts, so they need python3.
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -114,19 +114,35 @@ test('both composite a translucent foreground over its background', { skip }, ()
   });
 });
 
-test(
-  'both give the same ratio on a translucent background',
-  { skip, todo: 'audit_html.py ignores the alpha of a background colour; verify_tokens.py composites it over white first' },
-  () => {
-    const cases = [
-      ['#000000', '#00000080'],
-      ['#ffffff', '#11182780'],
-    ];
-    contrast(cases).forEach(({ audit, tokens }, index) => {
-      assert.ok(Math.abs(audit - tokens) / tokens < 0.01, `${cases[index].join(' on ')}: audit ${audit}, tokens ${tokens}`);
-    });
-  },
-);
+test('both take the colour behind a translucent background as white', { skip }, () => {
+  const cases = [
+    ['#000000', '#00000080'],
+    ['#ffffff', '#11182780'],
+    ['#ffffffcc', '#11182780'],
+  ];
+  contrast(cases).forEach(({ audit, tokens }, index) => {
+    assert.ok(Math.abs(audit - tokens) / tokens < 0.01, `${cases[index].join(' on ')}: audit ${audit}, tokens ${tokens}`);
+  });
+});
+
+test('the audit names a translucent background it did not grade and counts only graded pairs', { skip }, () => {
+  withSite(site => {
+    // Two backgrounds and two text colours make four pairs. The audit grades the two on the
+    // opaque background: the colour behind a translucent one is not known from the tokens.
+    writeFileSync(
+      join(site, 'tokens.css'),
+      ':root {\n  --bg-page: #ffffff;\n  --bg-overlay: #11182780;\n  --text-body: #111827;\n  --text-muted: #4b5563;\n}\n',
+    );
+    const result = python([AUDIT, join(site, 'tokens.css'), '--json']);
+    assert.equal(result.status, 0, result.stderr);
+    const report = JSON.parse(result.stdout);
+    const contrastFindings = report.findings.filter(finding => finding.check === 'css-contrast');
+    assert.deepEqual(contrastFindings.map(finding => finding.severity).sort(), ['PASS', 'WARN']);
+    assert.match(contrastFindings.find(finding => finding.severity === 'WARN').message, /--bg-overlay \(#11182780\)/);
+    assert.match(contrastFindings.find(finding => finding.severity === 'PASS').message, /All 2 graded/);
+    assert.deepEqual(report.contrast_matrix.map(pair => pair.bg_var), ['--bg-page', '--bg-page']);
+  });
+});
 
 test('the audit finds and passes the llms.txt the AEO skill generates and accepts', { skip }, () => {
   withSite(site => {

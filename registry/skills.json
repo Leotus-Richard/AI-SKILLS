@@ -2916,6 +2916,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.2.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged."
         }
       ],
       "evaluations": []

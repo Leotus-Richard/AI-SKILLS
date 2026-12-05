@@ -44,3 +44,12 @@ An `## Available Scripts` table with the script's arguments was added, with a li
 ## Changes in 1.2.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.2.1 (4 December 2026)
+
+Two fixes in `scripts/audit_html.py`, both about a translucent background token such as `--bg-overlay: #11182780`. The script has always left those pairs out, because the colour behind a translucent surface is not known from the tokens.
+
+- The pass line counted the pairs it had left out: with one opaque and one translucent background and two text colours it said "All 4 foreground/background token pairs pass" after grading two. It now counts the graded pairs, and a `WARN` finding names each translucent background that was not graded.
+- `wcag_contrast_ratio` ignored the alpha of the background it was given. It now takes the colour behind a translucent background as white, as `verify_tokens.py` in the brand-tokens skill does. The audit's own run never reached that case.
+
+`--strict` still exits 1 only on a `FAIL`, so the new `WARN` changes no exit code. No step or rule in `SKILL.md` changed.

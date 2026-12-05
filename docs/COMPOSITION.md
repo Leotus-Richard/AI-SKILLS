@@ -29,7 +29,7 @@ Each companion in this table already named the skill in the first column. These 
 
 When two skills overlap, do not move text out of one to remove the overlap unless that skill then lists the other under `requires`. A skill has to keep doing its whole job when it is installed alone.
 
-Two website scripts repeat a calculation for the same reason: `audit_html.py` in `website-audit-master` and `verify_tokens.py` in `web-design-system-and-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree, and records the one case where they do not yet: a translucent background colour.
+Two website scripts repeat a calculation for the same reason: `audit_html.py` in `website-audit-master` and `verify_tokens.py` in `web-design-system-and-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree.
 
 ## Example: GPUI and Understand Anything
 

@@ -3222,7 +3222,7 @@
     },
     {
       "name": "website-audit-master",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3261,12 +3261,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged.",
+          "version": "1.2.1"
         }
       ],
       "path": "skills/website-audit-master",
       "fileCount": 7,
-      "uncompressedBytes": 115119,
-      "contentSha256": "dcf1a1d94fad602d0c2e2704ea302be83c60c307eb9472a98d415f4d9a76f430"
+      "uncompressedBytes": 117084,
+      "contentSha256": "7d3c4d4593513d87ad42ef8c18733cb88e1b266fee954aaf3aa6496f912b2ae1"
     },
     {
       "name": "website-build-and-polish",
