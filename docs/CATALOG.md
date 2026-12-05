@@ -32,14 +32,14 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [commit-workflow](../skills/commit-workflow/SKILL.md) | 1.3.1 | Apache-2.0 | Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work. |
 | [create-verification-skill](../skills/create-verification-skill/SKILL.md) | 3.2.0 | MIT | Generate and execute a project-local verification skill for a local app; not remote deployment or installation. |
 | [decision-trail](../skills/decision-trail/SKILL.md) | 3.0.0 | MIT | Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review. |
+| [deep-learning](../skills/deep-learning/SKILL.md) | 2.0.0 | MIT | Learn a codebase, a wiki knowledge base or a Figma design file in depth from an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/): answer questions, explain one part, assess what a change affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a draw.io file, or as Mermaid on request. Formerly named understand-anything. Not for neural networks or machine-learning work, and not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
 | [deslop](../skills/deslop/SKILL.md) | 2.3.0 | MIT | Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries. |
-| [how-it-works](../skills/how-it-works/SKILL.md) | 2.3.0 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
+| [how-it-works](../skills/how-it-works/SKILL.md) | 2.3.1 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
 | [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.2.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
 | [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.1.2 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
 | [prototype](../skills/prototype/SKILL.md) | 2.3.1 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
 | [pull-request](../skills/pull-request/SKILL.md) | 1.0.1 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
 | [retro](../skills/retro/SKILL.md) | 2.2.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
-| [understand-anything](../skills/understand-anything/SKILL.md) | 1.4.0 | MIT | Answer questions about a codebase, explain a file or function, assess what a diff affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a Mermaid or draw.io diagram, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
 
 ## engineering-principles (24)
 
@@ -84,7 +84,7 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.3.1 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill. |
 | [orchestrate](../skills/orchestrate/SKILL.md) | 2.3.1 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
 | [personas](../skills/personas/SKILL.md) | 1.1.1 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
-| [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.1.0 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
+| [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.1.1 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
 | [recon](../skills/recon/SKILL.md) | 3.0.0 | MIT | Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs. |
 | [status-updates](../skills/status-updates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
 | [voice-profile](../skills/voice-profile/SKILL.md) | 1.1.0 | Apache-2.0 | Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf. |
@@ -114,6 +114,7 @@ A renamed skill keeps its old name under `aliases` in `registry/skills.json`. Th
 | `principle-outcome-oriented-execution` | `principle-converge-on-the-target` |
 | `principle-type-system-discipline` | `principle-make-illegal-states-unrepresentable` |
 | `show-me-your-work` | `decision-trail` |
+| `understand-anything` | `deep-learning` |
 | `wayfinder` | `recon` |
 | `web-aeo-and-agent-readiness` | `web-ai-discoverability` |
 | `web-design-system-and-brand-tokens` | `web-brand-tokens` |
@@ -132,13 +133,14 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **create-verification-skill** optionally works with `maintain-verification-skill`.
 - **dealing-with-ambiguity** optionally works with `grill-with-docs`, `principle-never-block-on-the-human`, `recon`.
 - **decision-trail** optionally works with `agile-work-hierarchy`, `commit-workflow`.
+- **deep-learning** optionally works with `how-it-works`, `rapid-onboarding`.
 - **design-docs** optionally works with `adversarial-review`, `dealing-with-ambiguity`, `grill-with-docs`, `personas`.
 - **deslop** optionally works with `commit-workflow`.
 - **domain-modeling** optionally works with `grill-with-docs`.
 - **email-templates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill email-templates --skill voice-profile`
 - **gpui-desktop-ui** optionally works with `web-design-playbooks`.
 - **grill-with-docs** optionally works with `dealing-with-ambiguity`, `domain-modeling`, `recon`.
-- **how-it-works** optionally works with `understand-anything`.
+- **how-it-works** optionally works with `deep-learning`.
 - **maintain-verification-skill** requires `create-verification-skill`; optional `commit-workflow`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill maintain-verification-skill --skill create-verification-skill`
 - **orchestrate** optionally works with `agent-workflow-graphs`, `agile-work-hierarchy`, `commit-workflow`, `decision-trail`.
 - **personas** optionally works with `adversarial-review`, `design-docs`.
@@ -151,10 +153,9 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **principle-sequence-verifiable-units** optionally works with `principle-build-the-tool`, `principle-prove-it-works`.
 - **prototype** optionally works with `commit-workflow`.
 - **pull-request** optionally works with `commit-workflow`.
-- **rapid-onboarding** optionally works with `understand-anything`.
+- **rapid-onboarding** optionally works with `deep-learning`.
 - **recon** requires `grill-with-docs`; optional `dealing-with-ambiguity`, `domain-modeling`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill recon --skill grill-with-docs`
 - **status-updates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill status-updates --skill voice-profile`
-- **understand-anything** optionally works with `how-it-works`, `rapid-onboarding`.
 - **web-accessibility-rules** optionally works with `web-ui-lint`, `web-ui-patterns`.
 - **web-ai-discoverability** requires `a2ui-catalog-builder`; optional `web-audit`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill web-ai-discoverability --skill a2ui-catalog-builder`
 - **web-audit** optionally works with `web-accessibility-rules`, `web-ai-discoverability`, `web-brand-tokens`, `web-marketing-pages`, `web-performance`, `web-ui-patterns`, `web-visual-polish`.
@@ -196,6 +197,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **create-verification-skill** 3.2.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
 - **decision-trail** 3.0.0: not yet tested with a model
+- **deep-learning** 2.0.0: not yet tested with a model
 - **design-docs** 2.0.0: not yet tested with a model
 - **deslop** 2.3.0: not yet tested with a model
 - **domain-modeling** 2.2.0: not yet tested with a model
@@ -203,7 +205,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **enterprise-agent-architecture** 1.0.1: not yet tested with a model
 - **gpui-desktop-ui** 2.0.0: not yet tested with a model
 - **grill-with-docs** 1.3.1: not yet tested with a model
-- **how-it-works** 2.3.0: not yet tested with a model
+- **how-it-works** 2.3.1: not yet tested with a model
 - **maintain-verification-skill** 3.2.0: not yet tested with a model
 - **math-in-markdown** 3.0.0: not yet tested with a model
 - **negative-space-programming** 1.1.2: not yet tested with a model
@@ -235,11 +237,10 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **principle-validate-at-boundaries** 3.0.0: not yet tested with a model
 - **prototype** 2.3.1: not yet tested with a model
 - **pull-request** 1.0.1: not yet tested with a model
-- **rapid-onboarding** 1.1.0: not yet tested with a model
+- **rapid-onboarding** 1.1.1: not yet tested with a model
 - **recon** 3.0.0: not yet tested with a model
 - **retro** 2.2.0: not yet tested with a model
 - **status-updates** 1.1.0: not yet tested with a model
-- **understand-anything** 1.4.0: not yet tested with a model
 - **voice-profile** 1.1.0: not yet tested with a model
 - **web-accessibility-rules** 3.0.0: not yet tested with a model
 - **web-ai-discoverability** 2.0.0: not yet tested with a model
@@ -324,6 +325,14 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.
 
+### deep-learning
+
+- **2.0.0** (2026-12-05, major): Renamed from understand-anything to deep-learning; the installer still accepts the old name and prints the new one. It now also reads the wiki and Figma design graphs the plugin writes, and labels what a model inferred or what could not be checked against a source. A new diagram mode runs the bundled graph_diagram.py to draw the layers, the tour or a change's direct links as a draw.io file beside the graph, or as Mermaid on request. Questions about a codebase graph are answered as before.
+- **1.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
+- **1.2.0** (2026-12-04, minor): When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.
+- **1.1.0** (2026-11-30, minor): With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged.
+- **1.0.0** (2026-11-30, initial): Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked.
+
 ### design-docs
 
 - **2.0.0** (2026-12-04, major): Renamed from design-reviews to design-docs. Existing users install design-docs and remove the design-reviews folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.
@@ -372,6 +381,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### how-it-works
 
+- **2.3.1** (2026-12-05, patch): The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is used to find the code to read, and the explanation still comes from the source.
 - **2.3.0** (2026-12-04, minor): Names understand-anything as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the files, layers and callers of the target, and the code is then read as before. The explanation still comes from the source. Installed alone, nothing changes.
 - **2.2.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **2.1.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Step 2 now says to use the templates it tells the agent to read. Trigger, scope and outputs are unchanged.
@@ -626,6 +636,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### rapid-onboarding
 
+- **1.1.1** (2026-12-05, patch): The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is a source for the concept map and the pointer directory.
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Sorts onboarding material into facts to know cold, pointers to reference facts, processes to learn by doing, and a concept map with labelled relationships, and keeps a question log. In an unfamiliar codebase, pins the few core facts, runs safe local processes, states the concept map for correction and marks links it did not check. Uses the understand-anything graph as source material when that skill and a graph are present.
 
@@ -649,14 +660,6 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Writes a weekly, monthly or quarterly update in the template for that cadence and states the period. Takes done, in-flight and blocked items from the tracker, repository history or pasted text without changing them. Gives every blocker a mitigation and an ask, flags gaps instead of inventing items, metrics or dates, applies the user's voice profile through voice-profile or says none was applied, and does not post the update.
-
-### understand-anything
-
-- **1.4.0** (2026-12-04, minor): Adds a diagram mode. On request it runs the bundled graph_diagram.py to draw the graph's layers, its guided tour or a change and its direct links, as Mermaid in the reply or as a draw.io file the user asked for. It reports what the diagram leaves out and warns when the graph is stale. Requests that do not ask for a diagram behave as before, and the plugin is still needed to build a graph or open the dashboard.
-- **1.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
-- **1.2.0** (2026-12-04, minor): When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.
-- **1.1.0** (2026-11-30, minor): With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged.
-- **1.0.0** (2026-11-30, initial): Reads an existing Understand-Anything knowledge graph (.ua/knowledge-graph.json) to answer codebase questions, explain a file or function, assess what a change affects, or write an onboarding guide. Checks the graph against the working tree first and warns when it is stale. Does not build the graph, run the dashboard or install the plugin: it hands those requests to the installed plugin or reports the gap. Writes the diff overlay or a saved guide only when asked.
 
 ### voice-profile
 
@@ -763,6 +766,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **create-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/create-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-ui>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-cli>.
 - **dealing-with-ambiguity**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/dealing-with-ambiguity/SKILL.md>.
 - **decision-trail**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop>.
+- **deep-learning**: adapted-upstream; <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>, <https://github.com/Egonex-AI/Understand-Anything>.
 - **design-docs**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/design-reviews/SKILL.md>.
 - **deslop**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/deslop/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit>.
 - **domain-modeling**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>.
@@ -806,7 +810,6 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **recon**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **retro**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/writing-for-agents>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/correct>.
 - **status-updates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/status-updates/SKILL.md>.
-- **understand-anything**: adapted-upstream; <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>, <https://github.com/Egonex-AI/Understand-Anything>.
 - **voice-profile**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/voice-profile/SKILL.md>.
 - **web-accessibility-rules**: user-supplied; user-supplied source with no independently verified URL.
 - **web-ai-discoverability**: user-supplied; user-supplied source with no independently verified URL.

@@ -76,7 +76,7 @@ test('each Chief of Staff skill installs with exactly the skills it requires', (
   assert.deepEqual(resolveInstallSet(registry.skills, Object.keys(expected)).added, []);
   // The two older skills that name a new one keep their own install sets.
   assert.deepEqual(resolveInstallSet(registry.skills, ['recon']).skills, ['recon', 'grill-with-docs']);
-  assert.deepEqual(resolveInstallSet(registry.skills, ['understand-anything']).skills, ['understand-anything']);
+  assert.deepEqual(resolveInstallSet(registry.skills, ['deep-learning']).skills, ['deep-learning']);
 });
 
 test('a former name installs the renamed skill and says so', () => {

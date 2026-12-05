@@ -2,6 +2,8 @@
 
 Adapted from Understand-Anything's `understand-explain` skill.
 
+These steps are written for a codebase graph. For a wiki or a design graph, `wiki.md` or `design.md` says what this mode does differently.
+
 1. Locate the graph and check that it is current (`graph.md`).
 2. Find the target node:
    - For a file path such as `src/auth/login.ts`, search `filePath` values.
@@ -24,4 +26,4 @@ Adapted from Understand-Anything's `understand-explain` skill.
    - any patterns, idioms or complexity worth understanding.
 
    Write for a reader who may not know the programming language.
-8. When the component has many connections, offer the impact view in `diagram.md` with the node's `id`: it draws what depends on the component and what the component depends on.
+8. When the component has many connections, offer the impact view in `diagram.md` with the node's `id`: it draws what depends on the component and what the component depends on, as a draw.io file.

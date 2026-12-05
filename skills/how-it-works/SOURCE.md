@@ -34,3 +34,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.3.0 (4 December 2026)
 
 A `## Conditional skill dependencies` section names `understand-anything` as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the code to read. That skill already named this one as its fallback when there is no graph. The steps and the rule that claims come from code that was read are unchanged. This is the library's text, not upstream's.
+
+## Changes in 2.3.1 (5 December 2026)
+
+The optional companion is named `deep-learning`, the new name of `understand-anything`. Nothing else changed.
