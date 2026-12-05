@@ -12,10 +12,13 @@ const root = resolve(import.meta.dirname, '..');
 const git = (...args) => execFileSync('git', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 });
 
 function showAtRef(ref, path) {
-  try { return git('show', `${ref}:${path}`); }
-  catch { return null; } // Not present at that ref.
+  // A path that is not at that ref is an expected answer, so Git's message for it is not shown.
+  try { return execFileSync('git', ['show', `${ref}:${path}`], { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] }); }
+  catch { return null; }
 }
 
+// A renamed skill is compared with the folder it had at the base, found through `aliases`
+// in the registry, so the version check sees the rename and not a deletion and a new skill.
 export function changedSkills(base) {
   const mergeBase = git('merge-base', base, 'HEAD').trim();
   const names = new Set(
@@ -24,7 +27,9 @@ export function changedSkills(base) {
       .filter(Boolean)
       .map(path => path.split('/')[1]),
   );
-  return [...names].sort().map(name => {
+  const registry = JSON.parse(readFileSync(join(root, 'registry', 'skills.json'), 'utf8'));
+  const aliases = new Map(registry.skills.map(entry => [entry.name, Array.isArray(entry.aliases) ? entry.aliases : []]));
+  const changed = [...names].sort().map(name => {
     const path = `skills/${name}/SKILL.md`;
     const local = join(root, path);
     return {
@@ -33,6 +38,19 @@ export function changedSkills(base) {
       headText: existsSync(local) ? readFileSync(local, 'utf8') : null,
     };
   });
+  const renamedAway = new Set();
+  for (const skill of changed) {
+    if (skill.baseText !== null || skill.headText === null) continue;
+    for (const alias of aliases.get(skill.name) ?? []) {
+      const text = showAtRef(mergeBase, `skills/${alias}/SKILL.md`);
+      if (text === null) continue;
+      skill.baseText = text;
+      skill.renamedFrom = alias;
+      renamedAway.add(alias);
+      break;
+    }
+  }
+  return changed.filter(skill => !(skill.headText === null && renamedAway.has(skill.name)));
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
@@ -47,10 +65,10 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
     console.log('No skill changed; no version bump needed.');
     process.exit(0);
   }
-  for (const { name, baseText, headText } of changed) {
+  for (const { name, baseText, headText, renamedFrom } of changed) {
     const from = baseText === null ? 'new' : (() => { try { return readSkillVersion(baseText) ?? 'unversioned'; } catch { return 'unreadable'; } })();
     const to = headText === null ? 'deleted' : (() => { try { return readSkillVersion(headText) ?? 'missing'; } catch { return 'unreadable'; } })();
-    console.log(`${name}: ${from} -> ${to}`);
+    console.log(`${name}${renamedFrom ? ` (renamed from ${renamedFrom})` : ''}: ${from} -> ${to}`);
   }
   const issues = findVersionIssues(changed);
   const registry = JSON.parse(readFileSync(join(root, 'registry', 'skills.json'), 'utf8'));

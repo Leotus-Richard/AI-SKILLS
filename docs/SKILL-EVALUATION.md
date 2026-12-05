@@ -155,9 +155,9 @@ First local run against `main` (`1ee5bc7`), using the same native SkillEvaluator
 | --- | --- | --- | --- | --- |
 | agile-work-hierarchy | 86.8 (B) | all load | 2 false positives (baselined) | INCOMPLETE |
 | enterprise-agent-architecture | 88.5 (B) | all load | clean | pass |
-| graph-engineering | 88.5 (B) | all load | clean | pass |
+| graph-engineering (now `agent-workflow-graphs`) | 88.5 (B) | all load | clean | pass |
 | grill-with-docs | 89.0 (B) | all load | clean | pass |
-| wayfinder | 91.5 (A) | all load | clean | pass |
+| wayfinder (now `recon`) | 91.5 (A) | all load | clean | pass |
 
 The baselined false positives are both in `agile-work-hierarchy`:
 
@@ -174,9 +174,9 @@ Common quality findings across all five skills: no `metadata.author` / `metadata
 
 A local Tier 1 run over all 65 skills, with SkillEvaluator 1.0.1 and the baseline CI uses, reported 140 medium findings in 56 skills. Most were a missing `## Instructions` or `## Examples` heading. After the fixes in that day's versions the same run reports one:
 
-- `gpui`: "Skill name very short". The check wants five characters or more. The name is the framework's own, and renaming a skill is a major change for everyone who installed it, so it stays.
+- `gpui`: "Skill name very short". The check wants five characters or more. The skill was later renamed `gpui-desktop-ui`, which is long enough; the run has not been repeated locally since.
 
-One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `show-me-your-work` keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
+One finding was accepted instead of reworded, with a reviewed rule in `.skillspector-baseline.yaml`: a scanner match in the upstream copy that `decision-trail` (then `show-me-your-work`) keeps byte for byte. Text the PII check read as phone numbers (CSS `unicode-range` values and sample phone formats) was rewritten, because a PII waiver expires after a year and is tied to one line.
 
 ## Tier 1 low findings closed on 2026-12-04
 
@@ -184,7 +184,7 @@ Three low findings from the same run were closed in that day's later versions.
 
 **Prerequisites and Troubleshooting.** 57 skills had neither section, and each absence cost five points on the reliability score. Every skill now has both. A workflow skill lists the inputs, tools and access it needs, and a table of failures it can really hit. The 24 principle skills need nothing installed, so their Prerequisites section is one line, and their Troubleshooting table lists the common ways the principle is misapplied, each corrected from the principle's own rules. That text is this library's, not upstream's, and each `SOURCE.md` says so.
 
-**`LICENSE.txt` and `SOURCE.md` at the skill root.** Tier 1 reported both as unexpected files in all 65 skills, and `NOTICE.md` in `impeccable`. The layout stays as it is:
+**`LICENSE.txt` and `SOURCE.md` at the skill root.** Tier 1 reported both as unexpected files in all 65 skills, and `NOTICE.md` in `web-design-playbooks` (then named `impeccable`). The layout stays as it is:
 
 - A license at the root of a package is the common convention, and `scripts/validate.mjs`, the archive build and their tests require both files there.
 - Moving them into `references/` would be a version bump for all 65 skills, would change every in-skill pointer to `LICENSE.txt`, and would place a license among the files an agent is told to read.

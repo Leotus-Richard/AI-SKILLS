@@ -2,7 +2,7 @@
 name: dealing-with-ambiguity
 description: "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -133,7 +133,7 @@ one only when it is installed.
 - **`grill-with-docs`** interviews the user in rounds, with a recommended
   answer for each question. Use its method to ask the bucket-3 questions when
   the user wants to be interviewed, and do not answer its questions yourself.
-- **`wayfinder`** keeps a decision map across sessions. When the framing will
+- **`recon`** keeps a decision map across sessions. When the framing will
   not settle in one conversation, carry the three lists into its map: known
   answers become decisions, precise open questions become tickets, and what
   cannot yet be phrased goes under "Not yet specified".

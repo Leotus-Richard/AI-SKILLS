@@ -2,14 +2,14 @@
 name: agile-work-hierarchy
 description: "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   author: Leotus-Richard
   tags: [agile, backlog, planning, work-items, linear, github-issues, azure-devops, jira]
 ---
 
 # Agile Work Hierarchy
 
-Turn goals into a typed work hierarchy and a separate dependency graph. Apply the bounded nodes, explicit edges, validation gates, and resumable mutations of the `graph-engineering` skill to Agile planning. This is a library convention chosen by the user, not a claim that all Agile methods or trackers use these definitions. It works without another skill installed.
+Turn goals into a typed work hierarchy and a separate dependency graph. Apply the bounded nodes, explicit edges, validation gates, and resumable mutations of the `agent-workflow-graphs` skill to Agile planning. This is a library convention chosen by the user, not a claim that all Agile methods or trackers use these definitions. It works without another skill installed.
 
 ## Usage
 
@@ -82,7 +82,7 @@ Scale the result to the task. A useful plan or review contains:
 
 ## Contradictions
 
-The `wayfinder` skill, when installed, keeps a planning map with decision tickets of four types, one of them called task. Those are planning records, not work items. Do not fit them into this hierarchy, give them parents or count one as a Task. Leave them where that skill keeps them. Once the map's decisions are settled, use them as input for the Epic or Milestone and its Features.
+The `recon` skill, when installed, keeps a planning map with decision tickets of four types, one of them called task. Those are planning records, not work items. Do not fit them into this hierarchy, give them parents or count one as a Task. Leave them where that skill keeps them. Once the map's decisions are settled, use them as input for the Epic or Milestone and its Features.
 
 ## Examples
 

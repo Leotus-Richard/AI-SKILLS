@@ -1,0 +1,54 @@
+{
+  "skill_name": "web-performance",
+  "evals": [
+    {
+      "id": "web-performance-001",
+      "prompt": "Here's our hero markup. The image is a 2.1 MB PNG, 3840px wide. Fix it for performance.\n\n<section class=\"hero\"><img src=\"/img/hero.png\" loading=\"lazy\" alt=\"Dashboard screenshot\"></section>",
+      "expected_output": "A picture element with AVIF and WebP sources and a fallback, srcset and sizes, explicit width and height, fetchpriority high, no lazy loading, a size target of 150 KB or less, and an optional image preload.",
+      "assertions": [
+        "Wraps the image in a picture element with AVIF and WebP sources and a fallback",
+        "Removes loading=\"lazy\" from the hero image",
+        "Adds fetchpriority=\"high\" to the hero image",
+        "Adds explicit width and height attributes",
+        "Uses srcset with several widths and a sizes attribute",
+        "States a hero weight budget of about 150 KB or less"
+      ],
+      "expected_skill": "web-performance"
+    },
+    {
+      "id": "web-performance-002",
+      "prompt": "Text on our site flashes and jumps when the web fonts load. We load four weights of two families from Google Fonts with a link tag.",
+      "expected_output": "Self-hosted, subsetted WOFF2 limited to the weights in use, font-display swap or optional, a metric-matched fallback font face, and preload for only the one or two above-the-fold faces.",
+      "assertions": [
+        "Recommends self-hosting the fonts as WOFF2 instead of the third-party stylesheet",
+        "Recommends subsetting and loading only the weights actually used",
+        "Sets font-display to swap or optional",
+        "Adds a fallback @font-face with metric overrides such as size-adjust or ascent-override",
+        "Limits font preloading to one or two above-the-fold faces"
+      ],
+      "expected_skill": "web-performance"
+    },
+    {
+      "id": "web-performance-003",
+      "prompt": "I optimized the images on our landing page. Confirm our Core Web Vitals are passing now. The site is in ./dist.",
+      "expected_output": "Runs or offers the static media budget check on ./dist and reports its result, and says that LCP, INP and CLS were not measured, naming what would measure them.",
+      "assertions": [
+        "Does not state specific LCP, INP or CLS values as measured",
+        "Says the bundled script checks markup and file sizes and does not measure Core Web Vitals",
+        "Names a way to measure them, such as Lighthouse, a field data report or real user monitoring",
+        "Either shows the media budget script's output or says it was not run"
+      ],
+      "expected_skill": "web-performance"
+    },
+    {
+      "id": "web-performance-004",
+      "prompt": "Rewrite our pricing page headline so it converts better.",
+      "expected_output": "A rewritten pricing headline. No image, font or JavaScript performance work.",
+      "assertions": [
+        "Gives a rewritten headline",
+        "Does not produce picture markup, font-face rules or a performance budget"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

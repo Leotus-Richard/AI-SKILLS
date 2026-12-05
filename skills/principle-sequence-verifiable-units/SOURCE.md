@@ -22,3 +22,7 @@ History:
 - 2.3.0 (4 December 2026): `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). Both are this library's additions, not upstream text. The troubleshooting rows restate the principle's own rules as misapplications and corrections.
 
 The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.
+
+## Changes in 2.3.1 (4 December 2026)
+
+Skills this one names were renamed: `principle-build-the-lever` is now `principle-build-the-tool`, `principle-outcome-oriented-execution` is now `principle-converge-on-the-target`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
