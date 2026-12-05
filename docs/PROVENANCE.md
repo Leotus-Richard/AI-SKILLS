@@ -102,9 +102,9 @@ The contract's commit rules were not copied into those skills. They are the subj
 
 ## Impeccable
 
-`impeccable` (category `design-and-formatting`) is Impeccable 4.0.3 by Paul Bakaus, from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) at tag `skill-v4.0.3`, under Apache-2.0, with its `NOTICE.md`. The hub and its support files come from Engineering Toolkit v1.3.
+`web-design-playbooks` (category `design-and-formatting`) is Impeccable 4.0.3 by Paul Bakaus, from [pbakaus/impeccable](https://github.com/pbakaus/impeccable) at tag `skill-v4.0.3`, under Apache-2.0, with its `NOTICE.md`. The hub and its support files come from Engineering Toolkit v1.3.
 
-The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilot variant), not taken from the toolkit's copy: that copy came from a desktop app install and contained absolute paths from a local Windows profile. The package bundles the upstream hub and 35 of its 38 reference playbooks. It leaves out the native scripts and the three playbooks that only drive them (live mode, hooks, doctor). Six lines in two playbooks were reworded so the scanners can inspect every file; `skills/impeccable/SOURCE.md` lists each change with before and after hashes. Thirteen SkillSpector findings in the playbooks were reviewed and accepted as false positives in `.skillspector-baseline.yaml`, each with its reason.
+The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilot variant), not taken from the toolkit's copy: that copy came from a desktop app install and contained absolute paths from a local Windows profile. The package bundles the upstream hub and 35 of its 38 reference playbooks. It leaves out the native scripts and the three playbooks that only drive them (live mode, hooks, doctor). Six lines in two playbooks were reworded so the scanners can inspect every file; `skills/web-design-playbooks/SOURCE.md` lists each change with before and after hashes. Thirteen SkillSpector findings in the playbooks were reviewed and accepted as false positives in `.skillspector-baseline.yaml`, each with its reason.
 
 ## Negative Space Programming
 
@@ -136,7 +136,7 @@ The import changed the skills where they disagreed with skills already in this l
 - `web-ui-patterns` takes the error summary shape, label position and undo rule of `web-accessibility-rules` and the chip alignment of `web-dashboard-rules`. Its 44px touch target is a floor that gives way to a larger minimum, such as that skill's 50×50px.
 - `web-ai-discoverability` dropped its own A2UI payload format and requires `a2ui-catalog-builder` for it.
 - `web-marketing-pages` dropped its own starter palette and requires `web-brand-tokens`, as `web-ui-patterns` does. All seven use that skill's token names.
-- `web-visual-polish` follows the `impeccable` playbook of the same name, and its limits, when that skill is installed.
+- `web-visual-polish` follows the `web-design-playbooks` playbook of the same name, and its limits, when that skill is installed.
 - `web-audit`'s script no longer reports the tokens skill's reference palette as failing.
 
 Four skills bundle a Python 3 script that uses only the standard library and makes no network requests. Each was run once on a small fixture, and each `SOURCE.md` records the result. No page was rendered, no assistive technology or answer engine was used, and no Core Web Vitals were measured. `evals/` holds a Tier 3 dataset for each skill; none has been run.

@@ -21,7 +21,7 @@
       "topic": "Broken intermediate states",
       "sides": [
         [
-          "principle-outcome-oriented-execution"
+          "principle-converge-on-the-target"
         ],
         [
           "commit-workflow",
@@ -78,8 +78,8 @@
         ],
         [
           "deslop",
-          "principle-boundary-discipline",
-          "principle-type-system-discipline"
+          "principle-validate-at-boundaries",
+          "principle-make-illegal-states-unrepresentable"
         ]
       ],
       "rule": "Where the language can express the condition as a type, fix the type. Assert only what types cannot express, at the point the code relies on it. Keep input validation at the boundary, and keep assertions that state an invariant when removing redundant guards."
@@ -92,7 +92,7 @@
           "principle-guard-the-context-window"
         ],
         [
-          "principle-build-the-lever"
+          "principle-build-the-tool"
         ]
       ],
       "rule": "When one deterministic script can process every unit, run it and keep its summary. Send to subagents only the bulk a script cannot handle, and only where the user and the host allow them."
@@ -102,10 +102,10 @@
       "topic": "Size of a change",
       "sides": [
         [
-          "principle-laziness-protocol"
+          "principle-make-the-smallest-change"
         ],
         [
-          "principle-experience-first",
+          "principle-put-user-experience-first",
           "principle-redesign-from-first-principles"
         ]
       ],
@@ -145,7 +145,7 @@
           "web-accessibility-rules"
         ],
         [
-          "impeccable"
+          "web-design-playbooks"
         ]
       ],
       "rule": "Meet the audit's fixed rules (50 by 50 pixel targets, labels above inputs, no floating labels) in new components. In an established design, report where it falls short, name the rule behind each finding, and change the pattern only when the user asked for the audit or the fix."
@@ -398,6 +398,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -761,7 +767,7 @@
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "related": [
-        "impeccable"
+        "web-design-playbooks"
       ],
       "provenance": {
         "kind": "original",
@@ -912,71 +918,6 @@
       ]
     },
     {
-      "name": "impeccable",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "related": [
-        "agile-work-hierarchy",
-        "commit-workflow",
-        "create-verification-skill",
-        "web-visual-polish"
-      ],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/pbakaus/impeccable/tree/68b1129634a1cdd9a0ba50b27376c71b4b083ae8/.github/skills/impeccable",
-          "https://impeccable.style"
-        ],
-        "revision": "68b1129634a1cdd9a0ba50b27376c71b4b083ae8",
-        "notes": "Impeccable 4.0.3 (tag skill-v4.0.3, GitHub Copilot variant) with the Engineering Toolkit v1.3 hub. Native scripts and the live, hooks and doctor playbooks are not included."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-24",
-          "bump": "initial",
-          "expectedBehavior": "Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps."
-        },
-        {
-          "version": "2.0.0",
-          "date": "2026-11-24",
-          "bump": "major",
-          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged."
-        },
-        {
-          "version": "2.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged."
-        },
-        {
-          "version": "2.3.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
-        },
-        {
-          "version": "2.4.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Names premium-web-craft-polish as an optional companion for a marketing website and says what it adds: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The Impeccable playbook stays in charge of the chosen move and its limits. Installed alone, nothing changes."
-        },
-        {
-          "version": "2.4.1",
-          "date": "2026-12-04",
-          "bump": "patch",
-          "expectedBehavior": "Names web-accessibility-rules (formerly a11y-semantic-audit), web-visual-polish (formerly premium-web-craft-polish) by their new names. Behavior is unchanged."
-        }
-      ],
-      "evaluations": []
-    },
-    {
       "name": "maintain-verification-skill",
       "category": "engineering-practice",
       "license": "MIT",
@@ -1102,6 +1043,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
+        },
+        {
+          "version": "1.1.2",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-make-illegal-states-unrepresentable (formerly principle-type-system-discipline), principle-validate-at-boundaries (formerly principle-boundary-discipline) by their new names. Behavior is unchanged."
         }
       ],
       "evaluations": [
@@ -1237,9 +1184,9 @@
       "category": "engineering-principles",
       "license": "MIT",
       "related": [
-        "principle-build-the-lever",
+        "principle-build-the-tool",
         "principle-fix-root-causes",
-        "principle-laziness-protocol",
+        "principle-make-the-smallest-change",
         "principle-redesign-from-first-principles"
       ],
       "provenance": {
@@ -1249,7 +1196,7 @@
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ],
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-build-the-lever, principle-fix-root-causes, principle-laziness-protocol, principle-redesign-from-first-principles."
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-build-the-tool, principle-fix-root-causes, principle-make-the-smallest-change, principle-redesign-from-first-principles."
       },
       "versions": [
         {
@@ -1275,64 +1222,26 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.2.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-make-the-smallest-change (formerly principle-laziness-protocol) by their new names. Behavior is unchanged."
         }
       ],
       "evaluations": []
     },
     {
-      "name": "principle-boundary-discipline",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ],
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-24",
-          "bump": "initial",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
-        },
-        {
-          "version": "2.0.0",
-          "date": "2026-11-24",
-          "bump": "major",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged."
-        },
-        {
-          "version": "2.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
-        },
-        {
-          "version": "2.3.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
-        }
+      "name": "principle-build-the-tool",
+      "aliases": [
+        "principle-build-the-lever"
       ],
-      "evaluations": []
-    },
-    {
-      "name": "principle-build-the-lever",
       "category": "engineering-principles",
       "license": "MIT",
       "related": [
         "principle-encode-lessons-in-structure",
-        "principle-laziness-protocol",
+        "principle-make-the-smallest-change",
         "principle-prove-it-works"
       ],
       "provenance": {
@@ -1374,6 +1283,68 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-build-the-lever to principle-build-the-tool. Existing users install principle-build-the-tool and remove the principle-build-the-lever folder; the installer still accepts the old name and prints the new one. The title is now \"Build the Tool (Build the Lever)\". The description, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "principle-converge-on-the-target",
+      "aliases": [
+        "principle-outcome-oriented-execution"
+      ],
+      "category": "engineering-principles",
+      "license": "MIT",
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ],
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-24",
+          "bump": "initial",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-24",
+          "bump": "major",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-outcome-oriented-execution to principle-converge-on-the-target. Existing users install principle-converge-on-the-target and remove the principle-outcome-oriented-execution folder; the installer still accepts the old name and prints the new one. The title is now \"Converge on the Target (Outcome-Oriented Execution)\". The description, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1456,53 +1427,6 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds an Instructions section with three numbered steps drawn from the principle, and an Examples section with one worked example. The trigger and description are unchanged."
-        },
-        {
-          "version": "2.3.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
-        }
-      ],
-      "evaluations": []
-    },
-    {
-      "name": "principle-experience-first",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ],
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-24",
-          "bump": "initial",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
-        },
-        {
-          "version": "2.0.0",
-          "date": "2026-11-24",
-          "bump": "major",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged."
-        },
-        {
-          "version": "2.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
         },
         {
           "version": "2.3.0",
@@ -1599,7 +1523,10 @@
       "evaluations": []
     },
     {
-      "name": "principle-foundational-thinking",
+      "name": "principle-get-data-structures-right",
+      "aliases": [
+        "principle-foundational-thinking"
+      ],
       "category": "engineering-principles",
       "license": "MIT",
       "provenance": {
@@ -1635,6 +1562,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-foundational-thinking to principle-get-data-structures-right. Existing users install principle-get-data-structures-right and remove the principle-foundational-thinking folder; the installer still accepts the old name and prints the new one. The title is now \"Get Data Structures Right (Foundational Thinking)\". The description, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1682,41 +1615,54 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
     },
     {
-      "name": "principle-laziness-protocol",
+      "name": "principle-make-illegal-states-unrepresentable",
+      "aliases": [
+        "principle-type-system-discipline"
+      ],
       "category": "engineering-principles",
       "license": "MIT",
+      "related": [
+        "principle-encode-lessons-in-structure",
+        "principle-validate-at-boundaries"
+      ],
       "provenance": {
         "kind": "adapted-upstream",
         "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md",
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md",
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ],
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-boundary-discipline, principle-encode-lessons-in-structure."
       },
       "versions": [
         {
           "version": "1.0.0",
           "date": "2026-11-24",
           "bump": "initial",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas."
         },
         {
           "version": "2.0.0",
           "date": "2026-11-24",
           "bump": "major",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
         },
         {
           "version": "2.1.0",
           "date": "2026-11-30",
           "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged."
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged."
         },
         {
           "version": "2.2.0",
@@ -1729,6 +1675,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-type-system-discipline to principle-make-illegal-states-unrepresentable. Existing users install principle-make-illegal-states-unrepresentable and remove the principle-type-system-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Make Illegal States Unrepresentable (Type System Discipline)\". The description, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1770,6 +1722,62 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "principle-make-the-smallest-change",
+      "aliases": [
+        "principle-laziness-protocol"
+      ],
+      "category": "engineering-principles",
+      "license": "MIT",
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ],
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-24",
+          "bump": "initial",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-24",
+          "bump": "major",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-laziness-protocol to principle-make-the-smallest-change. Existing users install principle-make-the-smallest-change and remove the principle-laziness-protocol folder; the installer still accepts the old name and prints the new one. The title is now \"Make the Smallest Change (Laziness Protocol)\". The description, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -1954,53 +1962,6 @@
       "evaluations": []
     },
     {
-      "name": "principle-outcome-oriented-execution",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "provenance": {
-        "kind": "adapted-upstream",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ],
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
-      },
-      "versions": [
-        {
-          "version": "1.0.0",
-          "date": "2026-11-24",
-          "bump": "initial",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
-        },
-        {
-          "version": "2.0.0",
-          "date": "2026-11-24",
-          "bump": "major",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
-        },
-        {
-          "version": "2.1.0",
-          "date": "2026-11-30",
-          "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged."
-        },
-        {
-          "version": "2.2.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged."
-        },
-        {
-          "version": "2.3.0",
-          "date": "2026-12-04",
-          "bump": "minor",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
-        }
-      ],
-      "evaluations": []
-    },
-    {
       "name": "principle-prove-it-works",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2051,6 +2012,62 @@
       "evaluations": []
     },
     {
+      "name": "principle-put-user-experience-first",
+      "aliases": [
+        "principle-experience-first"
+      ],
+      "category": "engineering-principles",
+      "license": "MIT",
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ],
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-24",
+          "bump": "initial",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-24",
+          "bump": "major",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-experience-first to principle-put-user-experience-first. Existing users install principle-put-user-experience-first and remove the principle-experience-first folder; the installer still accepts the old name and prints the new one. The title is now \"Put User Experience First (Experience First)\". The description, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "principle-redesign-from-first-principles",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2093,6 +2110,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-make-the-smallest-change (formerly principle-laziness-protocol) by its new name. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -2143,7 +2166,7 @@
       "category": "engineering-principles",
       "license": "MIT",
       "related": [
-        "principle-build-the-lever",
+        "principle-build-the-tool",
         "principle-prove-it-works"
       ],
       "provenance": {
@@ -2153,7 +2176,7 @@
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ],
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-prove-it-works, principle-build-the-lever."
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-prove-it-works, principle-build-the-tool."
       },
       "versions": [
         {
@@ -2185,6 +2208,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by their new names. Behavior is unchanged."
         }
       ],
       "evaluations": []
@@ -2272,40 +2301,39 @@
       "evaluations": []
     },
     {
-      "name": "principle-type-system-discipline",
+      "name": "principle-validate-at-boundaries",
+      "aliases": [
+        "principle-boundary-discipline"
+      ],
       "category": "engineering-principles",
       "license": "MIT",
-      "related": [
-        "principle-boundary-discipline",
-        "principle-encode-lessons-in-structure"
-      ],
       "provenance": {
         "kind": "adapted-upstream",
         "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md",
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md",
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ],
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-boundary-discipline, principle-encode-lessons-in-structure."
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0."
       },
       "versions": [
         {
           "version": "1.0.0",
           "date": "2026-11-24",
           "bump": "initial",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas."
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
         },
         {
           "version": "2.0.0",
           "date": "2026-11-24",
           "bump": "major",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged."
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged."
         },
         {
           "version": "2.1.0",
           "date": "2026-11-30",
           "bump": "minor",
-          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged."
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged."
         },
         {
           "version": "2.2.0",
@@ -2318,6 +2346,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from principle-boundary-discipline to principle-validate-at-boundaries. Existing users install principle-validate-at-boundaries and remove the principle-boundary-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Validate at Boundaries (Boundary Discipline)\". The description, steps and outputs are unchanged."
         }
       ],
       "evaluations": []
@@ -2926,6 +2960,80 @@
       ]
     },
     {
+      "name": "web-design-playbooks",
+      "aliases": [
+        "impeccable"
+      ],
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "related": [
+        "agile-work-hierarchy",
+        "commit-workflow",
+        "create-verification-skill",
+        "web-visual-polish"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "urls": [
+          "https://github.com/pbakaus/impeccable/tree/68b1129634a1cdd9a0ba50b27376c71b4b083ae8/.github/skills/impeccable",
+          "https://impeccable.style"
+        ],
+        "revision": "68b1129634a1cdd9a0ba50b27376c71b4b083ae8",
+        "notes": "Impeccable 4.0.3 (tag skill-v4.0.3, GitHub Copilot variant) with the Engineering Toolkit v1.3 hub. Native scripts and the live, hooks and doctor playbooks are not included."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-11-24",
+          "bump": "initial",
+          "expectedBehavior": "Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-11-24",
+          "bump": "major",
+          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-11-30",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Names premium-web-craft-polish as an optional companion for a marketing website and says what it adds: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The Impeccable playbook stays in charge of the chosen move and its limits. Installed alone, nothing changes."
+        },
+        {
+          "version": "2.4.1",
+          "date": "2026-12-04",
+          "bump": "patch",
+          "expectedBehavior": "Names web-accessibility-rules (formerly a11y-semantic-audit), web-visual-polish (formerly premium-web-craft-polish) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "3.0.0",
+          "date": "2026-12-04",
+          "bump": "major",
+          "expectedBehavior": "Renamed from impeccable to web-design-playbooks. Existing users install web-design-playbooks and remove the impeccable folder; the installer still accepts the old name and prints the new one. The title is now \"Web Design Playbooks\". The description, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "web-marketing-pages",
       "aliases": [
         "website-build-and-polish"
@@ -3133,10 +3241,10 @@
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "related": [
-        "impeccable",
         "web-ai-discoverability",
         "web-audit",
         "web-brand-tokens",
+        "web-design-playbooks",
         "web-marketing-pages",
         "web-performance",
         "web-ui-patterns"
@@ -3144,7 +3252,7 @@
       "provenance": {
         "kind": "user-supplied",
         "urls": [],
-        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. The steering verb names come from Impeccable's vocabulary; the text is the owner's and no Impeccable file is bundled. At import the CSS was moved to the token names of web-brand-tokens and the skill was made to follow the impeccable skill's playbooks and limits when that skill is installed. No CSS was rendered."
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. The steering verb names come from Impeccable's vocabulary; the text is the owner's and no Impeccable file is bundled. At import the CSS was moved to the token names of web-brand-tokens and the skill was made to follow the playbooks of web-design-playbooks (then named impeccable) and limits when that skill is installed. No CSS was rendered."
       },
       "versions": [
         {

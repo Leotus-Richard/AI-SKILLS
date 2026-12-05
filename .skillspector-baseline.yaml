@@ -60,7 +60,7 @@ rules:
       jobs, startup scripts or cross-session state. The file is kept byte for
       byte, so it is not reworded.
 
-  # impeccable 4.0.3 reference playbooks (pbakaus/impeccable, tag skill-v4.0.3),
+  # web-design-playbooks: the Impeccable 4.0.3 reference playbooks (pbakaus/impeccable, tag skill-v4.0.3),
   # reviewed 2026-11-24. Each line was read in context; none instructs the agent
   # to act without consent.
   - id: "MP3"

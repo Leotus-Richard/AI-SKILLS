@@ -167,7 +167,7 @@ Always report back in three crisp sections:
 
 This skill works by itself and requires no other skill. Every skill named here is an optional companion. Hand off only to one that is installed; when it is not, say what work remains.
 
-- **`impeccable`**, when installed, carries full playbooks named `polish`, `typeset`, `bolder`, `quieter`, `distill`, `delight` and `harden`. The verbs here are short forms of the same moves for marketing websites. With both installed, follow the Impeccable playbook for the chosen verb and keep its limits: stay inside an established identity, do not turn a refinement request into a redesign, and stop after its stated number of rounds. Use this skill for what it adds: the kill list, the 7 Boring Details, the compound grids and the micro-interaction values. `ban-ai-slop` exists only here.
+- **`web-design-playbooks`**, when installed, carries full playbooks named `polish`, `typeset`, `bolder`, `quieter`, `distill`, `delight` and `harden`. The verbs here are short forms of the same moves for marketing websites. With both installed, follow the Impeccable playbook for the chosen verb and keep its limits: stay inside an established identity, do not turn a refinement request into a redesign, and stop after its stated number of rounds. Use this skill for what it adds: the kill list, the 7 Boring Details, the compound grids and the micro-interaction values. `ban-ai-slop` exists only here.
 - Weak StoryBrand messaging, resume homepage, or unclear offer architecture? → **`web-marketing-pages`**
 - Need to establish `BRAND.md` and a reusable `tokens.css` contract from scratch? → **`web-brand-tokens`**
 - Need a full scored 12-pt or 20-pt diagnostic audit with P0/P1/P2 backlog? → **`web-audit`**

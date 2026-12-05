@@ -1,15 +1,15 @@
 ---
-name: impeccable
+name: web-design-playbooks
 description: "Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing."
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "2.4.1"
+  version: "3.0.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
 
-# Impeccable
+# Web Design Playbooks
 
 ## Scope
 

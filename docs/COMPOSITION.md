@@ -22,7 +22,7 @@ Some skills cover the same ground at different depths: a short set of rules and 
 | [how-it-works](../skills/how-it-works/SKILL.md) | `understand-anything` | A knowledge graph for finding the code to read |
 | [adversarial-review](../skills/adversarial-review/SKILL.md) | `personas` | Reviewer personas as a separate pass on a design document |
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | `dealing-with-ambiguity` | Question triage before the first interview round |
-| [impeccable](../skills/impeccable/SKILL.md) | `web-visual-polish` | Page-level details for a marketing website |
+| [web-design-playbooks](../skills/web-design-playbooks/SKILL.md) | `web-visual-polish` | Page-level details for a marketing website |
 | [web-performance](../skills/web-performance/SKILL.md), [web-ai-discoverability](../skills/web-ai-discoverability/SKILL.md) | `web-audit` | A scored review of the whole site |
 
 Each companion in this table already named the skill in the first column. These links run the other way.
@@ -72,7 +72,7 @@ npm run skills:install -- --skill web-marketing-pages --agent codex
 npm run skills:install -- --skill web-marketing-pages web-ui-patterns web-performance web-ai-discoverability web-visual-polish web-audit --agent codex
 ```
 
-None of the seven is in a recorded contradiction. Where one overlaps an older skill, its text says which rule holds: `web-ui-patterns` and `web-audit` meet the stricter fixed rules of `web-accessibility-rules` when it is installed, and `web-visual-polish` follows the `impeccable` playbooks when that skill is installed.
+None of the seven is in a recorded contradiction. Where one overlaps an older skill, its text says which rule holds: `web-ui-patterns` and `web-audit` meet the stricter fixed rules of `web-accessibility-rules` when it is installed, and `web-visual-polish` follows the `web-design-playbooks` playbooks when that skill is installed.
 
 ## Example: the Chief of Staff skills
 

@@ -18,3 +18,7 @@ Added a Contradictions section that says which guidance applies when `principle-
 ## Changes in 1.1.1 (4 December 2026)
 
 The `## Workflow` heading became `## Instructions`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The steps are unchanged.
+
+## Changes in 1.1.2 (4 December 2026)
+
+Skills this one names were renamed: `principle-type-system-discipline` is now `principle-make-illegal-states-unrepresentable`, `principle-boundary-discipline` is now `principle-validate-at-boundaries`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

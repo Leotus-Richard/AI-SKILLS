@@ -2,7 +2,7 @@
 name: principle-sequence-verifiable-units
 description: "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer."
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -19,10 +19,10 @@ Order work as a sequence of small units, each ending in a state you can check, a
 
 **Delivery.** Stack commits and PRs in the order that proves the work. The canonical shape is the failing test first, then the fix on top. Other story orders are a subtraction before the reshape, a baseline capture before the treatment, the scaffold before the feature. Each commit lands on its own and the sequence reads as an argument.
 
-The sequencing complement to the **principle-prove-it-works** skill, which keeps each check real, and the **principle-build-the-lever** skill, which makes the per-unit check cheap.
+The sequencing complement to the **principle-prove-it-works** skill, which keeps each check real, and the **principle-build-the-tool** skill, which makes the per-unit check cheap.
 
 **Contradictions:**
-- The **principle-outcome-oriented-execution** skill, when installed, accepts planned breakage inside a declared migration phase. Inside such a phase, the unit is the phase: verify at its boundary. Everywhere else, keep each small unit green.
+- The **principle-converge-on-the-target** skill, when installed, accepts planned breakage inside a declared migration phase. Inside such a phase, the unit is the phase: verify at its boundary. Everywhere else, keep each small unit green.
 - The **commit-workflow** skill, when installed, never commits a red slice, so do not commit the failing test on its own. Watch it fail, then commit the test and the fix together and name the observed failure in the message. Without that skill, the failing-test-first order above stands.
 
 Skills named here are optional. Apply this principle without them when they are not installed.

@@ -41,3 +41,7 @@ The hub names `premium-web-craft-polish` as an optional companion for marketing 
 ## Changes in 2.4.1 (4 December 2026)
 
 Skills this one names were renamed: `a11y-semantic-audit` is now `web-accessibility-rules`, `premium-web-craft-polish` is now `web-visual-polish`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+
+## Changes in 3.0.0 (4 December 2026)
+
+Renamed from `impeccable` to `web-design-playbooks`, so the name says what the skill holds and takes the `web-` prefix the other interface skills share. The title is now "Web Design Playbooks". This is a change to the adaptation written for this library (`SKILL.md`), which Apache-2.0 asks to be stated; the upstream files under `references/upstream/` are not touched by it. "Impeccable" stays where it names the upstream project: the description and the compatibility line, the sentences about its native scripts, `references/portability.md`, `references/commands.json`, `NOTICE.md` and this file. The playbooks still write `/impeccable <command>`; read that as the command of the same name in this skill. The registry keeps `impeccable` under `aliases`, so the installer still accepts it and prints the current name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.

@@ -1,13 +1,13 @@
 ---
-name: principle-outcome-oriented-execution
+name: principle-converge-on-the-target
 description: "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code."
 metadata:
-  version: "2.3.0"
+  version: "3.0.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
 
-# Outcome-Oriented Execution
+# Converge on the Target (Outcome-Oriented Execution)
 
 Optimize for the intended, verifiable end state rather than preserving smooth intermediate states.
 
@@ -49,4 +49,4 @@ Nothing to install. It needs a planned rewrite or migration with declared phase 
 | Temporary compatibility code stays for good | Every intermediate step was kept fully stable | Converge on the target and verify at the phase boundary |
 | The migration ends with failing checks | Full verification was left out at completion | Run full static and runtime verification when the plan completes |
 
-_Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+_Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._

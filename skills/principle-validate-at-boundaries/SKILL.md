@@ -1,13 +1,13 @@
 ---
-name: principle-boundary-discipline
+name: principle-validate-at-boundaries
 description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 metadata:
-  version: "2.3.0"
+  version: "3.0.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
 
-# Boundary Discipline
+# Validate at Boundaries (Boundary Discipline)
 
 Place validation, type narrowing, and error handling at system boundaries. Trust internal code unconditionally. Business logic lives in pure functions. The shell is thin and mechanical.
 
@@ -60,4 +60,4 @@ Nothing to install. It needs to be known where data enters the system: CLI argum
 | Business logic cannot be tested without the framework | The logic lives in framework wiring | Extract it into a pure function that the shell calls |
 | A wire or storage type shows up in the public surface | The boundary's own representation was re-exported | Expose domain concepts, and keep transport, storage and framework types inside |
 
-_Source: [pstack](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+_Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
