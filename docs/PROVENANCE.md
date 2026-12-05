@@ -157,3 +157,15 @@ The plugin's other four skills (`chief-of-staff-setup`, `workstream`, `impress-y
 `email-templates` and `status-updates` require `voice-profile`. Every other link is optional. `recon` 2.2.0 (then named `wayfinder`) and `deep-learning` 1.2.0 (then named `understand-anything`) each name one of the new skills as an optional companion.
 
 The source names no book, article or talk for its methods, and none was checked. No skill was run against a model. `evals/` holds a dataset for each; none has been run.
+
+## Git Commit Discipline
+
+`git-commit-discipline` (category `engineering-practice`) was written by the repository owner and contributed under Apache-2.0 on 5 December 2026 as a folder of four files. It adapts no third-party skill, and the owner names no source for it.
+
+It bundles the owner's `scripts/pre_commit_guard.py`, which uses the Python standard library only, runs `git` with fixed argument lists and writes nothing. The import fixed defects that were reproduced first and are now covered by `tests/pre-commit-guard.test.mjs`: people whose names contain a product word were refused as agents while bot identities passed, files with non-ASCII names were not checked, a staged file that is not UTF-8 crashed the script, and prose was reported as debug code. Two rules gained a way through that the references already described: a package settings file without a credential, and build output a repository commits on purpose. `skills/git-commit-discipline/SOURCE.md` lists every change with the hash of each supplied file.
+
+The library already had `commit-workflow`. Both are kept. They disagree on purpose about committing without asking, so the pair is recorded as the contradiction `committing-without-asking`, and `commit-workflow` 1.4.0 names the new skill. No rule was removed from either.
+
+SkillSpector matches phrases, so a skill that forbids force-pushes and lists credential files draws findings for naming them. Four sentences were reworded so `SKILL.md` passes with no suppression, and seven reviewed rules in `.skillspector-baseline.yaml` accept the rest. Six name the script or `references/atomic-splitting-and-safety.md`, whose tables list what never to run and never to commit; the seventh is the capability notice for the script.
+
+The guard was run on repositories built for the purpose, on Linux with Python 3.14.8 and git 2.56.0. The skill was not run against a model. `evals/git-commit-discipline/evals.json` holds a dataset that has not been run.

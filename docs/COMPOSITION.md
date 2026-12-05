@@ -29,6 +29,8 @@ Each companion in this table already named the skill in the first column. These 
 
 When two skills overlap, do not move text out of one to remove the overlap unless that skill then lists the other under `requires`. A skill has to keep doing its whole job when it is installed alone.
 
+Two skills cover commits and both are kept: `commit-workflow` and `git-commit-discipline`. They are not companions in the table above, because they disagree on purpose. `git-commit-discipline` commits at checkpoints without asking; `commit-workflow` waits for the requester's go-ahead and a confirmed identity. The pair is recorded under `contradictions` as `committing-without-asking`: with both installed, `commit-workflow` decides whether a commit may be made, and the other skill's staging, splitting, default-branch and guard rules still apply.
+
 Two website scripts repeat a calculation for the same reason: `audit_html.py` in `web-audit` and `verify_tokens.py` in `web-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree.
 
 ## Example: GPUI and Deep Learning

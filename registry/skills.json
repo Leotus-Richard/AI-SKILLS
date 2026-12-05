@@ -31,6 +31,19 @@
       "rule": "Inside a migration phase declared with its verification boundary, work may be broken until that boundary. Everywhere else, each unit ends green before the next starts. Commits are green in both cases."
     },
     {
+      "id": "committing-without-asking",
+      "topic": "Whether an agent commits without asking first",
+      "sides": [
+        [
+          "git-commit-discipline"
+        ],
+        [
+          "commit-workflow"
+        ]
+      ],
+      "rule": "With both installed, commit-workflow decides: a commit waits for the requester's go-ahead and confirmed identity, and its message carries that skill's lines with no co-author line. git-commit-discipline still governs staging by path, splitting, default-branch protection, its guard and the push boundary. Installed alone, git-commit-discipline commits at checkpoints without asking."
+    },
+    {
       "id": "failing-test-first-commits",
       "topic": "Committing a failing test first",
       "sides": [
@@ -404,6 +417,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Names git-commit-discipline under Contradictions: when both are installed, this skill's rule holds (a commit needs the requester's go-ahead and confirmed identity, and its message lines), while the other skill's staging, splitting, default-branch and guard rules still apply. Steps and rules are unchanged."
         }
       ],
       "evaluations": []
@@ -809,6 +828,28 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "git-commit-discipline",
+      "category": "engineering-practice",
+      "license": "Apache-2.0",
+      "related": [
+        "pull-request"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Written by the repository owner and contributed under Apache-2.0. It adapts no third-party skill and the owner names no source. Bundles the owner's pre_commit_guard.py (Python 3, standard library only; runs git with fixed arguments, writes nothing). At import the script's defects were fixed and tested: people whose names contain a product word were refused as agents while bots passed, files with non-ASCII names were not checked, a non-UTF-8 file crashed it, and prose was reported as debug code. SOURCE.md lists every change. The guard was run on fixture repositories on Linux only; the skill was not run against a model."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Commits local work as small single-purpose commits: stages files by path, uses the user's git identity with no agent author or AI co-author line, splits formatting, dependency, refactor and behavior changes, matches the repository's commit convention, stays off the default branch, and runs the bundled guard on the staged changes. Commits without asking and never pushes without the user's approval. With commit-workflow installed, that skill decides whether a commit may be made."
         }
       ],
       "evaluations": []

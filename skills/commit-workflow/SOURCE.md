@@ -42,3 +42,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 1.3.1 (4 December 2026)
 
 A skill this one names was renamed: `principle-outcome-oriented-execution` is now `principle-converge-on-the-target`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+
+## Changes in 1.4.0 (5 December 2026)
+
+The Contradictions section gains one entry, for `git-commit-discipline`, which the repository owner contributed on this date. That skill commits at checkpoints on its own; this one waits for the requester's go-ahead and a confirmed identity. The entry says this skill's rule holds when both are installed and that the other skill's staging, splitting, branch and guard rules still apply. The pair is recorded as `committing-without-asking` in `registry/skills.json`. No step or rule of this skill changed.
