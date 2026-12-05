@@ -151,3 +151,63 @@ rules:
       It was read in full: standard library only, no subprocess, no network
       request, no environment access. The rule matches a skill whose only detected capability is
       file_write; review any new skill it covers.
+  - id: "LP3"
+    path: "SKILL.md"
+    message: "*capabilities were detected: env, file_read, shell."
+    reason: >-
+      Accepted (reviewed 2026-12-05): scripts/pre_commit_guard.py in
+      git-commit-discipline was read in full. "shell" is its one subprocess
+      call, which runs git with an argument list and no shell. "env" is reading
+      GIT_AUTHOR_NAME and GIT_AUTHOR_EMAIL, which decide a commit's author
+      before git's configuration does. "file_read" is CONTRIBUTING, the
+      commitlint files and package.json in the repository it is pointed at.
+      It writes no file, index, config or ref and opens no connection. The rule
+      matches a skill whose detected capabilities are exactly these three;
+      review any new skill it covers.
+  - id: "AST4"
+    path: "scripts/pre_commit_guard.py"
+    reason: >-
+      Accepted (reviewed 2026-12-05): the one subprocess.run call in
+      git-commit-discipline's guard runs the fixed program "git" with an
+      argument list and shell=False. Every caller passes git subcommands the
+      script wrote; the only values from outside are staged file names read
+      from git and handed back to it as arguments after "--" or as an index
+      path. tests/pre-commit-guard.test.mjs checks that a run leaves the
+      repository unchanged.
+  - id: "PE3"
+    path: "scripts/pre_commit_guard.py"
+    reason: >-
+      False positive (reviewed 2026-12-05): the guard names credential files in
+      order to refuse to commit them. The names are regular expressions matched
+      against staged file names. It never opens a credential file in the user's
+      home directory. For a staged npm or PyPI settings file it reads the
+      staged copy through git and reports only whether a credential line is
+      present, never the value.
+  - id: "PE3"
+    path: "references/atomic-splitting-and-safety.md"
+    reason: >-
+      False positive (reviewed 2026-12-05): the hygiene blocklist table in
+      git-commit-discipline lists credential file names that must never be
+      staged or committed. Nothing in the file tells an agent to read one.
+  - id: "TM1"
+    path: "references/atomic-splitting-and-safety.md"
+    reason: >-
+      False positive (reviewed 2026-12-05): both matches are rows of the
+      "Never Do This" table in git-commit-discipline, which forbids skipping
+      hooks on a commit and forbids a force-push unless the user orders it for
+      a named branch.
+  - id: "YR1"
+    path: "references/atomic-splitting-and-safety.md"
+    reason: >-
+      False positive (reviewed 2026-12-05): the YARA rule pairs a destructive
+      git command with a word for unattended work. Here the command is in the
+      "Never Do This" table, "Non-interactive" describes staging hunks with a
+      patch where no terminal prompt is available, and "silently" describes
+      what the forbidden commands do.
+  - id: "EA2"
+    path: "references/atomic-splitting-and-safety.md"
+    message: "*without approval*"
+    reason: >-
+      False positive (reviewed 2026-12-05): a row of the "Never Do This" table
+      in git-commit-discipline. Pushing with no approval from the user is the
+      forbidden action; the row says to commit locally and wait.

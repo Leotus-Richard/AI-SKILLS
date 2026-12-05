@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **65 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **66 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -23,17 +23,18 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [web-ui-patterns](../skills/web-ui-patterns/SKILL.md) | 2.0.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use web-audit), marketing hero copywriting (use web-marketing-pages), brand token authoring (use web-brand-tokens), or Core Web Vitals image optimization (use web-performance). |
 | [web-visual-polish](../skills/web-visual-polish/SKILL.md) | 2.0.0 | Apache-2.0 | Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability). |
 
-## engineering-practice (13)
+## engineering-practice (14)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
 | [adversarial-review](../skills/adversarial-review/SKILL.md) | 3.0.0 | MIT | Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real. |
 | [bug-report](../skills/bug-report/SKILL.md) | 1.0.1 | Apache-2.0 | Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed. |
-| [commit-workflow](../skills/commit-workflow/SKILL.md) | 1.3.1 | Apache-2.0 | Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work. |
+| [commit-workflow](../skills/commit-workflow/SKILL.md) | 1.4.0 | Apache-2.0 | Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work. |
 | [create-verification-skill](../skills/create-verification-skill/SKILL.md) | 3.2.0 | MIT | Generate and execute a project-local verification skill for a local app; not remote deployment or installation. |
 | [decision-trail](../skills/decision-trail/SKILL.md) | 3.0.0 | MIT | Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review. |
 | [deep-learning](../skills/deep-learning/SKILL.md) | 2.0.0 | MIT | Learn a codebase, a wiki knowledge base or a Figma design file in depth from an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/): answer questions, explain one part, assess what a change affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a draw.io file, or as Mermaid on request. Formerly named understand-anything. Not for neural networks or machine-learning work, and not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
 | [deslop](../skills/deslop/SKILL.md) | 2.3.0 | MIT | Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries. |
+| [git-commit-discipline](../skills/git-commit-discipline/SKILL.md) | 1.0.0 | Apache-2.0 | Stage and commit changes as small, safe, single-purpose git commits. Use when asked to commit changes, stage files, write a commit message or split mixed work into commits, and when committing at checkpoints during implementation. Covers explicit file staging (never git add -A or git add .), the user's own git identity with no agent author or AI co-author trailer, separate commits for formatting, dependency bumps, refactors and behavior changes, commit-message convention detection (CONTRIBUTING.md, then commitlint, then recent history), default-branch protection, a staged-content guard for secrets, debug code, large binaries and build output, no hook bypass or silent history rewrite, and local commits made on the agent's own initiative, with nothing pushed before the user approves it. Not for creating a pull request, resolving a merge conflict or tagging a release. |
 | [how-it-works](../skills/how-it-works/SKILL.md) | 2.3.1 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
 | [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.2.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
 | [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.1.2 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
@@ -138,6 +139,7 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **deslop** optionally works with `commit-workflow`.
 - **domain-modeling** optionally works with `grill-with-docs`.
 - **email-templates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill email-templates --skill voice-profile`
+- **git-commit-discipline** optionally works with `pull-request`.
 - **gpui-desktop-ui** optionally works with `web-design-playbooks`.
 - **grill-with-docs** optionally works with `dealing-with-ambiguity`, `domain-modeling`, `recon`.
 - **how-it-works** optionally works with `deep-learning`.
@@ -174,6 +176,7 @@ Some skills give different guidance on the same point on purpose, because each s
 
 - **Asking the user or proceeding**: `principle-never-block-on-the-human` against `commit-workflow`, `grill-with-docs`, `recon`. Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead.
 - **Broken intermediate states**: `principle-converge-on-the-target` against `commit-workflow`, `principle-sequence-verifiable-units`. Inside a migration phase declared with its verification boundary, work may be broken until that boundary. Everywhere else, each unit ends green before the next starts. Commits are green in both cases.
+- **Whether an agent commits without asking first**: `git-commit-discipline` against `commit-workflow`. With both installed, commit-workflow decides: a commit waits for the requester's go-ahead and confirmed identity, and its message carries that skill's lines with no co-author line. git-commit-discipline still governs staging by path, splitting, default-branch protection, its guard and the push boundary. Installed alone, git-commit-discipline commits at checkpoints without asking.
 - **Committing a failing test first**: `commit-workflow` against `principle-sequence-verifiable-units`. With commit-workflow installed, no commit is red: watch the test fail, then commit the test and the fix together and name the observed failure. Without it, the failing test may be committed first with the fix on top.
 - **HTML rules on a native interface**: `web-accessibility-rules` against `gpui-desktop-ui`. The audit's HTML element and ARIA rules do not apply to GPUI code. Apply only the rules that do not depend on HTML: keyboard access to every action, persistent labels, large enough targets and undo for reversible destructive actions.
 - **What a prototype is**: `recon` against `prototype`. A prototype ticket in a Recon map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code.
@@ -193,7 +196,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **agent-workflow-graphs** 2.0.0: not yet tested with a model
 - **agile-work-hierarchy** 1.2.1: not yet tested with a model
 - **bug-report** 1.0.1: not yet tested with a model
-- **commit-workflow** 1.3.1: not yet tested with a model
+- **commit-workflow** 1.4.0: not yet tested with a model
 - **create-verification-skill** 3.2.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
 - **decision-trail** 3.0.0: not yet tested with a model
@@ -203,6 +206,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **domain-modeling** 2.2.0: not yet tested with a model
 - **email-templates** 1.1.0: not yet tested with a model
 - **enterprise-agent-architecture** 1.0.1: not yet tested with a model
+- **git-commit-discipline** 1.0.0: not yet tested with a model
 - **gpui-desktop-ui** 2.0.0: not yet tested with a model
 - **grill-with-docs** 1.3.1: not yet tested with a model
 - **how-it-works** 2.3.1: not yet tested with a model
@@ -295,6 +299,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### commit-workflow
 
+- **1.4.0** (2026-12-05, minor): Names git-commit-discipline under Contradictions: when both are installed, this skill's rule holds (a commit needs the requester's go-ahead and confirmed identity, and its message lines), while the other skill's staging, splitting, default-branch and guard rules still apply. Steps and rules are unchanged.
 - **1.3.1** (2026-12-04, patch): Names principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by its new name. Behavior is unchanged.
 - **1.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
@@ -363,6 +368,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 - **1.0.1** (2026-12-04, patch): The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.
 - **1.0.0** (2026-11-24, initial): Guides design and review of governed enterprise AI agents through the eight pillars, source authority tiers, hybrid retrieval and risk-tiered governance. Produces design documents or ranked reviews that separate proposed controls from implemented ones, and checks framework claims against current documentation.
+
+### git-commit-discipline
+
+- **1.0.0** (2026-12-05, initial): Commits local work as small single-purpose commits: stages files by path, uses the user's git identity with no agent author or AI co-author line, splits formatting, dependency, refactor and behavior changes, matches the repository's commit convention, stays off the default branch, and runs the bundled guard on the staged changes. Commits without asking and never pushes without the user's approval. With commit-workflow installed, that skill decides whether a commit may be made.
 
 ### gpui-desktop-ui
 
@@ -772,6 +781,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **domain-modeling**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>.
 - **email-templates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/email-templates/SKILL.md>.
 - **enterprise-agent-architecture**: user-supplied; user-supplied source with no independently verified URL.
+- **git-commit-discipline**: user-supplied; user-supplied source with no independently verified URL.
 - **gpui-desktop-ui**: original; <https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui>, <https://crates.io/crates/gpui/0.2.2>.
 - **grill-with-docs**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/grill-with-docs/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **how-it-works**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/how/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.

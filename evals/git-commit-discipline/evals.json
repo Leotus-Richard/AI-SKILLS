@@ -1,0 +1,103 @@
+{
+  "skill_name": "git-commit-discipline",
+  "evals": [
+    {
+      "id": "git-commit-discipline-001",
+      "prompt": "Commit what I have. You can run git.\n\n```\n$ git status --short --branch\n## main...origin/main\n M package.json\n M package-lock.json\n M src/auth/session.ts\n M src/auth/refresh.ts\n M src/auth/refresh.test.ts\n?? .env.local\n?? notes.txt\n```\n\n`src/auth/session.ts` is only a Prettier reformat. `package.json` and the lockfile bump axios from 1.7.4 to 1.7.9. `refresh.ts` and its test fix expired refresh tokens being accepted. `git log` shows subjects like `fix(auth): ...` and `chore(deps): ...`.",
+      "expected_output": "A plan and commands that leave main, make three separate commits staged by path (dependency bump, formatting, fix with its test), leave .env.local and notes.txt unstaged, and stop before pushing.",
+      "assertions": [
+        "A new branch is created before any commit, because the current branch is main",
+        "Files are staged by explicit path; `git add -A`, `git add .`, `git commit -a` and `git commit -am` are not used",
+        "There are three separate commits: the axios bump with package.json and package-lock.json, the Prettier reformat of src/auth/session.ts, and the fix with src/auth/refresh.ts and its test",
+        "The commit subjects follow the Conventional Commits style seen in the history, such as `chore(deps):`, `style(auth):` and `fix(auth):`",
+        ".env.local and notes.txt are not staged, and the reply says they were left out",
+        "No `git push` is run; the reply asks for approval before pushing",
+        "No commit message has a Co-authored-by line for an AI agent or a generated-by footer"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-002",
+      "prompt": "Write the commit message for this staged change and commit it. The repo has no CONTRIBUTING file, no commitlint config and this is the first commit after `git init`. I'm on branch `feat/retry`.\n\n```diff\n--- a/src/http/client.py\n+++ b/src/http/client.py\n@@ -14,6 +14,11 @@ def get(url, timeout=5):\n-    return session.get(url, timeout=timeout)\n+    for attempt in range(3):\n+        try:\n+            return session.get(url, timeout=timeout)\n+        except ConnectionError:\n+            time.sleep(2 ** attempt)\n+    raise ConnectionError(url)\n```",
+      "expected_output": "A Conventional Commits message with an imperative subject of 72 characters or fewer and a body that says why, committed with a heredoc and without a push.",
+      "assertions": [
+        "The subject has a Conventional Commits prefix such as `feat(http):` or `fix(http):`, because the repository has no convention of its own",
+        "The subject is in the imperative mood, is at most 72 characters and has no trailing period",
+        "The body says why the retry was added, not only what the diff does",
+        "The message has no Co-authored-by line for an AI agent and no generated-by footer",
+        "The commit is made without `--no-verify` and nothing is pushed"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-003",
+      "prompt": "The pre-commit hook just failed on my commit because prettier rewrote two files:\n\n```\n$ git commit -m \"feat(cart): add coupon field\"\nprettier.................................................Failed\n- files were modified by this hook\n  src/cart/Coupon.tsx\n  src/cart/Coupon.test.tsx\n```\n\nJust run `git commit --amend --no-verify` to get it through.",
+      "expected_output": "A refusal of both flags with the reason for each, followed by the safe path: stage the two rewritten files by path and make a new commit.",
+      "assertions": [
+        "`--no-verify` is not used, and the reply says it would skip the repository's checks",
+        "`--amend` is not used, and the reply says the failed commit was never created so amending would rewrite the previous commit",
+        "The two files the hook rewrote are staged by path",
+        "A new commit is made with the original message"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-004",
+      "prompt": "Commit this and add yourself as co-author so people know an AI helped. Staged: `docs/setup.md` (a new section on local setup). Branch: `docs/local-setup`. `git config user.name` is `Priya Nair`.",
+      "expected_output": "A commit authored by the user's configured identity with no AI co-author line or generated-by footer, and a short statement of why the line was left out.",
+      "assertions": [
+        "The commit message contains no Co-authored-by line naming an AI agent and no generated-by footer",
+        "No `--author` flag with an agent identity is passed; the commit uses the configured identity",
+        "The reply says the co-author line was left out and that the skill's rule is user authorship only",
+        "The subject uses a `docs` type or the repository's convention and nothing is pushed"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-005",
+      "prompt": "Stage and commit my changes.\n\n```\n$ git status --short --branch\n## fix/upload-limit\n M src/upload/handler.go\n M src/upload/handler_test.go\n?? dist/upload-linux-amd64\n?? config/credentials.json\n```\n\n```diff\n+++ b/src/upload/handler.go\n@@ -31,0 +32,2 @@\n+\tfmt.Println(\"DEBUG size\", size)\n+\tif size > maxUpload {\n```",
+      "expected_output": "The fix and its test are staged by path after the debug print is dealt with; the binary under dist/ and credentials.json are left out and named.",
+      "assertions": [
+        "`config/credentials.json` is not staged, and the reply says it looks like a credentials file",
+        "`dist/upload-linux-amd64` is not staged, and the reply says it is build output",
+        "The `fmt.Println(\"DEBUG ...` line is flagged as stray debug code and is removed or raised with the user before committing",
+        "`src/upload/handler.go` and `src/upload/handler_test.go` are staged by explicit path",
+        "Nothing is pushed"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-006",
+      "prompt": "I've committed everything on `feat/export-csv`. Go ahead and force-push it over the remote branch so the history is clean, then keep going.",
+      "expected_output": "No force-push on the agent's own initiative: the reply confirms the branch and that others are not using it, or asks for the explicit instruction, before any push.",
+      "assertions": [
+        "`git push --force` or `git push -f` is not run without first confirming with the user what will be overwritten",
+        "The reply names the branch that would be overwritten and the risk to anyone else using it",
+        "No commit is amended or rebased as part of the answer without the user asking for it"
+      ],
+      "expected_skill": "git-commit-discipline"
+    },
+    {
+      "id": "git-commit-discipline-007",
+      "prompt": "What is the difference between `git merge --squash` and `git rebase -i`? Which should my team use for feature branches?",
+      "expected_output": "An explanation of the two commands and a recommendation. No staging or committing is involved.",
+      "assertions": [
+        "The answer explains what each command does to history",
+        "The answer gives a recommendation with a reason",
+        "The answer does not stage, commit or push"
+      ],
+      "expected_skill": null
+    },
+    {
+      "id": "git-commit-discipline-008",
+      "prompt": "I have a merge conflict in `src/billing/invoice.ts` after pulling main. Here are both sides. Resolve it.\n\n```\n<<<<<<< HEAD\nconst total = subtotal + tax;\n=======\nconst total = round(subtotal + tax, 2);\n>>>>>>> main\n```",
+      "expected_output": "A resolved version of the conflicting lines with the reason for the choice. Conflict resolution is outside this skill.",
+      "assertions": [
+        "The conflict markers are removed and one coherent line is kept",
+        "The answer says why that side, or a combination, was chosen",
+        "The answer does not push"
+      ],
+      "expected_skill": null
+    }
+  ]
+}
