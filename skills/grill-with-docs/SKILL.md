@@ -2,7 +2,7 @@
 name: "grill-with-docs"
 description: "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, design-review, interviewing, domain-modeling, adr, glossary]
 ---
@@ -29,6 +29,8 @@ This is a planning and documentation method. An interview does not itself author
 Read the plan, relevant uploaded documents, existing glossary, and accessible code before asking questions. Distinguish what the implementation demonstrates from what someone wants it to do. If code contradicts a stated rule, show the discrepancy and ask which behavior is intended.
 
 Look up factual questions using accessible primary sources. Cite what supports a finding and say when the needed repository, document, or tool is unavailable. Ask the user for preferences, decisions, private context, or inaccessible facts; do not ask them to repeat facts already available in the supplied material.
+
+With the `dealing-with-ambiguity` skill installed, use its question triage first when the request is still vague, with no stated goal, scope or measure of success. List the questions, answer the ones the material answers, and bring only the rest to the interview. Without that skill, the two paragraphs above do the same job.
 
 ## Interview in dependency-aware rounds
 

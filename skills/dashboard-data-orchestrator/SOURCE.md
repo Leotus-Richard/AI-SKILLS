@@ -23,3 +23,7 @@ A short `## Instructions` section and an `## Examples` section with one worked r
 ## Changes in 2.2.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.3.0 (4 December 2026)
+
+A `## Using this with other skills` section names two optional companions that already named this skill: `inclusive-forms-and-ui-patterns`, which has the markup and CSS for these directives, and `agentic-design-lint`, which enforces the numeric alignment directive in CI. The four numbered directives are unchanged.

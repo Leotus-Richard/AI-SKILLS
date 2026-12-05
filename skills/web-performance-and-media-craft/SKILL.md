@@ -2,7 +2,7 @@
 name: web-performance-and-media-craft
 description: "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -194,9 +194,14 @@ budget script run before and after, with both outputs shown.
 
 ## Using this with other skills
 
-This skill works by itself, requires no other skill and names none. Its markup rules (native
+This skill works by itself and requires no other skill. Its markup rules (native
 `<details>` and `<dialog>` before JavaScript widgets, explicit media dimensions, `alt` on every
 image) agree with the accessibility skills in this library, so it can be installed beside them.
+
+It names one optional companion. `website-audit-master`, when installed, scores a whole site
+against a 20-point rubric. One of its points covers image optimization and Core Web Vitals, with
+the same thresholds as here. Use it when the user wants a scored review of the site. Use this skill
+to do the performance work its report calls for.
 
 ## Troubleshooting
 
