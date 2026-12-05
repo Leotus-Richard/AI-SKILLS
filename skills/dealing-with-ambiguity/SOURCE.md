@@ -32,3 +32,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Changes in 1.1.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.1.1 (4 December 2026)
+
+A skill this one names was renamed: `wayfinder` is now `recon`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.

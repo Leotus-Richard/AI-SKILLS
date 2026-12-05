@@ -94,13 +94,13 @@ test('the install command adds required skills and leaves optional ones out', { 
   };
   const command = spawnSync(process.execPath, [
     join(repoRoot, 'scripts', 'install.mjs'),
-    '--skill', 'wayfinder', 'principle-attack-the-premise', '--agent', 'claude-code', '--copy', '--yes',
+    '--skill', 'recon', 'principle-attack-the-premise', '--agent', 'claude-code', '--copy', '--yes',
   ], { cwd: project, env: environment, encoding: 'utf8', timeout: 45_000, maxBuffer: 4_000_000 });
   assert.equal(command.error, undefined, command.error?.message);
   assert.equal(command.status, 0, `${command.stdout}\n${command.stderr}`);
-  assert.match(command.stderr, /Also installing grill-with-docs \(required by wayfinder\)\./);
+  assert.match(command.stderr, /Also installing grill-with-docs \(required by recon\)\./);
   const installed = readdirSync(join(project, '.claude', 'skills')).sort();
-  // wayfinder requires grill-with-docs. The principle only names other principles as optional.
-  assert.deepEqual(installed, ['grill-with-docs', 'principle-attack-the-premise', 'wayfinder']);
+  // recon requires grill-with-docs. The principle only names other principles as optional.
+  assert.deepEqual(installed, ['grill-with-docs', 'principle-attack-the-premise', 'recon']);
   assert.ok(existsSync(join(project, '.claude', 'skills', 'grill-with-docs', 'SKILL.md')));
 });

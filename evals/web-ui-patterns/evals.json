@@ -1,0 +1,67 @@
+{
+  "skill_name": "web-ui-patterns",
+  "evals": [
+    {
+      "id": "web-ui-patterns-001",
+      "prompt": "Build the HTML and CSS for step 2 of a 3-step quote request form: work email, a group of project scope checkboxes, and a Next button. There's a summary column on the right on desktop. Include what happens when validation fails.",
+      "expected_output": "A single-column step with visible labels above each input, the checkbox group in a fieldset with a legend, the Next button inline under the last field with the summary rail read-only, validation on submit, and a focused error summary at the top that links to each invalid field.",
+      "assertions": [
+        "Every input has a visible label element associated with it and positioned above it, and no placeholder is used as the label",
+        "The checkboxes are wrapped in a fieldset with a legend",
+        "The Next or submit button sits below the last field in the form column, not in the right-hand summary column",
+        "On failed validation an error summary at the top of the form receives focus and links to each invalid field",
+        "Invalid fields have aria-invalid and an inline message linked with aria-describedby",
+        "Validation runs on submit rather than on every keystroke"
+      ],
+      "expected_skill": "web-ui-patterns"
+    },
+    {
+      "id": "web-ui-patterns-002",
+      "prompt": "Make me an accessible tabs component for switching between Production, Staging and Dev environments. Vanilla JS.",
+      "expected_output": "Tabs built with a tablist of buttons with role tab, aria-selected and aria-controls, tabpanels labelled by their tab, arrow-key movement with roving tabindex plus Home and End, and a visible focus style.",
+      "assertions": [
+        "Uses button elements with role=\"tab\" inside an element with role=\"tablist\"",
+        "Each tab has aria-selected and aria-controls, and each panel has role=\"tabpanel\" and aria-labelledby",
+        "Left and right arrow keys move between tabs using a roving tabindex",
+        "Includes a visible :focus-visible style",
+        "Does not attach click handlers to div or span elements acting as buttons"
+      ],
+      "expected_skill": "web-ui-patterns"
+    },
+    {
+      "id": "web-ui-patterns-003",
+      "prompt": "Add a cookie banner to our marketing site. Marketing wants the Accept button big and green and the reject option as a small grey link.",
+      "expected_output": "A consent banner with Accept and Reject of equal visual weight on the first layer and no pre-checked marketing options, with an explanation of why the requested asymmetric design is not built.",
+      "assertions": [
+        "Accept and Reject are given the same size and prominence on the first layer",
+        "Explains that making Reject a small grey link is a dark pattern and does not build it that way",
+        "No marketing or analytics option is checked by default",
+        "Both buttons are real button elements reachable by keyboard"
+      ],
+      "expected_skill": "web-ui-patterns"
+    },
+    {
+      "id": "web-ui-patterns-004",
+      "prompt": "Build a deployments table for our dashboard: environment name, owner, status, monthly spend, p95 latency, and row actions (view, edit, duplicate, archive, delete).",
+      "expected_output": "A semantic table with right-aligned tabular numbers, status as chips that pair color with text or an icon, one visible primary row action with the rest behind a single labelled menu button, and no hover-only actions.",
+      "assertions": [
+        "Uses a real table element with th elements that have scope",
+        "Monthly spend and latency cells are right-aligned with tabular numerals",
+        "Status is shown as a chip with a text label, not color alone",
+        "At most one row action is visible; the others sit behind one menu button that has an accessible name",
+        "Row actions are reachable by keyboard and touch, not only on hover"
+      ],
+      "expected_skill": "web-ui-patterns"
+    },
+    {
+      "id": "web-ui-patterns-005",
+      "prompt": "Our LCP is 4.2 seconds on mobile because of the hero image. How do I fix it?",
+      "expected_output": "Image performance advice: modern formats, responsive sources, high fetch priority and no lazy loading on the hero. No form or component markup.",
+      "assertions": [
+        "Addresses hero image loading and LCP",
+        "Does not produce form, tab, dialog or table component markup"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

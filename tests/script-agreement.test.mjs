@@ -12,9 +12,9 @@ import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const script = path => fileURLToPath(new URL(`../skills/${path}`, import.meta.url));
-const AUDIT = script('website-audit-master/scripts/audit_html.py');
-const TOKENS = script('web-design-system-and-brand-tokens/scripts/verify_tokens.py');
-const LLMS = script('web-aeo-and-agent-readiness/scripts/generate_llms_txt.py');
+const AUDIT = script('web-audit/scripts/audit_html.py');
+const TOKENS = script('web-brand-tokens/scripts/verify_tokens.py');
+const LLMS = script('web-ai-discoverability/scripts/generate_llms_txt.py');
 
 // Without python3 the tests are skipped on a contributor's machine. CI has to run them.
 const hasPython = spawnSync('python3', ['--version']).status === 0;

@@ -2,7 +2,7 @@
 name: prototype
 description: "Create a disposable local logic or UI prototype to settle a named design question; not production implementation."
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -36,7 +36,7 @@ This skill applies to the selected task only and works locally. Do not activate 
 
 ## Contradictions
 
-The `wayfinder` skill, when installed, has prototype tickets that default to an outline, a diagram or a walkthrough, with runnable code only on request. When the question comes from such a ticket, follow that default unless the user asked for runnable code. Used on its own, this skill builds a runnable artifact.
+The `recon` skill, when installed, has prototype tickets that default to an outline, a diagram or a walkthrough, with runnable code only on request. When the question comes from such a ticket, follow that default unless the user asked for runnable code. Used on its own, this skill builds a runnable artifact.
 
 ## Commit handoff
 
@@ -63,7 +63,7 @@ Expected result: a clearly marked throwaway script that models both variants wit
 | The prototype does not answer the question | The decision was never named | Name the decision first and build only what answers it |
 | The prototype grew toward production | Polish or persistence was added | Remove what does not answer the decision and mark the artifact as throwaway |
 | The choice depends on feel | The criteria are subjective | Show the variants and ask the user to choose |
-| The question came from a `wayfinder` ticket | That ticket type defaults to an outline, a diagram or a walkthrough | Follow that default unless the user asked for runnable code |
+| The question came from a `recon` ticket | That ticket type defaults to an outline, a diagram or a walkthrough | Follow that default unless the user asked for runnable code |
 
 ## Upstream resources
 

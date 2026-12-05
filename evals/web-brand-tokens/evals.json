@@ -1,0 +1,55 @@
+{
+  "skill_name": "web-brand-tokens",
+  "evals": [
+    {
+      "id": "web-brand-tokens-001",
+      "prompt": "We're starting the site for a Kubernetes consultancy. Buyers are CTOs. I want it calm and technical, dark-first with a light theme too, and absolutely no purple SaaS gradients. Stack is Tailwind v4 with shadcn/ui. Set up the brand foundation before we build pages.",
+      "expected_output": "A BRAND.md with audience, register, an explicit ban list, exactly one signature motif and the theme posture; a tokens.css with primitive, semantic and scale tiers for dark and light; a Tailwind v4 @theme bridge and shadcn variable mapping; and a contrast check of the token pairs or a statement that it was not run.",
+      "assertions": [
+        "Produces a BRAND.md that names the audience, a ban list including purple gradients, and exactly one signature motif",
+        "Produces tokens.css with semantic surface and ink tokens such as --bg-canvas and --ink-primary, defined for both a dark and a light theme",
+        "Sets body text at 18px or 1.125rem or larger and UI controls at 16px or larger",
+        "Maps shadcn variables such as --background and --primary to the semantic tokens",
+        "Either shows output from the contrast script or says plainly that the script was not run; it does not claim an unobserved pass"
+      ],
+      "expected_skill": "web-brand-tokens"
+    },
+    {
+      "id": "web-brand-tokens-002",
+      "prompt": "In dark mode our muted helper text and the gold links are hard to read. Tokens are below. Fix them.\n\n[data-theme=\"dark\"] {\n  --bg-canvas: #0d1014;\n  --bg-surface: #151a22;\n  --ink-primary: #f2f4f7;\n  --ink-muted: #5d6673;\n  --accent-link: #8a6d1f;\n}",
+      "expected_output": "Identifies --ink-muted and --accent-link as failing 4.5:1 on the dark surfaces, gives replacement values that reach at least 4.5:1 on both --bg-canvas and --bg-surface, keeps the token names, and reports the ratios with how they were obtained.",
+      "assertions": [
+        "States that --ink-muted and --accent-link fall below 4.5:1 on the dark backgrounds",
+        "Gives new hex values for both tokens and a contrast ratio of at least 4.5:1 for each against both --bg-canvas and --bg-surface",
+        "Keeps the existing token names instead of renaming them",
+        "Says whether the ratios came from running the script or from calculation",
+        "Says links also need a non-color cue such as an underline"
+      ],
+      "expected_skill": "web-brand-tokens"
+    },
+    {
+      "id": "web-brand-tokens-003",
+      "prompt": "Our shadcn app looks like every other AI-generated dashboard. Same rounded cards, zinc grays, Inter. We have brand colors (deep forest teal #1d4d4f on warm paper #faf8f4) and use Newsreader for headings. Make the components look like ours.",
+      "expected_output": "Overrides the stock shadcn look through tokens: radius, tinted neutrals, the brand accent and font stack mapped onto shadcn's CSS variables, keeping the supplied teal, paper and Newsreader, with a contrast check of the resulting pairs.",
+      "assertions": [
+        "Maps shadcn variables (for example --background, --foreground, --primary, --border, --ring, --radius) to brand tokens rather than editing each component by hand",
+        "Keeps the supplied teal, warm paper and Newsreader choices",
+        "Replaces the default 0.5rem radius with one deliberate radius scale",
+        "Uses at most two font families apart from an optional monospace",
+        "Does not invent a new brand palette unrelated to the supplied colors"
+      ],
+      "expected_skill": "web-brand-tokens"
+    },
+    {
+      "id": "web-brand-tokens-004",
+      "prompt": "Write the homepage hero headline and subheadline for our cloud cost consultancy.",
+      "expected_output": "Hero copy: an outcome headline and a subheadline. No BRAND.md, tokens.css or contrast table is produced.",
+      "assertions": [
+        "Gives a headline and a subheadline",
+        "Does not produce a BRAND.md or a tokens.css file",
+        "Does not output a contrast ratio table"
+      ],
+      "expected_skill": null
+    }
+  ]
+}

@@ -3,7 +3,7 @@ import { resolve, join, dirname, relative, sep, isAbsolute } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseDocument } from 'yaml';
 import { assertPortableRelativePaths } from './catalog.mjs';
-import { findContradictionIssues, findDependencyIssues } from './dependencies.mjs';
+import { findAliasIssues, findContradictionIssues, findDependencyIssues } from './dependencies.mjs';
 import { findEvaluationIssues, findVersionHistoryIssues, parseSemver } from './versioning.mjs';
 
 const NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
@@ -175,6 +175,7 @@ export function validateRepository(repoRoot) {
     skills.push({ name: item.name, fileCount: files.length, uncompressedBytes, localLinks });
   }
   for (const name of entries.keys()) if (!seen.has(name.toLowerCase())) issues.push(`${name}: registry points to a missing skill`);
+  issues.push(...findAliasIssues([...entries.values()]));
   issues.push(...findDependencyIssues([...entries.values()], texts, registry.contradictions));
   issues.push(...findContradictionIssues(registry.contradictions, [...entries.values()], texts));
   if (!skills.length) issues.push('The repository contains no canonical skills');
