@@ -27,7 +27,7 @@ The [catalog](docs/CATALOG.md#dependencies) lists each skill's requirements, and
 npm 12 and newer refuse to fetch a package from Git by default, so that command stops with `EALLOWGIT` there. Add `--allow-git=root` before the package:
 
 ```sh
-npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --agent claude-code
+npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code
 ```
 
 [Installation](docs/INSTALLATION.md#with-npm-12-or-newer) says what the flag does and how to install without it.
