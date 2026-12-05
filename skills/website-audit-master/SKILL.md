@@ -2,7 +2,7 @@
 name: website-audit-master
 description: "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens)."
 metadata:
-  version: "1.2.0"
+  version: "1.2.1"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---

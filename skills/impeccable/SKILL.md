@@ -4,7 +4,7 @@ description: "Design, review or refine frontend interfaces using Impeccable's pr
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "2.3.0"
+  version: "2.4.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
@@ -70,4 +70,4 @@ The `a11y-semantic-audit` skill, when installed, applies fixed rules that are st
 
 ## Conditional dependencies and provenance
 
-Optional companions, used only when installed: a work-tracking skill such as `agile-work-hierarchy` for shared work records, `commit-workflow` for authorized commits, and `create-verification-skill` for a requested reusable app check. Read only the selected companion. Preserve `LICENSE.txt` and `NOTICE.md`. The upstream hub and reference playbooks come from Impeccable 4.0.3 (<https://github.com/pbakaus/impeccable>); `SOURCE.md` lists the pinned commit and the few changes.
+Optional companions, used only when installed: a work-tracking skill such as `agile-work-hierarchy` for shared work records, `commit-workflow` for authorized commits, `create-verification-skill` for a requested reusable app check, and `premium-web-craft-polish` for a marketing website. That skill adds what the playbooks here do not cover: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The playbook here stays in charge of the chosen move and its limits. Read only the selected companion. Preserve `LICENSE.txt` and `NOTICE.md`. The upstream hub and reference playbooks come from Impeccable 4.0.3 (<https://github.com/pbakaus/impeccable>); `SOURCE.md` lists the pinned commit and the few changes.

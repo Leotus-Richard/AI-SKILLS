@@ -3,12 +3,15 @@
   "skills": [
     {
       "name": "a11y-semantic-audit",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
-      "related": [],
+      "related": [
+        "agentic-design-lint",
+        "inclusive-forms-and-ui-patterns"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. Described as grounded in design sources that were not named, so none is cited or checked. Directives unchanged at import; frontmatter adapted.",
@@ -40,12 +43,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns to build the components these rules judge, and agentic-design-lint to enforce three of the rules in CI. Says that the first skill's 44 pixel touch-target floor defers to the 50 by 50 pixel rule here for new components, as that skill already states. Installed alone, the directives and the audit report are unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/a11y-semantic-audit",
       "fileCount": 3,
-      "uncompressedBytes": 20716,
-      "contentSha256": "d83673b38d2265eb277a4cf662a535a5c226d59bea63c17d62cc4179df7386b6"
+      "uncompressedBytes": 22125,
+      "contentSha256": "4a139b35c7757ed6f22401d59bd32ae57a3e8641f9c40aaf02d4744866c0374a"
     },
     {
       "name": "a2ui-catalog-builder",
@@ -342,12 +351,15 @@
     },
     {
       "name": "dashboard-data-orchestrator",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
-      "related": [],
+      "related": [
+        "agentic-design-lint",
+        "inclusive-forms-and-ui-patterns"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. No upstream source is cited. Directives unchanged at import; frontmatter adapted.",
@@ -379,12 +391,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns for the markup and CSS of dashboard tables, timelines, status chips, pricing tables and filters, and agentic-design-lint to enforce right-aligned numeric cells in CI. Installed alone, the four directives and the review output are unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/dashboard-data-orchestrator",
       "fileCount": 3,
-      "uncompressedBytes": 18100,
-      "contentSha256": "7c9be9a643e682901dc887ccc8d1b6e128cc75fa07734d0fa8e5850c838ff2dd"
+      "uncompressedBytes": 19115,
+      "contentSha256": "a8ba15b0b80894f0ecbd21778e133312d580a05c184e75793a90c0d43ae3e077"
     },
     {
       "name": "dealing-with-ambiguity",
@@ -733,12 +751,13 @@
     },
     {
       "name": "grill-with-docs",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder.",
       "category": "workflow",
       "license": "MIT",
       "requires": [],
       "related": [
+        "dealing-with-ambiguity",
         "domain-modeling",
         "wayfinder"
       ],
@@ -775,21 +794,29 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names dealing-with-ambiguity as an optional companion: on a request that is still vague, its question triage runs before the first round, and only the questions the material cannot answer go to the interview. Without it, the interview starts from the available evidence as before. The interview method, glossary format and decision-record rules are unchanged.",
+          "version": "1.3.0"
         }
       ],
       "path": "skills/grill-with-docs",
       "fileCount": 3,
-      "uncompressedBytes": 14494,
-      "contentSha256": "e769b62979764ed013e2237e627c1f0a0e2c596f3b44ae45874f6932a6c08905"
+      "uncompressedBytes": 15281,
+      "contentSha256": "855e6f7aa80d11a0cfade6ae70a5158310ecabd710a4edc9263946b163c3590a"
     },
     {
       "name": "how-it-works",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way.",
       "category": "engineering-practice",
       "license": "MIT",
       "requires": [],
-      "related": [],
+      "related": [
+        "understand-anything"
+      ],
       "provenance": {
         "kind": "adapted-upstream",
         "notes": "pstack:how imported from Engineering Toolkit v1.3; upstream original preserved byte for byte.",
@@ -831,16 +858,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names understand-anything as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the files, layers and callers of the target, and the code is then read as before. The explanation still comes from the source. Installed alone, nothing changes.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/how-it-works",
       "fileCount": 6,
-      "uncompressedBytes": 15203,
-      "contentSha256": "0b54ed6622a0ceb55ae0717720f97f66b02beece74d7a7788686b1b9fa2c0518"
+      "uncompressedBytes": 16175,
+      "contentSha256": "bbcd2a5d1539986b1a412466ed164727b1775e8f4a3ef826077672c9c758292c"
     },
     {
       "name": "impeccable",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -848,7 +881,8 @@
       "related": [
         "agile-work-hierarchy",
         "commit-workflow",
-        "create-verification-skill"
+        "create-verification-skill",
+        "premium-web-craft-polish"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -891,12 +925,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names premium-web-craft-polish as an optional companion for a marketing website and says what it adds: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The Impeccable playbook stays in charge of the chosen move and its limits. Installed alone, nothing changes.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/impeccable",
       "fileCount": 42,
-      "uncompressedBytes": 313614,
-      "contentSha256": "a4de2854c8dfe6bf492386037239435eab08a9190125fc81d818c5d62299fe31"
+      "uncompressedBytes": 314209,
+      "contentSha256": "f88d02771fb07fa6c36aa2f49d94021f0973aa17d9246b6fe3cc304c81c61ef0"
     },
     {
       "name": "inclusive-forms-and-ui-patterns",
@@ -949,12 +989,14 @@
     },
     {
       "name": "interrogate",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
       "category": "engineering-practice",
       "license": "MIT",
       "requires": [],
-      "related": [],
+      "related": [
+        "personas"
+      ],
       "provenance": {
         "kind": "adapted-upstream",
         "notes": "pstack:interrogate imported from Engineering Toolkit v1.3; upstream original preserved byte for byte.",
@@ -996,12 +1038,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names personas as an optional companion for a design document: its reviewer personas run as a separate pass, with findings kept apart from this skill's rubric findings, and they do not replace the correctness, design and maintainability passes. Installed alone, nothing changes.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/interrogate",
       "fileCount": 8,
-      "uncompressedBytes": 28784,
-      "contentSha256": "2e877bcdbf85acd01a5d8d1b2724095aa74fd61a0517db47bcb310b5b7d68d18"
+      "uncompressedBytes": 29684,
+      "contentSha256": "897a9d726c3b7892a8f584b9f413e7540f19e47f0925a8f8736aec9c33ad420a"
     },
     {
       "name": "latex",
@@ -3031,14 +3079,16 @@
     },
     {
       "name": "web-aeo-and-agent-readiness",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [
         "a2ui-catalog-builder"
       ],
-      "related": [],
+      "related": [
+        "website-audit-master"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's generate_llms_txt.py (Python 3, standard library only). At import the skill's own A2UI payload format was removed in favour of a2ui-catalog-builder, which it now requires, the worked example was given a fictional company name, and external account steps were limited to drafting. The script was run on a two-page fixture; no answer engine was queried and the traffic figure is unverified.",
@@ -3064,12 +3114,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, including AEO readiness, and this skill for the work its report calls for. The five stages, the required a2ui-catalog-builder skill and the llms.txt script are unchanged.",
+          "version": "1.3.0"
         }
       ],
       "path": "skills/web-aeo-and-agent-readiness",
       "fileCount": 8,
-      "uncompressedBytes": 97531,
-      "contentSha256": "45a44937ae9ac2d8395fb38f8a9486ac0cad56f472a1c02979f5ca2710883fe5"
+      "uncompressedBytes": 98165,
+      "contentSha256": "f0aa38575b1c7db158bb3227c485f7dc1cc167222458957910dbef76bfb39aef"
     },
     {
       "name": "web-design-system-and-brand-tokens",
@@ -3118,12 +3174,14 @@
     },
     {
       "name": "web-performance-and-media-craft",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
-      "related": [],
+      "related": [
+        "website-audit-master"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's check_media_budget.py (Python 3, standard library only). At import the worked example was given a fictional company name and the skill was made to say that the script checks markup and file sizes and does not measure Core Web Vitals. The script was run on a small fixture; no page was profiled.",
@@ -3149,16 +3207,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, and this skill for the performance work its report calls for. The workflow, the Core Web Vitals thresholds and the media budget script are unchanged.",
+          "version": "1.3.0"
         }
       ],
       "path": "skills/web-performance-and-media-craft",
       "fileCount": 6,
-      "uncompressedBytes": 70950,
-      "contentSha256": "c8a195b75b86ffa80d4d2a1d55b8cb19dd3c586bab37f5d940ba5bb22e44caf7"
+      "uncompressedBytes": 71599,
+      "contentSha256": "124fc818bcfef35fbcfded96a37cc14a7f22eefdfa38c5905eb69883817e38ae"
     },
     {
       "name": "website-audit-master",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3197,12 +3261,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged.",
+          "version": "1.2.1"
         }
       ],
       "path": "skills/website-audit-master",
       "fileCount": 7,
-      "uncompressedBytes": 115119,
-      "contentSha256": "dcf1a1d94fad602d0c2e2704ea302be83c60c307eb9472a98d415f4d9a76f430"
+      "uncompressedBytes": 117084,
+      "contentSha256": "7d3c4d4593513d87ad42ef8c18733cb88e1b266fee954aaf3aa6496f912b2ae1"
     },
     {
       "name": "website-build-and-polish",
