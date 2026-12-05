@@ -2,6 +2,8 @@
 
 Adapted from Understand-Anything's `understand-diff` skill.
 
+These steps are written for a codebase graph. For a wiki or a design graph, `wiki.md` or `design.md` says what this mode does differently.
+
 1. Locate the graph (`graph.md`). Do not read it yet.
 2. List the changed files:
    - uncommitted changes: `git diff --name-only`,
@@ -43,4 +45,4 @@ Opening the dashboard needs the plugin (`plugin.md`).
 
 ## A diagram of the change
 
-Without the plugin, the impact view in `diagram.md` draws the changed files, what depends on them and what they depend on. Offer it when the report names more than a few affected components. It follows the same direct links as step 5, so it is the same lower bound.
+Without the plugin, the impact view in `diagram.md` draws the changed files, what depends on them and what they depend on, as a draw.io file. Offer it when the report names more than a few affected components. It follows the same direct links as step 5, so it is the same lower bound.

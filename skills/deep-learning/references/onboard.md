@@ -2,6 +2,8 @@
 
 Adapted from Understand-Anything's `understand-onboard` skill.
 
+These steps are written for a codebase graph. For a wiki or a design graph, `wiki.md` or `design.md` says what this mode does differently.
+
 1. Locate the graph and check that it is current (`graph.md`). A guide written from a stale graph misleads new readers, so put the warning in the guide as well as in the reply.
 2. Read the `project` object: name, description, languages and frameworks.
 3. Read `layers`. They define the architecture and give the guide its structure.
@@ -15,6 +17,6 @@ Adapted from Understand-Anything's `understand-onboard` skill.
    - **Guided tour**: the walkthrough, step by step, from the tour.
    - **File map**: what each key file does, organized by layer.
    - **Complexity hotspots**: the areas to approach carefully.
-8. When Python 3 is available, add the `layers` diagram to the architecture section and the `tour` diagram to the guided tour, as Mermaid (`diagram.md`). Leave them out when the script cannot run.
+8. When Python 3 is available, draw the `layers` and `tour` views (`diagram.md`) and name the two draw.io files in the architecture and tour sections. Put Mermaid in the guide instead only when the user asks for diagrams inside the document. Leave both out when the script cannot run.
 9. State in the guide which graph it came from: the `analyzedAt` date and the commit.
 10. Show the guide in the reply. Offer to save it as `docs/UA_ONBOARDING.md` in the project, and save it only when the user agrees. Committing it is the user's choice.

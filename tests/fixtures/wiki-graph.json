@@ -1,0 +1,361 @@
+{
+  "version": "1.0.0",
+  "kind": "knowledge",
+  "project": {
+    "name": "Team handbook",
+    "languages": [
+      "markdown"
+    ],
+    "frameworks": [],
+    "description": "Knowledge graph for Team handbook",
+    "analyzedAt": "2026-11-20T09:30:00+00:00",
+    "gitCommitHash": ""
+  },
+  "nodes": [
+    {
+      "id": "article:incident-response",
+      "type": "article",
+      "name": "Incident response",
+      "summary": "What to do in the first hour of an incident.",
+      "tags": [
+        "runbooks",
+        "runbooks"
+      ],
+      "complexity": "moderate",
+      "filePath": "runbooks/incident-response.md",
+      "knowledgeMeta": {
+        "wikilinks": [
+          "severity-levels",
+          "on-call"
+        ],
+        "category": "Runbooks",
+        "content": "# Incident response\n\nWhat to do in the first hour of an incident."
+      }
+    },
+    {
+      "id": "article:on-call",
+      "type": "article",
+      "name": "On-call rota",
+      "summary": "Who is paged, and when.",
+      "tags": [
+        "runbooks",
+        "runbooks"
+      ],
+      "complexity": "simple",
+      "filePath": "runbooks/on-call.md",
+      "knowledgeMeta": {
+        "wikilinks": [
+          "incident-response"
+        ],
+        "category": "Runbooks",
+        "content": "# On-call rota\n\nWho is paged, and when."
+      }
+    },
+    {
+      "id": "article:postmortems",
+      "type": "article",
+      "name": "Writing postmortems",
+      "summary": "How a postmortem is written and reviewed.",
+      "tags": [
+        "practices",
+        "practices"
+      ],
+      "complexity": "moderate",
+      "filePath": "practices/postmortems.md",
+      "knowledgeMeta": {
+        "wikilinks": [
+          "incident-response",
+          "blameless-culture"
+        ],
+        "category": "Practices",
+        "content": "# Writing postmortems\n\nHow a postmortem is written and reviewed."
+      }
+    },
+    {
+      "id": "article:severity-levels",
+      "type": "article",
+      "name": "Severity levels",
+      "summary": "The four severity levels and what each one triggers.",
+      "tags": [
+        "concepts",
+        "concepts"
+      ],
+      "complexity": "simple",
+      "filePath": "concepts/severity-levels.md",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Concepts",
+        "content": "# Severity levels\n\nThe four severity levels and what each one triggers."
+      }
+    },
+    {
+      "id": "article:blameless-culture",
+      "type": "article",
+      "name": "Blameless culture",
+      "summary": "Why reviews look at systems and not at people.",
+      "tags": [
+        "concepts",
+        "concepts"
+      ],
+      "complexity": "simple",
+      "filePath": "concepts/blameless-culture.md",
+      "knowledgeMeta": {
+        "wikilinks": [],
+        "category": "Concepts",
+        "content": "# Blameless culture\n\nWhy reviews look at systems and not at people."
+      }
+    },
+    {
+      "id": "topic:runbooks",
+      "type": "topic",
+      "name": "Runbooks",
+      "summary": "Category from index: Runbooks (2 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "topic:practices",
+      "type": "topic",
+      "name": "Practices",
+      "summary": "Category from index: Practices (1 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "topic:concepts",
+      "type": "topic",
+      "name": "Concepts",
+      "summary": "Category from index: Concepts (2 articles)",
+      "tags": [
+        "category"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "entity:pager-tool",
+      "type": "entity",
+      "name": "Pager tool",
+      "summary": "The paging service the rota is kept in.",
+      "tags": [
+        "entity"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "claim:postmortems:due-in-five-days",
+      "type": "claim",
+      "name": "A postmortem is due in five days",
+      "summary": "The article says a postmortem is due five working days after the incident closes.",
+      "tags": [
+        "claim",
+        "practices"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "claim:on-call:sev2-pages-primary-only",
+      "type": "claim",
+      "name": "A sev2 pages the primary only",
+      "summary": "The rota article says a sev2 pages the primary engineer only.",
+      "tags": [
+        "claim",
+        "runbooks"
+      ],
+      "complexity": "simple"
+    },
+    {
+      "id": "source:raw/incident-survey.pdf",
+      "type": "source",
+      "name": "incident-survey.pdf",
+      "summary": "Raw source (.pdf, 212 KB)",
+      "tags": [
+        "raw",
+        "pdf"
+      ],
+      "complexity": "simple",
+      "filePath": "raw/incident-survey.pdf"
+    }
+  ],
+  "edges": [
+    {
+      "source": "article:incident-response",
+      "target": "article:severity-levels",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:incident-response",
+      "target": "article:on-call",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:on-call",
+      "target": "article:incident-response",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:postmortems",
+      "target": "article:incident-response",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:postmortems",
+      "target": "article:blameless-culture",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:incident-response",
+      "target": "topic:runbooks",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:on-call",
+      "target": "topic:runbooks",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:postmortems",
+      "target": "topic:practices",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:severity-levels",
+      "target": "topic:concepts",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:blameless-culture",
+      "target": "topic:concepts",
+      "type": "categorized_under",
+      "direction": "forward",
+      "weight": 0.6
+    },
+    {
+      "source": "article:postmortems",
+      "target": "source:raw/incident-survey.pdf",
+      "type": "cites",
+      "direction": "forward",
+      "weight": 0.7
+    },
+    {
+      "source": "article:on-call",
+      "target": "article:incident-response",
+      "type": "contradicts",
+      "direction": "forward",
+      "weight": 0.9,
+      "description": "The two articles disagree on who a sev2 pages."
+    },
+    {
+      "source": "article:postmortems",
+      "target": "article:blameless-culture",
+      "type": "builds_on",
+      "direction": "forward",
+      "weight": 0.8
+    },
+    {
+      "source": "article:on-call",
+      "target": "entity:pager-tool",
+      "type": "related",
+      "direction": "forward",
+      "weight": 0.5
+    },
+    {
+      "source": "article:blameless-culture",
+      "target": "article:postmortems",
+      "type": "similar_to",
+      "direction": "bidirectional",
+      "weight": 0.5
+    }
+  ],
+  "layers": [
+    {
+      "id": "layer:runbooks",
+      "name": "Runbooks",
+      "description": "Runbooks (4 nodes)",
+      "nodeIds": [
+        "article:incident-response",
+        "article:on-call",
+        "topic:runbooks",
+        "claim:on-call:sev2-pages-primary-only"
+      ]
+    },
+    {
+      "id": "layer:practices",
+      "name": "Practices",
+      "description": "Practices (3 nodes)",
+      "nodeIds": [
+        "article:postmortems",
+        "topic:practices",
+        "claim:postmortems:due-in-five-days"
+      ]
+    },
+    {
+      "id": "layer:concepts",
+      "name": "Concepts",
+      "description": "Concepts (3 nodes)",
+      "nodeIds": [
+        "article:severity-levels",
+        "article:blameless-culture",
+        "topic:concepts"
+      ]
+    },
+    {
+      "id": "layer:other",
+      "name": "Other",
+      "description": "Uncategorized nodes (2)",
+      "nodeIds": [
+        "entity:pager-tool",
+        "source:raw/incident-survey.pdf"
+      ]
+    }
+  ],
+  "tour": [
+    {
+      "order": 1,
+      "title": "Runbooks",
+      "description": "Explore the Runbooks section (2 articles)",
+      "nodeIds": [
+        "article:incident-response",
+        "article:on-call"
+      ]
+    },
+    {
+      "order": 2,
+      "title": "Practices",
+      "description": "Explore the Practices section (1 articles)",
+      "nodeIds": [
+        "article:postmortems"
+      ]
+    },
+    {
+      "order": 3,
+      "title": "Concepts",
+      "description": "Explore the Concepts section (2 articles)",
+      "nodeIds": [
+        "article:severity-levels",
+        "article:blameless-culture"
+      ]
+    }
+  ]
+}

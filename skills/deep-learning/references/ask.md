@@ -2,6 +2,8 @@
 
 Adapted from Understand-Anything's `understand-chat` skill.
 
+These steps are written for a codebase graph. For a wiki or a design graph, `wiki.md` or `design.md` says what this mode does differently.
+
 1. Locate the graph and check that it is current (`graph.md`).
 2. Read the `project` object for the project's name, description, languages and frameworks. Read nothing else yet.
 3. Take the key terms from the user's question and search the graph for them:

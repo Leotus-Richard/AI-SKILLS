@@ -7,10 +7,10 @@ This skill reads a graph. The parts of Understand-Anything that create or displa
 | Build the graph, or refresh it after changes | `understand` |
 | Open the interactive dashboard | `understand-dashboard` |
 | Extract business domains, flows and steps | `understand-domain` |
-| Graph a wiki-style knowledge base | `understand-knowledge` |
-| Graph a Figma file | `understand-figma` |
+| Graph a wiki-style knowledge base, or refresh that graph | `understand-knowledge` |
+| Graph a Figma file, or refresh that graph | `understand-figma` |
 
-A picture of the layers, the tour or one change does not need the plugin: `diagram.md` draws those from the graph file. The dashboard is still the plugin's, and it is the only way to browse the whole graph.
+Reading a wiki or design graph that already exists does not need the plugin: `wiki.md` and `design.md` cover that. A picture of the layers, the tour or one change does not need it either: `diagram.md` draws those from the graph file. The dashboard is still the plugin's, and it is the only way to browse the whole graph.
 
 ## When the plugin is installed
 
@@ -22,7 +22,8 @@ Before a command's first run in a project, tell the user what it does and wait f
 - It writes the graph and its working files into the project's data directory.
 - Its auto-update option records `autoUpdate` in `config.json` there. The plugin registers two hooks on hosts that support plugin hooks: one at session start and one after shell commands. With auto-update on, they tell the agent to update the graph after a commit, merge, cherry-pick or rebase, and at session start when the graph is behind. The hook text says not to wait for the user's confirmation, so make sure the user knows this before turning the option on.
 - `understand-dashboard` starts a local web server on 127.0.0.1 and prints a local address ending in a key that the dashboard requires. It first tries to fetch a prebuilt viewer package from upstream's release page, and otherwise installs dependencies with pnpm and starts a development server.
-- `understand-figma` calls the Figma API. The user has to set `FIGMA_TOKEN` in the environment for it first.
+- `understand-knowledge` runs two Python scripts over the wiki folder and dispatches subagents that read the articles. It writes the graph into the wiki folder's data directory.
+- `understand-figma` calls the Figma API. The user has to set `FIGMA_TOKEN` in the environment for it first. It writes `knowledge-graph.json` into the project's data directory, the same file a codebase graph uses, so run it in a folder that has no codebase graph to keep.
 
 ## When the plugin is not installed
 
