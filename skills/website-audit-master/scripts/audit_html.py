@@ -614,8 +614,12 @@ def _relative_luminance(rgb: Tuple[float, float, float]) -> float:
 def wcag_contrast_ratio(
     fg_rgba: Tuple[int, int, int, float], bg_rgba: Tuple[int, int, int, float]
 ) -> float:
-    fg_rgb = _composite_over(fg_rgba, bg_rgba)
-    bg_rgb = (float(bg_rgba[0]), float(bg_rgba[1]), float(bg_rgba[2]))
+    # The colour behind a translucent background is not known here, so it is taken as white.
+    if bg_rgba[3] < 1.0:
+        bg_rgb = _composite_over(bg_rgba, (255, 255, 255, 1.0))
+    else:
+        bg_rgb = (float(bg_rgba[0]), float(bg_rgba[1]), float(bg_rgba[2]))
+    fg_rgb = _composite_over(fg_rgba, (bg_rgb[0], bg_rgb[1], bg_rgb[2], 1.0))
     l1 = _relative_luminance(fg_rgb)
     l2 = _relative_luminance(bg_rgb)
     lighter, darker = (l1, l2) if l1 >= l2 else (l2, l1)
@@ -737,15 +741,23 @@ def audit_css_contrast(
 
         scope_fails = 0
         scope_warns = 0
+        graded = 0
+        not_graded: List[str] = []
         for bg_var, bg_hex in bgs:
             bg_rgba = _parse_hex_rgba(bg_hex)
-            if bg_rgba is None or bg_rgba[3] < 0.99:
+            if bg_rgba is None:
+                continue
+            if bg_rgba[3] < 0.99:
+                # Text on a translucent surface is read against whatever lies behind it,
+                # which the tokens do not say. Report the token instead of guessing.
+                not_graded.append(f"{bg_var} ({bg_hex})")
                 continue
             for fg_var, fg_hex, role in fgs:
                 fg_rgba = _parse_hex_rgba(fg_hex)
                 if fg_rgba is None:
                     continue
                 ratio = round(wcag_contrast_ratio(fg_rgba, bg_rgba), 2)
+                graded += 1
 
                 status, level, reason = _grade_contrast(role, ratio)
                 if status == "FAIL":
@@ -777,13 +789,25 @@ def audit_css_contrast(
                     )
                 )
 
-        if scope_fails == 0 and scope_warns == 0:
+        if not_graded:
+            findings.append(
+                Finding(
+                    "WARN",
+                    "css-contrast",
+                    display_path,
+                    f"[{scope_name}] Not graded: text on translucent background "
+                    f"{', '.join(not_graded)}. The colour behind it is not known from the "
+                    "tokens; check those pairs by hand.",
+                )
+            )
+
+        if graded and scope_fails == 0 and scope_warns == 0:
             findings.append(
                 Finding(
                     "PASS",
                     "css-contrast",
                     display_path,
-                    f"[{scope_name}] All {len(bgs) * len(fgs)} foreground/background token pairs pass WCAG AA.",
+                    f"[{scope_name}] All {graded} graded foreground/background token pairs pass WCAG AA.",
                 )
             )
 
