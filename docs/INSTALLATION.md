@@ -94,7 +94,15 @@ This needs Git and Node.js 22.20.0 or newer on the machine, as the Skills CLI do
 
 ### With npm 12 or newer
 
-npm 12 refuses to fetch a package from Git unless you allow it with npm's `allow-git` setting, so the `npx --yes github:...` command above stops with `EALLOWGIT`. The Skills CLI is not affected: npm fetches it from its registry, and the CLI fetches this repository itself. There are two ways to install without changing that setting.
+npm 12 refuses to fetch a package from Git unless you allow it, so the `npx --yes github:...` command above stops with `EALLOWGIT`. Add `--allow-git=root` before the package:
+
+```sh
+npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --agent claude-code --copy
+```
+
+`root` allows Git for the package you name on that command and for nothing it depends on. It applies to that one command and changes no setting.
+
+There are two ways to install without the flag. The Skills CLI is not affected by the restriction: npm fetches it from its registry, and the CLI fetches this repository itself.
 
 Name the required skills yourself, pinned to a tag or commit. The [catalog](CATALOG.md#dependencies) lists what each skill requires:
 
