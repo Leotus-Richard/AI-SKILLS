@@ -55,3 +55,60 @@ The workflow names `rapid-onboarding` as an optional companion: when it is insta
 ## Changes in 1.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 2.0.0 (5 December 2026)
+
+Three changes, all at the repository owner's request. A version 1.4.0 with the diagram mode alone was drafted and never merged, so its change is recorded here.
+
+### Renamed to `deep-learning`
+
+The skill was `understand-anything`. It now calls itself Deep Learning: the title, the opening paragraph and the description, which also says it is not about neural networks or machine learning. "Understand-Anything" still names the upstream plugin, its commands, its data directory and the graph it writes. The registry keeps `understand-anything` under `aliases`, so the installer still accepts it and prints the new name. Earlier notes in this file keep the names in use when they were written.
+
+### It reads wiki and design graphs
+
+Until now the skill read codebase graphs and sent a wiki or Figma question to the plugin. It now reads the graphs the plugin writes for those two subjects. Building or refreshing one still needs the plugin.
+
+- `references/wiki.md` and `references/design.md` are new and are this library's own text. Each says what the node and link types mean, which were written by a parser and which by a model, how to check that the graph is current, and what each mode does differently.
+- `SKILL.md` gains a table for the graph's `kind` and a step that reads it. `references/graph.md` says where each kind of graph is kept. The four mode files point to the two new files. `references/plugin.md` says that reading these graphs no longer needs the plugin.
+
+The two files were written from these upstream files, read from the fork at the pinned commit on 5 December 2026. Paths are under `understand-anything-plugin/`.
+
+| Folder | File | SHA-256 |
+| --- | --- | --- |
+| `skills/understand-knowledge/` | `SKILL.md` | `e2b225a82d0fc59a83b8391afe17d1ff7f84acb831d2cf716f0ab583ba09c010` |
+| `skills/understand-knowledge/` | `parse-knowledge-base.py` | `4eb78d9a8a628bb4547a0c88cb57c2b2a22ba595664736a579ad56d9e46d7249` |
+| `skills/understand-knowledge/` | `merge-knowledge-graph.py` | `97e625234ce28bec7b1b02ec7191c70c6c75a54dda3579f7e94bc06ec10679f3` |
+| `agents/` | `article-analyzer.md` | `322609af02f9b2ab8dfd5e22d2062857c23006a31df9545b5fa5ac96b08de6ae` |
+| `agents/` | `knowledge-graph-guide.md` | `42b5c7ae961aed2b8e1991341b8c8172a215dc69142c0f717f6fd7173beaed95` |
+| `skills/understand-figma/` | `SKILL.md` | `b8f76ffb75250a265d609d597c218d1884e220618065240748f2256ef10c475d` |
+| `skills/understand-figma/` | `figma-scan.mjs` | `257a23096534bd32047a294ffbcc84019d85e85a8b7b58aeb4ad69de105a6805` |
+| `skills/understand-figma/` | `figma-merge.mjs` | `29018498529cf26be6166639ee6e93573b7cd16dba87def29c16f78fa9100797` |
+| `packages/core/src/figma/parse/` | `parse-document.ts` | `884cb38f0abf8b9a078a3fcf5509c8016035b697b543694547947b347ca63915` |
+| `packages/core/src/figma/parse/` | `tokens.ts` | `e70c9b27f34f9791a8909ce698cd6b17f7e62b89f1c4cdb8e9de66a6c012530e` |
+| `packages/core/src/figma/` | `merge.ts` | `03c2499f53df51d5ea86c7df4f482fd09db1298c8b2213df565bd349cf4361f5` |
+| `packages/core/src/figma/source/` | `api-source.ts` | `202e2f580aa671098444ef30eb1eba5941881074bff450390b4d2465598011d1` |
+
+### A diagram mode
+
+This is this library's own work and has no upstream counterpart: upstream shows a graph in its dashboard, which needs the plugin.
+
+- `scripts/graph_diagram.py` reads a graph and draws one of three views: the layers with the links between them, the guided tour, or a selection and its direct links. It uses the Python standard library only, opens no network connection and runs no other program.
+- It writes a draw.io file by default, to `diagrams/` beside the graph, and prints the path. Mermaid is printed on request. The owner chose draw.io as the default.
+- It replaces an existing file only when that file is one it wrote and nobody has changed since, or when `--force` is given. It tells from a digest of the file's text, stored in the file's first tag. It compares text and never parses a file it finds.
+- For a design graph it draws an instance as the screen that contains it. For a wiki graph an article's box shows its title above its path. The headings and notes use words that fit the kind of graph.
+- `references/diagram.md` is the workflow. The skill may now write diagram files as well as the diff overlay and a saved guide, each only when the user asks.
+- Graph text is data. The script escapes names for both formats, and `tests/graph-diagram.test.mjs` checks it with a name that contains markup.
+
+### Evidence
+
+Checked:
+
+- The tests run the script on three invented graphs, one of each kind, and check the Mermaid text and the draw.io XML: ids used once, links joined to boxes that exist, boxes that do not overlap, the same output on every run, and the rules for replacing a file.
+- All three views of all three graphs were exported to PNG with draw.io 32.8.0 and looked at. Overlapping link labels found that way were fixed. Two Mermaid diagrams were parsed by a Mermaid renderer.
+- The modification-time check in `references/wiki.md` was run with GNU find 4.11.0 and bfs 4.1.1.
+
+Not checked:
+
+- No graph written by the plugin was read: not a codebase graph newer than its sample, and no wiki or design graph at all. The invented graphs follow the shapes in the files listed above.
+- The Figma link form in `references/design.md` was not opened.
+- No agent evaluation was run.

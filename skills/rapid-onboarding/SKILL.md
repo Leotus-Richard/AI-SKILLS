@@ -2,7 +2,7 @@
 name: rapid-onboarding
 description: "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress."
 metadata:
-  version: "1.1.0"
+  version: "1.1.1"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -123,8 +123,8 @@ material does not support.
 
 This skill requires no other skill. It names one optional companion.
 
-- **`understand-anything`**, when installed and when the project has its
-  knowledge graph, is a fast source for a codebase's layers, guided tour and
+- **`deep-learning`**, when installed and when the project has an
+  Understand-Anything knowledge graph, is a fast source for a codebase's layers, guided tour and
   key files. Use it to draft the concept map and the pointer directory, then
   check the relationships you rely on in the source. That skill reads a
   graph; this one decides what belongs in which bucket and what to learn by

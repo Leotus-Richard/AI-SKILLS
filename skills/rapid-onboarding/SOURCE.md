@@ -32,3 +32,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Changes in 1.1.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.1.1 (5 December 2026)
+
+The optional companion is named `deep-learning`, the new name of `understand-anything`. Nothing else changed.
