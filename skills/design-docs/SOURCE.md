@@ -12,6 +12,8 @@ The source names no book, article or talk for its method. Whether it draws on on
 
 The requirement forms and product/technical handoff were adapted from `agent-library/.agents/skills/ears-requirements/SKILL.md` in the user-supplied `agent-skills-library.zip` (SHA-256 `78ad310c7cd24f4a578285fd2bf2b64d315014975a236f1836cd84b437b3a712`). Its header declares Apache-2.0, version 1.0.0. The billing example was written for this adaptation.
 
+The optional checker adapts the archive’s `ears-requirements/scripts/lint_ears.py` to validate the documented two-table format, ID uniqueness and criterion coverage.
+
 ## Changes at import
 
 - Frontmatter is the repository's form: a one-line `description`, and `metadata` with `version` (starting at 1.0.0), `author` and `tags`.

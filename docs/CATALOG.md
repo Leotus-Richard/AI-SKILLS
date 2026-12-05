@@ -78,7 +78,7 @@ This repository contains **66 skills**. Each Perplexity upload archive contains 
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.1 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.1 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
-| [design-docs](../skills/design-docs/SKILL.md) | 2.1.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
+| [design-docs](../skills/design-docs/SKILL.md) | 2.2.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
 | [email-templates](../skills/email-templates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
 | [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
@@ -201,7 +201,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
 - **decision-trail** 3.0.0: not yet tested with a model
 - **deep-learning** 2.0.0: not yet tested with a model
-- **design-docs** 2.1.0: not yet tested with a model
+- **design-docs** 2.2.0: not yet tested with a model
 - **deslop** 2.3.0: not yet tested with a model
 - **domain-modeling** 2.2.0: not yet tested with a model
 - **email-templates** 1.1.0: not yet tested with a model
@@ -340,6 +340,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### design-docs
 
+- **2.2.0** (2026-12-05, minor): Adds an optional Python checker that flags duplicate IDs, malformed EARS statements, and missing or unmatched acceptance criteria in the documented tables.
 - **2.1.0** (2026-12-05, minor): Adds an optional EARS product specification with stable requirement IDs, observable acceptance criteria and a worked handoff to the technical design.
 - **2.0.0** (2026-12-04, major): Renamed from design-reviews to design-docs. Existing users install design-docs and remove the design-reviews folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.

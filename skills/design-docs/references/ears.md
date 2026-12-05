@@ -11,6 +11,10 @@ Use EARS (Easy Approach to Requirements Syntax) when the requester wants explici
 | Unwanted behavior | If a failure occurs, then the system shall respond. |
 | Combined | While a condition holds, when an event occurs, the system shall respond. |
 
+## Check a product spec
+
+Use the two headings and table columns in the example below. With Python 3 available, run `python3 scripts/lint_ears.py path/to/spec.md` from the skill directory. It checks requirement syntax, unique IDs and one-to-one mapping. Reviewers still judge whether the criterion measures the intended behavior. The checker returns JSON and exits with status 1 for findings or 2 for unreadable input.
+
 ## Worked handoff
 
 The requester confirmed one retry ten minutes after an invoice failure and manual review after a second failure. The product spec records those two outcomes.
