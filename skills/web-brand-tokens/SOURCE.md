@@ -41,4 +41,4 @@ An `## Available Scripts` table with the script's arguments was added, with a li
 
 ## Changes in 2.0.0 (4 December 2026)
 
-Renamed from `web-design-system-and-brand-tokens` to `web-brand-tokens`. The new name is one job and half the length. The title is now "Web Brand Tokens". The eval dataset moved to `evals/web-brand-tokens/`. The registry keeps `web-design-system-and-brand-tokens` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+Renamed from `web-design-system-and-brand-tokens` to `web-brand-tokens`. The name now covers one job and is half as long. The title is now "Web Brand Tokens". The eval dataset moved to `evals/web-brand-tokens/`. The registry keeps `web-design-system-and-brand-tokens` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.

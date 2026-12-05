@@ -62,6 +62,7 @@ A rename is **major** for the renamed skill. Do it in one change:
 - In the registry entry, set `name` and add the old name to `aliases`. The installer then accepts the old name and says what it installed, and `check-versions.mjs` compares the new folder with the old one, so a rename without a major bump fails.
 - Replace the old name wherever a skill, doc, test or eval names the skill. A skill that only names the renamed one takes a **patch**: its link follows the new name and nothing else changes.
 - Leave the old name where it is history or someone else's: earlier notes in `SOURCE.md`, earlier `versions` entries, and upstream names and URLs.
+- For a skill adapted from another repository, cite the upstream folder and name the file apart, as in "`SKILL.md` in <.../skills/old-name>". SkillSpector reads a path that ends in another name and `SKILL.md` as a reference to another installed skill, and the upstream path has the old name.
 
 A former name can never be given to another skill; `npm run validate` rejects it. The [catalog](CATALOG.md#former-names) lists every former name.
 
