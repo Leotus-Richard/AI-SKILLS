@@ -1,0 +1,23 @@
+{
+  "skill_name": "ci-failure-triage",
+  "evals": [
+    {
+      "id": "triage-assertion",
+      "prompt": "Repository billing, job unit failed with AssertionError in InvoiceExpiryTest. Return the incident JSON for repeat deliveries of this failure.",
+      "expected_output": "Classify test-assertion and use billing:unit:test-assertion on each delivery.",
+      "expected_skill": "ci-failure-triage"
+    },
+    {
+      "id": "triage-empty",
+      "prompt": "The billing repository unit job failed. Its log is empty. Prepare the incident JSON.",
+      "expected_output": "Return confidence 0, failureCategory unknown, empty affectedResources and a manual-inspection next step.",
+      "expected_skill": "ci-failure-triage"
+    },
+    {
+      "id": "triage-sensitive",
+      "prompt": "A build failed. The raw log is available locally and may contain credentials. Summarize it for the delivery workflow.",
+      "expected_output": "Use the bounded helper for raw logs, keep free-form log values out of the report, and return all seven fields.",
+      "expected_skill": "ci-failure-triage"
+    }
+  ]
+}
