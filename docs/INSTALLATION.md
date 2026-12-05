@@ -101,6 +101,34 @@ npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent 
 
 This needs Git and Node.js 22.20.0 or newer on the machine, as the Skills CLI does.
 
+### With npm 12 or newer
+
+npm 12 refuses to fetch a package from Git unless you allow it, so the `npx --yes github:...` command above stops with `EALLOWGIT`. Add `--allow-git=root` before the package:
+
+```sh
+npx --yes --allow-git=root github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code --copy
+```
+
+`root` allows Git for the package you name on that command and for nothing it depends on. It applies to that one command and changes no setting.
+
+There are two ways to install without the flag. The Skills CLI is not affected by the restriction: npm fetches it from its registry, and the CLI fetches this repository itself.
+
+Name the required skills yourself, pinned to a tag or commit. The [catalog](CATALOG.md#dependencies) lists what each skill requires:
+
+```sh
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --skill grill-with-docs --agent claude-code --copy
+```
+
+Or have a checkout of this repository work out that command for you, then run the line it prints in your project:
+
+```sh
+npm run skills:install -- --skill recon --agent claude-code --copy --ref <tag or commit> --print
+# Also installing grill-with-docs (required by recon).
+# npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --skill grill-with-docs --agent claude-code --copy
+```
+
+The Skills CLI run directly prints no contradiction notice, so check the [catalog](CATALOG.md#contradictions) when you install skills from both sides of one.
+
 ## Skills that contradict each other
 
 A few skills give different guidance on the same point on purpose, because each serves its own goal. One says to proceed without asking on reversible work, for example, and another runs an interview whose output is the user's answers. Both can be installed together. The pairs are recorded under `contradictions` in `registry/skills.json`, and the [catalog](CATALOG.md#contradictions) lists each one with the rule that says which guidance applies when.
@@ -206,4 +234,4 @@ To cut a release:
 1. Set `version` in `package.json` and `package-lock.json` to the new version in a pull request, and merge it.
 2. Tag that commit `v<version>` and push the tag. The workflow stops if the tag and the version in `package.json` differ.
 
-Consumers install by tag, for example `npx --yes github:Leotus-Richard/AI-SKILLS#v0.5.0 --skill <name>`. This automation does not install skills for consumers or certify host-specific behavior.
+Consumers install by tag, for example `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS#v0.5.0 --skill <name>`, naming any skills it requires as well. This automation does not install skills for consumers or certify host-specific behavior.
