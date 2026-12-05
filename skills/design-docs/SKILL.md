@@ -2,7 +2,7 @@
 name: design-docs
 description: "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -107,6 +107,8 @@ Numbered, each with an owner.
 | Date | Decision | Decided by | Notes |
 |---|---|---|---|
 ```
+
+For an EARS product specification or a handoff from confirmed decisions to acceptance tests, use the [requirement forms and paired product/technical example](references/ears.md).
 
 ## Instructions for an agent
 

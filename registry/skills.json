@@ -678,6 +678,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from design-reviews to design-docs. Existing users install design-docs and remove the design-reviews folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Adds an optional EARS product specification with stable requirement IDs, observable acceptance criteria and a worked handoff to the technical design."
         }
       ],
       "evaluations": []
