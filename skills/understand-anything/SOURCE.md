@@ -55,3 +55,14 @@ The workflow names `rapid-onboarding` as an optional companion: when it is insta
 ## Changes in 1.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 1.4.0 (4 December 2026)
+
+A diagram mode is added. It is this library's own work and has no upstream counterpart: upstream shows a graph in its dashboard, which needs the plugin.
+
+- `scripts/graph_diagram.py` reads a graph and draws one of three views: the architectural layers with the links between them, the guided tour, or a change and its direct links. It prints Mermaid, or writes a draw.io file when asked. It uses the Python standard library only, opens no network connection, runs no other program, and writes only the file named with `--output`, without replacing an existing one unless `--force` is given.
+- `references/diagram.md` is the mode's workflow. `SKILL.md` gains the mode in its table, an example, a prerequisite, a limitation and two troubleshooting rows, and its description names diagrams. The diff, explain and onboarding references point to the mode, and `references/plugin.md` says which pictures no longer need the plugin.
+- The skill may now write three files instead of two, each only when the user asks.
+- Graph text is data. The script escapes names for both formats, and `tests/graph-diagram.test.mjs` checks it with a name that contains markup.
+
+Checked: the tests run the script on an invented graph and check the Mermaid text and the draw.io XML: ids used once, links joined to boxes that exist, boxes that do not overlap, the same output on every run. Two of the Mermaid diagrams were parsed by a Mermaid renderer. Not checked: no draw.io file was opened in draw.io, so how one looks there is unverified, and the script was not run on a graph the plugin wrote.

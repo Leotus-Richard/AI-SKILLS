@@ -15,5 +15,6 @@ Adapted from Understand-Anything's `understand-onboard` skill.
    - **Guided tour**: the walkthrough, step by step, from the tour.
    - **File map**: what each key file does, organized by layer.
    - **Complexity hotspots**: the areas to approach carefully.
-8. State in the guide which graph it came from: the `analyzedAt` date and the commit.
-9. Show the guide in the reply. Offer to save it as `docs/UA_ONBOARDING.md` in the project, and save it only when the user agrees. Committing it is the user's choice.
+8. When Python 3 is available, add the `layers` diagram to the architecture section and the `tour` diagram to the guided tour, as Mermaid (`diagram.md`). Leave them out when the script cannot run.
+9. State in the guide which graph it came from: the `analyzedAt` date and the commit.
+10. Show the guide in the reply. Offer to save it as `docs/UA_ONBOARDING.md` in the project, and save it only when the user agrees. Committing it is the user's choice.

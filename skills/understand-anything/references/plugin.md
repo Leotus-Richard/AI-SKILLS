@@ -10,6 +10,8 @@ This skill reads a graph. The parts of Understand-Anything that create or displa
 | Graph a wiki-style knowledge base | `understand-knowledge` |
 | Graph a Figma file | `understand-figma` |
 
+A picture of the layers, the tour or one change does not need the plugin: `diagram.md` draws those from the graph file. The dashboard is still the plugin's, and it is the only way to browse the whole graph.
+
 ## When the plugin is installed
 
 Use a plugin command only for a request in the table above that the user made. A question the graph would have answered is not such a request: answer it from the source and mention the plugin as an option. For a request the user did make, hand it to the plugin's command and follow the plugin's instructions for it, not this skill's. Hosts invoke commands differently, so use the form the host lists. When the host lists no such command, treat the plugin as not installed.

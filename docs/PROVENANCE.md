@@ -117,6 +117,8 @@ The upstream files were fetched from GitHub at the pinned tag (the GitHub Copilo
 
 The plugin has nine skills. Four of them only read a knowledge graph the plugin has already written: chat, explain, diff and onboard. This skill is a portable adaptation of those four, with their shared graph description kept once. The other five build or display a graph. They depend on the plugin's analysis library, subagent definitions, hooks, dashboard and a build step inside the plugin folder, so they cannot run from one skill folder and are **not included**. The skill hands those requests to the installed plugin and reports the gap when it is absent.
 
+The diagram mode added in 1.4.0 (`references/diagram.md` and `scripts/graph_diagram.py`) is this library's own work and has no upstream counterpart.
+
 The plugin was not installed or run for this import. The graph format was checked against the plugin's type declarations and its bundled sample graph, and what the skill says the plugin does was read from its files at the pinned commit. [`skills/understand-anything/SOURCE.md`](../skills/understand-anything/SOURCE.md) lists the upstream files with their SHA-256, each change from upstream and the evidence limits. SkillSpector 2.13.6 reports no findings for it.
 
 ## GPUI

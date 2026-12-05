@@ -2876,8 +2876,8 @@
     },
     {
       "name": "understand-anything",
-      "version": "1.3.0",
-      "description": "Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
+      "version": "1.4.0",
+      "description": "Answer questions about a codebase, explain a file or function, assess what a diff affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a Mermaid or draw.io diagram, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
       "category": "engineering-practice",
       "license": "MIT",
       "requires": [],
@@ -2920,12 +2920,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a diagram mode. On request it runs the bundled graph_diagram.py to draw the graph's layers, its guided tour or a change and its direct links, as Mermaid in the reply or as a draw.io file the user asked for. It reports what the diagram leaves out and warns when the graph is stale. Requests that do not ask for a diagram behave as before, and the plugin is still needed to build a graph or open the dashboard.",
+          "version": "1.4.0"
         }
       ],
       "path": "skills/understand-anything",
-      "fileCount": 9,
-      "uncompressedBytes": 31124,
-      "contentSha256": "d370c190171ac157506174729a2157628fb4ec5bac3ba256e219a783fd8717cf"
+      "fileCount": 11,
+      "uncompressedBytes": 63403,
+      "contentSha256": "ed204540f0f0a3714b80065afef5693d4623075408729b9c33e60f99354cf032"
     },
     {
       "name": "voice-profile",
