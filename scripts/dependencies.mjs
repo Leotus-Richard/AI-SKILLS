@@ -1,6 +1,7 @@
 // Skill-to-skill dependencies, declared per skill in registry/skills.json:
 //   requires: skills the workflow sends the agent to; installed with the skill.
 //   related:  skills the text names as optional companions; not installed by default.
+//   aliases:  names the skill had before a rename; a request for one installs the skill.
 // Contradictions between skills are declared once for the library; see further down.
 // See docs/INSTALLATION.md and docs/VERSIONING.md.
 
@@ -14,6 +15,37 @@ const escapeRegExp = text => text.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 function entriesByName(skills) {
   return new Map(skills.map(entry => [entry.name, entry]));
+}
+
+// Former name -> current name, from each entry's `aliases`.
+export function formerNames(skills) {
+  const former = new Map();
+  for (const entry of skills) for (const alias of namesOf(entry.aliases)) former.set(alias, entry.name);
+  return former;
+}
+
+// A former name must be a valid skill name that no skill uses now and no other skill used before.
+export function findAliasIssues(skills) {
+  const issues = [];
+  const current = new Set(skills.map(entry => entry.name));
+  const owner = new Map();
+  for (const entry of skills) {
+    if (!('aliases' in entry)) continue;
+    if (!Array.isArray(entry.aliases) || !entry.aliases.length) {
+      issues.push(`${entry.name}: aliases must be a non-empty list of former names`);
+      continue;
+    }
+    for (const alias of entry.aliases) {
+      if (typeof alias !== 'string' || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(alias) || alias.length > 64) {
+        issues.push(`${entry.name}: invalid former name in aliases`);
+      } else if (current.has(alias)) {
+        issues.push(`${entry.name}: former name ${alias} is the name of a skill in the library`);
+      } else if (owner.has(alias)) {
+        issues.push(`${entry.name}: former name ${alias} is already listed by ${owner.get(alias)}`);
+      } else owner.set(alias, entry.name);
+    }
+  }
+  return issues;
 }
 
 // Everything `name` requires, directly or through another required skill, without `name` itself.
@@ -33,14 +65,22 @@ export function requiredClosure(skills, name) {
 
 // The skills to install for a request: the requested ones in the order given, then
 // what they require. `withRelated` adds the requested skills' related skills (one
-// level, so a chain of "see also" pointers cannot pull in the library).
+// level, so a chain of "see also" pointers cannot pull in the library). A former name
+// is replaced by the skill's current one, and `renamed` lists each replacement.
 export function resolveInstallSet(skills, requested, { withRelated = false } = {}) {
   const byName = entriesByName(skills);
-  const unknown = requested.filter(name => !byName.has(name));
+  const former = formerNames(skills);
+  const renamed = [];
+  const current = requested.map(name => {
+    if (byName.has(name) || !former.has(name)) return name;
+    if (!renamed.some(entry => entry.from === name)) renamed.push({ from: name, to: former.get(name) });
+    return former.get(name);
+  });
+  const unknown = current.filter(name => !byName.has(name));
   if (unknown.length) {
     throw new Error(`Unknown skill${unknown.length > 1 ? 's' : ''}: ${unknown.join(', ')}. Run "npm run skills:list" to see the names.`);
   }
-  const selected = [...new Set(requested)];
+  const selected = [...new Set(current)];
   const reasons = new Map();
   if (withRelated) {
     for (const name of [...selected]) {
@@ -58,7 +98,7 @@ export function resolveInstallSet(skills, requested, { withRelated = false } = {
       reasons.set(required, `required by ${selected[i]}`);
     }
   }
-  return { skills: selected, added: selected.filter(name => reasons.has(name)).map(name => ({ name, reason: reasons.get(name) })) };
+  return { skills: selected, added: selected.filter(name => reasons.has(name)).map(name => ({ name, reason: reasons.get(name) })), renamed };
 }
 
 // Library skills that `text` names, other than `self`. A hyphenated name counts

@@ -2,7 +2,7 @@
 name: principle-redesign-from-first-principles
 description: "Apply when integrating a new requirement into an existing design."
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -22,7 +22,7 @@ Use these steps when the requirement changes what the design assumes:
 
 This is the method for preserving option value when integrating changes into an existing design.
 
-**Contradictions:** the **principle-laziness-protocol** skill, when installed, asks for the smallest change that solves the problem. That is the default for a refactor and for a requirement the current design already fits. Redesign only when the new requirement changes what the design assumes, and then deliver the redesign in small steps.
+**Contradictions:** the **principle-make-the-smallest-change** skill, when installed, asks for the smallest change that solves the problem. That is the default for a refactor and for a requirement the current design already fits. Redesign only when the new requirement changes what the design assumes, and then deliver the redesign in small steps.
 
 Skills named here are optional. Apply this principle without them when they are not installed.
 

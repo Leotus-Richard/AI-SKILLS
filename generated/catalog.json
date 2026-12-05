@@ -2,52 +2,6 @@
   "schemaVersion": 1,
   "skills": [
     {
-      "name": "a11y-semantic-audit",
-      "version": "2.2.0",
-      "description": "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit.",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. Described as grounded in design sources that were not named, so none is cited or checked. Directives unchanged at import; frontmatter adapted.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-29",
-          "expectedBehavior": "When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-30",
-          "expectedBehavior": "The undo rule now applies only to destructive actions that can be undone. An action that cannot be undone keeps a confirmation that names the action and its consequence. Existing users: a design that relied on undo for an irreversible action no longer passes. Adds a Contradictions section: with impeccable installed, apply the fixed rules to new components and report them against an established design; with gpui installed, the HTML and ARIA rules do not apply to GPUI code.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions section that says how to use the four numbered sections when writing a component and when auditing one, and an Examples section with one worked audit. In an audit the code is left unchanged unless the user asked for fixes. The directives themselves are unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.2.0"
-        }
-      ],
-      "path": "skills/a11y-semantic-audit",
-      "fileCount": 3,
-      "uncompressedBytes": 20716,
-      "contentSha256": "d83673b38d2265eb277a4cf662a535a5c226d59bea63c17d62cc4179df7386b6"
-    },
-    {
       "name": "a2ui-catalog-builder",
       "version": "2.2.0",
       "description": "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces.",
@@ -96,19 +50,92 @@
       "contentSha256": "23dcba2a16cb690cf62eff72a2639dab54421e96ef37c97e48a20ecf136696b9"
     },
     {
-      "name": "agentic-design-lint",
-      "version": "1.2.0",
-      "description": "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests.",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
+      "name": "adversarial-review",
+      "aliases": [
+        "interrogate"
+      ],
+      "version": "3.0.0",
+      "description": "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
+      "category": "engineering-practice",
+      "license": "MIT",
       "requires": [],
       "related": [
-        "a11y-semantic-audit",
-        "dashboard-data-orchestrator"
+        "personas"
       ],
       "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "pstack:interrogate imported from Engineering Toolkit v1.3; upstream original preserved byte for byte.",
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Task-scoped and local-only. Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names personas as an optional companion for a design document: its reviewer personas run as a separate pass, with findings kept apart from this skill's rubric findings, and they do not replace the correctness, design and maintainability passes. Installed alone, nothing changes.",
+          "version": "2.4.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from interrogate to adversarial-review. Existing users install adversarial-review and remove the interrogate folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/adversarial-review",
+      "fileCount": 8,
+      "uncompressedBytes": 30396,
+      "contentSha256": "4e78ba31738ab07167b98423741363d72e29868e54ee10a89a6a9393f54bd453"
+    },
+    {
+      "name": "agent-workflow-graphs",
+      "aliases": [
+        "graph-engineering"
+      ],
+      "version": "2.0.0",
+      "description": "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
         "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. Bundles the owner's ESLint plugin and GitHub Actions workflow. At import the touch-target pattern was fixed, the plugin renamed to .cjs and the workflow moved off Node.js 20. Tested only against hand-built AST nodes.",
+        "notes": "User-supplied Graph Engineering runbook contributed under Apache-2.0; the unverified publication-attribution caveat is preserved in SKILL.md.",
         "urls": []
       },
       "testedWith": null,
@@ -116,43 +143,37 @@
       "versions": [
         {
           "bump": "initial",
-          "date": "2026-11-29",
-          "expectedBehavior": "Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics.",
+          "date": "2026-11-24",
+          "expectedBehavior": "Turns agent workflows into explicit execution graphs (node contracts, routers, gates, bounded loops, checkpoints) or reviews existing ones, leading with ranked findings. Recommends a plain script when a graph is not needed and stays framework-neutral unless one is chosen.",
           "version": "1.0.0"
         },
         {
           "bump": "patch",
-          "date": "2026-11-30",
-          "expectedBehavior": "Limits now says that minimum-touch-target also passes 48px utilities and any padding class, so a pass does not show that the 50 by 50 pixel rule in a11y-semantic-audit is met. The rules and the workflow file behave as before.",
+          "date": "2026-12-04",
+          "expectedBehavior": "The 'Choose the scope' section is now headed 'Usage: choose the scope'. Its content and everything else are unchanged.",
           "version": "1.0.1"
         },
         {
-          "bump": "minor",
+          "bump": "major",
           "date": "2026-12-04",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
-          "version": "1.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "1.2.0"
+          "expectedBehavior": "Renamed from graph-engineering to agent-workflow-graphs. Existing users install agent-workflow-graphs and remove the graph-engineering folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/agentic-design-lint",
-      "fileCount": 5,
-      "uncompressedBytes": 27376,
-      "contentSha256": "1a395afe2beb1b872a3e90042da11ba06017d726c8bcaca048948fd2b7ac70cd"
+      "path": "skills/agent-workflow-graphs",
+      "fileCount": 6,
+      "uncompressedBytes": 36488,
+      "contentSha256": "b4a00d4547b559b98e41355383097ee8e377998e73951199e5807291e5aa1a95"
     },
     {
       "name": "agile-work-hierarchy",
-      "version": "1.2.0",
+      "version": "1.2.1",
       "description": "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "graph-engineering"
+        "agent-workflow-graphs"
       ],
       "provenance": {
         "kind": "original",
@@ -185,12 +206,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Usage section that gives the order in which to use the existing sections. No rule, script, plan format or output changed.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering) and recon (formerly wayfinder) by their new names. Behavior is unchanged.",
+          "version": "1.2.1"
         }
       ],
       "path": "skills/agile-work-hierarchy",
       "fileCount": 12,
-      "uncompressedBytes": 93726,
-      "contentSha256": "b51157badef6a5ac26b6ed8a1e6fd7cd60db0000c0ce2871e0245079b9629429"
+      "uncompressedBytes": 94006,
+      "contentSha256": "1c21e3b17a09aa1f43fadb87091a78050c79fd852f5cda25b9d338a6abbff077"
     },
     {
       "name": "bug-report",
@@ -228,7 +255,7 @@
     },
     {
       "name": "commit-workflow",
-      "version": "1.3.0",
+      "version": "1.3.1",
       "description": "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -267,12 +294,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by its new name. Behavior is unchanged.",
+          "version": "1.3.1"
         }
       ],
       "path": "skills/commit-workflow",
       "fileCount": 6,
-      "uncompressedBytes": 28355,
-      "contentSha256": "ab17370099cc51099c7c276f758222330d327d5a44c8af3fec128b5386bdfba9"
+      "uncompressedBytes": 28632,
+      "contentSha256": "cf3d860ca1a5ea99b0718fc89dc6e4e5f383e0e7c9102edb9749bf4b08951b64"
     },
     {
       "name": "create-verification-skill",
@@ -341,54 +374,8 @@
       "contentSha256": "b38f37f041e9ae80739b286ea4b418eb227d1125dbeae6aa1d9bca9d94971ff0"
     },
     {
-      "name": "dashboard-data-orchestrator",
-      "version": "2.2.0",
-      "description": "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards.",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. No upstream source is cited. Directives unchanged at import; frontmatter adapted.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-29",
-          "expectedBehavior": "When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-30",
-          "expectedBehavior": "Secondary actions go in action menus or contextual drawers. Hover may reveal a shortcut on pointer devices, but every action must also be reachable by keyboard and by touch. Existing users: a dashboard whose secondary actions appear only on hover no longer follows this skill. The other directives are unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections, for building and for review, and an Examples section with one worked request and result. The directives themselves are unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.2.0"
-        }
-      ],
-      "path": "skills/dashboard-data-orchestrator",
-      "fileCount": 3,
-      "uncompressedBytes": 18100,
-      "contentSha256": "7c9be9a643e682901dc887ccc8d1b6e128cc75fa07734d0fa8e5850c838ff2dd"
-    },
-    {
       "name": "dealing-with-ambiguity",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -396,7 +383,7 @@
       "related": [
         "grill-with-docs",
         "principle-never-block-on-the-human",
-        "wayfinder"
+        "recon"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -420,29 +407,107 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
+          "version": "1.1.1"
         }
       ],
       "path": "skills/dealing-with-ambiguity",
       "fileCount": 3,
-      "uncompressedBytes": 22100,
-      "contentSha256": "76e314f8162357e494328405aad2d9d489c0f4527cfb96adf99d4d30f84fafeb"
+      "uncompressedBytes": 22323,
+      "contentSha256": "314bc6576ab5e122d8c4eedb1a659f07a721011fbee2d097c887db7ef1786a86"
     },
     {
-      "name": "design-reviews",
-      "version": "1.1.0",
+      "name": "decision-trail",
+      "aliases": [
+        "show-me-your-work"
+      ],
+      "version": "3.0.0",
+      "description": "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.",
+      "category": "engineering-practice",
+      "license": "MIT",
+      "requires": [],
+      "related": [
+        "agile-work-hierarchy",
+        "commit-workflow"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "pstack:show-me-your-work imported from Engineering Toolkit v1.3; upstream original preserved byte for byte. Dependencies bundled from the same pinned commit.",
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Task-scoped and local-only. Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library, and refers to recorded completion evidence in plain words. The decision trail is unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from show-me-your-work to decision-trail. Existing users install decision-trail and remove the show-me-your-work folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/decision-trail",
+      "fileCount": 7,
+      "uncompressedBytes": 25659,
+      "contentSha256": "4184ce5ee4b79510c3dda373b0afdc9615fdd4ba08da7417327b4883b39fd7e1"
+    },
+    {
+      "name": "design-docs",
+      "aliases": [
+        "design-reviews"
+      ],
+      "version": "2.0.0",
       "description": "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
+        "adversarial-review",
         "dealing-with-ambiguity",
         "grill-with-docs",
-        "interrogate",
         "personas"
       ],
       "provenance": {
         "kind": "adapted-upstream",
-        "notes": "Adapted from the design-reviews skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The review document is no longer abbreviated ADR, which in this library means the decision record grill-with-docs writes. The source names no outside sources for its method, and none was checked. Not run against a model.",
+        "notes": "Adapted from the design-docs skill of the Chief of Staff plugin 0.1.0 (Apache-2.0), whose manifest names L. Richard as author; the repository owner supplied the link. Host-specific paths and links to plugin skills that are not in this library were replaced. The review document is no longer abbreviated ADR, which in this library means the decision record grill-with-docs writes. The source names no outside sources for its method, and none was checked. Not run against a model.",
         "revision": "a8619fe1f99f2651f3597ed17465f0543b8ba46b",
         "urls": [
           "https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/design-reviews/SKILL.md"
@@ -462,12 +527,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from design-reviews to design-docs. Existing users install design-docs and remove the design-reviews folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/design-reviews",
+      "path": "skills/design-docs",
       "fileCount": 3,
-      "uncompressedBytes": 22110,
-      "contentSha256": "e0f298e5ce0d7b3bfeba508855f25f35b6808c64b7f1105e8e5520f87f051a0d"
+      "uncompressedBytes": 22818,
+      "contentSha256": "2bb498943c411924a4859c6547ee6fb23965a42ba01848f5a1b3ea362997df56"
     },
     {
       "name": "deslop",
@@ -653,14 +724,17 @@
       "contentSha256": "64f4a49c07c0c123ae9f96cb148bdb1a70658f5e831a1519b68673d60dee07d3"
     },
     {
-      "name": "gpui",
-      "version": "1.1.1",
+      "name": "gpui-desktop-ui",
+      "aliases": [
+        "gpui"
+      ],
+      "version": "2.0.0",
       "description": "Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "impeccable"
+        "web-design-playbooks"
       ],
       "provenance": {
         "kind": "original",
@@ -690,57 +764,30 @@
           "date": "2026-12-04",
           "expectedBehavior": "The Workflow section is now headed Instructions and Example is now Examples. The references name each other by file name instead of linking, so each one is a single link from SKILL.md. No guidance changed.",
           "version": "1.1.1"
-        }
-      ],
-      "path": "skills/gpui",
-      "fileCount": 10,
-      "uncompressedBytes": 69710,
-      "contentSha256": "7e9141e4696bbf9749fbc83de586040760c05804ba813698b4fc0fc88809d9b6"
-    },
-    {
-      "name": "graph-engineering",
-      "version": "1.0.1",
-      "description": "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work.",
-      "category": "workflow",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "User-supplied Graph Engineering runbook contributed under Apache-2.0; the unverified publication-attribution caveat is preserved in SKILL.md.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Turns agent workflows into explicit execution graphs (node contracts, routers, gates, bounded loops, checkpoints) or reviews existing ones, leading with ranked findings. Recommends a plain script when a graph is not needed and stays framework-neutral unless one is chosen.",
-          "version": "1.0.0"
         },
         {
-          "bump": "patch",
+          "bump": "major",
           "date": "2026-12-04",
-          "expectedBehavior": "The 'Choose the scope' section is now headed 'Usage: choose the scope'. Its content and everything else are unchanged.",
-          "version": "1.0.1"
+          "expectedBehavior": "Renamed from gpui to gpui-desktop-ui. Existing users install gpui-desktop-ui and remove the gpui folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/graph-engineering",
-      "fileCount": 6,
-      "uncompressedBytes": 36036,
-      "contentSha256": "1f371afcecbeab307149afcb0757ba21090a598bd462a0992e8b7e04fe46fdbc"
+      "path": "skills/gpui-desktop-ui",
+      "fileCount": 10,
+      "uncompressedBytes": 70256,
+      "contentSha256": "17426827f7d360bfcbc92474aec8390266c387cedf4d60631d835f1758edd3a3"
     },
     {
       "name": "grill-with-docs",
-      "version": "1.2.0",
-      "description": "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder.",
+      "version": "1.3.1",
+      "description": "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill.",
       "category": "workflow",
       "license": "MIT",
       "requires": [],
       "related": [
+        "dealing-with-ambiguity",
         "domain-modeling",
-        "wayfinder"
+        "recon"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -775,21 +822,35 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names dealing-with-ambiguity as an optional companion: on a request that is still vague, its question triage runs before the first round, and only the questions the material cannot answer go to the interview. Without it, the interview starts from the available evidence as before. The interview method, glossary format and decision-record rules are unchanged.",
+          "version": "1.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names adversarial-review (formerly interrogate) and recon (formerly wayfinder) by their new names. Behavior is unchanged.",
+          "version": "1.3.1"
         }
       ],
       "path": "skills/grill-with-docs",
       "fileCount": 3,
-      "uncompressedBytes": 14494,
-      "contentSha256": "e769b62979764ed013e2237e627c1f0a0e2c596f3b44ae45874f6932a6c08905"
+      "uncompressedBytes": 15566,
+      "contentSha256": "4a82a561f235d54e5eb514e391df831a737689609f39d2e221ca5e7038b2a9ca"
     },
     {
       "name": "how-it-works",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way.",
       "category": "engineering-practice",
       "license": "MIT",
       "requires": [],
-      "related": [],
+      "related": [
+        "understand-anything"
+      ],
       "provenance": {
         "kind": "adapted-upstream",
         "notes": "pstack:how imported from Engineering Toolkit v1.3; upstream original preserved byte for byte.",
@@ -831,223 +892,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names understand-anything as an optional companion: when it is installed and the project has its knowledge graph, the graph is used to find the files, layers and callers of the target, and the code is then read as before. The explanation still comes from the source. Installed alone, nothing changes.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/how-it-works",
       "fileCount": 6,
-      "uncompressedBytes": 15203,
-      "contentSha256": "0b54ed6622a0ceb55ae0717720f97f66b02beece74d7a7788686b1b9fa2c0518"
-    },
-    {
-      "name": "impeccable",
-      "version": "2.3.0",
-      "description": "Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing.",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [
-        "agile-work-hierarchy",
-        "commit-workflow",
-        "create-verification-skill"
-      ],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "Impeccable 4.0.3 (tag skill-v4.0.3, GitHub Copilot variant) with the Engineering Toolkit v1.3 hub. Native scripts and the live, hooks and doctor playbooks are not included.",
-        "revision": "68b1129634a1cdd9a0ba50b27376c71b4b083ae8",
-        "urls": [
-          "https://github.com/pbakaus/impeccable/tree/68b1129634a1cdd9a0ba50b27376c71b4b083ae8/.github/skills/impeccable",
-          "https://impeccable.style"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.3.0"
-        }
-      ],
-      "path": "skills/impeccable",
-      "fileCount": 42,
-      "uncompressedBytes": 313614,
-      "contentSha256": "a4de2854c8dfe6bf492386037239435eab08a9190125fc81d818c5d62299fe31"
-    },
-    {
-      "name": "inclusive-forms-and-ui-patterns",
-      "version": "1.2.0",
-      "description": "Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use website-audit-master), marketing hero copywriting (use website-build-and-polish), brand token authoring (use web-design-system-and-brand-tokens), or Core Web Vitals image optimization (use web-performance-and-media-craft).",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [
-        "web-design-system-and-brand-tokens"
-      ],
-      "related": [
-        "a11y-semantic-audit",
-        "dashboard-data-orchestrator",
-        "premium-web-craft-polish",
-        "web-performance-and-media-craft",
-        "website-audit-master",
-        "website-build-and-polish"
-      ],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import the error summary, the confirmation dialog example and status chip alignment were changed to agree with a11y-semantic-audit and dashboard-data-orchestrator, and a host-specific plugin reference was removed. No markup was rendered or tested with assistive technology.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-12-03",
-          "expectedBehavior": "Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions section that lists Steps 1 to 4 in order, and Example is now Examples. The forms reference describes the accepted phone formats in different words; the parsing rule is the same.",
-          "version": "1.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "1.2.0"
-        }
-      ],
-      "path": "skills/inclusive-forms-and-ui-patterns",
-      "fileCount": 8,
-      "uncompressedBytes": 79877,
-      "contentSha256": "4b39481ab7df802c28407951bd472c9627e7b281db097121ab05bb5f0748724c"
-    },
-    {
-      "name": "interrogate",
-      "version": "2.3.0",
-      "description": "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
-      "category": "engineering-practice",
-      "license": "MIT",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "pstack:interrogate imported from Engineering Toolkit v1.3; upstream original preserved byte for byte.",
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Task-scoped and local-only. Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions section: with grill-with-docs installed, this skill is for reviewing an existing design or diff without the user, and grill-with-docs is for open decisions the user wants to be questioned on. The review workflow is unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.3.0"
-        }
-      ],
-      "path": "skills/interrogate",
-      "fileCount": 8,
-      "uncompressedBytes": 28784,
-      "contentSha256": "2e877bcdbf85acd01a5d8d1b2724095aa74fd61a0517db47bcb310b5b7d68d18"
-    },
-    {
-      "name": "latex",
-      "version": "2.2.0",
-      "description": "Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "Toolkit-written hub from Engineering Toolkit v1.3, contributed by the repository owner under Apache-2.0. Adapted from a skill bundled with the GitHub Copilot app; that original is not redistributed.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Task-scoped and local-only. Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "No longer reads references/local-execution-contract.md, which is removed. The skill only formats math, and its own steps already cover what applied from that file. Existing users: nothing to change. The formatting rules and delimiters are unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.2.0"
-        }
-      ],
-      "path": "skills/latex",
-      "fileCount": 3,
-      "uncompressedBytes": 16868,
-      "contentSha256": "a1cd0ff91eca27e254f3f6c987741bbd7ca8f8325ba6ae2c34c6a49d9cc51df4"
+      "uncompressedBytes": 16175,
+      "contentSha256": "bbcd2a5d1539986b1a412466ed164727b1775e8f4a3ef826077672c9c758292c"
     },
     {
       "name": "maintain-verification-skill",
@@ -1110,8 +966,63 @@
       "contentSha256": "f7c96f476f31aecaa8e14fe918211ad4ea0be33a47547c56ea95651a6babc5be"
     },
     {
+      "name": "math-in-markdown",
+      "aliases": [
+        "latex"
+      ],
+      "version": "3.0.0",
+      "description": "Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Toolkit-written hub from Engineering Toolkit v1.3, contributed by the repository owner under Apache-2.0. Adapted from a skill bundled with the GitHub Copilot app; that original is not redistributed.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Task-scoped and local-only. Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "No longer reads references/local-execution-contract.md, which is removed. The skill only formats math, and its own steps already cover what applied from that file. Existing users: nothing to change. The formatting rules and delimiters are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from latex to math-in-markdown. Existing users install math-in-markdown and remove the latex folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/math-in-markdown",
+      "fileCount": 3,
+      "uncompressedBytes": 17310,
+      "contentSha256": "3089580f5da5c3ea5001ff56c67212933dd4631a4fb50c92ad3a0363a2aa7fc7"
+    },
+    {
       "name": "negative-space-programming",
-      "version": "1.1.1",
+      "version": "1.1.2",
       "description": "Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -1142,25 +1053,31 @@
           "date": "2026-12-04",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged.",
           "version": "1.1.1"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-make-illegal-states-unrepresentable (formerly principle-type-system-discipline), principle-validate-at-boundaries (formerly principle-boundary-discipline) by their new names. Behavior is unchanged.",
+          "version": "1.1.2"
         }
       ],
       "path": "skills/negative-space-programming",
       "fileCount": 4,
-      "uncompressedBytes": 19377,
-      "contentSha256": "7508822ff8d226eb916fe87123156fd87a8192aea7c517c53f67588a4936b6ae"
+      "uncompressedBytes": 19759,
+      "contentSha256": "b0bf36a5d121af8851e6419495412345e0271ba5aab388fe580d1c47a554cb85"
     },
     {
       "name": "orchestrate",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
+        "agent-workflow-graphs",
         "agile-work-hierarchy",
         "commit-workflow",
-        "graph-engineering",
-        "show-me-your-work"
+        "decision-trail"
       ],
       "provenance": {
         "kind": "user-supplied",
@@ -1199,23 +1116,29 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering), decision-trail (formerly show-me-your-work) by their new names. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/orchestrate",
       "fileCount": 5,
-      "uncompressedBytes": 26223,
-      "contentSha256": "b59f4673814180b02e26415c47ad24ea04f46aabc64a240165d2073b73ff394f"
+      "uncompressedBytes": 26525,
+      "contentSha256": "2e6006cb55c1a4eb3628a0d3771060a640f5aed1ee243b6c436a2274b5a5378a"
     },
     {
       "name": "personas",
-      "version": "1.1.0",
+      "version": "1.1.1",
       "description": "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "design-reviews",
-        "interrogate"
+        "adversarial-review",
+        "design-docs"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -1239,77 +1162,35 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
-        }
-      ],
-      "path": "skills/personas",
-      "fileCount": 3,
-      "uncompressedBytes": 21867,
-      "contentSha256": "a533e8fc698724f7317690c7e4c1babb031325b39de9f5d0cea3f86bdf349427"
-    },
-    {
-      "name": "premium-web-craft-polish",
-      "version": "1.1.0",
-      "description": "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use website-build-and-polish), scored 12-pt/20-pt site audits (use website-audit-master), initial BRAND.md/token creation (use web-design-system-and-brand-tokens), form/wizard/dashboard ARIA engineering (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness).",
-      "category": "design-and-formatting",
-      "license": "Apache-2.0",
-      "requires": [],
-      "related": [
-        "impeccable",
-        "inclusive-forms-and-ui-patterns",
-        "web-aeo-and-agent-readiness",
-        "web-design-system-and-brand-tokens",
-        "web-performance-and-media-craft",
-        "website-audit-master",
-        "website-build-and-polish"
-      ],
-      "provenance": {
-        "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. The steering verb names come from Impeccable's vocabulary; the text is the owner's and no Impeccable file is bundled. At import the CSS was moved to the token names of web-design-system-and-brand-tokens and the skill was made to follow the impeccable skill's playbooks and limits when that skill is installed. No CSS was rendered.",
-        "urls": []
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-12-03",
-          "expectedBehavior": "On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page.",
-          "version": "1.0.0"
         },
         {
           "bump": "patch",
           "date": "2026-12-04",
-          "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged.",
-          "version": "1.0.1"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "1.1.0"
+          "expectedBehavior": "Names adversarial-review (formerly interrogate), design-docs (formerly design-reviews) by their new names. Behavior is unchanged.",
+          "version": "1.1.1"
         }
       ],
-      "path": "skills/premium-web-craft-polish",
-      "fileCount": 6,
-      "uncompressedBytes": 57347,
-      "contentSha256": "c905128f9dd188db09e49ddecfe4159b25b9741b9327cea2f86b1980817e3632"
+      "path": "skills/personas",
+      "fileCount": 3,
+      "uncompressedBytes": 22153,
+      "contentSha256": "9e31d738ffe1275da61052d6120eef134caf5bca52e78db78e8254b4471e1c3f"
     },
     {
       "name": "principle-attack-the-premise",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "description": "Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
       "related": [
-        "principle-build-the-lever",
+        "principle-build-the-tool",
         "principle-fix-root-causes",
-        "principle-laziness-protocol",
+        "principle-make-the-smallest-change",
         "principle-redesign-from-first-principles"
       ],
       "provenance": {
         "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-build-the-lever, principle-fix-root-causes, principle-laziness-protocol, principle-redesign-from-first-principles.",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-build-the-tool, principle-fix-root-causes, principle-make-the-smallest-change, principle-redesign-from-first-principles.",
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
         "urls": [
           "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md",
@@ -1342,79 +1223,32 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-make-the-smallest-change (formerly principle-laziness-protocol) by their new names. Behavior is unchanged.",
+          "version": "2.2.1"
         }
       ],
       "path": "skills/principle-attack-the-premise",
       "fileCount": 3,
-      "uncompressedBytes": 7027,
-      "contentSha256": "641b78e62b164c523c9bdb3f4e40e705e09ec8e2e58379b4a1ab8375764f51c5"
+      "uncompressedBytes": 7371,
+      "contentSha256": "8fd534f2627f4bdf2e3ba5b6bb2461ba0c5e2ac175df799112477a4edf522ce6"
     },
     {
-      "name": "principle-boundary-discipline",
-      "version": "2.3.0",
-      "description": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
-          "version": "2.3.0"
-        }
+      "name": "principle-build-the-tool",
+      "aliases": [
+        "principle-build-the-lever"
       ],
-      "path": "skills/principle-boundary-discipline",
-      "fileCount": 3,
-      "uncompressedBytes": 7239,
-      "contentSha256": "850e5abd2ae88057a50a52931808a7160228fdf8b5299008e4914acb4c63c403"
-    },
-    {
-      "name": "principle-build-the-lever",
-      "version": "2.3.0",
+      "version": "3.0.0",
       "description": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
       "related": [
         "principle-encode-lessons-in-structure",
-        "principle-laziness-protocol",
+        "principle-make-the-smallest-change",
         "principle-prove-it-works"
       ],
       "provenance": {
@@ -1458,12 +1292,83 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-build-the-lever to principle-build-the-tool. Existing users install principle-build-the-tool and remove the principle-build-the-lever folder; the installer still accepts the old name and prints the new one. The title is now \"Build the Tool (Build the Lever)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
         }
       ],
-      "path": "skills/principle-build-the-lever",
+      "path": "skills/principle-build-the-tool",
       "fileCount": 3,
-      "uncompressedBytes": 7907,
-      "contentSha256": "ccbbf63adb1d54c3609c0e9d246e43e127647ddcb29444a703ec350a26ea6d1d"
+      "uncompressedBytes": 8737,
+      "contentSha256": "6d2cce56476c1860edfb0b6f29a2ef04a9fa54711d06debf1a7d8ec5817a8a97"
+    },
+    {
+      "name": "principle-converge-on-the-target",
+      "aliases": [
+        "principle-outcome-oriented-execution"
+      ],
+      "version": "3.0.0",
+      "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+      "category": "engineering-principles",
+      "license": "MIT",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-outcome-oriented-execution to principle-converge-on-the-target. Existing users install principle-converge-on-the-target and remove the principle-outcome-oriented-execution folder; the installer still accepts the old name and prints the new one. The title is now \"Converge on the Target (Outcome-Oriented Execution)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/principle-converge-on-the-target",
+      "fileCount": 3,
+      "uncompressedBytes": 7485,
+      "contentSha256": "e3a4a7e5bb8867d011ffbde1c4cbf34a9001d2d5c39ecbd9f97718c709eb14d8"
     },
     {
       "name": "principle-encode-lessons-in-structure",
@@ -1572,62 +1477,6 @@
       "contentSha256": "8e2ae5721faca6f99b1d0c1f963f30e0d8138114653c5ec29e6ff00888ce085a"
     },
     {
-      "name": "principle-experience-first",
-      "version": "2.3.0",
-      "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
-          "version": "2.3.0"
-        }
-      ],
-      "path": "skills/principle-experience-first",
-      "fileCount": 3,
-      "uncompressedBytes": 6333,
-      "contentSha256": "0fc53611ca769850b1951e38c0da40ce719735ed22e35eb1229e5030d0f77d92"
-    },
-    {
       "name": "principle-explain-the-number",
       "version": "2.2.0",
       "description": "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured anything but the work you think.",
@@ -1730,8 +1579,11 @@
       "contentSha256": "b4c13d1c1f4865f29d432da2ed1d983271e9661207d081afb8dfb34ddefb1580"
     },
     {
-      "name": "principle-foundational-thinking",
-      "version": "2.2.0",
+      "name": "principle-get-data-structures-right",
+      "aliases": [
+        "principle-foundational-thinking"
+      ],
+      "version": "3.0.0",
       "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1772,16 +1624,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-foundational-thinking to principle-get-data-structures-right. Existing users install principle-get-data-structures-right and remove the principle-foundational-thinking folder; the installer still accepts the old name and prints the new one. The title is now \"Get Data Structures Right (Foundational Thinking)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
         }
       ],
-      "path": "skills/principle-foundational-thinking",
+      "path": "skills/principle-get-data-structures-right",
       "fileCount": 3,
-      "uncompressedBytes": 6066,
-      "contentSha256": "bdf550f7e199f8c51519d280b870cd4b4e102b17ea95dcbcdaa112784c10d3fd"
+      "uncompressedBytes": 6951,
+      "contentSha256": "90d0bbd99ea8b9f3d0255e95a718c104de1909a74fb8ee3e9e860de47568106d"
     },
     {
       "name": "principle-guard-the-context-window",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1828,27 +1686,39 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever) by its new name. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/principle-guard-the-context-window",
       "fileCount": 3,
-      "uncompressedBytes": 6027,
-      "contentSha256": "68a9e22b8cc47deaf0047d80747356e5dad0eea42c2a4ed124954540a0061ae9"
+      "uncompressedBytes": 6288,
+      "contentSha256": "b04041740e1bd5891ea2bba2ccd620cd924c343dc804b2bb884a185ecb4d07d6"
     },
     {
-      "name": "principle-laziness-protocol",
-      "version": "2.3.0",
-      "description": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+      "name": "principle-make-illegal-states-unrepresentable",
+      "aliases": [
+        "principle-type-system-discipline"
+      ],
+      "version": "3.0.0",
+      "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
-      "related": [],
+      "related": [
+        "principle-encode-lessons-in-structure",
+        "principle-validate-at-boundaries"
+      ],
       "provenance": {
         "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-boundary-discipline, principle-encode-lessons-in-structure.",
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
         "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md",
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md",
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ]
       },
@@ -1858,19 +1728,19 @@
         {
           "bump": "initial",
           "date": "2026-11-24",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.",
           "version": "1.0.0"
         },
         {
           "bump": "major",
           "date": "2026-11-24",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.",
           "version": "2.0.0"
         },
         {
           "bump": "minor",
           "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged.",
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged.",
           "version": "2.1.0"
         },
         {
@@ -1884,12 +1754,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-type-system-discipline to principle-make-illegal-states-unrepresentable. Existing users install principle-make-illegal-states-unrepresentable and remove the principle-type-system-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Make Illegal States Unrepresentable (Type System Discipline)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
         }
       ],
-      "path": "skills/principle-laziness-protocol",
+      "path": "skills/principle-make-illegal-states-unrepresentable",
       "fileCount": 3,
-      "uncompressedBytes": 6195,
-      "contentSha256": "59c0c2b5dcdf9b185b847729ced7060a0b84cd84bcf76cbe933d4303df47ea88"
+      "uncompressedBytes": 10302,
+      "contentSha256": "67595fddf485bead420261594c06e00eae4c5afa837c81e3316e67d6ddc2d891"
     },
     {
       "name": "principle-make-operations-idempotent",
@@ -1940,6 +1816,71 @@
       "fileCount": 3,
       "uncompressedBytes": 5989,
       "contentSha256": "999819994985ae3e7f0a2dd1eb56af160389c3562ae88d5b98841dd28f055a05"
+    },
+    {
+      "name": "principle-make-the-smallest-change",
+      "aliases": [
+        "principle-laziness-protocol"
+      ],
+      "version": "3.0.0",
+      "description": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+      "category": "engineering-principles",
+      "license": "MIT",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-laziness-protocol/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The body now opens with the rule from the description. The trigger and description are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-redesign-from-first-principles installed, redesign when a requirement changes what the design assumes and make the smallest change otherwise; with principle-experience-first installed, do the work the user's experience needs and keep the rest small. Used alone, the principle is unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-laziness-protocol to principle-make-the-smallest-change. Existing users install principle-make-the-smallest-change and remove the principle-laziness-protocol folder; the installer still accepts the old name and prints the new one. The title is now \"Make the Smallest Change (Laziness Protocol)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/principle-make-the-smallest-change",
+      "fileCount": 3,
+      "uncompressedBytes": 7073,
+      "contentSha256": "e2e36f9398059585c9d148107b20e350a1a55f6f9659e6cff87bdc02ea81ad5d"
     },
     {
       "name": "principle-migrate-callers-then-delete-legacy-apis",
@@ -2095,7 +2036,7 @@
     },
     {
       "name": "principle-never-block-on-the-human",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Apply when tempted to ask 'should I do X?' on reversible work.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2142,78 +2083,28 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/principle-never-block-on-the-human",
       "fileCount": 3,
-      "uncompressedBytes": 6424,
-      "contentSha256": "1ad2373c263d136827f0253642f0f3ed19e189bde7040a36f25db99dee04092d"
-    },
-    {
-      "name": "principle-outcome-oriented-execution",
-      "version": "2.3.0",
-      "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
-      "category": "engineering-principles",
-      "license": "MIT",
-      "requires": [],
-      "related": [],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions paragraph: with principle-sequence-verifiable-units installed, planned breakage applies only inside a migration phase declared with its verification boundary; with commit-workflow installed, the breakage stays in the working tree and commits happen at that boundary. Used alone, the principle is unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. The rules, trigger and description are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
-          "version": "2.3.0"
-        }
-      ],
-      "path": "skills/principle-outcome-oriented-execution",
-      "fileCount": 3,
-      "uncompressedBytes": 6597,
-      "contentSha256": "14461d8aced8659e1b2771bdcc9bf0d2460b2767f8b54a4e148551f34107bc3c"
+      "uncompressedBytes": 6647,
+      "contentSha256": "d28d1e5cad83fa455717c920c401c3803558ad89ba84e38b38d48f0fd75cebe3"
     },
     {
       "name": "principle-prove-it-works",
-      "version": "2.2.0",
+      "version": "2.2.1",
       "description": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
       "related": [
-        "show-me-your-work"
+        "decision-trail"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -2250,16 +2141,87 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names decision-trail (formerly show-me-your-work) by its new name. Behavior is unchanged.",
+          "version": "2.2.1"
         }
       ],
       "path": "skills/principle-prove-it-works",
       "fileCount": 3,
-      "uncompressedBytes": 5995,
-      "contentSha256": "5725bc750b18152d2b71ad441ab07bd60984d4696071929394c86cd3768a6486"
+      "uncompressedBytes": 6236,
+      "contentSha256": "41425468c0569904197295145b3bb56a9304719298548de608617f68c492163f"
+    },
+    {
+      "name": "principle-put-user-experience-first",
+      "aliases": [
+        "principle-experience-first"
+      ],
+      "version": "3.0.0",
+      "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+      "category": "engineering-principles",
+      "license": "MIT",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
+        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
+        "urls": [
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-experience-first/SKILL.md",
+          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions paragraph: with principle-laziness-protocol installed, the smallest-change rule applies to how the work is built, not to what the user gets. Used alone, the principle is unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-experience-first to principle-put-user-experience-first. Existing users install principle-put-user-experience-first and remove the principle-experience-first folder; the installer still accepts the old name and prints the new one. The title is now \"Put User Experience First (Experience First)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/principle-put-user-experience-first",
+      "fileCount": 3,
+      "uncompressedBytes": 7210,
+      "contentSha256": "62e6be4618de6b90e23b75e22107341b0cfe4c8097fadce25c0bd9f8782f612a"
     },
     {
       "name": "principle-redesign-from-first-principles",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Apply when integrating a new requirement into an existing design.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2306,12 +2268,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-make-the-smallest-change (formerly principle-laziness-protocol) by its new name. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/principle-redesign-from-first-principles",
       "fileCount": 3,
-      "uncompressedBytes": 6114,
-      "contentSha256": "6c27c849aeb895338ed6c6ed315df6d2c9020ee4d6be3f486c39e19983de304e"
+      "uncompressedBytes": 6395,
+      "contentSha256": "0acc34248b0fd18450009c9d1ab2133f9a58c2e9246ac324d1d517d568e0f87f"
     },
     {
       "name": "principle-separate-before-serializing-shared-state",
@@ -2365,18 +2333,18 @@
     },
     {
       "name": "principle-sequence-verifiable-units",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
       "related": [
-        "principle-build-the-lever",
+        "principle-build-the-tool",
         "principle-prove-it-works"
       ],
       "provenance": {
         "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-prove-it-works, principle-build-the-lever.",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-prove-it-works, principle-build-the-tool.",
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
         "urls": [
           "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-sequence-verifiable-units/SKILL.md",
@@ -2415,12 +2383,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by their new names. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/principle-sequence-verifiable-units",
       "fileCount": 3,
-      "uncompressedBytes": 7289,
-      "contentSha256": "6627e8bd5d0fefcc9b4e865bc4dd9d3e45a6babd5807566e82d923d155037e55"
+      "uncompressedBytes": 7629,
+      "contentSha256": "75aee3966ff468e9aed9588d1eb70b95bdb71acd0667e9c57cc6f5ea4949107b"
     },
     {
       "name": "principle-subtract-before-you-add",
@@ -2523,22 +2497,22 @@
       "contentSha256": "e3c9580ce135c907d7fe58fe1f86de114ef62dffb62c302488e5226f9c30bad9"
     },
     {
-      "name": "principle-type-system-discipline",
-      "version": "2.3.0",
-      "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.",
+      "name": "principle-validate-at-boundaries",
+      "aliases": [
+        "principle-boundary-discipline"
+      ],
+      "version": "3.0.0",
+      "description": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
       "category": "engineering-principles",
       "license": "MIT",
       "requires": [],
-      "related": [
-        "principle-boundary-discipline",
-        "principle-encode-lessons-in-structure"
-      ],
+      "related": [],
       "provenance": {
         "kind": "adapted-upstream",
-        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0. Names these related principles without bundling them: principle-boundary-discipline, principle-encode-lessons-in-structure.",
+        "notes": "pstack principle. SKILL.md is the upstream text with the changes listed in SOURCE.md. First imported from Engineering Toolkit v1.3, whose wrapper was removed in 2.0.0.",
         "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
         "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-type-system-discipline/SKILL.md",
+          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline/SKILL.md",
           "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack"
         ]
       },
@@ -2548,19 +2522,19 @@
         {
           "bump": "initial",
           "date": "2026-11-24",
-          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.",
+          "expectedBehavior": "Applies one engineering principle to the current task only, not as a persistent mode. Trigger: Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
           "version": "1.0.0"
         },
         {
           "bump": "major",
           "date": "2026-11-24",
-          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. Related principles are named, not bundled, and are optional. The trigger and description are unchanged.",
+          "expectedBehavior": "SKILL.md is now the principle itself, from upstream pstack. The toolkit hub, references/local-execution-contract.md and references/upstream/ are removed, so nothing else needs reading. Existing users: the contract's local-only limits no longer ship with this skill, so the host's and the user's own rules govern commits, pushes and other outward actions. The trigger and description are unchanged.",
           "version": "2.0.0"
         },
         {
           "bump": "minor",
           "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, fix the type first and keep an assertion only for what the type system cannot express or a type that cannot be changed. The pointer to a typescript-best-practices skill, which is not in this library, now says to use a TypeScript-specific skill if one is installed. The rules are unchanged.",
+          "expectedBehavior": "Adds a Contradictions paragraph: with negative-space-programming installed, an assertion on an internal invariant is not the re-validation this principle forbids, so it stays, while boundary validation is still not repeated inside the system. Used alone, the principle is unchanged.",
           "version": "2.1.0"
         },
         {
@@ -2574,16 +2548,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from principle-boundary-discipline to principle-validate-at-boundaries. Existing users install principle-validate-at-boundaries and remove the principle-boundary-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Validate at Boundaries (Boundary Discipline)\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
         }
       ],
-      "path": "skills/principle-type-system-discipline",
+      "path": "skills/principle-validate-at-boundaries",
       "fileCount": 3,
-      "uncompressedBytes": 9371,
-      "contentSha256": "a11cbec877ede1e123bf9f322b1fa13316e17b9e0f4ca79750aa68ea6a730293"
+      "uncompressedBytes": 8106,
+      "contentSha256": "da62abe59a4390818755853a074eeea012fa769e102b628b12c0d4a66969738e"
     },
     {
       "name": "prototype",
-      "version": "2.3.0",
+      "version": "2.3.1",
       "description": "Create a disposable local logic or UI prototype to settle a named design question; not production implementation.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -2638,12 +2618,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
+          "version": "2.3.1"
         }
       ],
       "path": "skills/prototype",
       "fileCount": 7,
-      "uncompressedBytes": 25602,
-      "contentSha256": "d34175f85b687487b72a6638cf390a808524a23be4cce18166011f64058165ad"
+      "uncompressedBytes": 25821,
+      "contentSha256": "bfcbd0fd897a8f72fab1e9154db934e304d67b934bd38bb4b165b1056633ca4b"
     },
     {
       "name": "pull-request",
@@ -2721,6 +2707,83 @@
       "contentSha256": "04f1e993eed2d20caeb5b59412aaa061ab4f9ced28d85f36679e1c0fbd598145"
     },
     {
+      "name": "recon",
+      "aliases": [
+        "wayfinder"
+      ],
+      "version": "3.0.0",
+      "description": "Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs.",
+      "category": "workflow",
+      "license": "MIT",
+      "requires": [
+        "grill-with-docs"
+      ],
+      "related": [
+        "dealing-with-ambiguity",
+        "domain-modeling"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Portable adaptation of Matt Pocock skills. The interview and domain-modeling method is the required grill-with-docs skill; upstream MIT notice retained.",
+        "revision": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
+        "urls": [
+          "https://github.com/mattpocock/skills",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
+          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from wayfinder to recon, and the skill calls itself Recon. Existing users install recon and remove the wayfinder folder; the installer still accepts the old name and prints the new one. A map made under the old name is resumed as before, and the tracker labels keep their wayfinder: prefix. The steps, ticket types and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/recon",
+      "fileCount": 4,
+      "uncompressedBytes": 25984,
+      "contentSha256": "87b1d49ea7cb8273b510320f1397591d2bf708da32f052ff20180257ef723d97"
+    },
+    {
       "name": "retro",
       "version": "2.2.0",
       "description": "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes.",
@@ -2771,66 +2834,6 @@
       "fileCount": 9,
       "uncompressedBytes": 30779,
       "contentSha256": "892ecd65964f95a5159da27be5c14537dc2fe8c3f5b48ebb8470a93445874b9f"
-    },
-    {
-      "name": "show-me-your-work",
-      "version": "2.3.0",
-      "description": "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.",
-      "category": "engineering-practice",
-      "license": "MIT",
-      "requires": [],
-      "related": [
-        "agile-work-hierarchy",
-        "commit-workflow"
-      ],
-      "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "pstack:show-me-your-work imported from Engineering Toolkit v1.3; upstream original preserved byte for byte. Dependencies bundled from the same pinned commit.",
-        "revision": "1e5c90a4b6f249917bd21fe361b3a2a7deb741b8",
-        "urls": [
-          "https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack",
-          "https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop"
-        ]
-      },
-      "testedWith": null,
-      "evaluations": [],
-      "versions": [
-        {
-          "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Task-scoped and local-only. Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.",
-          "version": "1.0.0"
-        },
-        {
-          "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.",
-          "version": "2.0.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library, and refers to recorded completion evidence in plain words. The decision trail is unchanged.",
-          "version": "2.1.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
-          "version": "2.2.0"
-        },
-        {
-          "bump": "minor",
-          "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
-          "version": "2.3.0"
-        }
-      ],
-      "path": "skills/show-me-your-work",
-      "fileCount": 7,
-      "uncompressedBytes": 25008,
-      "contentSha256": "4669c565096abab58f56f8521d039867dbb62a15957ea10dd108cbfff1f2acc6"
     },
     {
       "name": "status-updates",
@@ -2962,83 +2965,84 @@
       "contentSha256": "19536503fa0bf583ea671922271071f0d367fcd0838eb63f379e474bd942bf39"
     },
     {
-      "name": "wayfinder",
-      "version": "2.3.0",
-      "description": "Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs.",
-      "category": "workflow",
-      "license": "MIT",
-      "requires": [
-        "grill-with-docs"
+      "name": "web-accessibility-rules",
+      "aliases": [
+        "a11y-semantic-audit"
       ],
+      "version": "3.0.0",
+      "description": "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
       "related": [
-        "dealing-with-ambiguity",
-        "domain-modeling"
+        "web-ui-lint",
+        "web-ui-patterns"
       ],
       "provenance": {
-        "kind": "adapted-upstream",
-        "notes": "Portable adaptation of Matt Pocock skills. The interview and domain-modeling method is the required grill-with-docs skill; upstream MIT notice retained.",
-        "revision": "a496f5513d4a4cf889bc48e189e579f4b0bdf6aa",
-        "urls": [
-          "https://github.com/mattpocock/skills",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md",
-          "https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md"
-        ]
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Described as grounded in design sources that were not named, so none is cited or checked. Directives unchanged at import; frontmatter adapted.",
+        "urls": []
       },
       "testedWith": null,
       "evaluations": [],
       "versions": [
         {
           "bump": "initial",
-          "date": "2026-11-24",
-          "expectedBehavior": "Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.",
+          "date": "2026-11-29",
+          "expectedBehavior": "When UI components, forms or interactive views are written or changed, uses native buttons and links instead of clickable divs, persistent labels above inputs, fieldsets with legends, a linked error summary, ARIA state on toggles, disclosures and dialogs, focus trapping with Escape to close, polite live regions, 50x50px bounded targets, and undo banners instead of confirmation modals.",
           "version": "1.0.0"
         },
         {
           "bump": "major",
-          "date": "2026-11-24",
-          "expectedBehavior": "Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.",
+          "date": "2026-11-30",
+          "expectedBehavior": "The undo rule now applies only to destructive actions that can be undone. An action that cannot be undone keeps a confirmation that names the action and its consequence. Existing users: a design that relied on undo for an irreversible action no longer passes. Adds a Contradictions section: with impeccable installed, apply the fixed rules to new components and report them against an established design; with gpui installed, the HTML and ARIA rules do not apply to GPUI code.",
           "version": "2.0.0"
         },
         {
           "bump": "minor",
-          "date": "2026-11-30",
-          "expectedBehavior": "Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged.",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions section that says how to use the four numbered sections when writing a component and when auditing one, and an Examples section with one worked audit. In an audit the code is left unchanged unless the user asked for fixes. The directives themselves are unchanged.",
           "version": "2.1.0"
         },
         {
           "bump": "minor",
           "date": "2026-12-04",
-          "expectedBehavior": "When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged.",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
         },
         {
           "bump": "minor",
           "date": "2026-12-04",
-          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns to build the components these rules judge, and agentic-design-lint to enforce three of the rules in CI. Says that the first skill's 44 pixel touch-target floor defers to the 50 by 50 pixel rule here for new components, as that skill already states. Installed alone, the directives and the audit report are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from a11y-semantic-audit to web-accessibility-rules. Existing users install web-accessibility-rules and remove the a11y-semantic-audit folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
         }
       ],
-      "path": "skills/wayfinder",
-      "fileCount": 4,
-      "uncompressedBytes": 25167,
-      "contentSha256": "76a396d23af3eb59a5cc8b9495e6a2eb2ad2aefe0ffa852cd4aae513a912ff10"
+      "path": "skills/web-accessibility-rules",
+      "fileCount": 3,
+      "uncompressedBytes": 22690,
+      "contentSha256": "74abb8e2d3bc7046119da47462368786787a86bb1ccd7eee850bdd41b9b30ba8"
     },
     {
-      "name": "web-aeo-and-agent-readiness",
-      "version": "1.2.0",
+      "name": "web-ai-discoverability",
+      "aliases": [
+        "web-aeo-and-agent-readiness"
+      ],
+      "version": "2.0.0",
       "description": "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [
         "a2ui-catalog-builder"
       ],
-      "related": [],
+      "related": [
+        "web-audit"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's generate_llms_txt.py (Python 3, standard library only). At import the skill's own A2UI payload format was removed in favour of a2ui-catalog-builder, which it now requires, the worked example was given a fictional company name, and external account steps were limited to drafting. The script was run on a two-page fixture; no answer engine was queried and the traffic figure is unverified.",
@@ -3064,25 +3068,103 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, including AEO readiness, and this skill for the work its report calls for. The five stages, the required a2ui-catalog-builder skill and the llms.txt script are unchanged.",
+          "version": "1.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from web-aeo-and-agent-readiness to web-ai-discoverability. Existing users install web-ai-discoverability and remove the web-aeo-and-agent-readiness folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/web-aeo-and-agent-readiness",
+      "path": "skills/web-ai-discoverability",
       "fileCount": 8,
-      "uncompressedBytes": 97531,
-      "contentSha256": "45a44937ae9ac2d8395fb38f8a9486ac0cad56f472a1c02979f5ca2710883fe5"
+      "uncompressedBytes": 98745,
+      "contentSha256": "62d837cb194df8ea72bfababf768e7a6d3f501cf82f31dbccbd21dea66756ca6"
     },
     {
-      "name": "web-design-system-and-brand-tokens",
-      "version": "1.2.0",
-      "description": "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use website-build-and-polish), post-build visual steering passes (use premium-web-craft-polish), full site audits (use website-audit-master), or generic Figma and design-handoff workflows.",
+      "name": "web-audit",
+      "aliases": [
+        "website-audit-master"
+      ],
+      "version": "2.0.0",
+      "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use web-marketing-pages), post-build visual steering only (use web-visual-polish), or standalone brand-token creation (use web-brand-tokens).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "inclusive-forms-and-ui-patterns",
-        "premium-web-craft-polish",
-        "website-audit-master",
-        "website-build-and-polish"
+        "web-accessibility-rules",
+        "web-ai-discoverability",
+        "web-brand-tokens",
+        "web-marketing-pages",
+        "web-performance",
+        "web-ui-patterns",
+        "web-visual-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's audit_html.py (Python 3, standard library only). At import the script stopped pairing on-fill text tokens such as --ink-on-accent with page backgrounds, which had reported the reference palette of web-brand-tokens as failing, and the rubric's token names were aligned with that skill. The script was run on a small fixture; the rubric was not applied to a live site.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-03",
+          "expectedBehavior": "Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Available Scripts table for scripts/audit_html.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. In the script, contrast grading moves into a helper function; its arguments, output and exit codes are unchanged.",
+          "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "1.2.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged.",
+          "version": "1.2.1"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from website-audit-master to web-audit. Existing users install web-audit and remove the website-audit-master folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
+        }
+      ],
+      "path": "skills/web-audit",
+      "fileCount": 7,
+      "uncompressedBytes": 117484,
+      "contentSha256": "7be407ac9b2715ce7ccfaf945d7735b8d793cb2a9f883f3fe09401ccb85c0eac"
+    },
+    {
+      "name": "web-brand-tokens",
+      "aliases": [
+        "web-design-system-and-brand-tokens"
+      ],
+      "version": "2.0.0",
+      "description": "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use web-marketing-pages), post-build visual steering passes (use web-visual-polish), full site audits (use web-audit), or generic Figma and design-handoff workflows.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "web-audit",
+        "web-marketing-pages",
+        "web-ui-patterns",
+        "web-visual-polish"
       ],
       "provenance": {
         "kind": "user-supplied",
@@ -3109,21 +3191,235 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from web-design-system-and-brand-tokens to web-brand-tokens. Existing users install web-brand-tokens and remove the web-design-system-and-brand-tokens folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/web-design-system-and-brand-tokens",
+      "path": "skills/web-brand-tokens",
       "fileCount": 7,
-      "uncompressedBytes": 78470,
-      "contentSha256": "338ea543666ccff2b60d679a37a33a5e8b6b8606a658d2db8198475fb5475ffe"
+      "uncompressedBytes": 78895,
+      "contentSha256": "064d17a03b68f40cc4db5348c488b6f6aa96925fc1d07f61748f558e310229ab"
     },
     {
-      "name": "web-performance-and-media-craft",
-      "version": "1.2.0",
+      "name": "web-dashboard-rules",
+      "aliases": [
+        "dashboard-data-orchestrator"
+      ],
+      "version": "3.0.0",
+      "description": "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "web-ui-lint",
+        "web-ui-patterns"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. No upstream source is cited. Directives unchanged at import; frontmatter adapted.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-29",
+          "expectedBehavior": "When dashboards, metric cards or data tables are designed or changed, right-aligns numbers with tabular figures, left-aligns text, shows event sequences as timelines, tucks secondary actions into menus or drawers, labels icon buttons and defines acronyms, uses copy chips for identifiers, explains empty states with a next step, keeps saturated color for status, and places controls by zone.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-30",
+          "expectedBehavior": "Secondary actions go in action menus or contextual drawers. Hover may reveal a shortcut on pointer devices, but every action must also be reachable by keyboard and by touch. Existing users: a dashboard whose secondary actions appear only on hover no longer follows this skill. The other directives are unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions section that says in what order to use the four numbered sections, for building and for review, and an Examples section with one worked request and result. The directives themselves are unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names two optional companions: inclusive-forms-and-ui-patterns for the markup and CSS of dashboard tables, timelines, status chips, pricing tables and filters, and agentic-design-lint to enforce right-aligned numeric cells in CI. Installed alone, the four directives and the review output are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from dashboard-data-orchestrator to web-dashboard-rules. Existing users install web-dashboard-rules and remove the dashboard-data-orchestrator folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/web-dashboard-rules",
+      "fileCount": 3,
+      "uncompressedBytes": 19625,
+      "contentSha256": "bafe9cab8a7dad3a23b42ff8972888101944a4debbb7d9100b8e8ed13235455a"
+    },
+    {
+      "name": "web-design-playbooks",
+      "aliases": [
+        "impeccable"
+      ],
+      "version": "3.0.0",
+      "description": "Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing.",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "agile-work-hierarchy",
+        "commit-workflow",
+        "create-verification-skill",
+        "web-visual-polish"
+      ],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Impeccable 4.0.3 (tag skill-v4.0.3, GitHub Copilot variant) with the Engineering Toolkit v1.3 hub. Native scripts and the live, hooks and doctor playbooks are not included.",
+        "revision": "68b1129634a1cdd9a0ba50b27376c71b4b083ae8",
+        "urls": [
+          "https://github.com/pbakaus/impeccable/tree/68b1129634a1cdd9a0ba50b27376c71b4b083ae8/.github/skills/impeccable",
+          "https://impeccable.style"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-11-24",
+          "expectedBehavior": "Designs, reviews or refines frontend interfaces with Impeccable 4.0.3 playbooks, routed by the bundled command table. Uses local evidence and reference files only; never runs Impeccable's native detector, live mode or hooks, and reports those as capability gaps.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-11-24",
+          "expectedBehavior": "The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.",
+          "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-11-30",
+          "expectedBehavior": "Adds a Contradictions section: with a11y-semantic-audit installed, meet its stricter fixed rules in new components, and in an established design keep the identity, report the shortfall and name the rule behind each finding. Names agile-work-hierarchy as this library's work-tracking skill, now listed as related. Playbooks and workflow are unchanged.",
+          "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. One bundled playbook writes a unicode-range as U+20-7F, which is the same range as before. Trigger, scope and outputs are unchanged.",
+          "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names premium-web-craft-polish as an optional companion for a marketing website and says what it adds: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The Impeccable playbook stays in charge of the chosen move and its limits. Installed alone, nothing changes.",
+          "version": "2.4.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names web-accessibility-rules (formerly a11y-semantic-audit), web-visual-polish (formerly premium-web-craft-polish) by their new names. Behavior is unchanged.",
+          "version": "2.4.1"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from impeccable to web-design-playbooks. Existing users install web-design-playbooks and remove the impeccable folder; the installer still accepts the old name and prints the new one. The title is now \"Web Design Playbooks\". The description, steps and outputs are unchanged.",
+          "version": "3.0.0"
+        }
+      ],
+      "path": "skills/web-design-playbooks",
+      "fileCount": 42,
+      "uncompressedBytes": 315561,
+      "contentSha256": "66d56652235779379b52419809cf0a4f42c09c5c5f186f8d2646544bdea27aeb"
+    },
+    {
+      "name": "web-marketing-pages",
+      "aliases": [
+        "website-build-and-polish"
+      ],
+      "version": "2.0.0",
+      "description": "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use web-visual-polish), full 20-point site audits (use web-audit), standalone brand token creation (use web-brand-tokens), complex forms/wizards/dashboards (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability).",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [
+        "web-brand-tokens"
+      ],
+      "related": [
+        "web-ai-discoverability",
+        "web-audit",
+        "web-performance",
+        "web-ui-patterns",
+        "web-visual-polish"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import its own starter palette was removed in favour of web-brand-tokens, which it now requires, and its CSS was moved to that skill's token names. No page was built or rendered.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-03",
+          "expectedBehavior": "Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-12-04",
+          "expectedBehavior": "The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged.",
+          "version": "1.0.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "1.1.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from website-build-and-polish to web-marketing-pages. Existing users install web-marketing-pages and remove the website-build-and-polish folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
+        }
+      ],
+      "path": "skills/web-marketing-pages",
+      "fileCount": 6,
+      "uncompressedBytes": 59886,
+      "contentSha256": "5b28edcc606451c82598c59780559980886ef42dd3fdd102ecb151cf318d4e51"
+    },
+    {
+      "name": "web-performance",
+      "aliases": [
+        "web-performance-and-media-craft"
+      ],
+      "version": "2.0.0",
       "description": "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
-      "related": [],
+      "related": [
+        "web-audit"
+      ],
       "provenance": {
         "kind": "user-supplied",
         "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's check_media_budget.py (Python 3, standard library only). At import the worked example was given a fictional company name and the skill was made to say that the script checks markup and file sizes and does not measure Core Web Vitals. The script was run on a small fixture; no page was profiled.",
@@ -3149,32 +3445,42 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Names website-audit-master as an optional companion: use it for a scored review of a whole site, and this skill for the performance work its report calls for. The workflow, the Core Web Vitals thresholds and the media budget script are unchanged.",
+          "version": "1.3.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from web-performance-and-media-craft to web-performance. Existing users install web-performance and remove the web-performance-and-media-craft folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/web-performance-and-media-craft",
+      "path": "skills/web-performance",
       "fileCount": 6,
-      "uncompressedBytes": 70950,
-      "contentSha256": "c8a195b75b86ffa80d4d2a1d55b8cb19dd3c586bab37f5d940ba5bb22e44caf7"
+      "uncompressedBytes": 72127,
+      "contentSha256": "f662d66a662b2772378416a23066a6d08d7e19207f502156c5be7ae49075b23c"
     },
     {
-      "name": "website-audit-master",
-      "version": "1.2.0",
-      "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use website-build-and-polish), post-build visual steering only (use premium-web-craft-polish), or standalone brand-token creation (use web-design-system-and-brand-tokens).",
+      "name": "web-ui-lint",
+      "aliases": [
+        "agentic-design-lint"
+      ],
+      "version": "2.0.0",
+      "description": "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "a11y-semantic-audit",
-        "inclusive-forms-and-ui-patterns",
-        "premium-web-craft-polish",
-        "web-aeo-and-agent-readiness",
-        "web-design-system-and-brand-tokens",
-        "web-performance-and-media-craft",
-        "website-build-and-polish"
+        "web-accessibility-rules",
+        "web-dashboard-rules"
       ],
       "provenance": {
         "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. Bundles the owner's audit_html.py (Python 3, standard library only). At import the script stopped pairing on-fill text tokens such as --ink-on-accent with page backgrounds, which had reported the reference palette of web-design-system-and-brand-tokens as failing, and the rubric's token names were aligned with that skill. The script was run on a small fixture; the rubric was not applied to a live site.",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. Bundles the owner's ESLint plugin and GitHub Actions workflow. At import the touch-target pattern was fixed, the plugin renamed to .cjs and the workflow moved off Node.js 20. Tested only against hand-built AST nodes.",
         "urls": []
       },
       "testedWith": null,
@@ -3182,14 +3488,20 @@
       "versions": [
         {
           "bump": "initial",
-          "date": "2026-12-03",
-          "expectedBehavior": "Chooses the 12-point quick mode or the 20-point full-stack mode from what was supplied and says which. Runs the bundled static script when code is available, scores each rubric point with file evidence, marks what cannot be verified as Not Visible, and returns a verdict, a scorecard and a P0/P1/P2 plan with exact rewrites and patches, messaging first. Does not edit the site during an audit. Routes fixes to a specialist skill only when it is installed, and scores against a11y-semantic-audit's fixed rules when that skill is installed.",
+          "date": "2026-11-29",
+          "expectedBehavior": "Installs the bundled ESLint plugin into a JSX/TSX project, registers it as agentic-design, and adds the pull request workflow only when asked. The rules flag clickable div and span elements, inputs without id or ARIA labels, numeric table cells not right-aligned, and small buttons without a 50px target class. Reports findings and says the rules are heuristics.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "patch",
+          "date": "2026-11-30",
+          "expectedBehavior": "Limits now says that minimum-touch-target also passes 48px utilities and any padding class, so a pass does not show that the 50 by 50 pixel rule in a11y-semantic-audit is met. The rules and the workflow file behave as before.",
+          "version": "1.0.1"
         },
         {
           "bump": "minor",
           "date": "2026-12-04",
-          "expectedBehavior": "Adds an Available Scripts table for scripts/audit_html.py with its arguments, and a line for hosts that provide a run_script tool. The workflow heading now starts with 'Instructions:' and Example is now Examples. In the script, contrast grading moves into a helper function; its arguments, output and exit codes are unchanged.",
+          "expectedBehavior": "The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.",
           "version": "1.1.0"
         },
         {
@@ -3197,32 +3509,42 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from agentic-design-lint to web-ui-lint. Existing users install web-ui-lint and remove the agentic-design-lint folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/website-audit-master",
-      "fileCount": 7,
-      "uncompressedBytes": 115119,
-      "contentSha256": "dcf1a1d94fad602d0c2e2704ea302be83c60c307eb9472a98d415f4d9a76f430"
+      "path": "skills/web-ui-lint",
+      "fileCount": 5,
+      "uncompressedBytes": 27943,
+      "contentSha256": "83ed367793d0c39e1c6a8c612575d151700910a0c738a21955153ea1677f3250"
     },
     {
-      "name": "website-build-and-polish",
-      "version": "1.1.0",
-      "description": "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use premium-web-craft-polish), full 20-point site audits (use website-audit-master), standalone brand token creation (use web-design-system-and-brand-tokens), complex forms/wizards/dashboards (use inclusive-forms-and-ui-patterns), CWV/image compression (use web-performance-and-media-craft), or AEO/llms.txt setup (use web-aeo-and-agent-readiness).",
+      "name": "web-ui-patterns",
+      "aliases": [
+        "inclusive-forms-and-ui-patterns"
+      ],
+      "version": "2.0.0",
+      "description": "Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use web-audit), marketing hero copywriting (use web-marketing-pages), brand token authoring (use web-brand-tokens), or Core Web Vitals image optimization (use web-performance).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [
-        "web-design-system-and-brand-tokens"
+        "web-brand-tokens"
       ],
       "related": [
-        "inclusive-forms-and-ui-patterns",
-        "premium-web-craft-polish",
-        "web-aeo-and-agent-readiness",
-        "web-performance-and-media-craft",
-        "website-audit-master"
+        "web-accessibility-rules",
+        "web-audit",
+        "web-dashboard-rules",
+        "web-marketing-pages",
+        "web-performance",
+        "web-visual-polish"
       ],
       "provenance": {
         "kind": "user-supplied",
-        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import its own starter palette was removed in favour of web-design-system-and-brand-tokens, which it now requires, and its CSS was moved to that skill's token names. No page was built or rendered.",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. At import the error summary, the confirmation dialog example and status chip alignment were changed to agree with web-accessibility-rules and web-dashboard-rules, and a host-specific plugin reference was removed. No markup was rendered or tested with assistive technology.",
         "urls": []
       },
       "testedWith": null,
@@ -3231,7 +3553,64 @@
         {
           "bump": "initial",
           "date": "2026-12-03",
-          "expectedBehavior": "Locks the copy before layout: a 5-section homepage flow or a five-question launch page order, with an outcome headline, the buyer's problem in their words, a 3 to 4 step client-side plan, named proof and one primary plus one softer call to action. Adds reassurance microcopy and bans dark patterns. Builds semantic pages on the tokens from web-design-system-and-brand-tokens, which it requires, running that workflow first when the project has no tokens. Never invents testimonials, and says which launch checks were run.",
+          "expectedBehavior": "Routes a web form, wizard, component, dashboard, touch or consent task to one or more of four tracks and loads only that track's reference. Builds with native HTML first, labels above inputs, validation on submit with a focused, grouped error summary, full keyboard operation, 44px touch targets or the larger minimum in force, undo for reversible actions and symmetric consent. Uses the token names from web-design-system-and-brand-tokens, which it requires. Reports which of the five verification passes were run.",
+          "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds an Instructions section that lists Steps 1 to 4 in order, and Example is now Examples. The forms reference describes the accepted phone formats in different words; the parsing rule is the same.",
+          "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-04",
+          "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
+          "version": "1.2.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from inclusive-forms-and-ui-patterns to web-ui-patterns. Existing users install web-ui-patterns and remove the inclusive-forms-and-ui-patterns folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
+        }
+      ],
+      "path": "skills/web-ui-patterns",
+      "fileCount": 8,
+      "uncompressedBytes": 80333,
+      "contentSha256": "18233ecbcf11708d93ae0347616f4129edb422b71d6862ff19338cc3b2c897b9"
+    },
+    {
+      "name": "web-visual-polish",
+      "aliases": [
+        "premium-web-craft-polish"
+      ],
+      "version": "2.0.0",
+      "description": "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability).",
+      "category": "design-and-formatting",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "web-ai-discoverability",
+        "web-audit",
+        "web-brand-tokens",
+        "web-design-playbooks",
+        "web-marketing-pages",
+        "web-performance",
+        "web-ui-patterns"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Written by the repository owner and contributed under Apache-2.0. The owner describes it as synthesized from a private reading library of design books, articles and talks, which SOURCE.md names; none of those sources was checked and none is cited as verified. The steering verb names come from Impeccable's vocabulary; the text is the owner's and no Impeccable file is bundled. At import the CSS was moved to the token names of web-brand-tokens and the skill was made to follow the playbooks of web-design-playbooks (then named impeccable) and limits when that skill is installed. No CSS was rendered.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-03",
+          "expectedBehavior": "On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page.",
           "version": "1.0.0"
         },
         {
@@ -3245,12 +3624,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-04",
+          "expectedBehavior": "Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
+          "version": "2.0.0"
         }
       ],
-      "path": "skills/website-build-and-polish",
+      "path": "skills/web-visual-polish",
       "fileCount": 6,
-      "uncompressedBytes": 59641,
-      "contentSha256": "260fe5c3aa0daf2dd5be9a2b70b7914f5c546943639f31c4d3549c6cb99ee097"
+      "uncompressedBytes": 57705,
+      "contentSha256": "378449854512cc775004a0de11232ef73b504dacad8dd602650b97771de64b69"
     }
   ],
   "contradictions": [
@@ -3264,7 +3649,7 @@
         [
           "commit-workflow",
           "grill-with-docs",
-          "wayfinder"
+          "recon"
         ]
       ],
       "rule": "Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead."
@@ -3274,7 +3659,7 @@
       "topic": "Broken intermediate states",
       "sides": [
         [
-          "principle-outcome-oriented-execution"
+          "principle-converge-on-the-target"
         ],
         [
           "commit-workflow",
@@ -3301,10 +3686,10 @@
       "topic": "HTML rules on a native interface",
       "sides": [
         [
-          "a11y-semantic-audit"
+          "web-accessibility-rules"
         ],
         [
-          "gpui"
+          "gpui-desktop-ui"
         ]
       ],
       "rule": "The audit's HTML element and ARIA rules do not apply to GPUI code. Apply only the rules that do not depend on HTML: keyboard access to every action, persistent labels, large enough targets and undo for reversible destructive actions."
@@ -3314,13 +3699,13 @@
       "topic": "What a prototype is",
       "sides": [
         [
-          "wayfinder"
+          "recon"
         ],
         [
           "prototype"
         ]
       ],
-      "rule": "A prototype ticket in a Wayfinder map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code."
+      "rule": "A prototype ticket in a Recon map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code."
     },
     {
       "id": "runtime-assertions",
@@ -3331,8 +3716,8 @@
         ],
         [
           "deslop",
-          "principle-boundary-discipline",
-          "principle-type-system-discipline"
+          "principle-make-illegal-states-unrepresentable",
+          "principle-validate-at-boundaries"
         ]
       ],
       "rule": "Where the language can express the condition as a type, fix the type. Assert only what types cannot express, at the point the code relies on it. Keep input validation at the boundary, and keep assertions that state an invariant when removing redundant guards."
@@ -3345,7 +3730,7 @@
           "principle-guard-the-context-window"
         ],
         [
-          "principle-build-the-lever"
+          "principle-build-the-tool"
         ]
       ],
       "rule": "When one deterministic script can process every unit, run it and keep its summary. Send to subagents only the bulk a script cannot handle, and only where the user and the host allow them."
@@ -3355,10 +3740,10 @@
       "topic": "Size of a change",
       "sides": [
         [
-          "principle-laziness-protocol"
+          "principle-make-the-smallest-change"
         ],
         [
-          "principle-experience-first",
+          "principle-put-user-experience-first",
           "principle-redesign-from-first-principles"
         ]
       ],
@@ -3369,36 +3754,36 @@
       "topic": "Stress-testing a design",
       "sides": [
         [
-          "interrogate"
+          "adversarial-review"
         ],
         [
           "grill-with-docs"
         ]
       ],
-      "rule": "Use interrogate to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
+      "rule": "Use adversarial-review to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make."
     },
     {
       "id": "tracker-records",
       "topic": "Decision tickets and work items",
       "sides": [
         [
-          "wayfinder"
+          "recon"
         ],
         [
           "agile-work-hierarchy"
         ]
       ],
-      "rule": "Wayfinder decision tickets stay outside the Epic-to-Task hierarchy, and a Wayfinder task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy."
+      "rule": "Recon decision tickets stay outside the Epic-to-Task hierarchy, and a Recon task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy."
     },
     {
       "id": "ui-rule-strictness",
       "topic": "Fixed interface rules or the product's own design",
       "sides": [
         [
-          "a11y-semantic-audit"
+          "web-accessibility-rules"
         ],
         [
-          "impeccable"
+          "web-design-playbooks"
         ]
       ],
       "rule": "Meet the audit's fixed rules (50 by 50 pixel targets, labels above inputs, no floating labels) in new components. In an established design, report where it falls short, name the rule behind each finding, and change the pattern only when the user asked for the audit or the fix."
