@@ -3,7 +3,7 @@ name: commit-workflow
 description: "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work."
 compatibility: "Git. The project's own check commands must be known; this skill does not guess them."
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -50,6 +50,7 @@ Expected result: only the files of the retry fix are staged, and the README edit
 - The `principle-never-block-on-the-human` skill, when installed, says to keep going on reversible work rather than stop and ask. A commit is not covered by it. A commit still needs the authority described under Scope, and a missing identity or a failing check still blocks it.
 - The `principle-sequence-verifiable-units` skill, when installed, describes committing a failing test first and the fix on top. This skill's rule holds: no red commit. Watch the test fail, then commit the test and the fix together as one green slice, and name the observed failure under Tests.
 - The `principle-converge-on-the-target` skill, when installed, accepts planned breakage inside a declared migration phase. That breakage stays in the working tree. Commit at the phase's verification boundary, when the checks pass.
+- The `git-commit-discipline` skill, when installed, commits at checkpoints on its own, under the git identity already configured. This skill's rule holds: a commit needs the authority described under Scope and an identity the requester confirmed, and the message carries the lines described here with no co-author line. Its other rules add to this skill and still apply: staging by path, splitting mixed work, staying off the default branch and running its guard on the staged changes.
 
 ## Troubleshooting
 
