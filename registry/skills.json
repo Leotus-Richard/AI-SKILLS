@@ -390,6 +390,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Classifies sanitized CI evidence into a seven-field JSON diagnosis with a stable repository/job/error-class key and a manual fallback for inconclusive inputs."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Adds bounded head and tail signal extraction from a local log file, with fixed diagnostic classes and byte offsets so message contents stay local."
         }
       ],
       "evaluations": []
