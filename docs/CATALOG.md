@@ -36,7 +36,7 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [how-it-works](../skills/how-it-works/SKILL.md) | 2.3.0 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
 | [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.2.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
 | [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.1.1 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
-| [prototype](../skills/prototype/SKILL.md) | 2.3.0 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
+| [prototype](../skills/prototype/SKILL.md) | 2.3.1 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
 | [pull-request](../skills/pull-request/SKILL.md) | 1.0.1 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
 | [retro](../skills/retro/SKILL.md) | 2.2.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
 | [understand-anything](../skills/understand-anything/SKILL.md) | 1.3.0 | MIT | Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
@@ -60,7 +60,7 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [principle-migrate-callers-then-delete-legacy-apis](../skills/principle-migrate-callers-then-delete-legacy-apis/SKILL.md) | 2.2.0 | MIT | Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers. |
 | [principle-minimize-reader-load](../skills/principle-minimize-reader-load/SKILL.md) | 2.2.0 | MIT | Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope. |
 | [principle-model-the-domain](../skills/principle-model-the-domain/SKILL.md) | 2.2.0 | MIT | Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files. |
-| [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) | 2.3.0 | MIT | Apply when tempted to ask 'should I do X?' on reversible work. |
+| [principle-never-block-on-the-human](../skills/principle-never-block-on-the-human/SKILL.md) | 2.3.1 | MIT | Apply when tempted to ask 'should I do X?' on reversible work. |
 | [principle-outcome-oriented-execution](../skills/principle-outcome-oriented-execution/SKILL.md) | 2.3.0 | MIT | Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code. |
 | [principle-prove-it-works](../skills/principle-prove-it-works/SKILL.md) | 2.2.1 | MIT | Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.' |
 | [principle-redesign-from-first-principles](../skills/principle-redesign-from-first-principles/SKILL.md) | 2.3.0 | MIT | Apply when integrating a new requirement into an existing design. |
@@ -76,18 +76,18 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | --- | --- | --- | --- |
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.1 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
-| [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.0 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
+| [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.1 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-docs](../skills/design-docs/SKILL.md) | 2.0.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
 | [email-templates](../skills/email-templates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
 | [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
-| [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.3.1 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use Wayfinder. |
+| [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.3.1 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill. |
 | [orchestrate](../skills/orchestrate/SKILL.md) | 2.3.1 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
 | [personas](../skills/personas/SKILL.md) | 1.1.1 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
 | [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.1.0 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
+| [recon](../skills/recon/SKILL.md) | 3.0.0 | MIT | Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs. |
 | [status-updates](../skills/status-updates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
 | [voice-profile](../skills/voice-profile/SKILL.md) | 1.1.0 | Apache-2.0 | Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf. |
-| [wayfinder](../skills/wayfinder/SKILL.md) | 2.3.0 | MIT | Use when charting a route, resolving planning decisions, or resuming a Wayfinder map for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs. |
 
 ## Former names
 
@@ -106,6 +106,7 @@ A renamed skill keeps its old name under `aliases` in `registry/skills.json`. Th
 | `latex` | `math-in-markdown` |
 | `premium-web-craft-polish` | `web-visual-polish` |
 | `show-me-your-work` | `decision-trail` |
+| `wayfinder` | `recon` |
 | `web-aeo-and-agent-readiness` | `web-ai-discoverability` |
 | `web-design-system-and-brand-tokens` | `web-brand-tokens` |
 | `web-performance-and-media-craft` | `web-performance` |
@@ -121,14 +122,14 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **agile-work-hierarchy** optionally works with `agent-workflow-graphs`.
 - **commit-workflow** optionally works with `agile-work-hierarchy`.
 - **create-verification-skill** optionally works with `maintain-verification-skill`.
-- **dealing-with-ambiguity** optionally works with `grill-with-docs`, `principle-never-block-on-the-human`, `wayfinder`.
+- **dealing-with-ambiguity** optionally works with `grill-with-docs`, `principle-never-block-on-the-human`, `recon`.
 - **decision-trail** optionally works with `agile-work-hierarchy`, `commit-workflow`.
 - **design-docs** optionally works with `adversarial-review`, `dealing-with-ambiguity`, `grill-with-docs`, `personas`.
 - **deslop** optionally works with `commit-workflow`.
 - **domain-modeling** optionally works with `grill-with-docs`.
 - **email-templates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill email-templates --skill voice-profile`
 - **gpui-desktop-ui** optionally works with `impeccable`.
-- **grill-with-docs** optionally works with `dealing-with-ambiguity`, `domain-modeling`, `wayfinder`.
+- **grill-with-docs** optionally works with `dealing-with-ambiguity`, `domain-modeling`, `recon`.
 - **how-it-works** optionally works with `understand-anything`.
 - **impeccable** optionally works with `agile-work-hierarchy`, `commit-workflow`, `create-verification-skill`, `web-visual-polish`.
 - **maintain-verification-skill** requires `create-verification-skill`; optional `commit-workflow`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill maintain-verification-skill --skill create-verification-skill`
@@ -144,9 +145,9 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **prototype** optionally works with `commit-workflow`.
 - **pull-request** optionally works with `commit-workflow`.
 - **rapid-onboarding** optionally works with `understand-anything`.
+- **recon** requires `grill-with-docs`; optional `dealing-with-ambiguity`, `domain-modeling`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill recon --skill grill-with-docs`
 - **status-updates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill status-updates --skill voice-profile`
 - **understand-anything** optionally works with `how-it-works`, `rapid-onboarding`.
-- **wayfinder** requires `grill-with-docs`; optional `dealing-with-ambiguity`, `domain-modeling`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill wayfinder --skill grill-with-docs`
 - **web-accessibility-rules** optionally works with `web-ui-lint`, `web-ui-patterns`.
 - **web-ai-discoverability** requires `a2ui-catalog-builder`; optional `web-audit`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill web-ai-discoverability --skill a2ui-catalog-builder`
 - **web-audit** optionally works with `web-accessibility-rules`, `web-ai-discoverability`, `web-brand-tokens`, `web-marketing-pages`, `web-performance`, `web-ui-patterns`, `web-visual-polish`.
@@ -162,16 +163,16 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 
 Some skills give different guidance on the same point on purpose, because each serves its own goal. They are recorded under `contradictions` in `registry/skills.json`. Each skill named here says in its `SKILL.md` which guidance applies when the other is also installed. `npm run skills:install` prints the rule when one command selects both sides; see [installation](INSTALLATION.md#skills-that-contradict-each-other). Skills on the same side do not contradict each other.
 
-- **Asking the user or proceeding**: `principle-never-block-on-the-human` against `commit-workflow`, `grill-with-docs`, `wayfinder`. Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead.
+- **Asking the user or proceeding**: `principle-never-block-on-the-human` against `commit-workflow`, `grill-with-docs`, `recon`. Proceed without asking on reversible choices inside a task the user already authorized. Ask and wait where the user's answer or approval is the output: an interview question, a decision ticket or a commit that needs their go-ahead.
 - **Broken intermediate states**: `principle-outcome-oriented-execution` against `commit-workflow`, `principle-sequence-verifiable-units`. Inside a migration phase declared with its verification boundary, work may be broken until that boundary. Everywhere else, each unit ends green before the next starts. Commits are green in both cases.
 - **Committing a failing test first**: `commit-workflow` against `principle-sequence-verifiable-units`. With commit-workflow installed, no commit is red: watch the test fail, then commit the test and the fix together and name the observed failure. Without it, the failing test may be committed first with the fix on top.
 - **HTML rules on a native interface**: `web-accessibility-rules` against `gpui-desktop-ui`. The audit's HTML element and ARIA rules do not apply to GPUI code. Apply only the rules that do not depend on HTML: keyboard access to every action, persistent labels, large enough targets and undo for reversible destructive actions.
-- **What a prototype is**: `wayfinder` against `prototype`. A prototype ticket in a Wayfinder map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code.
+- **What a prototype is**: `recon` against `prototype`. A prototype ticket in a Recon map defaults to the cheapest example that answers the question, often not code. The prototype skill builds a runnable throwaway artifact. Use it for a ticket only when the user asks for runnable code.
 - **Runtime assertions inside the system**: `negative-space-programming` against `deslop`, `principle-boundary-discipline`, `principle-type-system-discipline`. Where the language can express the condition as a type, fix the type. Assert only what types cannot express, at the point the code relies on it. Keep input validation at the boundary, and keep assertions that state an invariant when removing redundant guards.
 - **A script or subagents for bulk work**: `principle-guard-the-context-window` against `principle-build-the-lever`. When one deterministic script can process every unit, run it and keep its summary. Send to subagents only the bulk a script cannot handle, and only where the user and the host allow them.
 - **Size of a change**: `principle-laziness-protocol` against `principle-experience-first`, `principle-redesign-from-first-principles`. Make the smallest change for a refactor or a requirement the design already fits. Redesign when a new requirement changes what the design assumes. Spend extra work where the user's experience needs it and keep the rest small.
 - **Stress-testing a design**: `adversarial-review` against `grill-with-docs`. Use adversarial-review to review an existing design or diff without the user and return findings. Use grill-with-docs when the user wants to be questioned or the decisions are still theirs to make.
-- **Decision tickets and work items**: `wayfinder` against `agile-work-hierarchy`. Wayfinder decision tickets stay outside the Epic-to-Task hierarchy, and a Wayfinder task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy.
+- **Decision tickets and work items**: `recon` against `agile-work-hierarchy`. Recon decision tickets stay outside the Epic-to-Task hierarchy, and a Recon task ticket is not an Agile Task. When the map is clear, its settled decisions become input for planning the hierarchy.
 - **Fixed interface rules or the product's own design**: `web-accessibility-rules` against `impeccable`. Meet the audit's fixed rules (50 by 50 pixel targets, labels above inputs, no floating labels) in new components. In an established design, report where it falls short, name the rule behind each finding, and change the pattern only when the user asked for the audit or the fix.
 
 ## Tested with
@@ -185,7 +186,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **bug-report** 1.0.1: not yet tested with a model
 - **commit-workflow** 1.3.0: not yet tested with a model
 - **create-verification-skill** 3.2.0: not yet tested with a model
-- **dealing-with-ambiguity** 1.1.0: not yet tested with a model
+- **dealing-with-ambiguity** 1.1.1: not yet tested with a model
 - **decision-trail** 3.0.0: not yet tested with a model
 - **design-docs** 2.0.0: not yet tested with a model
 - **deslop** 2.3.0: not yet tested with a model
@@ -216,7 +217,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **principle-migrate-callers-then-delete-legacy-apis** 2.2.0: not yet tested with a model
 - **principle-minimize-reader-load** 2.2.0: not yet tested with a model
 - **principle-model-the-domain** 2.2.0: not yet tested with a model
-- **principle-never-block-on-the-human** 2.3.0: not yet tested with a model
+- **principle-never-block-on-the-human** 2.3.1: not yet tested with a model
 - **principle-outcome-oriented-execution** 2.3.0: not yet tested with a model
 - **principle-prove-it-works** 2.2.1: not yet tested with a model
 - **principle-redesign-from-first-principles** 2.3.0: not yet tested with a model
@@ -225,14 +226,14 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **principle-subtract-before-you-add** 2.2.0: not yet tested with a model
 - **principle-test-behavior-not-implementation** 2.2.0: not yet tested with a model
 - **principle-type-system-discipline** 2.3.0: not yet tested with a model
-- **prototype** 2.3.0: not yet tested with a model
+- **prototype** 2.3.1: not yet tested with a model
 - **pull-request** 1.0.1: not yet tested with a model
 - **rapid-onboarding** 1.1.0: not yet tested with a model
+- **recon** 3.0.0: not yet tested with a model
 - **retro** 2.2.0: not yet tested with a model
 - **status-updates** 1.1.0: not yet tested with a model
 - **understand-anything** 1.3.0: not yet tested with a model
 - **voice-profile** 1.1.0: not yet tested with a model
-- **wayfinder** 2.3.0: not yet tested with a model
 - **web-accessibility-rules** 3.0.0: not yet tested with a model
 - **web-ai-discoverability** 2.0.0: not yet tested with a model
 - **web-audit** 2.0.0: not yet tested with a model
@@ -273,7 +274,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### agile-work-hierarchy
 
-- **1.2.1** (2026-12-04, patch): Names agent-workflow-graphs (formerly graph-engineering) by its new name. Behavior is unchanged.
+- **1.2.1** (2026-12-04, patch): Names agent-workflow-graphs (formerly graph-engineering) and recon (formerly wayfinder) by their new names. Behavior is unchanged.
 - **1.2.0** (2026-12-04, minor): Adds a Usage section that gives the order in which to use the existing sections. No rule, script, plan format or output changed.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: with wayfinder installed, its decision tickets are planning records that stay outside this hierarchy, and a Wayfinder task ticket is not a Task. Names the graph-engineering skill as the source of its node, edge and gate vocabulary, now listed as related. Hierarchy rules, adapters and the validator are unchanged.
 - **1.0.0** (2026-11-24, initial): Plans, reviews, or reconciles Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy with independent Bugs and separate dependency edges. Drafts by default and changes a tracker only with authorization; the bundled validator checks plan structure (exit 0 valid, 1 violations, 2 usage error).
@@ -301,6 +302,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### dealing-with-ambiguity
 
+- **1.1.1** (2026-12-04, patch): Names recon (formerly wayfinder) by its new name. Behavior is unchanged.
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): On a vague request, lists the questions, answers what the code, documents and conversation answer, and returns three lists: known, found with sources, and still open. Asks the user only the remaining questions, batched and ranked. Proposes a problem statement with a measurable success criterion. Waits for a yes before expensive or hard-to-reverse work; otherwise states its assumptions, takes the interpretation cheapest to reverse and proceeds.
 
@@ -353,7 +355,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### grill-with-docs
 
-- **1.3.1** (2026-12-04, patch): Names adversarial-review (formerly interrogate) by its new name. Behavior is unchanged.
+- **1.3.1** (2026-12-04, patch): Names adversarial-review (formerly interrogate) and recon (formerly wayfinder) by their new names. Behavior is unchanged.
 - **1.3.0** (2026-12-04, minor): Names dealing-with-ambiguity as an optional companion: on a request that is still vague, its question triage runs before the first round, and only the questions the material cannot answer go to the interview. Without it, the interview starts from the available evidence as before. The interview method, glossary format and decision-record rules are unchanged.
 - **1.2.0** (2026-12-04, minor): Adds a four-step Usage section that orders the existing sections, and the Example heading is now Examples. The interview method, the glossary and ADR formats and the outputs are unchanged.
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: principle-never-block-on-the-human does not apply to the interview, and interrogate is the skill for reviewing an existing design or diff without the user. Names the wayfinder skill for multi-session planning, now listed as related. The interview method, glossary and ADR formats are unchanged.
@@ -528,6 +530,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### principle-never-block-on-the-human
 
+- **2.3.1** (2026-12-04, patch): Names recon (formerly wayfinder) by its new name. Behavior is unchanged.
 - **2.3.0** (2026-12-04, minor): Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.
 - **2.2.0** (2026-12-04, minor): Adds an Instructions heading above the principle's existing rules and an Examples section with one worked example. A one-line lead-in opens the list under Instructions. The rules, trigger and description are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions paragraph. The principle covers how to carry out work the user already authorized and does not widen that authority. With grill-with-docs or wayfinder installed, ask and wait where the user's answer is the output. With commit-workflow installed, stop for commit approval, a missing identity or a failing check. Used alone, the principle is unchanged.
@@ -597,6 +600,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### prototype
 
+- **2.3.1** (2026-12-04, patch): Names recon (formerly wayfinder) by its new name. Behavior is unchanged.
 - **2.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **2.2.0** (2026-12-04, minor): The Workflow section is now headed Instructions, with the same steps, and an Examples section with one worked request and result is added. Trigger, scope and outputs are unchanged.
 - **2.1.0** (2026-11-30, minor): Adds a Contradictions section: when the question comes from a wayfinder prototype ticket, follow that ticket's default of an outline, diagram or walkthrough unless the user asked for runnable code. Used on its own, the skill still builds a runnable throwaway artifact.
@@ -613,6 +617,15 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Sorts onboarding material into facts to know cold, pointers to reference facts, processes to learn by doing, and a concept map with labelled relationships, and keeps a question log. In an unfamiliar codebase, pins the few core facts, runs safe local processes, states the concept map for correction and marks links it did not check. Uses the understand-anything graph as source material when that skill and a graph are present.
+
+### recon
+
+- **3.0.0** (2026-12-04, major): Renamed from wayfinder to recon, and the skill calls itself Recon. Existing users install recon and remove the wayfinder folder; the installer still accepts the old name and prints the new one. A map made under the old name is resumed as before, and the tracker labels keep their wayfinder: prefix. The steps, ticket types and outputs are unchanged.
+- **2.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
+- **2.2.0** (2026-12-04, minor): When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged.
+- **2.1.0** (2026-11-30, minor): Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged.
+- **2.0.0** (2026-11-24, major): Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.
+- **1.0.0** (2026-11-24, initial): Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.
 
 ### retro
 
@@ -637,14 +650,6 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Finds voice-profile.md at a path the user or agent instructions give, in the host's per-user folder, or by asking; builds it from 10 to 20 real samples with quoted phrases, per-audience differences, before/after rewrites and a date. Applies it to drafts, folds the user's edits back in with dated notes, and with no profile drafts in plain prose and says so. Reads mailboxes or chats only with consent, stores style and not content, and sends nothing.
-
-### wayfinder
-
-- **2.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
-- **2.2.0** (2026-12-04, minor): When dealing-with-ambiguity is installed, the breadth survey in charting a map runs as that skill's question triage: what the evidence answers is recorded as known, a fact still to find becomes a research ticket, a question only a person can answer becomes a grilling ticket, and the rest stays in Not yet specified. Without that skill, charting is unchanged. Adds a short Usage section that says which mode to use, and metadata tags. Ticket types, session rules and contradictions are unchanged.
-- **2.1.0** (2026-11-30, minor): Adds a Contradictions section: HITL tickets still wait for the human when principle-never-block-on-the-human is installed; decision tickets stay outside the agile-work-hierarchy tree and a task ticket is not an Agile Task; a prototype ticket uses the prototype skill only when the user asks for runnable code. The map, ticket types and session rules are unchanged.
-- **2.0.0** (2026-11-24, major): Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.
-- **1.0.0** (2026-11-24, initial): Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.
 
 ### web-accessibility-rules
 
@@ -776,11 +781,11 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **prototype**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>.
 - **pull-request**: original; user-supplied source with no independently verified URL.
 - **rapid-onboarding**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/rapid-onboarding/SKILL.md>.
+- **recon**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **retro**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/writing-for-agents>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/correct>.
 - **status-updates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/status-updates/SKILL.md>.
 - **understand-anything**: adapted-upstream; <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>, <https://github.com/Egonex-AI/Understand-Anything>.
 - **voice-profile**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/voice-profile/SKILL.md>.
-- **wayfinder**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **web-accessibility-rules**: user-supplied; user-supplied source with no independently verified URL.
 - **web-ai-discoverability**: user-supplied; user-supplied source with no independently verified URL.
 - **web-audit**: user-supplied; user-supplied source with no independently verified URL.

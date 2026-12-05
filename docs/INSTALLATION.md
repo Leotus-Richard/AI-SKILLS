@@ -53,14 +53,14 @@ You can install any one skill by itself, and most need nothing else. A few send 
 The Skills CLI installs exactly the skills you name and does not follow requirements, so name them too:
 
 ```sh
-npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill wayfinder --skill grill-with-docs --agent codex
+npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill recon --skill grill-with-docs --agent codex
 ```
 
 From a checkout, `npm run skills:install` works that out for you. It adds whatever the named skills require, at any depth, says what it added, and passes every other option to the CLI unchanged:
 
 ```sh
-npm run skills:install -- --skill wayfinder --agent codex --copy
-# Also installing grill-with-docs (required by wayfinder).
+npm run skills:install -- --skill recon --agent codex --copy
+# Also installing grill-with-docs (required by recon).
 ```
 
 | Option | Effect |
@@ -88,7 +88,7 @@ An upload ZIP cannot install anything, so each ZIP carries the skills it require
 The same command runs straight from GitHub, so a project that uses these skills, such as an agent, needs no copy of this repository. Run it in that project:
 
 ```sh
-npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill wayfinder --agent claude-code --copy
+npx --yes github:Leotus-Richard/AI-SKILLS#<tag or commit> --skill recon --agent claude-code --copy
 ```
 
 `npx` fetches this repository's install command at that tag or commit. The command works out the required skills from the registry at that revision, then has the Skills CLI install them from GitHub at the same commit. One revision decides both, so the requirements and the skill text cannot drift apart. Leave out `#<tag or commit>` to use the default branch as it is at that moment.
@@ -189,7 +189,7 @@ shasum --algorithm 256 --check SHA256SUMS
 For a selected file in PowerShell, compute its hash and compare it with that file's line in `SHA256SUMS`:
 
 ```powershell
-Get-FileHash -LiteralPath '.\wayfinder.zip' -Algorithm SHA256
+Get-FileHash -LiteralPath '.\recon.zip' -Algorithm SHA256
 Get-Content -LiteralPath '.\SHA256SUMS'
 ```
 

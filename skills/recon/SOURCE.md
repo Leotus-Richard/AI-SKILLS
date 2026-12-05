@@ -38,3 +38,7 @@ Step 2 of charting a map names `dealing-with-ambiguity` as an optional companion
 ## Changes in 2.3.0 (4 December 2026)
 
 `## Prerequisites` and `## Troubleshooting` sections are added, so the skill has the sections SkillEvaluator's Tier 1 reliability check looks for (issues #31 and #32). They are this library's text and restate what the skill already said. No step or rule changed.
+
+## Changes in 3.0.0 (4 December 2026)
+
+Renamed from `wayfinder` to `recon`, at the repository owner's choice. The skill now calls itself Recon: the title, the sentences that named the skill, the example request and the operating notes. The description says "a Recon map (formerly a Wayfinder map)", so a request to resume a map made under the old name still reaches the skill. Three things keep the name Wayfinder: the attribution to Matt Pocock's Wayfinder skill, the upstream URL, and the tracker labels (`wayfinder:map` and the four ticket labels), so maps that already carry those labels are still found. The registry keeps `wayfinder` under `aliases`, so the installer still accepts it and prints the new name. Earlier notes in this file keep the names in use when they were written. No step, ticket type or output changed.

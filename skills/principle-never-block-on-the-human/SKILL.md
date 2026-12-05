@@ -2,7 +2,7 @@
 name: principle-never-block-on-the-human
 description: "Apply when tempted to ask 'should I do X?' on reversible work."
 metadata:
-  version: "2.3.0"
+  version: "2.3.1"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -23,7 +23,7 @@ Use these rules for work the user already authorized:
 
 **Contradictions:** this principle covers how to carry out work the user already authorized. It does not widen what was authorized.
 
-- The **grill-with-docs** and **wayfinder** skills, when installed, ask the user and wait, because the user's answer is what they produce. Ask and wait there.
+- The **grill-with-docs** and **recon** skills, when installed, ask the user and wait, because the user's answer is what they produce. Ask and wait there.
 - The **commit-workflow** skill, when installed, stops for commit approval, a missing identity or a failing check. Stop there too.
 - Where another skill's scope says to ask before a step, ask before that step.
 

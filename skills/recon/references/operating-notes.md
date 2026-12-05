@@ -1,10 +1,10 @@
-# Wayfinder operating notes
+# Recon operating notes
 
-Prerequisites, limitations, and troubleshooting for [Wayfinder](../SKILL.md). Kept outside SKILL.md so the main file stays under the 16,000-character read limit some agents apply.
+Prerequisites, limitations, and troubleshooting for [Recon](../SKILL.md). Kept outside SKILL.md so the main file stays under the 16,000-character read limit some agents apply.
 
 ## Prerequisites
 
-- The `grill-with-docs` skill, which holds the interview method and the glossary and ADR formats. The installer adds it with Wayfinder.
+- The `grill-with-docs` skill, which holds the interview method and the glossary and ADR formats. The installer adds it with Recon.
 - A place to keep the decision register between sessions: files, a connected tracker the user asks to use, or copies the user saves and pastes back.
 - The latest register and resume packet when resuming. Do not assume another conversation's copy is current.
 
