@@ -2,7 +2,7 @@
 
 Adapted from the `design-reviews` skill of the Chief of Staff plugin:
 
-- https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/design-reviews/SKILL.md
+- `SKILL.md` in https://github.com/BittahCriminal/Chief-of-Staff/tree/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/design-reviews
 
 Retrieved 4 December 2026 at commit `a8619fe1f99f2651f3597ed17465f0543b8ba46b` (dated 9 August 2026), plugin version 0.1.0. The repository is licensed under Apache-2.0, and its license text is bundled as `LICENSE.txt`. The plugin's manifest names L. Richard as its author. The repository owner supplied the link and contributed the skill here, as one of seven imported together.
 
@@ -36,4 +36,4 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 
 ## Changes in 2.0.0 (4 December 2026)
 
-Renamed from `design-reviews` to `design-docs`. The skill holds templates for writing the documents. The title is now "Design Docs". The eval dataset moved to `evals/design-docs/`. The registry keeps `design-reviews` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+Renamed from `design-reviews` to `design-docs`. The skill holds templates for writing the documents. The title is now "Design Docs". The eval dataset moved to `evals/design-docs/`. The registry keeps `design-reviews` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. The link to the upstream original now gives its folder and the file name apart: after the rename, SkillSpector read a path ending in the old name and `SKILL.md` as a reference to another installed skill. No step, rule or output changed.

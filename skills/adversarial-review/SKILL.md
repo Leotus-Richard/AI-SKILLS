@@ -72,4 +72,4 @@ The full original skill and its resources are preserved under `references/upstre
 
 ## Provenance
 
-Adapted from [pstack:interrogate](https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate/SKILL.md). The original MIT notice is bundled. This is a local-only adaptation, not an endorsement or a claim of native host support.
+Adapted from [pstack:interrogate](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate). The original MIT notice is bundled. This is a local-only adaptation, not an endorsement or a claim of native host support.

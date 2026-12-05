@@ -2,7 +2,7 @@
 
 Adapted from the `show-me-your-work` skill in pstack in cursor/plugins (https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack), pinned to commit `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`.
 
-- Upstream file: <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md>
+- Upstream file: `SKILL.md` in <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work>
 - Upstream SHA-256: `920a8217cbb62f92a2222fb81fc9eab17ecd554a0277e444a95a927195139bd1`. It is preserved byte for byte at `references/upstream/ORIGINAL-SKILL.md`, with the other upstream resources beside it.
 
 Imported on 24 November 2026 from Engineering Toolkit v1.3 (archive SHA-256 `7f405a52796e66437fd04795b4ae14cff4b8a1f633437e17313c3c5f03c5e967`). The toolkit wraps the original in a task-scoped hub (`SKILL.md`) and a shared `references/local-execution-contract.md`. The archive does not record who prepared that adaptation.
@@ -40,4 +40,4 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 
 ## Changes in 3.0.0 (4 December 2026)
 
-Renamed from `show-me-your-work` to `decision-trail`. The new name uses the words of the description. The title is now "Decision Trail". The registry keeps `show-me-your-work` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+Renamed from `show-me-your-work` to `decision-trail`. The new name uses the words of the description. The title is now "Decision Trail". The registry keeps `show-me-your-work` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. The link to the upstream original now gives its folder and the file name apart: after the rename, SkillSpector read a path ending in the old name and `SKILL.md` as a reference to another installed skill. No step, rule or output changed.
