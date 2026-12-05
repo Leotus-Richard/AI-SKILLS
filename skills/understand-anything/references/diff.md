@@ -40,3 +40,7 @@ The plugin's dashboard can highlight a change when it finds `diff-overlay.json` 
 ```
 
 Opening the dashboard needs the plugin (`plugin.md`).
+
+## A diagram of the change
+
+Without the plugin, the impact view in `diagram.md` draws the changed files, what depends on them and what they depend on. Offer it when the report names more than a few affected components. It follows the same direct links as step 5, so it is the same lower bound.

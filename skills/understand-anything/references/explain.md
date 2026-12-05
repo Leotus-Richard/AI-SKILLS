@@ -24,3 +24,4 @@ Adapted from Understand-Anything's `understand-explain` skill.
    - any patterns, idioms or complexity worth understanding.
 
    Write for a reader who may not know the programming language.
+8. When the component has many connections, offer the impact view in `diagram.md` with the node's `id`: it draws what depends on the component and what the component depends on.

@@ -39,7 +39,7 @@ This repository contains **65 skills**. Each Perplexity upload archive contains 
 | [prototype](../skills/prototype/SKILL.md) | 2.3.1 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
 | [pull-request](../skills/pull-request/SKILL.md) | 1.0.1 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
 | [retro](../skills/retro/SKILL.md) | 2.2.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
-| [understand-anything](../skills/understand-anything/SKILL.md) | 1.3.0 | MIT | Answer questions about a codebase, explain a file or function, assess what a diff affects, or write an onboarding guide, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
+| [understand-anything](../skills/understand-anything/SKILL.md) | 1.4.0 | MIT | Answer questions about a codebase, explain a file or function, assess what a diff affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a Mermaid or draw.io diagram, using an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/). Not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle. |
 
 ## engineering-principles (24)
 
@@ -239,7 +239,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **recon** 3.0.0: not yet tested with a model
 - **retro** 2.2.0: not yet tested with a model
 - **status-updates** 1.1.0: not yet tested with a model
-- **understand-anything** 1.3.0: not yet tested with a model
+- **understand-anything** 1.4.0: not yet tested with a model
 - **voice-profile** 1.1.0: not yet tested with a model
 - **web-accessibility-rules** 3.0.0: not yet tested with a model
 - **web-ai-discoverability** 2.0.0: not yet tested with a model
@@ -652,6 +652,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### understand-anything
 
+- **1.4.0** (2026-12-04, minor): Adds a diagram mode. On request it runs the bundled graph_diagram.py to draw the graph's layers, its guided tour or a change and its direct links, as Mermaid in the reply or as a draw.io file the user asked for. It reports what the diagram leaves out and warns when the graph is stale. Requests that do not ask for a diagram behave as before, and the plugin is still needed to build a graph or open the dashboard.
 - **1.3.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.2.0** (2026-12-04, minor): When rapid-onboarding is installed and the user is ramping up on the project, the graph's layers, tour and key files are offered as that skill's source material for facts, pointers, processes and a concept map. Without that skill nothing changes. The Workflow section is now headed Instructions, with the same steps. The modes, the freshness check and the rule to read the source before stating a fact are unchanged.
 - **1.1.0** (2026-11-30, minor): With no graph, the skill now offers a source-based answer first and mentions the plugin as an option. It runs a plugin command only for a request the user made, after saying what the command does and waiting for their go-ahead. The description also names the older .understand-anything/ folder. Reading an existing graph is unchanged.

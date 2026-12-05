@@ -2662,6 +2662,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-04",
+          "bump": "minor",
+          "expectedBehavior": "Adds a diagram mode. On request it runs the bundled graph_diagram.py to draw the graph's layers, its guided tour or a change and its direct links, as Mermaid in the reply or as a draw.io file the user asked for. It reports what the diagram leaves out and warns when the graph is stale. Requests that do not ask for a diagram behave as before, and the plugin is still needed to build a graph or open the dashboard."
         }
       ],
       "evaluations": []
