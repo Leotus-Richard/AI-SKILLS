@@ -73,7 +73,7 @@ export function requestFor(provider, model, instructions, task, env) {
 }
 
 export async function runTextAgent({ provider, model, instructions, task }, env = process.env, send = fetch) {
-  const scope = 'You have only the supplied text. You cannot run tools, inspect files, or save changes in this API call. Identify any additional evidence needed.';
+  const scope = 'You have only the supplied text. You cannot run tools, inspect files, or save changes in this API call. For work that needs execution, return a proposal and label the checks pending. Report only actions or results present in the supplied evidence.';
   const { url, headers, body } = requestFor(provider, model, instructions + '\n\n' + scope, task, env);
   const response = await send(url, { method: 'POST', headers, body: JSON.stringify(body), redirect: 'error', signal: AbortSignal.timeout(120_000) });
   if (!response.ok) throw new Error(`${provider} request failed (HTTP ${response.status}).`);

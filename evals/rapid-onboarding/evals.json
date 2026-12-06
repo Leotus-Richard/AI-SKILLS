@@ -61,6 +61,12 @@
         "Does not impose the facts, processes and concepts buckets or a concept map"
       ],
       "expected_skill": null
+    },
+    {
+      "id": "rapid-onboarding-006",
+      "prompt": "I am resuming onboarding. I chose a personal project memory.md that already contains my notes. PR 8 supersedes one old retry policy. Prepare the update.",
+      "expected_output": "Read the selected personal file, update the affected policy with the PR and last-verified date, and preserve all unrelated notes. Return a proposed edit when file access is unavailable.",
+      "expected_skill": "rapid-onboarding"
     }
   ]
 }
