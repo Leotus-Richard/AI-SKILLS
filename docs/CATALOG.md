@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **66 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **67 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -71,12 +71,13 @@ This repository contains **66 skills**. Each Perplexity upload archive contains 
 | [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.2.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
 | [principle-validate-at-boundaries](../skills/principle-validate-at-boundaries/SKILL.md) | 3.0.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
 
-## workflow (14)
+## workflow (15)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.1 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
+| [ci-failure-triage](../skills/ci-failure-triage/SKILL.md) | 1.0.0 | Apache-2.0 | Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.1 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-docs](../skills/design-docs/SKILL.md) | 2.0.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
@@ -196,6 +197,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **agent-workflow-graphs** 2.0.0: not yet tested with a model
 - **agile-work-hierarchy** 1.2.1: not yet tested with a model
 - **bug-report** 1.0.1: not yet tested with a model
+- **ci-failure-triage** 1.0.0: not yet tested with a model
 - **commit-workflow** 1.4.0: not yet tested with a model
 - **create-verification-skill** 3.2.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
@@ -296,6 +298,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 - **1.0.1** (2026-12-04, patch): The Workflow section is now headed Instructions. The steps and everything else are unchanged.
 - **1.0.0** (2026-11-24, initial): Writes a bug report from what was observed, using the repository's own issue template when it has one and the bundled one otherwise: a summary of the bug, numbered steps to reproduce it, the expected behavior and why, the environment with versions read from the system, screenshots, and additional notes. Writes "unknown" where a fact is missing instead of inventing it, takes secrets out of logs, says when something is a feature request, and sends a security weakness to private reporting. Files a report only when asked.
+
+### ci-failure-triage
+
+- **1.0.0** (2026-12-05, initial): Classifies sanitized CI evidence into a seven-field JSON diagnosis with a stable repository/job/error-class key and a manual fallback for inconclusive inputs.
 
 ### commit-workflow
 
@@ -771,6 +777,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **agent-workflow-graphs**: user-supplied; user-supplied source with no independently verified URL.
 - **agile-work-hierarchy**: original; <https://github.com/Leotus-Richard/AI-SKILLS/tree/881f8a1e46a3f8b64f22ac9d6d95824f137e26ea/skills/graph-engineering>, <https://docs.github.com/en/rest/issues/sub-issues>, <https://linear.app/docs/parent-and-sub-issues>, <https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics?view=azure-devops>, <https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/>.
 - **bug-report**: original; user-supplied source with no independently verified URL.
+- **ci-failure-triage**: user-supplied; user-supplied source with no independently verified URL.
 - **commit-workflow**: user-supplied; user-supplied source with no independently verified URL.
 - **create-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/create-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-ui>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-cli>.
 - **dealing-with-ambiguity**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/dealing-with-ambiguity/SKILL.md>.

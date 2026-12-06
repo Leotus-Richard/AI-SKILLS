@@ -376,6 +376,25 @@
       "evaluations": []
     },
     {
+      "name": "ci-failure-triage",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Adapted from the Apache-2.0 CI triage package in the supplied agent-skills-library archive. Its digest and adaptation notes are in SOURCE.md."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Classifies sanitized CI evidence into a seven-field JSON diagnosis with a stable repository/job/error-class key and a manual fallback for inconclusive inputs."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "commit-workflow",
       "category": "engineering-practice",
       "license": "Apache-2.0",
