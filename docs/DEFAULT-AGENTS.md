@@ -4,6 +4,7 @@ Choose the role by the result you want. Each profile packages its named skills, 
 
 | Ask for | Agent | Example request |
 | --- | --- | --- |
+| A service reliability decision | `sre` | “Checkout errors rose after a rollout. Who is affected, how fast are we spending the error budget, and what observation would establish recovery?” |
 | A first-week brief | `rapid-onboarding` | “Using the billing repo, team chat and the accessible meeting recording, explain who owns retries and suggest a first task to shadow. Cite the decisions.” |
 | A project guide and standards register | `deep-learning` | “Trace the duplicate-payment goal through a PR, code and tests. Which rules are enforced, which have exceptions, and which are suggestions?” |
 | Findings on a proposed change | `deep-review` | “Review this diff and follow affected callers outside the changed files. Give a triggering case for each finding.” |
@@ -14,6 +15,8 @@ Choose the role by the result you want. Each profile packages its named skills, 
 | A CI diagnosis | `ci-triage` | “Diagnose this failed or queued GitHub Actions, GitLab CI/CD or Azure Pipelines job. Return its JSON report.” |
 | Evidence of a skill’s effect | `skill-evaluator` | “Compare this skill against a baseline using matched positive, near-miss and held-out cases. Report misses and paired outcomes.” |
 
+For an outage, start with `sre`. It can follow the investigation from the first alert to a recovery decision. A CI failure on its own goes to `ci-triage`. When a service needs a change, the on-call owner receives the proposed mitigation and recovery check. A separate authorized workflow executes it. For the underlying practices, see [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) and [Incident response](https://sre.google/workbook/incident-response/).
+
 The learning agents can use Work IQ, Glean, direct mail and IM connectors, PRs, trackers, transcripts, recordings and supplied exports. They work from whichever sources the requester can provide. Choose a project, consuming repository or personal destination during memory setup. The agent reads and preserves existing notes before proposing or making updates. [Memory setup](INSTALLATION.md#set-up-memory-where-you-use-the-skills)
 
 ## Evidence and action boundaries
@@ -22,6 +25,7 @@ Every role includes the same [enterprise architecture skill](../skills/enterpris
 
 | Roles | Local tool capabilities | Boundary for a task |
 | --- | --- | --- |
+| SRE | Read and search | Inspect scoped telemetry, changes and objectives. Return impact, mitigation options and recovery evidence to the on-call owner. |
 | CI triage, deep review | Read and search | Inspect logs, revisions and callers. Return the diagnosis or findings. |
 | Rapid onboarding, deep learning, spec architect | Read, search and edit | Start with reads. Enable a scoped writer for the requested consumer memory or draft file only when the task calls for saving it. |
 | Verification, skill evaluator | Read, search and execute | Use an isolated, constrained test runner or supplied run evidence. Record checks that could not run. |
@@ -30,12 +34,12 @@ Every role includes the same [enterprise architecture skill](../skills/enterpris
 Configure identities, tenant ACLs, method and path restrictions, and audit export in the consuming host. A native tool list sets an upper bound on tool families. For example, a general shell still needs a sandbox and a command policy for a preview. Scope the host to the current intent before invoking a mixed-mode role. If a required boundary or Medium/High execution trace is unavailable, provide the scoped evidence to the agent and request a proposed change. The library ships role definitions. Approval persistence, identity checks and OpenTelemetry collection run in the consuming environment.
 
 - Claude Code, Gemini CLI and GitHub Copilot exports declare local tool lists. For connected evidence, allowlist specific read methods on the consuming profile or pass scoped exports. Verify that out-of-scope tools are unavailable with the intended principal. [Claude Code](https://code.claude.com/docs/en/sub-agents) · [Gemini CLI](https://geminicli.com/docs/core/subagents/) · [GitHub Copilot](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
-- Cursor sets its read-only flag for CI triage and deep review. Codex inherits sandbox and MCP policy from the parent session. Start those two Codex roles in a read-only parent with read-scoped connectors. Their profiles also disable permission escalation requests. [Cursor](https://cursor.com/docs/context/subagents) · [Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- Cursor sets its read-only flag for SRE, CI triage and deep review. Codex inherits sandbox and MCP policy from the parent session. Start these read-only Codex roles in a read-only parent with read-scoped connectors. Their profiles also disable permission escalation requests. [Cursor](https://cursor.com/docs/context/subagents) · [Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents)
 - Configure OpenCode permissions in the consuming project for its installed major version. For Perplexity Computer, scope connectors and actions in the workspace or supply exports. The text API runner exposes no tools. [OpenCode v1](https://opencode.ai/v1/docs/agents/) · [OpenCode v2](https://opencode.ai/docs/agents/)
 
 ## Install the profiles in a project
 
-From a checkout of the library, with Node.js 22.20.0 or newer, build the packages and select the ZIP for your host. For example, to install the nine profiles in a project that uses Cursor:
+From a checkout of the library, with Node.js 22.20.0 or newer, build the packages and select the ZIP for your host. For example, to install the profiles in a project that uses Cursor:
 
 ```sh
 npm ci
