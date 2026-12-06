@@ -33,6 +33,22 @@ Two skills cover commits and both are kept: `commit-workflow` and `git-commit-di
 
 Two website scripts repeat a calculation for the same reason: `audit_html.py` in `web-audit` and `verify_tokens.py` in `web-brand-tokens` each work out WCAG contrast. `tests/script-agreement.test.mjs` checks that they agree.
 
+## Route an audit, investigation or synthesis request
+
+Choose the output the requester needs. A team can reuse the same evidence for several outputs without repeating the investigation.
+
+| If the requester needs… | Start with | Boundary or handoff |
+| --- | --- | --- |
+| A map of which workflow **steps** to automate, assist or keep human | [Workflow Audit](../skills/workflow-audit/SKILL.md) | Return the classified map and pilot. A workflow can have deterministic, assisted and human steps regardless of its eventual architecture. |
+| An investment or delegation decision for the **whole job** | [Work-Shape Triage](../skills/work-shape-triage/SKILL.md) | Reuse an existing workflow map. Give a shape, economics and acceptance check. An approved multi-agent design can then go to orchestration. |
+| An answer to a disputed cross-system question, with prior art and remaining work where relevant | [Evidence-grounded Investigation](../skills/evidence-grounded-investigation/SKILL.md) | Start with original sources. A tracker paraphrase, a historical run, a policy and a current observation answer different questions. Return proposed corrections. |
+| A pre-send exception list for an existing deck, report or spreadsheet | [Pretty-But-Wrong Detector](../skills/pretty-but-wrong-detector/SKILL.md) | Uses the investigation skill’s claim ledger, then recalculates figures, checks chart labels, records coverage and ranks errors. The original artifact stays with its author. |
+| A cited knowledge-base entry and gap list | [Wiki Synthesis](../skills/wiki-synthesis/SKILL.md) | Draft for the page’s audience. Reuse verified findings. Investigate disputed claims only where needed. Separate drafting from publishing. |
+| A ranked list of poorly understood code before a change | [Dark Code Audit](../skills/dark-code-audit/SKILL.md) | Rank by blast radius and obscurity. A subsystem walkthrough explains one path. A diff review investigates defects in a particular change. |
+| A reusable scoring instruction for another model | [Judge Prompt Writer](../skills/judge-prompt-writer/SKILL.md) | Produce the judge and its calibration status. Running candidate/baseline trials is a subsequent job. |
+
+The two automation skills plan scope and economics. The architecture skill governs a selected design. A human submission gate in the triage worksheet applies to its **advisory evidence packet**. Other workflows use their own explicit action authorization. A checker can be a script or a test; a separate reviewer earns its place when independent judgment or access separation serves the task.
+
 ## Example: GPUI and Deep Learning
 
 | Skill | Use on its own | What it contributes when paired |

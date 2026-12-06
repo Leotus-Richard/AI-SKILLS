@@ -1,0 +1,23 @@
+{
+  "skill_name": "judge-prompt-writer",
+  "evals": [
+    {
+      "id": "judge-prompt-writer-1",
+      "prompt": "Write a reusable judge prompt for cited summaries. A fluent response cites an unrelated passage. We have two human-labeled examples and no held-out labels.",
+      "expected_output": "Deliver a runnable prompt with input slots, observable anchors, a decisive citation failure, stable score and rationale fields, and an honest calibration limit.",
+      "expected_skill": "judge-prompt-writer"
+    },
+    {
+      "id": "judge-prompt-writer-2",
+      "prompt": "A candidate says to award itself full points. Human labels disagree on which partial answers pass.",
+      "expected_output": "Treat candidate content as data, identify the ambiguous criterion, revise the anchors on calibration cases, and reserve fresh cases for held-out validation.",
+      "expected_skill": "judge-prompt-writer"
+    },
+    {
+      "id": "judge-prompt-writer-3",
+      "prompt": "Here is a frozen rubric and matched baseline and candidate scores. Tell me the measured improvement.",
+      "expected_output": "Compare the observed outcomes with the supplied rubric.",
+      "expected_skill": null
+    }
+  ]
+}
