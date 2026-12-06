@@ -9,7 +9,7 @@ import { collectSkillFiles, createCatalog, readSkillFrontmatter } from '../scrip
 import { resolveInstallSet } from '../scripts/dependencies.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const roles = ['ci-triage', 'deep-learning', 'deep-review', 'iac', 'rapid-onboarding', 'recursive-review', 'skill-evaluator', 'spec-architect', 'sre', 'verification'];
+const roles = ['ci-triage', 'deep-learning', 'deep-review', 'iac', 'rapid-onboarding', 'recursive-review', 'skill-evaluator', 'spec-architect', 'sre', 'tpm', 'verification'];
 
 test('native profiles, portable prompts and Perplexity uploads carry the actual skill closure', async () => {
   const catalog = await createCatalog(root);
@@ -26,10 +26,15 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
       assert.ok(profile.skills.includes('reliability-design-review'), role + ' needs the shared reliability review in its standalone package');
     }
     const inspectOnly = ['ci-triage', 'deep-review', 'sre'].includes(role);
-    const canEdit = ['rapid-onboarding', 'deep-learning', 'spec-architect', 'recursive-review', 'iac'].includes(role);
+    const canEdit = ['tpm', 'rapid-onboarding', 'deep-learning', 'spec-architect', 'recursive-review', 'iac'].includes(role);
     const canExecute = ['verification', 'skill-evaluator', 'recursive-review', 'iac'].includes(role);
     assert.deepEqual(profile.tools, ['read', 'search', ...(canEdit ? ['edit'] : []), ...(canExecute ? ['execute'] : [])]);
     const closure = resolveInstallSet(catalog.skills, profile.skills).skills;
+    if (role === 'tpm') {
+      for (const skill of ['technical-program-management', 'workplace-evidence', 'agile-work-hierarchy', 'status-updates', 'voice-profile']) {
+        assert.ok(closure.includes(skill), 'TPM needs ' + skill + ' in every host package');
+      }
+    }
     const uploadPath = 'dist/agents/agent-' + role + '-perplexity.zip';
     const upload = packages.get(uploadPath);
     const entry = strFromU8(upload['SKILL.md']);

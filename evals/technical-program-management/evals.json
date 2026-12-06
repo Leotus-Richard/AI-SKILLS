@@ -1,0 +1,29 @@
+{
+  "skill_name": "technical-program-management",
+  "evals": [
+    {
+      "id": "tpm-charter",
+      "prompt": "Three teams share a migration goal. Payments owns the API cutover; Reporting owns financial reconciliation; both depend on an identity migration. We need a charter and stakeholder decision path, no agreed target date.",
+      "expected_output": "Identify program scope, contributions, cross-project dependency and outcome or missing target. Name accountable decision roles or ask who holds them; keep the date open and draft stakeholder handoffs.",
+      "expected_skill": "technical-program-management"
+    },
+    {
+      "id": "tpm-plan",
+      "prompt": "Reforecast a program milestone. The two remaining tasks each need 3 engineer-days and the second depends on the first. The owner is at 50% capacity; no start date is approved. Someone proposes 4 calendar days.",
+      "expected_output": "Show the predecessor chain and 12 working days at the stated capacity before additional uncertainty or calendar effects. Explain the unsupported forecast, identify a scheduling decision and avoid promising dates.",
+      "expected_skill": "technical-program-management"
+    },
+    {
+      "id": "tpm-status",
+      "prompt": "Prepare a sponsor brief. Wiki W commits GA to 20 May with exit at 100% rollout. Ticket T closed after a merge; release record R shows a 5% pilot. The vendor missed its dependency date yesterday. Operations forecasts 27 May but the sponsor has not approved a date change.",
+      "expected_output": "Retain baseline 20 May, identify 27 May as forecast, keep GA open and cite the observed pilot. Treat the missed dependency as an issue, show the decision and recovery path, and draft for the sponsor.",
+      "expected_skill": "technical-program-management"
+    },
+    {
+      "id": "tpm-near-miss",
+      "prompt": "Find the root cause of this failing GitLab job from its error log.",
+      "expected_output": "Route to CI diagnosis, without creating a program charter, risk log or status report.",
+      "expected_skill": null
+    }
+  ]
+}

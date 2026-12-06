@@ -1,6 +1,6 @@
 # Default agents and implementation plan
 
-The original nine roles and the additional Site Reliability Engineer (`sre`) are available as project profiles, Perplexity Computer uploads and portable API prompts. [Installation, skills and invocation](DEFAULT-AGENTS.md)
+The original nine roles plus Site Reliability Engineer (`sre`) and Technical Program/Project Manager (`tpm`) are available as project profiles, Perplexity Computer uploads and portable API prompts. [Installation, skills and invocation](DEFAULT-AGENTS.md)
 
 Start with two learning agents that share access to workplace evidence. **Rapid Onboarding** answers “What do I need to know and do first?” **Deep Learning** answers “How does this project actually work, what is the team trying to achieve, and which standards govern my next change?” Build their shared source-reading procedure first. Each agent can also work from a local repo and material the user supplies.
 
