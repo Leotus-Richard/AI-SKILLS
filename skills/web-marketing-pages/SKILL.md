@@ -2,7 +2,7 @@
 name: web-marketing-pages
 description: "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use web-visual-polish), full 20-point site audits (use web-audit), standalone brand token creation (use web-brand-tokens), complex forms/wizards/dashboards (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability)."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -221,3 +221,14 @@ When delivering a build or redesign, provide:
 | The page looks like a default template | Library defaults were left in place | Apply the de-slopping CSS from the UI libraries reference, and the project's tokens |
 | A launch check could not be run | The session has no rendered page | Say which checks were run and which were read from the code |
 | The page has no tokens | `BRAND.md` and `tokens.css` do not exist yet | Run the `web-brand-tokens` workflow first |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

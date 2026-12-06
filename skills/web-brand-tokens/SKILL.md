@@ -2,7 +2,7 @@
 name: web-brand-tokens
 description: "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use web-marketing-pages), post-build visual steering passes (use web-visual-polish), full site audits (use web-audit), or generic Figma and design-handoff workflows."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -222,3 +222,14 @@ This skill works by itself and requires no other skill.
 | Light mode passes and dark mode fails | Only one theme was checked | Run the check for each theme with `--theme` |
 | Python 3 is not available | The environment has no interpreter | Work out the ratios another way, and say the script was not run |
 | Pages drift from the tokens | Components use hardcoded colors | Replace them with the semantic custom properties |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

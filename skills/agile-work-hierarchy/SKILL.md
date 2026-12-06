@@ -2,7 +2,7 @@
 name: agile-work-hierarchy
 description: "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira."
 metadata:
-  version: "1.2.1"
+  version: "2.0.0"
   author: Leotus-Richard
   tags: [agile, backlog, planning, work-items, linear, github-issues, azure-devops, jira]
 ---
@@ -118,3 +118,14 @@ See [plan format and validator](references/plan-format.md) for the plan shape an
 | Validator exits with 2 | Wrong path or invalid JSON | Check the file path, or pipe the plan with `-` |
 | Tracker has no native level for Features | Provider or process limitation | Keep a logical hierarchy register and disclose which links are logical; do not reconfigure global types without the user's decision |
 | Write result unknown after a timeout | Ambiguous mutation | Reconcile by operation key and target before retrying, as in [execution and readback](references/execution.md) |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

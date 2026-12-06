@@ -50,9 +50,12 @@ async function readProfiles(root, skills) {
   return profiles;
 }
 
+// Every packaged role carries this, the same boundary as the "Left to a person" section in each skill.
+export const LEFT_TO_A_PERSON = 'Some writing and some judgments belong to a person. Do not write a changelog or a comment on a pull request: they are written for people to understand the work, so refuse and leave them to the person. Emails and Teams chat messages are drafts only: prepare the text and let the person send it. You can write a work item, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those. Wiki documentation and comments in code are fine.';
+
 function roleInstructions(profile) {
   const scope = `Project tool capabilities: ${profile.tools.join(', ')}. Use the subset authorized for the current intent and target. If the host cannot enforce that scope, work from supplied evidence and return any change as a proposal.`;
-  return [profile.body, scope, 'Apply the working-agent rules in enterprise-agent-architecture. Keep the deliverable and output format defined by this role.'].join('\n\n');
+  return [profile.body, scope, LEFT_TO_A_PERSON, 'Apply the working-agent rules in enterprise-agent-architecture. Keep the deliverable and output format defined by this role.'].join('\n\n');
 }
 
 function nativeProfile(host, profile) {

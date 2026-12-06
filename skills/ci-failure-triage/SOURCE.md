@@ -7,3 +7,7 @@ The local extractor replaces the archive helper’s full-file read and raw match
 The bundled license is Apache-2.0. Model performance has not been measured.
 
 Provider-specific evidence paths follow the official [GitHub Actions workflow log guide](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs), [GitLab job log guide](https://docs.gitlab.com/ci/jobs/job_logs/), and [Azure Pipelines log guide](https://learn.microsoft.com/en-us/azure/devops/pipelines/troubleshooting/review-logs?view=azure-devops). The scoped keys and offline queue fallback are local additions.
+
+## Changes in 1.4.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

@@ -2,7 +2,7 @@
 name: status-updates
 description: "Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill."
 metadata:
-  version: "1.1.0"
+  version: "2.0.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -109,8 +109,9 @@ be read a year later and still make sense.
 5. Apply the `voice-profile` skill. When no profile exists and the user does
    not want to build one now, draft in plain, neutral prose and say that no
    profile was applied.
-6. Show the draft. Posting or sending it is the user's action, unless they
-   explicitly ask you to and a tool for it is available.
+6. Show the draft. Sending it by email or in chat is the user's action, even
+   when they ask you to and a tool for it is available. Post it to a wiki
+   page only when they explicitly ask you to and a tool for it is available.
 
 ## Examples
 
@@ -164,3 +165,14 @@ This skill names no other skill.
 | A weekly update philosophizes, or a quarterly one lists tasks | The altitude does not match the cadence | Rewrite at the cadence's altitude: activity, change or meaning |
 | A blocker stands alone | It has no mitigation or ask | Add both, or ask the user for them |
 | The draft does not sound like the user | There is no voice profile | Say that no profile was applied, or build one with `voice-profile` |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

@@ -4,7 +4,7 @@ description: "Learn a codebase, a wiki knowledge base or a Figma design file in 
 license: MIT
 compatibility: "Needs file search and, for freshness and change checks, git. Diagrams need Python 3.9 or newer, and draw.io to open them. Building or refreshing a graph, the dashboard and domain analysis need the upstream plugin, installed separately."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Egonex (Understand-Anything)"
   tags: [engineering-practice]
 ---
@@ -126,3 +126,14 @@ When the user wants to keep the onboarding guide as project memory, use their ch
 ## Provenance
 
 Adapted from four skills in Understand-Anything 2.9.8, from the fork at <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>. The diagram mode and the wiki and design guidance are this library's own. The original MIT notice is bundled as `LICENSE.txt`, and `SOURCE.md` lists what changed. This is a portable adaptation, not an endorsement by the plugin's authors or a claim of native host support.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

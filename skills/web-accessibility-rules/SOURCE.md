@@ -35,3 +35,7 @@ A `## Using this with other skills` section names two optional companions that a
 ## Changes in 3.0.0 (4 December 2026)
 
 Renamed from `a11y-semantic-audit` to `web-accessibility-rules`. The skill is a rule set used while writing interface code, not only an audit. The title is now "Web Accessibility Rules — Inclusive Component & Semantic HTML Directives". The registry keeps `a11y-semantic-audit` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+
+## Changes in 3.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

@@ -3,7 +3,7 @@ import { readFile, readdir } from 'node:fs/promises';
 import { join, resolve } from 'node:path';
 import test from 'node:test';
 import { strFromU8, unzipSync } from 'fflate';
-import { createAgentOutputs, PROJECT_HOSTS } from '../scripts/build-agents.mjs';
+import { createAgentOutputs, LEFT_TO_A_PERSON, PROJECT_HOSTS } from '../scripts/build-agents.mjs';
 import { PERPLEXITY_LIMITS } from '../scripts/archives.mjs';
 import { collectSkillFiles, createCatalog, readSkillFrontmatter } from '../scripts/catalog.mjs';
 import { resolveInstallSet } from '../scripts/dependencies.mjs';
@@ -45,6 +45,7 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
     assert.ok(outputs.find(item => item.path === uploadPath).bytes.length <= PERPLEXITY_LIMITS.maxArchiveBytes);
     assert.ok(upload['LICENSE.txt']);
     const prompt = strFromU8(portable['prompts/' + role + '.md']);
+    assert.ok(entry.includes(LEFT_TO_A_PERSON) && prompt.includes(LEFT_TO_A_PERSON), role + ' leaves changelogs, pull request comments, sending and work-item sizing to a person');
     for (const name of closure) {
       assert.ok(entry.includes('required-skills/' + name + '/' + name + '.md'));
       const files = await collectSkillFiles(join(root, 'skills', name));
@@ -68,6 +69,7 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
         assert.equal(fields.name, role);
         assert.equal(fields.description, profile.description);
         assert.ok(fields.developer_instructions.includes(source.split('---').at(-1).trim()));
+        assert.ok(fields.developer_instructions.includes(LEFT_TO_A_PERSON));
         assert.equal(fields.model, undefined);
         assert.equal(fields.sandbox_mode, undefined);
         assert.equal(fields['features.request_permissions_tool'], inspectOnly ? false : undefined);
@@ -76,6 +78,7 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
         assert.equal(fields.name, role);
         assert.equal(fields.description, profile.description);
         assert.equal(fields.model, undefined);
+        assert.ok(config.includes(LEFT_TO_A_PERSON));
         if (host === 'gemini-cli') assert.equal(fields.kind, 'local');
         if (host === 'github-copilot') assert.deepEqual(fields.tools, profile.tools);
         if (host === 'claude-code') {

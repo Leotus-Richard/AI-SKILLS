@@ -201,6 +201,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -263,6 +269,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from interrogate to adversarial-review. Existing users install adversarial-review and remove the interrogate folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -300,6 +312,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from graph-engineering to agent-workflow-graphs. Existing users install agent-workflow-graphs and remove the graph-engineering folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -346,6 +364,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering) and recon (formerly wayfinder) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-12-06",
+          "bump": "major",
+          "expectedBehavior": "No longer sets or changes a work item's size, estimate or impact rating. A Bug records who or what is affected and leaves the impact rating to a person, so a user who relied on the skill to rate impact or size must now set them. Existing values are kept. Adds the 'Left to a person' section: no changelog or comment on a pull request, and emails and Teams chat messages as drafts only."
         }
       ],
       "evaluations": []
@@ -368,6 +392,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -393,6 +423,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -430,6 +466,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Locates failed-job evidence and diagnoses queue issues across GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines. Optional provider and queue inputs distinguish incidents while preserving legacy log-only reports."
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -482,6 +524,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Names git-commit-discipline under Contradictions: when both are installed, this skill's rule holds (a commit needs the requester's go-ahead and confirmed identity, and its message lines), while the other skill's staging, splitting, default-branch and guard rules still apply. Steps and rules are unchanged."
+        },
+        {
+          "version": "1.5.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -540,6 +588,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -562,6 +616,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Ranks code paths by separate blast-radius and obscurity evidence, marks coverage gaps and recommends a read-only audit handoff."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -601,6 +661,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -662,6 +728,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from show-me-your-work to decision-trail. Existing users install decision-trail and remove the show-me-your-work folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -722,6 +794,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -777,6 +855,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Adds an optional Python checker that flags duplicate IDs, malformed EARS statements, and missing or unmatched acceptance criteria in the documented tables."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -827,6 +911,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -871,6 +961,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -902,6 +998,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-12-06",
+          "bump": "major",
+          "expectedBehavior": "Never sends. The exception that let it send a draft on explicit request is removed, so a user who had it send must now send the draft. Adds the 'Left to a person' section: no changelog or comment on a pull request, emails and Teams chat messages as drafts only, and no setting or changing a work item's size or impact. Wiki documentation and comments in code stay allowed."
         }
       ],
       "evaluations": []
@@ -933,6 +1035,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -954,6 +1062,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -973,6 +1087,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Returns a provenance-graded claim ledger, draft corrections, prior-art reuse decisions and evidenced blocking relationships while preserving scope and access gaps."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -995,6 +1115,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Commits local work as small single-purpose commits: stages files by path, uses the user's git identity with no agent author or AI co-author line, splits formatting, dependency, refactor and behavior changes, matches the repository's commit convention, stays off the default branch, and runs the bundled guard on the staged changes. Commits without asking and never pushes without the user's approval. With commit-workflow installed, that skill decides whether a commit may be made."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1041,6 +1167,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from gpui to gpui-desktop-ui. Existing users install gpui-desktop-ui and remove the gpui folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1097,6 +1229,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names adversarial-review (formerly interrogate) and recon (formerly wayfinder) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1156,6 +1294,12 @@
           "date": "2026-12-05",
           "bump": "patch",
           "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is used to find the code to read, and the explanation still comes from the source."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -1178,6 +1322,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1231,6 +1381,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1277,6 +1433,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from latex to math-in-markdown. Existing users install math-in-markdown and remove the latex folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1314,6 +1476,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-make-illegal-states-unrepresentable (formerly principle-type-system-discipline), principle-validate-at-boundaries (formerly principle-boundary-discipline) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [
@@ -1402,6 +1570,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering), decision-trail (formerly show-me-your-work) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1440,6 +1614,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names adversarial-review (formerly interrogate), design-docs (formerly design-reviews) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1462,6 +1642,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Rechecks the claims and numbers of a supplied report or deck with the required claim-ledger procedure and returns consequence-ranked findings without editing it."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1515,6 +1701,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-make-the-smallest-change (formerly principle-laziness-protocol) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1576,6 +1768,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-build-the-lever to principle-build-the-tool. Existing users install principle-build-the-tool and remove the principle-build-the-lever folder; the installer still accepts the old name and prints the new one. The title is now \"Build the Tool (Build the Lever)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1632,6 +1830,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-outcome-oriented-execution to principle-converge-on-the-target. Existing users install principle-converge-on-the-target and remove the principle-outcome-oriented-execution folder; the installer still accepts the old name and prints the new one. The title is now \"Converge on the Target (Outcome-Oriented Execution)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1673,6 +1877,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1720,6 +1930,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1764,6 +1980,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1805,6 +2027,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1855,6 +2083,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-foundational-thinking to principle-get-data-structures-right. Existing users install principle-get-data-structures-right and remove the principle-foundational-thinking folder; the installer still accepts the old name and prints the new one. The title is now \"Get Data Structures Right (Foundational Thinking)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1908,6 +2142,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -1968,6 +2208,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-type-system-discipline to principle-make-illegal-states-unrepresentable. Existing users install principle-make-illegal-states-unrepresentable and remove the principle-type-system-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Make Illegal States Unrepresentable (Type System Discipline)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2009,6 +2255,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2065,6 +2317,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-laziness-protocol to principle-make-the-smallest-change. Existing users install principle-make-the-smallest-change and remove the principle-laziness-protocol folder; the installer still accepts the old name and prints the new one. The title is now \"Make the Smallest Change (Laziness Protocol)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2106,6 +2364,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2150,6 +2414,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2191,6 +2461,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2244,6 +2520,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2294,6 +2576,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names decision-trail (formerly show-me-your-work) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2350,6 +2638,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-experience-first to principle-put-user-experience-first. Existing users install principle-put-user-experience-first and remove the principle-experience-first folder; the installer still accepts the old name and prints the new one. The title is now \"Put User Experience First (Experience First)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2403,6 +2697,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-make-the-smallest-change (formerly principle-laziness-protocol) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2444,6 +2744,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2501,6 +2807,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by their new names. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2542,6 +2854,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2583,6 +2901,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2639,6 +2963,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from principle-boundary-discipline to principle-validate-at-boundaries. Existing users install principle-validate-at-boundaries and remove the principle-boundary-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Validate at Boundaries (Boundary Discipline)\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2658,6 +2988,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -2727,6 +3063,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged."
+        },
+        {
+          "version": "2.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2755,6 +3097,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2805,6 +3153,12 @@
           "date": "2026-12-06",
           "bump": "minor",
           "expectedBehavior": "Use recorded work and wiki evidence to surface decision-relevant SLIs, SLOs, KPIs, recovery objectives, milestone progress, owners and gaps in the first-week brief. Works from supplied sources alone."
+        },
+        {
+          "version": "1.4.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2875,6 +3229,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from wayfinder to recon, and the skill calls itself Recon. Existing users install recon and remove the wayfinder folder; the installer still accepts the old name and prints the new one. A map made under the old name is resumed as before, and the tracker labels keep their wayfinder: prefix. The steps, ticket types and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2897,6 +3257,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Starts from supplied findings or a deep review, fixes substantive findings, skips nits and informational notes, and re-reviews the updated diff until verified or blocked."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2920,6 +3286,12 @@
           "date": "2026-12-06",
           "bump": "initial",
           "expectedBehavior": "Assess a design against its journey-level SLIs and SLOs, RTO and RPO drill evidence, and business KPIs. Return separate findings, acceptance criteria, owners and an ongoing measurement plan to the architect."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2963,6 +3335,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -2994,6 +3372,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.0.0",
+          "date": "2026-12-06",
+          "bump": "major",
+          "expectedBehavior": "No longer sends an update by email or in chat, even on explicit request, so a user who had it send must now send the draft. Posting to a wiki page still needs an explicit request and an available tool. Adds the 'Left to a person' section: no changelog or comment on a pull request, emails and Teams chat messages as drafts only, and no setting or changing a work item's size or impact."
         }
       ],
       "evaluations": []
@@ -3023,6 +3407,12 @@
           "date": "2026-12-06",
           "bump": "initial",
           "expectedBehavior": "Choose the appropriate TPM stage for a project or cross-project program. Use wiki and recorded-work evidence to trace milestones, metric outcomes, dependencies, risks, owners and decisions. Produce an audience-appropriate draft or delivery forecast."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3045,6 +3435,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3068,6 +3464,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3096,6 +3498,12 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3148,6 +3556,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from a11y-semantic-audit to web-accessibility-rules. Existing users install web-accessibility-rules and remove the a11y-semantic-audit folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -3201,6 +3615,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from web-aeo-and-agent-readiness to web-ai-discoverability. Existing users install web-ai-discoverability and remove the web-aeo-and-agent-readiness folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -3259,6 +3679,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from website-audit-master to web-audit. Existing users install web-audit and remove the website-audit-master folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3305,6 +3731,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from web-design-system-and-brand-tokens to web-brand-tokens. Existing users install web-brand-tokens and remove the web-design-system-and-brand-tokens folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3357,6 +3789,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from dashboard-data-orchestrator to web-dashboard-rules. Existing users install web-dashboard-rules and remove the dashboard-data-orchestrator folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -3435,6 +3873,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from impeccable to web-design-playbooks. Existing users install web-design-playbooks and remove the impeccable folder; the installer still accepts the old name and prints the new one. The title is now \"Web Design Playbooks\". The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "3.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3485,6 +3929,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from website-build-and-polish to web-marketing-pages. Existing users install web-marketing-pages and remove the website-build-and-polish folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3531,6 +3981,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from web-performance-and-media-craft to web-performance. Existing users install web-performance and remove the web-performance-and-media-craft folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": [],
@@ -3584,6 +4040,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from agentic-design-lint to web-ui-lint. Existing users install web-ui-lint and remove the agentic-design-lint folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3635,6 +4097,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from inclusive-forms-and-ui-patterns to web-ui-patterns. Existing users install web-ui-patterns and remove the inclusive-forms-and-ui-patterns folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3684,6 +4152,12 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3709,6 +4183,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Drafts or updates a single cited wiki entry and gap list from deduplicated audience-appropriate sources."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3733,6 +4213,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Returns a chat, single-agent, team or don’t-build recommendation using four estimates, recurrence, value, review cost and an acceptance check."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3755,6 +4241,12 @@
           "date": "2026-12-05",
           "bump": "initial",
           "expectedBehavior": "Maps steps and exceptions, classifies each as automate, assist or keep human, and returns a bounded pilot with a check and owner."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []
@@ -3783,6 +4275,12 @@
           "date": "2026-12-06",
           "bump": "minor",
           "expectedBehavior": "Trace project metrics and milestones from wiki definitions to dated work and outcome evidence. Distinguish targets from observations and committed dates from forecasts and verified exits."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-06",
+          "bump": "minor",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
         }
       ],
       "evaluations": []

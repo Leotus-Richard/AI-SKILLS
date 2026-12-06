@@ -2,7 +2,7 @@
 name: pretty-but-wrong-detector
 description: "Use before sending a deck, report or spreadsheet to check its numbers and factual claims against source data and rank consequential discrepancies."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -34,3 +34,14 @@ A slide says conversion “rose 20 percentage points.” The source shows 10% la
 | --- | --- |
 | A chart appears to disagree with a table | Compare definitions, filters, units and reporting dates before declaring an error. |
 | The deck cites a dashboard you cannot open | Mark the affected claims unsupported by accessible evidence. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

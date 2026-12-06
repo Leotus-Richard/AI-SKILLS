@@ -35,3 +35,7 @@ The `## Workflow` heading became `## Instructions` and an `## Examples` section 
 ## Changes in 2.3.1 (4 December 2026)
 
 A skill this one names was renamed: `wayfinder` is now `recon`. The text uses the new name. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+
+## Changes in 2.4.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

@@ -37,11 +37,11 @@ Split a Story when its outcomes can be independently accepted or it bundles unre
 
 State one concrete result, inputs/preconditions, implementation boundary, and how to verify it. Its output must contribute to the parent Story. A Task may be code, design, migration, testing, documentation, or a bounded research result; its verification must match that output. “Investigate exports” needs a question and exit condition before it is a ready Task.
 
-Use small delivery units. A Task is not inherently a PR or a whole iteration, and the skill does not dictate TDD or a particular estimation method.
+Use small delivery units. A Task is not inherently a PR or a whole iteration, and the skill does not dictate TDD or a particular estimation method. Leave the size or estimate of any item for a person to set, and keep a value that is already there.
 
 ## Bug
 
-Record the existing expected behavior and its authority, observed behavior, affected component/version/environment, reproduction or diagnostic evidence, impact, severity, priority, and fix/regression verification. When reproducibility is uncertain, define the diagnostic result needed before promising a fix.
+Record the existing expected behavior and its authority, observed behavior, affected component/version/environment, reproduction or diagnostic evidence, who or what is affected, severity, priority, and fix/regression verification. Describe the effect and leave the impact rating (low, medium or high) for a person to set; keep a rating that is already there. When reproducibility is uncertain, define the diagnostic result needed before promising a fix.
 
 New desired behavior is a Feature/Story rather than a Bug solely because it is urgent. Regression, compatibility failure, and contract violation are Bugs when the expected behavior already exists.
 

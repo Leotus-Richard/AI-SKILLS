@@ -45,3 +45,7 @@ Skills this one names were renamed: `a11y-semantic-audit` is now `web-accessibil
 ## Changes in 3.0.0 (4 December 2026)
 
 Renamed from `impeccable` to `web-design-playbooks`, so the name says what the skill holds and takes the `web-` prefix the other interface skills share. The title is now "Web Design Playbooks". This is a change to the adaptation written for this library (`SKILL.md`), which Apache-2.0 asks to be stated; the upstream files under `references/upstream/` are not touched by it. "Impeccable" stays where it names the upstream project: the description and the compatibility line, the sentences about its native scripts, `references/portability.md`, `references/commands.json`, `NOTICE.md` and this file. The playbooks still write `/impeccable <command>`; read that as the command of the same name in this skill. The registry keeps `impeccable` under `aliases`, so the installer still accepts it and prints the current name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+
+## Changes in 3.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

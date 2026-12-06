@@ -24,3 +24,7 @@ The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.
 ## Changes in 3.0.0 (4 December 2026)
 
 Renamed from `principle-outcome-oriented-execution` to `principle-converge-on-the-target`, so the name states the rule the principle gives. The title is now "Converge on the Target (Outcome-Oriented Execution)", which keeps the upstream title in brackets; other principles still call this one "Outcome-Oriented Execution" in their text. The registry keeps `principle-outcome-oriented-execution` under `aliases`, so the installer still accepts it and prints the current name. The link to the upstream original gives its folder and the file name apart, because SkillSpector reads a path ending in another name and `SKILL.md` as a reference to another installed skill. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+
+## Changes in 3.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

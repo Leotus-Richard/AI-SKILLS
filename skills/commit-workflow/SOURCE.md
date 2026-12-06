@@ -46,3 +46,7 @@ A skill this one names was renamed: `principle-outcome-oriented-execution` is no
 ## Changes in 1.4.0 (5 December 2026)
 
 The Contradictions section gains one entry, for `git-commit-discipline`, which the repository owner contributed on this date. That skill commits at checkpoints on its own; this one waits for the requester's go-ahead and a confirmed identity. The entry says this skill's rule holds when both are installed and that the other skill's staging, splitting, branch and guard rules still apply. The pair is recorded as `committing-without-asking` in `registry/skills.json`. No step or rule of this skill changed.
+
+## Changes in 1.5.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.
