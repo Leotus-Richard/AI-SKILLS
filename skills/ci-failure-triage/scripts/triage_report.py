@@ -15,6 +15,13 @@ DIAGNOSES = {
     "timeout": ("A timeout marker was observed.", "Inspect the affected step's duration and deadline."),
 }
 
+# Each provider has a different place to inspect an undispatched job.
+QUEUE_CHECKS = {
+    "github": "Compare the job's runs-on labels and runner group with an online, idle runner available to the repository.",
+    "gitlab": "Compare the job's tags and protected-ref requirements with an online, eligible GitLab runner.",
+    "azure-devops": "Inspect the job's agent pool for an idle agent satisfying its demands and available parallel-job capacity.",
+}
+
 
 def identifier(value):
     if not re.fullmatch(r"[a-z0-9][a-z0-9._/-]*", value):
@@ -22,7 +29,7 @@ def identifier(value):
     return value
 
 
-def report(evidence, repository, job):
+def report(evidence, repository, job, provider=None, queued=False):
     categories = {s["category"] for s in evidence["signals"] if s["category"] in DIAGNOSES}
     # Two unrelated failure markers do not establish which caused the failed job.
     category = next(iter(categories)) if len(categories) == 1 else "unknown"
@@ -30,26 +37,39 @@ def report(evidence, repository, job):
         "The available evidence does not establish a specific failure class.",
         "Inspect the failed step's sanitized log in the CI system.",
     ))
+    if queued:
+        cause = "The job is waiting to start. Its queue status alone does not establish the cause."
+        next_step = QUEUE_CHECKS.get(provider, "Inspect the job's scheduling details in the CI system.")
+    key_parts = [repository, job]
+    if provider:
+        key_parts.insert(0, provider)
+    if queued:
+        key_parts.append("queued")
+    key_parts.append(category)
     return {
         "failureCategory": category,
         "severity": "medium",
         "likelyCause": cause,
         "affectedResources": [],
         "recommendedNextStep": next_step,
-        "dedupKey": f"{repository}:{job}:{category}",
+        "dedupKey": ":".join(key_parts),
         "confidence": 0 if category == "unknown" else (0.5 if evidence["truncated"] else 0.7),
     }
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--log-path", required=True, type=Path)
+    source = parser.add_mutually_exclusive_group(required=True)
+    source.add_argument("--log-path", type=Path)
+    source.add_argument("--queued", action="store_true", help="Job has not started and has no execution log.")
+    parser.add_argument("--provider", choices=sorted(QUEUE_CHECKS), help="Use provider-scoped incident keys.")
     parser.add_argument("--repository", default="unknown", type=identifier)
     parser.add_argument("--job", default="unknown", type=identifier)
     args = parser.parse_args()
-    try:
-        evidence = extract(args.log_path)
-    except (OSError, ValueError):
-        print("Log unreadable. Returning a manual inspection report.", file=sys.stderr)
-        evidence = {"truncated": False, "signals": []}
-    print(json.dumps(report(evidence, args.repository, args.job)))
+    evidence = {"truncated": False, "signals": []}
+    if args.log_path is not None:
+        try:
+            evidence = extract(args.log_path)
+        except (OSError, ValueError):
+            print("Log unreadable. Returning a manual inspection report.", file=sys.stderr)
+    print(json.dumps(report(evidence, args.repository, args.job, args.provider, args.queued)))

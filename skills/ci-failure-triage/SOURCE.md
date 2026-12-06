@@ -5,3 +5,5 @@ Adapted from `agent-library/.agents/skills/ci-failure-triage/` in the user-suppl
 The local extractor replaces the archive helper’s full-file read and raw matched lines with bounded head/tail reads and fixed diagnostic classes. No message text is emitted.
 
 The bundled license is Apache-2.0. Model performance has not been measured.
+
+Provider-specific evidence paths follow the official [GitHub Actions workflow log guide](https://docs.github.com/en/actions/how-tos/monitor-workflows/use-workflow-run-logs), [GitLab job log guide](https://docs.gitlab.com/ci/jobs/job_logs/), and [Azure Pipelines log guide](https://learn.microsoft.com/en-us/azure/devops/pipelines/troubleshooting/review-logs?view=azure-devops). The scoped keys and offline queue fallback are local additions.
