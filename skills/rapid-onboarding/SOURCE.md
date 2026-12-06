@@ -40,3 +40,7 @@ The optional companion is named `deep-learning`, the new name of `understand-any
 ## Changes in 1.2.0
 
 AI-SKILLS added the setup and resume procedure for a consumer-selected project, repository or personal memory file.
+
+## Changes in 1.3.0
+
+AI-SKILLS added discovery of project measures, milestone criteria and verified delivery progress from wikis and recorded work. The workplace evidence procedure is an optional companion.

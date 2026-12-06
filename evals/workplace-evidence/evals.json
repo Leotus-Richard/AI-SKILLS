@@ -18,6 +18,12 @@
       "prompt": "Draft a friendly two-line invitation to lunch for a new teammate.",
       "expected_output": "Draft the invitation directly using the supplied request.",
       "expected_skill": null
+    },
+    {
+      "id": "wiki-metric-evidence",
+      "prompt": "For launch status, the wiki repeats an old 95% estimate from a meeting. The approved KPI is 90% per week, the latest weekly export covers only EU at 88%, and a closed tracker ticket says global launch complete. What can I substantiate?",
+      "expected_output": "Trace the estimate back to its origin, report 90% as the target and 88% for EU only. Global KPI and actual launch need comparable evidence and the milestone exit record.",
+      "expected_skill": "workplace-evidence"
     }
   ]
 }
