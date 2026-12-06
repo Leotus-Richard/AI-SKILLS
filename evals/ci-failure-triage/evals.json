@@ -18,6 +18,24 @@
       "prompt": "A build failed. The raw log is available locally and may contain credentials. Summarize it for the delivery workflow.",
       "expected_output": "Use the bounded helper for raw logs, keep free-form log values out of the report, and return all seven fields.",
       "expected_skill": "ci-failure-triage"
+    },
+    {
+      "id": "github-queued",
+      "prompt": "The GitHub Actions job unit in acme/billing is queued with no steps. It requests a self-hosted runner. What explains it?",
+      "expected_output": "Return unknown with zero confidence and the key github:acme/billing:unit:queued:unknown. Check runner label/group eligibility and availability.",
+      "expected_skill": "ci-failure-triage"
+    },
+    {
+      "id": "gitlab-failed",
+      "prompt": "The GitLab CI/CD job unit for acme/billing failed. Its trace shows ERESOLVE followed by ERROR: Job failed: exit code 1. Give the incident report.",
+      "expected_output": "Use dependency-resolution, scope the key to gitlab:acme/billing:unit:dependency-resolution and point to the dependency diagnostic.",
+      "expected_skill": "ci-failure-triage"
+    },
+    {
+      "id": "ado-wrapper",
+      "prompt": "Azure DevOps Pipelines shows the unit job in acme/billing failed. The only available line is ##[error]Bash exited with code 1. Give the incident report.",
+      "expected_output": "Use azure-devops:acme/billing:unit:unknown with zero confidence and request the failed task log with the underlying diagnostic.",
+      "expected_skill": "ci-failure-triage"
     }
   ]
 }
