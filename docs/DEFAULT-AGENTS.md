@@ -17,6 +17,8 @@ Choose the role by the result you want. Each profile packages its named skills, 
 
 For an outage, start with `sre`. It can follow the investigation from the first alert to a recovery decision. A CI failure on its own goes to `ci-triage`. When a service needs a change, the on-call owner receives the proposed mitigation and recovery check. A separate authorized workflow executes it. For the underlying practices, see [Alerting on SLOs](https://sre.google/workbook/alerting-on-slos/) and [Incident response](https://sre.google/workbook/incident-response/).
 
+For a design that changes availability or disaster recovery, start with `spec-architect`. Give `sre` the candidate designs, revision, critical user journeys, approved targets and available drill or telemetry evidence. SRE compares options and returns gaps. The architect turns them into design decisions and acceptance criteria, and the service owner uses the same measures after rollout. A single-role host can carry the SRE assessment between invocations or have the architect apply the shared procedure directly. [Reliability design review](../skills/reliability-design-review/SKILL.md)
+
 The learning agents can use Work IQ, Glean, direct mail and IM connectors, PRs, trackers, transcripts, recordings and supplied exports. They work from whichever sources the requester can provide. Choose a project, consuming repository or personal destination during memory setup. The agent reads and preserves existing notes before proposing or making updates. [Memory setup](INSTALLATION.md#set-up-memory-where-you-use-the-skills)
 
 ## Evidence and action boundaries
@@ -25,7 +27,7 @@ Every role includes the same [enterprise architecture skill](../skills/enterpris
 
 | Roles | Local tool capabilities | Boundary for a task |
 | --- | --- | --- |
-| SRE | Read and search | Inspect scoped telemetry, changes and objectives. Return impact, mitigation options and recovery evidence to the on-call owner. |
+| SRE | Read and search | Inspect scoped telemetry, changes and objectives. Give the on-call owner incident findings and the architect evidence on availability, recovery and KPI risks. |
 | CI triage, deep review | Read and search | Inspect logs, revisions and callers. Return the diagnosis or findings. |
 | Rapid onboarding, deep learning, spec architect | Read, search and edit | Start with reads. Enable a scoped writer for the requested consumer memory or draft file only when the task calls for saving it. |
 | Verification, skill evaluator | Read, search and execute | Use an isolated, constrained test runner or supplied run evidence. Record checks that could not run. |
