@@ -596,7 +596,7 @@
       "aliases": [
         "design-reviews"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -635,12 +635,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from design-reviews to design-docs. Existing users install design-docs and remove the design-reviews folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Adds an optional EARS product specification with stable requirement IDs, observable acceptance criteria and a worked handoff to the technical design.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/design-docs",
-      "fileCount": 3,
-      "uncompressedBytes": 22818,
-      "contentSha256": "2bb498943c411924a4859c6547ee6fb23965a42ba01848f5a1b3ea362997df56"
+      "fileCount": 4,
+      "uncompressedBytes": 25192,
+      "contentSha256": "653b9baefb3095fe439b7c11d828a980a54f183033eca8dc42ea4c5cfb1d95d7"
     },
     {
       "name": "deslop",
