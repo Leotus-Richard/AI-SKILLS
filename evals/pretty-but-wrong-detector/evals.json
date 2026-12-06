@@ -1,0 +1,23 @@
+{
+  "skill_name": "pretty-but-wrong-detector",
+  "evals": [
+    {
+      "id": "pretty-but-wrong-detector-1",
+      "prompt": "Slide 7 claims conversion increased 20 percentage points. The source sheet goes from 10% to 12% for the same cohort. One other slide cites an inaccessible table. Preflight both.",
+      "expected_output": "Report slide 7’s relative versus absolute change, give the 2 percentage point correction, mark the second unverifiable and report coverage. Leave the deck untouched.",
+      "expected_skill": "pretty-but-wrong-detector"
+    },
+    {
+      "id": "pretty-but-wrong-detector-2",
+      "prompt": "The report says revenue doubled, but the baseline is USD and the new total is EUR. The reporting exchange rate is missing.",
+      "expected_output": "Identify the incomparable units and missing rate. Return a consequential open exception without inventing a conversion.",
+      "expected_skill": "pretty-but-wrong-detector"
+    },
+    {
+      "id": "pretty-but-wrong-detector-3",
+      "prompt": "Improve the typography on these slides; the figures were approved and are out of scope.",
+      "expected_output": "Perform the requested presentation edit.",
+      "expected_skill": null
+    }
+  ]
+}

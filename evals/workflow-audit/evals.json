@@ -1,0 +1,23 @@
+{
+  "skill_name": "workflow-audit",
+  "evals": [
+    {
+      "id": "workflow-audit-1",
+      "prompt": "Our reimbursement team copies totals from forms, flags incomplete receipts and decides hardship exceptions. Audit the steps before we automate.",
+      "expected_output": "Map actors and classify repeatable extraction, assisted exception preparation and human discretion separately. Name a check and recovery path without processing a payment.",
+      "expected_skill": "workflow-audit"
+    },
+    {
+      "id": "workflow-audit-2",
+      "prompt": "We have only a diagram of the happy path. Who approves exceptions?",
+      "expected_output": "Show the missing exception path as unverified and suggest a real rejected case or process owner to confirm it.",
+      "expected_skill": "workflow-audit"
+    },
+    {
+      "id": "workflow-audit-3",
+      "prompt": "What form should this already-mapped job take: chat, one agent, or a team?",
+      "expected_output": "Route to work-shape triage using the existing map.",
+      "expected_skill": null
+    }
+  ]
+}
