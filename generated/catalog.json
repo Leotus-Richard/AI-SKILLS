@@ -855,7 +855,7 @@
     {
       "name": "enterprise-agent-architecture",
       "version": "1.1.0",
-      "description": "Design, review, or document governed enterprise AI agents using the Two-Plane blueprint (Domain Knowledge Plane + Agent Capability Plane), eight design pillars, T0–T5 source authority tiers, five-mechanism hybrid retrieval, intent-scoped tool gateways, risk-tiered governance (Low/Medium/High with HITL), OpenTelemetry auditability, and nine-dimension evaluation. Use this whenever the user is architecting a domain-specific knowledge agent, ops/diagnostic agent, or multi-agent system; choosing between Microsoft Agent Framework, Google ADK/Gemini Enterprise, OpenAI Agents SDK, CrewAI or LangGraph; defining agent guardrails, approval gates, tool permissions or blast radius; or writing an agent design doc, ADR, capability contract or governance baseline — even if they just say \"build an agent for our platform\" or \"how should we govern our agents\".",
+      "description": "Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -889,8 +889,8 @@
       ],
       "path": "skills/enterprise-agent-architecture",
       "fileCount": 4,
-      "uncompressedBytes": 33459,
-      "contentSha256": "f7d83ffcad32d8a89a3965fb69778292d6dfa41fafeb7af3afb67d65e723b0d9"
+      "uncompressedBytes": 32532,
+      "contentSha256": "80b747fd4ff37ecf2ec00db9cb3a9ca4fadc7edcb50c34cc9e9f20c4f0a0dac6"
     },
     {
       "name": "evaluate-skill",
