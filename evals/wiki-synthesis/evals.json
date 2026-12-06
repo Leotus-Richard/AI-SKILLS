@@ -1,0 +1,23 @@
+{
+  "skill_name": "wiki-synthesis",
+  "evals": [
+    {
+      "id": "wiki-synthesis-1",
+      "prompt": "Draft a team wiki entry from approved ADR-8 (automatic retries reuse an ID for 48 hours), an email quoting ADR-8 and chat proposing 72 hours. Rollout is unknown.",
+      "expected_output": "Draft a structured entry, cite ADR-8 once for the rule, and distinguish the suggested change and unknown rollout. Do not publish it.",
+      "expected_skill": "wiki-synthesis"
+    },
+    {
+      "id": "wiki-synthesis-2",
+      "prompt": "Update only the scope section of this draft. A private recording contains a detail the page audience cannot access.",
+      "expected_output": "Retain unrelated content and omit or clearly qualify the restricted detail using audience-appropriate evidence.",
+      "expected_skill": "wiki-synthesis"
+    },
+    {
+      "id": "wiki-synthesis-3",
+      "prompt": "Find which inaccessible production source would settle a disputed quota in this plan.",
+      "expected_output": "Use investigation to resolve the evidence gap.",
+      "expected_skill": null
+    }
+  ]
+}

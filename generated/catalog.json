@@ -457,6 +457,36 @@
       "contentSha256": "b38f37f041e9ae80739b286ea4b418eb227d1125dbeae6aa1d9bca9d94971ff0"
     },
     {
+      "name": "dark-code-audit",
+      "version": "1.0.0",
+      "description": "Use before a refactor or risk review to rank poorly understood code by blast radius and obscurity, with evidence for ownership, coverage and unknowns.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "how-it-works"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Ranks code paths by separate blast-radius and obscurity evidence, marks coverage gaps and recommends a read-only audit handoff.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/dark-code-audit",
+      "fileCount": 3,
+      "uncompressedBytes": 14294,
+      "contentSha256": "a3b70867c20a239499c63a463fdb4a226f8a3a3c4f59c710d9c72fa857e3ff8f"
+    },
+    {
       "name": "dealing-with-ambiguity",
       "version": "1.1.1",
       "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts.",
@@ -923,6 +953,34 @@
       "contentSha256": "80bca881cb8b715441e8bad9b483fd2fc7a8f88c0f9e8b6ee881c88d4e4ffc61"
     },
     {
+      "name": "evidence-grounded-investigation",
+      "version": "1.0.0",
+      "description": "Use to test draft claims against primary evidence across systems, reconcile conflicting sources and size new work against verified prior art.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Returns a provenance-graded claim ledger, draft corrections, prior-art reuse decisions and evidenced blocking relationships while preserving scope and access gaps.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/evidence-grounded-investigation",
+      "fileCount": 3,
+      "uncompressedBytes": 15817,
+      "contentSha256": "83d67fd77931dde44889a2e5ba1799b5dc14f6efb26cab86f65c8c92533594c1"
+    },
+    {
       "name": "git-commit-discipline",
       "version": "1.0.0",
       "description": "Stage and commit changes as small, safe, single-purpose git commits. Use when asked to commit changes, stage files, write a commit message or split mixed work into commits, and when committing at checkpoints during implementation. Covers explicit file staging (never git add -A or git add .), the user's own git identity with no agent author or AI co-author trailer, separate commits for formatting, dependency bumps, refactors and behavior changes, commit-message convention detection (CONTRIBUTING.md, then commitlint, then recent history), default-branch protection, a staged-content guard for secrets, debug code, large binaries and build output, no hook bypass or silent history rewrite, and local commits made on the agent's own initiative, with nothing pushed before the user approves it. Not for creating a pull request, resolving a merge conflict or tagging a release.",
@@ -1139,6 +1197,34 @@
       "fileCount": 6,
       "uncompressedBytes": 16338,
       "contentSha256": "c1a05f296280bb9e61c047ad49547ca8cc91eb7b62f7e7e5ca539b662107d890"
+    },
+    {
+      "name": "judge-prompt-writer",
+      "version": "1.0.0",
+      "description": "Use to write a reusable judge prompt with observable scoring criteria, anchored examples, a machine-readable verdict and a human calibration plan.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/judge-prompt-writer",
+      "fileCount": 3,
+      "uncompressedBytes": 14261,
+      "contentSha256": "e9688b7fc9558d0abb4a961e77a2798ef2cac9a3c1a5500156afde9f9e8d39dd"
     },
     {
       "name": "maintain-verification-skill",
@@ -1409,6 +1495,36 @@
       "fileCount": 3,
       "uncompressedBytes": 22153,
       "contentSha256": "9e31d738ffe1275da61052d6120eef134caf5bca52e78db78e8254b4471e1c3f"
+    },
+    {
+      "name": "pretty-but-wrong-detector",
+      "version": "1.0.0",
+      "description": "Use before sending a deck, report or spreadsheet to check its numbers and factual claims against source data and rank consequential discrepancies.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "evidence-grounded-investigation"
+      ],
+      "related": [],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Rechecks the claims and numbers of a supplied report or deck with the required claim-ledger procedure and returns consequence-ranked findings without editing it.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/pretty-but-wrong-detector",
+      "fileCount": 3,
+      "uncompressedBytes": 14088,
+      "contentSha256": "125ced25ab000f961d9192bf9b43510a19c1ffab0dd46a8d6e1f8979aa124ffb"
     },
     {
       "name": "principle-attack-the-premise",
@@ -3988,6 +4104,101 @@
       "fileCount": 6,
       "uncompressedBytes": 57705,
       "contentSha256": "378449854512cc775004a0de11232ef73b504dacad8dd602650b97771de64b69"
+    },
+    {
+      "name": "wiki-synthesis",
+      "aliases": [
+        "wiki-synthesis-agent"
+      ],
+      "version": "1.0.0",
+      "description": "Use to turn scattered source material into a cited wiki entry for a defined audience, including canonical facts, unresolved conflicts and gaps.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "evidence-grounded-investigation"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Drafts or updates a single cited wiki entry and gap list from deduplicated audience-appropriate sources.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/wiki-synthesis",
+      "fileCount": 3,
+      "uncompressedBytes": 14118,
+      "contentSha256": "9bbf8b073e325f13eb81595bb406b93db02b11b20e62f5611b6b3b2613cc8c9e"
+    },
+    {
+      "name": "work-shape-triage",
+      "version": "1.0.0",
+      "description": "Use to decide whether work belongs in chat, an agent, an agent team or a simpler process, and which recurring automation is worth building first.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "enterprise-agent-architecture",
+        "orchestrate",
+        "workflow-audit"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Returns a chat, single-agent, team or don’t-build recommendation using four estimates, recurrence, value, review cost and an acceptance check.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/work-shape-triage",
+      "fileCount": 4,
+      "uncompressedBytes": 19530,
+      "contentSha256": "552ff0c9d62b10164c917e5feed96923ffc3da79f58a4e05752fbdf4002b3d6b"
+    },
+    {
+      "name": "workflow-audit",
+      "version": "1.0.0",
+      "description": "Use before automating an existing workflow to classify each step as automate, assist or keep human and recommend a bounded pilot.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "work-shape-triage"
+      ],
+      "provenance": {
+        "kind": "user-supplied",
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Maps steps and exceptions, classifies each as automate, assist or keep human, and returns a bounded pilot with a check and owner.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/workflow-audit",
+      "fileCount": 3,
+      "uncompressedBytes": 14324,
+      "contentSha256": "250bcb6f65649cf36a2134d1dda624a36f55583b4fa189543eca261423958f9d"
     },
     {
       "name": "workplace-evidence",
