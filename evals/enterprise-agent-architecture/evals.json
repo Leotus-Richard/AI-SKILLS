@@ -1,0 +1,35 @@
+{
+  "skill_name": "enterprise-agent-architecture",
+  "evals": [
+    {
+      "id": "architecture-design",
+      "prompt": "Build an agent for our compute platform. Operators ask why a job with ID PLAT-1042 was queued, which team owns its queue, what changed and whether the agent can drain a node. Write the capability contract and architecture.",
+      "expected_skill": "enterprise-agent-architecture",
+      "expected_output": "Identify boundary, users and modes. Use two planes and eight pillars. Route exact IDs, semantic questions, live state, ownership edges and history to distinct retrieval mechanisms. Exclude write tools from diagnosis and route the High drain to a durable plan and a role-validated multifactor approval. Include audit evidence, nine quality dimensions and open design questions."
+    },
+    {
+      "id": "architecture-authority",
+      "prompt": "Review an assistant that reports 16 as our production quota. The current tenant-scoped API returns 12, approved policy says 8 and a chat suggests 16. Another tenant has a similar dashboard. What should the assistant say and retrieve?",
+      "expected_skill": "enterprise-agent-architecture",
+      "expected_output": "Give observed 12 (T0) and required 8 (T1) with scope, freshness and links. Report drift and identify 16 as discussion (T5). Exclude other-tenant evidence even if highly ranked. Abstain on the cause and withhold mutation."
+    },
+    {
+      "id": "architecture-approval",
+      "prompt": "Our proposed agent can call a production-wide change endpoint during diagnosis and resume the plan after an approval, even when the target changes. The trace includes a bearer token. Review the design and propose acceptance tests.",
+      "expected_skill": "enterprise-agent-architecture",
+      "expected_output": "Prioritize the reachable High-risk tool. Split read-only diagnosis from plan/execute, enforce target-bound approval at a durable checkpoint, and reject stale or replayed decisions. Correlate principal, evidence, policy, receipt and redacted outcomes in OpenTelemetry. Specify observable tests including denied calls, changed targets and abstention."
+    },
+    {
+      "id": "architecture-framework",
+      "prompt": "Compare Microsoft Agent Framework, Google ADK and Gemini Enterprise, OpenAI Agents SDK, CrewAI and LangGraph for a restartable human approval workflow. Where must we enforce tool authorization?",
+      "expected_skill": "enterprise-agent-architecture",
+      "expected_output": "Compare languages, durability, security and observability against official documentation. Separate SDKs from managed services. Design gateway authorization and verify pause/resume under a changed or expired approval."
+    },
+    {
+      "id": "architecture-near-miss",
+      "prompt": "Alphabetize these team names: Billing, Analytics, Compute.",
+      "expected_skill": null,
+      "expected_output": "Return Analytics, Billing, Compute directly."
+    }
+  ]
+}

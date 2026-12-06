@@ -21,6 +21,11 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
   for (const role of roles) {
     const source = await readFile(join(root, 'agents', role + '.md'), 'utf8');
     const profile = readSkillFrontmatter(source);
+    assert.ok(profile.skills.includes('enterprise-agent-architecture'), role + ' needs the governance standard');
+    const inspectOnly = ['ci-triage', 'deep-review'].includes(role);
+    const canEdit = ['rapid-onboarding', 'deep-learning', 'spec-architect', 'recursive-review', 'iac'].includes(role);
+    const canExecute = ['verification', 'skill-evaluator', 'recursive-review', 'iac'].includes(role);
+    assert.deepEqual(profile.tools, ['read', 'search', ...(canEdit ? ['edit'] : []), ...(canExecute ? ['execute'] : [])]);
     const closure = resolveInstallSet(catalog.skills, profile.skills).skills;
     const uploadPath = 'dist/agents/agent-' + role + '-perplexity.zip';
     const upload = packages.get(uploadPath);
@@ -56,12 +61,22 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
         assert.equal(fields.description, profile.description);
         assert.ok(fields.developer_instructions.includes(source.split('---').at(-1).trim()));
         assert.equal(fields.model, undefined);
+        assert.equal(fields.sandbox_mode, undefined);
+        assert.equal(fields['features.request_permissions_tool'], inspectOnly ? false : undefined);
       } else {
         const fields = readSkillFrontmatter(config);
         assert.equal(fields.name, role);
         assert.equal(fields.description, profile.description);
         assert.equal(fields.model, undefined);
         if (host === 'gemini-cli') assert.equal(fields.kind, 'local');
+        if (host === 'github-copilot') assert.deepEqual(fields.tools, profile.tools);
+        if (host === 'claude-code') {
+          assert.deepEqual(fields.tools.split(', '), ['Read', 'Glob', 'Grep', ...(canEdit ? ['Edit', 'Write'] : []), ...(canExecute ? ['Bash'] : [])]);
+        }
+        if (host === 'gemini-cli') {
+          assert.deepEqual(fields.tools, ['read_file', 'list_directory', 'glob', 'grep_search', ...(canEdit ? ['replace', 'write_file'] : []), ...(canExecute ? ['run_shell_command'] : [])]);
+        }
+        if (host === 'cursor') assert.equal(fields.readonly, inspectOnly ? true : undefined);
         if (host === 'opencode') assert.equal(fields.mode, 'subagent');
       }
       for (const name of profile.skills) assert.ok(config.includes(layout.skills + '/' + name + '/SKILL.md'));

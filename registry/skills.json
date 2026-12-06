@@ -905,6 +905,12 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged."
+        },
+        {
+          "version": "1.1.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit."
         }
       ],
       "evaluations": []
