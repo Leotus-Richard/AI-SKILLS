@@ -46,6 +46,18 @@ npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill adversarial-review -
 
 Copies do not change when you edit the repository checkout; update installed skills deliberately. Avoid `--all` unless you intend to select every skill and every available agent. The external [CLI command reference](https://github.com/vercel-labs/skills/blob/v1.7.4/docs/commands.md#skills-add) defines source formats, flags, authentication, and installation methods.
 
+## Set up memory where you use the skills
+
+After installing a learning skill, open the project you want to learn and choose where its knowledge should live. Use a project folder for a working notebook, a path such as `docs/memory.md` in the consuming repository for team-reviewed standards, or a project-specific `memory.md` in your personal notes for private learning. Choose the destination based on who should be able to read it. Skill installation scope (`--global` or project) is independent of that choice.
+
+Give the agent this setup prompt, filling in the project and destination:
+
+> Set up project memory for **[project]** at **[chosen destination]/memory.md**. Read the file if it exists and preserve its structure and my notes. If it is missing, initialize it there with the project name and sections for goals, how the system works, standards and exceptions, decisions, and open questions. Add only what we can support. At the end, tell me the exact path.
+
+For future sessions, put the chosen path in the consuming project's agent instructions or in your **personal** instructions for that project. A team instruction can point to a shared repository-relative path. Keep a pointer to personal notes in your own settings. The Skills CLI installs the skill package. The setup prompt is a separate step run by the agent in the destination you choose.
+
+Ask the agent to read that file before a learning task, check relevant entries against current sources, and update it with newly confirmed knowledge. Give each standard its scope, evidence link or file path, and last-verified date. Label an observed convention or open question explicitly. When evidence changes, revise the affected entry and keep any useful decision history. Store only material appropriate for the destination’s readers. If the host cannot write there, it can return a proposed edit for you to save.
+
 ## Skills that require other skills
 
 You can install any one skill by itself, and most need nothing else. A few send the agent to another skill for part of their job. They list it under `requires` in `registry/skills.json`, and the [catalog](CATALOG.md#dependencies) shows each skill's requirements with a ready-made command.
