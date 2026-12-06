@@ -61,6 +61,8 @@ npm run --silent agents:run -- --provider perplexity --model "$MODEL_ID" --agent
 
 The runner sends the task text, role or skill instructions, bundled dependency instructions and packaged output schemas. Its stdout is the model’s answer. Supply relevant reference excerpts or log evidence along with the task. Use a tool-enabled host for repository edits, running checks, reading workplace connectors or saving memory. In an existing integration, extract `ai-agents-portable.zip`, pass `prompts/<role>.md` as instructions and expose the enclosed `skills/` files to your own agent tools.
 
+For other hosted base models, select `openai-compatible`, set the model ID and supply that provider’s key as `OPENAI_COMPATIBLE_API_KEY`. Examples of published base URLs include `https://api.deepseek.com` for DeepSeek, `https://api.mistral.ai/openai/v1` for Mistral’s compatibility preview and `https://api.x.ai/v1` for xAI models with Chat Completions support. These routes use the same adapter exercised against LM Studio. [DeepSeek API](https://api-docs.deepseek.com/) · [Mistral Chat Completions](https://docs.mistral.ai/inference/conversations/chat-completion) · [xAI endpoints](https://docs.x.ai/developers/pricing)
+
 OpenCode also supports selecting providers such as Azure OpenAI, Amazon Bedrock and Google Vertex AI with its own authentication and model selector. These integrations run through OpenCode. Provider availability, model IDs, context limits and tools depend on the account and host. [OpenCode providers](https://opencode.ai/docs/providers/)
 
 ## Check an installation
