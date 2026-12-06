@@ -255,8 +255,8 @@
     },
     {
       "name": "ci-failure-triage",
-      "version": "1.2.0",
-      "description": "Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures.",
+      "version": "1.3.0",
+      "description": "Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -286,12 +286,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Produces a deterministic seven-field CI report from local logs with stable keys, conservative handling of conflicting signals, and a manual-inspection fallback.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Locates failed-job evidence and diagnoses queue issues across GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines. Optional provider and queue inputs distinguish incidents while preserving legacy log-only reports.",
+          "version": "1.3.0"
         }
       ],
       "path": "skills/ci-failure-triage",
       "fileCount": 6,
-      "uncompressedBytes": 20490,
-      "contentSha256": "eb57b9a53c41ba37eb5fe931fa73da9a7877841697867a8d49837f9fa030f11c"
+      "uncompressedBytes": 24390,
+      "contentSha256": "16a0900cea6635676562f080ba288311e85dd0d6bddb27081e7238c25e35e8f4"
     },
     {
       "name": "commit-workflow",

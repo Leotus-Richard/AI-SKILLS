@@ -77,7 +77,7 @@ This repository contains **68 skills**. Each Perplexity upload archive contains 
 | --- | --- | --- | --- |
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.1 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
-| [ci-failure-triage](../skills/ci-failure-triage/SKILL.md) | 1.2.0 | Apache-2.0 | Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures. |
+| [ci-failure-triage](../skills/ci-failure-triage/SKILL.md) | 1.3.0 | Apache-2.0 | Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.1 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-docs](../skills/design-docs/SKILL.md) | 2.2.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
@@ -199,7 +199,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **agent-workflow-graphs** 2.0.0: not yet tested with a model
 - **agile-work-hierarchy** 1.2.1: not yet tested with a model
 - **bug-report** 1.0.1: not yet tested with a model
-- **ci-failure-triage** 1.2.0: not yet tested with a model
+- **ci-failure-triage** 1.3.0: not yet tested with a model
 - **commit-workflow** 1.4.0: not yet tested with a model
 - **create-verification-skill** 3.2.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
@@ -304,6 +304,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### ci-failure-triage
 
+- **1.3.0** (2026-12-05, minor): Locates failed-job evidence and diagnoses queue issues across GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines. Optional provider and queue inputs distinguish incidents while preserving legacy log-only reports.
 - **1.2.0** (2026-12-05, minor): Produces a deterministic seven-field CI report from local logs with stable keys, conservative handling of conflicting signals, and a manual-inspection fallback.
 - **1.1.0** (2026-12-05, minor): Adds bounded head and tail signal extraction from a local log file, with fixed diagnostic classes and byte offsets so message contents stay local.
 - **1.0.0** (2026-12-05, initial): Classifies sanitized CI evidence into a seven-field JSON diagnosis with a stable repository/job/error-class key and a manual fallback for inconclusive inputs.
