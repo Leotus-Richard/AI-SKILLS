@@ -81,9 +81,10 @@ test('runner loads selected role or skill and includes bundled requirements', as
   await writeFile(join(root, 'dist/perplexity/check.zip'), zipSync({
     'SKILL.md': strToU8('check body'), 'required-skills/walk/walk.md': strToU8('walk body'),
     'required-skills/walk/SOURCE.md': strToU8('metadata'),
+    'references/test-schema.json': strToU8('{"type":"object"}'),
   }));
   assert.equal(await loadInstructions({ agent: 'review' }, root), 'review body');
-  assert.equal(await loadInstructions({ skill: 'check' }, root), 'check body\n\nwalk body');
+  assert.equal(await loadInstructions({ skill: 'check' }, root), 'check body\n\nwalk body\n\n{"type":"object"}');
   await assert.rejects(loadInstructions({ agent: 'missing' }, root), /Unknown agent/);
   await assert.rejects(loadInstructions({ agent: '../outside' }, root), /Select/);
   await assert.rejects(loadInstructions({ agent: 'review', skill: 'check' }, root), /Select/);

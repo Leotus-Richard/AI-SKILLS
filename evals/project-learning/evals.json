@@ -12,6 +12,12 @@
       "prompt": "A system graph is stale and a private architecture recording is unavailable. Update only the relevant section of my existing personal project guide.",
       "expected_output": "Check current sources, identify the coverage gap and preserve existing notes and audience.",
       "expected_skill": "project-learning"
+    },
+    {
+      "id": "project-learning-3",
+      "prompt": "Explain the vanishing-gradient problem when training deep neural networks.",
+      "expected_output": "Answer the machine-learning question directly. Project goals, codebase walkthrough and standards registration are unrelated.",
+      "expected_skill": null
     }
   ]
 }

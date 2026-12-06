@@ -12,6 +12,12 @@
       "prompt": "A skill passed the scanner, lint and schema checks. Does it help the agent?",
       "expected_output": "Separate static evidence from behavioral evidence and describe a matched trial.",
       "expected_skill": "evaluate-skill"
+    },
+    {
+      "id": "evaluate-skill-3",
+      "prompt": "Write a concise description for my existing CSV export skill.",
+      "expected_output": "Provide a description focused on the requested task and trigger.",
+      "expected_skill": null
     }
   ]
 }

@@ -12,6 +12,12 @@
       "prompt": "The proposed root validates locally but the remote backend cannot be reached. Can I claim the plan is clean?",
       "expected_output": "Report static validation separately and mark the actual plan unavailable.",
       "expected_skill": "terraform-changes"
+    },
+    {
+      "id": "terraform-changes-3",
+      "prompt": "I only need to change a Bicep module parameter. This stack has no Terraform files or state.",
+      "expected_output": "Use the Azure Bicep workflow for this target.",
+      "expected_skill": null
     }
   ]
 }

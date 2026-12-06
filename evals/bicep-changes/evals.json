@@ -12,6 +12,12 @@
       "prompt": "The Bicep template builds but there is no identity available for subscription what-if. Summarize the change.",
       "expected_output": "Give the local build result and make the missing preview explicit.",
       "expected_skill": "bicep-changes"
+    },
+    {
+      "id": "bicep-changes-3",
+      "prompt": "The AWS infrastructure in question is owned entirely by a Terraform root. Review its plan.",
+      "expected_output": "Review the Terraform plan using the owning stack’s workflow.",
+      "expected_skill": null
     }
   ]
 }

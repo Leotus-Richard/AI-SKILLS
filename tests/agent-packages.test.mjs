@@ -39,7 +39,9 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
         const uploadFile = file.path === 'SKILL.md' ? name + '.md' : file.path;
         assert.deepEqual(Buffer.from(upload['required-skills/' + name + '/' + uploadFile]), file.bytes);
         assert.deepEqual(Buffer.from(portable['skills/' + name + '/' + file.path]), file.bytes);
-        if (file.path === 'SKILL.md') assert.ok(prompt.includes(file.bytes.toString('utf8')));
+        if (file.path === 'SKILL.md' || file.path.endsWith('-schema.json')) {
+          assert.ok(prompt.includes(file.bytes.toString('utf8')));
+        }
       }
     }
     for (const [host, layout] of Object.entries(PROJECT_HOSTS)) {
