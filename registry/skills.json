@@ -523,6 +523,28 @@
       "evaluations": []
     },
     {
+      "name": "dark-code-audit",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "related": [
+        "how-it-works"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Ranks code paths by separate blast-radius and obscurity evidence, marks coverage gaps and recommends a read-only audit handoff."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "dealing-with-ambiguity",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -882,6 +904,25 @@
       "evaluations": []
     },
     {
+      "name": "evidence-grounded-investigation",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Returns a provenance-graded claim ledger, draft corrections, prior-art reuse decisions and evidenced blocking relationships while preserving scope and access gaps."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "git-commit-discipline",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -1066,6 +1107,25 @@
       "related": [
         "deep-learning"
       ]
+    },
+    {
+      "name": "judge-prompt-writer",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status."
+        }
+      ],
+      "evaluations": []
     },
     {
       "name": "maintain-verification-skill",
@@ -1325,6 +1385,28 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "Names adversarial-review (formerly interrogate), design-docs (formerly design-reviews) by their new names. Behavior is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "pretty-but-wrong-detector",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "requires": [
+        "evidence-grounded-investigation"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Rechecks the claims and numbers of a supplied report or deck with the required claim-ledger procedure and returns consequence-ranked findings without editing it."
         }
       ],
       "evaluations": []
@@ -3411,6 +3493,77 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "wiki-synthesis",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "aliases": [
+        "wiki-synthesis-agent"
+      ],
+      "related": [
+        "evidence-grounded-investigation"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Drafts or updates a single cited wiki entry and gap list from deduplicated audience-appropriate sources."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "work-shape-triage",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "related": [
+        "workflow-audit",
+        "orchestrate",
+        "enterprise-agent-architecture"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Returns a chat, single-agent, team or don’t-build recommendation using four estimates, recurrence, value, review cost and an acceptance check."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "workflow-audit",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "user-supplied",
+        "urls": [],
+        "notes": "Repository owner’s supplied workflow export. See SOURCE.md for its title, content hash and adaptation."
+      },
+      "related": [
+        "work-shape-triage"
+      ],
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Maps steps and exceptions, classifies each as automate, assist or keep human, and returns a bounded pilot with a check and owner."
         }
       ],
       "evaluations": []
