@@ -1,0 +1,39 @@
+[
+  {
+    "id": "exact",
+    "question": "What delay did PAY-417 establish?",
+    "lexical": "PAY-417",
+    "semantic": "intent: Find the active decision on payment retry delay\nlex: PAY-417",
+    "expected": {
+      "file": "renewals.md",
+      "line": 4
+    }
+  },
+  {
+    "id": "paraphrase",
+    "question": "Who takes over if charging the customer twice does not work?",
+    "lexical": "charging",
+    "semantic": "intent: Find who handles a second failed charge on a subscription\nlex: payment failure\nvec: who handles an invoice after a second unsuccessful charge?",
+    "expected": {
+      "file": "renewals.md",
+      "line": 5
+    }
+  },
+  {
+    "id": "superseded",
+    "question": "Which renewal delay applies today?",
+    "lexical": "renewal",
+    "semantic": "intent: Find the accepted renewal delay and avoid the superseded pilot decision\nlex: renewal delay\nvec: current waiting interval before attempting payment again",
+    "expected": {
+      "file": "renewals.md",
+      "line": 4
+    }
+  },
+  {
+    "id": "absent",
+    "question": "Which SMS provider was approved for renewal reminders?",
+    "lexical": "SMS provider",
+    "semantic": "intent: Find any approved messaging provider for renewal reminders\nlex: SMS provider\nvec: which messaging service sends customer reminders?",
+    "expected": null
+  }
+]
