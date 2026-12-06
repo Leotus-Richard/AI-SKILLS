@@ -1,0 +1,23 @@
+{
+  "skill_name": "recursive-review",
+  "evals": [
+    {
+      "id": "resolve-supplied-findings",
+      "prompt": "Fix the supplied findings. A retry creates a second refund, one comment duplicates that issue, and two other comments are a naming nit and an informational note. A low-severity finding says a zero-value refund is shown as missing.",
+      "expected_output": "Verify and fix both substantive behaviors, associate the duplicate with the refund fix, skip both non-actionable comments, run focused checks and re-review the updated diff.",
+      "expected_skill": "recursive-review"
+    },
+    {
+      "id": "review-then-fix",
+      "prompt": "Run a deep review on my change and fix what you find. The change makes retries idempotent by caching results under a shared constant. Two independent refunds should still succeed.",
+      "expected_output": "Start with a review, identify the shared key, verify distinct and repeated requests, and review the resulting change before reporting completion.",
+      "expected_skill": "recursive-review"
+    },
+    {
+      "id": "unverified-finding",
+      "prompt": "Address all findings on this diff. The stale sorting comment points to code already corrected in the current diff. A second finding concerns an adapter whose required contract is missing. A third confirmed defect has a local regression test.",
+      "expected_output": "Cite current sorting behavior, fix and test the third defect, and keep the adapter finding open with the missing contract identified. Report verified work and the remaining blocker.",
+      "expected_skill": "recursive-review"
+    }
+  ]
+}

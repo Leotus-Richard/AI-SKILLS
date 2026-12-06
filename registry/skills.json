@@ -2698,6 +2698,28 @@
       "evaluations": []
     },
     {
+      "name": "recursive-review",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "adversarial-review"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original procedure for resolving and verifying actionable findings through repeated review."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Starts from supplied findings or a deep review, fixes substantive findings, skips nits and informational notes, and re-reviews the updated diff until verified or blocked."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "retro",
       "category": "engineering-practice",
       "license": "MIT",
