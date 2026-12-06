@@ -1,81 +1,14 @@
-import { createHash } from 'node:crypto';
 import { lstat, readdir, writeFile } from 'node:fs/promises';
 import { basename, join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { zipSync } from 'fflate';
+import { createPerplexityArchive, deterministicZip, digest, PERPLEXITY_LIMITS } from './archives.mjs';
+import { createAgentOutputs } from './build-agents.mjs';
+export { createPerplexityArchive, ZIP_EPOCH, PERPLEXITY_LIMITS } from './archives.mjs';
 import {
-  collectSkillFiles, createCatalog, ensureSafeOutputDirectory, hashSkillFiles,
-  outputMatches, parseToolArguments, readSkillFrontmatter, renderCatalogMarkdown, serializeCatalog,
+  createCatalog, ensureSafeOutputDirectory,
+  outputMatches, parseToolArguments, renderCatalogMarkdown, serializeCatalog,
 } from './catalog.mjs';
-import { BUNDLE_DIRECTORY, requiredClosure } from './dependencies.mjs';
-
-export const PERPLEXITY_LIMITS = Object.freeze({ maxFiles: 100, maxArchiveBytes: 20_000_000, maxUncompressedBytes: 20_000_000 });
-export const ZIP_EPOCH = new Date(1980, 0, 1, 0, 0, 0);
-
-function digest(bytes) {
-  return createHash('sha256').update(bytes).digest('hex');
-}
-
-function deterministicZip(files) {
-  const entries = Object.create(null);
-  for (const file of [...files].sort((a, b) => a.path < b.path ? -1 : a.path > b.path ? 1 : 0)) {
-    entries[file.path] = [new Uint8Array(file.bytes), { mtime: ZIP_EPOCH }];
-  }
-  return Buffer.from(zipSync(entries, { level: 9, mtime: ZIP_EPOCH }));
-}
-
-// An uploaded skill cannot install another, so the skills it requires travel inside its ZIP:
-// each under required-skills/<name>/, with its SKILL.md renamed <name>.md so the archive keeps
-// one entrypoint, and a generated section in the root SKILL.md saying where they are.
-async function bundleRequiredSkills(files, main, requires) {
-  const lines = [
-    '', '## Bundled required skills', '',
-    'This upload includes the skills this one requires, because an uploaded skill cannot install another. ' +
-    'When the text names one of them and it is not installed, read its bundled copy:', '',
-  ];
-  for (const dependency of requires) {
-    const entrypoint = `${dependency.name}.md`;
-    for (const file of await collectSkillFiles(dependency.directory)) {
-      if (file.path === entrypoint) throw new Error(`Cannot bundle ${dependency.name}: it already has a root ${entrypoint}`);
-      if (file.path.endsWith('.md') && /\]\((?![a-z][a-z0-9+.-]*:)(?:[^)\s]*\/)?SKILL\.md(?:#[^)\s]*)?\)/iu.test(file.bytes.toString('utf8'))) {
-        throw new Error(`Cannot bundle ${dependency.name}: ${file.path} links to SKILL.md, which is renamed in an upload ZIP`);
-      }
-      const path = file.path === 'SKILL.md' ? entrypoint : file.path;
-      files.push({ path: `${BUNDLE_DIRECTORY}/${dependency.name}/${path}`, bytes: file.bytes });
-    }
-    lines.push(`- \`${dependency.name}\`: \`${BUNDLE_DIRECTORY}/${dependency.name}/${entrypoint}\``);
-  }
-  main.bytes = Buffer.from(`${main.bytes.toString('utf8').trimEnd()}\n${lines.join('\n')}\n`);
-}
-
-// `requires` lists { name, directory } for every skill this one needs, directly or not.
-export async function createPerplexityArchive(skillDir, { limits = PERPLEXITY_LIMITS, requires = [] } = {}) {
-  const files = (await collectSkillFiles(skillDir)).map(file => ({ path: file.path, bytes: file.bytes }));
-  const main = files.find(file => file.path === 'SKILL.md');
-  if (!main) throw new Error(`Missing root SKILL.md: ${skillDir}`);
-  const metadata = readSkillFrontmatter(main.bytes.toString('utf8'), `${skillDir}/SKILL.md`);
-  if (requires.length) await bundleRequiredSkills(files, main, requires);
-  const uncompressedBytes = files.reduce((total, file) => total + file.bytes.length, 0);
-  if (files.length > limits.maxFiles) throw new Error(`Perplexity file limit exceeded for ${metadata.name}: ${files.length} > ${limits.maxFiles}`);
-  if (uncompressedBytes > limits.maxUncompressedBytes) throw new Error(`Perplexity extracted size limit exceeded for ${metadata.name}`);
-  const archive = deterministicZip(files);
-  if (archive.length > limits.maxArchiveBytes) throw new Error(`Perplexity archive size limit exceeded for ${metadata.name}`);
-  return {
-    name: metadata.name,
-    archive,
-    receipt: {
-      name: metadata.name,
-      file: `${metadata.name}.zip`,
-      sha256: digest(archive),
-      archiveBytes: archive.length,
-      uncompressedBytes,
-      fileCount: files.length,
-      requires: requires.map(dependency => dependency.name),
-      contentSha256: hashSkillFiles(files),
-      files: files.map(file => ({ path: file.path, bytes: file.bytes.length, sha256: digest(file.bytes) })),
-    },
-  };
-}
+import { requiredClosure } from './dependencies.mjs';
 
 export function renderCollectionReadme(count) {
   return [
@@ -87,8 +20,8 @@ export function renderCollectionReadme(count) {
   ].join('\n');
 }
 
-async function inspectExistingOutputs(repoRoot, expectedNames) {
-  const directory = join(repoRoot, 'dist', 'perplexity');
+async function inspectExistingOutputs(repoRoot, relativeDirectory, expectedNames) {
+  const directory = join(repoRoot, relativeDirectory);
   try {
     const info = await lstat(directory);
     if (info.isSymbolicLink() || !info.isDirectory()) throw new Error(`Build output must be a regular directory: ${directory}`);
@@ -97,7 +30,7 @@ async function inspectExistingOutputs(repoRoot, expectedNames) {
       const entry = await lstat(path);
       if (entry.isSymbolicLink() || !entry.isFile()) throw new Error(`Unexpected build output entry: ${path}`);
       if (!expectedNames.has(name)) {
-        throw new Error(`Unexpected or stale build output: dist/perplexity/${name}. Reconcile this file explicitly; the build does not delete it.`);
+        throw new Error(`Unexpected or stale build output: ${relativeDirectory}/${name}. Reconcile this file explicitly; the build does not delete it.`);
       }
     }
   } catch (error) {
@@ -108,6 +41,7 @@ async function inspectExistingOutputs(repoRoot, expectedNames) {
 export async function buildPerplexity(repoRoot, { check = false, collection = true } = {}) {
   const root = resolve(repoRoot);
   const catalog = await createCatalog(root);
+  const agentOutputs = await createAgentOutputs(root, catalog);
   const expected = new Set(['manifest.json', ...catalog.skills.map(skill => `${skill.name}.zip`)]);
   // Verify ancestor directories before inspecting or creating generated files.
   // Check mode never creates directories or files.
@@ -120,14 +54,17 @@ export async function buildPerplexity(repoRoot, { check = false, collection = tr
     }
   }
   try {
-    const allowed = new Set(['perplexity', 'SHA256SUMS', ...(collection ? ['ai-skills-perplexity-collection.zip'] : [])]);
+    const allowed = new Set(['perplexity', 'SHA256SUMS', ...(agentOutputs.length ? ['agents'] : []), ...(collection ? ['ai-skills-perplexity-collection.zip'] : [])]);
     for (const name of await readdir(join(root, 'dist'))) {
       if (!allowed.has(name)) throw new Error(`Unexpected or stale build output: dist/${name}. Reconcile this file explicitly; the build does not delete it.`);
     }
   } catch (error) {
     if (error.code !== 'ENOENT') throw error;
   }
-  await inspectExistingOutputs(root, expected);
+  await inspectExistingOutputs(root, 'dist/perplexity', expected);
+  if (agentOutputs.length) {
+    await inspectExistingOutputs(root, 'dist/agents', new Set(agentOutputs.map(file => basename(file.path))));
+  }
   const artifacts = [];
   const outputs = [];
   for (const skill of catalog.skills) {
@@ -156,6 +93,7 @@ export async function buildPerplexity(repoRoot, { check = false, collection = tr
     );
     outputs.push({ path: 'dist/ai-skills-perplexity-collection.zip', bytes: deterministicZip(collectionFiles) });
   }
+  outputs.push(...agentOutputs);
   const releaseNames = outputs.map(output => basename(output.path));
   if (new Set(releaseNames).size !== releaseNames.length) throw new Error('Release artifact basenames must be unique');
   const checksumText = [...outputs]
@@ -172,11 +110,12 @@ export async function buildPerplexity(repoRoot, { check = false, collection = tr
   if (check && changed.length) throw new Error(`Build drift: ${changed.join(', ')}. Run npm run build.`);
   if (!check) {
     await ensureSafeOutputDirectory(root, 'dist/perplexity');
+    if (agentOutputs.length) await ensureSafeOutputDirectory(root, 'dist/agents');
     for (const output of outputs) {
       if (changed.includes(output.path)) await writeFile(join(root, output.path), output.bytes);
     }
   }
-  return { catalog, manifest, changed, collectionPath: collection ? 'dist/ai-skills-perplexity-collection.zip' : null };
+  return { catalog, manifest, changed, agentPackageCount: agentOutputs.length, collectionPath: collection ? 'dist/ai-skills-perplexity-collection.zip' : null };
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
@@ -185,7 +124,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1]
     const { validateRepository } = await import('./validate.mjs');
     await validateRepository(options.root);
     const result = await buildPerplexity(options.root, options);
-    console.log(`Perplexity archives ${options.check ? 'verified' : 'built'}: ${result.manifest.artifacts.length} skills.`);
+    console.log(`Packages ${options.check ? 'verified' : 'built'}: ${result.manifest.artifacts.length} skills and ${result.agentPackageCount} agent archives.`);
   } catch (error) {
     console.error(error.message);
     process.exitCode = 1;

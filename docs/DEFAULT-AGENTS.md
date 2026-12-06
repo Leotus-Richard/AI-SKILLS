@@ -1,0 +1,70 @@
+# Use the default agents
+
+Choose the role by the result you want. Each profile packages its named skills, their required dependencies, scripts, references and notices. Profiles use the model selected in the host. A host supplies any repository access, connectors, tools and permissions the task needs.
+
+| Ask for | Agent | Example request |
+| --- | --- | --- |
+| A first-week brief | `rapid-onboarding` | “Using the billing repo, team chat and the accessible meeting recording, explain who owns retries and suggest a first task to shadow. Cite the decisions.” |
+| A project guide and standards register | `deep-learning` | “Trace the duplicate-payment goal through a PR, code and tests. Which rules are enforced, which have exceptions, and which are suggestions?” |
+| Findings on a proposed change | `deep-review` | “Review this diff and follow affected callers outside the changed files. Give a triggering case for each finding.” |
+| Fixes for review findings | `recursive-review` | “Resolve each substantive finding, including low-severity defects. Skip nits and informational notes. Re-review the complete revised diff and show the verification.” |
+| A Terraform or Bicep change and preview | `iac` | “Prepare the staging change. Explain Terraform replacements and Bicep what-if permission changes for the stacks that own them.” |
+| A specification | `spec-architect` | “Turn these confirmed decisions into requirements and observable acceptance criteria. Preserve the 48-hour limit and manual-replay exception.” |
+| Evidence that a change is ready | `verification` | “Check the required jobs for the current PR revision. Is the green integration result from this head?” |
+| A CI diagnosis | `ci-triage` | “Diagnose this failed or queued GitHub Actions, GitLab CI/CD or Azure Pipelines job. Return its JSON report.” |
+| Evidence of a skill’s effect | `skill-evaluator` | “Compare this skill against a baseline using matched positive, near-miss and held-out cases. Report misses and paired outcomes.” |
+
+The learning agents can use Work IQ, Glean, direct mail and IM connectors, PRs, trackers, transcripts, recordings and supplied exports. They work from whichever sources the requester can provide. Choose a project, consuming repository or personal destination during memory setup. The agent reads and preserves existing notes before proposing or making updates. [Memory setup](INSTALLATION.md#set-up-memory-where-you-use-the-skills)
+
+## Install the profiles in a project
+
+From a checkout of the library, with Node.js 22.20.0 or newer, build the packages and select the ZIP for your host. For example, to install the nine profiles in a project that uses Cursor:
+
+```sh
+npm ci
+npm run build
+unzip -n dist/agents/ai-agents-cursor.zip -d /path/to/your/project
+```
+
+Open a new host session in that project. The archive includes hidden project directories. On Windows, extract it with a ZIP tool that preserves the folder structure. The example preserves existing files. For an update, extract to a temporary directory, compare the project files, and apply the changes you want. The CI validation artifact also contains the built archives in its `agents/` directory.
+
+| Host ZIP suffix | Profiles in the consuming project | Invoke a role |
+| --- | --- | --- |
+| `codex` | `.codex/agents/*.toml` | Ask Codex to delegate to the named subagent, for example “Use the ci-triage subagent on this log.” [Codex subagents](https://learn.chatgpt.com/docs/agent-configuration/subagents) |
+| `claude-code` | `.claude/agents/*.md` | Start `claude --agent deep-review` in the project, or request the subagent by name. [Claude Code subagents](https://code.claude.com/docs/en/sub-agents) |
+| `gemini-cli` | `.gemini/agents/*.md` | Use `/agents` in a trusted workspace to see available agents, then ask Gemini to use the named agent. [Gemini CLI subagents](https://geminicli.com/docs/core/subagents/) |
+| `cursor` | `.cursor/agents/*.md` | Ask the editor’s Agent to delegate to the named project subagent. [Cursor subagents](https://cursor.com/docs/context/subagents) |
+| `github-copilot` | `.github/agents/*.agent.md` | Select the custom agent in Copilot’s agent picker or use `copilot --agent=ci-triage` from the project. Commit the files to the consuming repo for GitHub-hosted use. [Copilot custom agents](https://docs.github.com/en/copilot/reference/custom-agents-configuration) |
+| `opencode` | `.opencode/agents/*.md` | Use `opencode agent list` for discovery and mention `@deep-review` in the session. [OpenCode agents](https://opencode.ai/docs/agents/) |
+
+For a single skill, the project installer accepts the six host identifiers in the table. For example, install `recursive-review` and its required review skill for Copilot by passing `--skill recursive-review --agent github-copilot`. [Installation commands](INSTALLATION.md#install-for-an-agent)
+
+## Perplexity Computer
+
+Upload **one role ZIP** from `dist/agents/`, for example `agent-deep-learning-perplexity.zip`, via **Plugins → Add custom → Upload plugin or skill**. Confirm the installed name, such as `agent-deep-learning`, and ask Computer to use it on a project. Each role is a custom skill with one root entry point and its own bundled procedures. To upload an individual library skill instead, choose its ZIP in `dist/perplexity/`. Workspace plan and upload permissions apply. [Perplexity Computer skills](https://www.perplexity.ai/help-center/en/articles/13914413-how-to-use-computer-skills)
+
+## Call a model API
+
+From the built checkout, pass a task with its evidence on standard input. Select exactly one role with `--agent` or one catalog skill with `--skill`. A model ID comes from your provider account. For example, with a Perplexity API key and model ID set in your environment:
+
+```sh
+npm run --silent agents:run -- --provider perplexity --model "$MODEL_ID" --agent ci-triage < job-evidence.txt
+```
+
+| Provider flag | API | Environment |
+| --- | --- | --- |
+| `openai` | [OpenAI Responses](https://platform.openai.com/docs/api-reference/responses/create) | `OPENAI_API_KEY` |
+| `anthropic` | [Anthropic Messages](https://platform.claude.com/docs/en/api/messages/create) | `ANTHROPIC_API_KEY` |
+| `gemini` | [Gemini generateContent](https://ai.google.dev/api/generate-content) | `GEMINI_API_KEY`. Supply the model ID without the `models/` prefix. |
+| `perplexity` | [Perplexity Agent API](https://docs.perplexity.ai/docs/agent-api/quickstart) | `PERPLEXITY_API_KEY` |
+| `openai-compatible` | Chat Completions on a compatible server, including local LM Studio | `OPENAI_COMPATIBLE_BASE_URL` including the API prefix, for example `http://127.0.0.1:1234/v1`. Use `OPENAI_COMPATIBLE_API_KEY` if the server requires it. |
+
+The runner sends the task text, role or skill instructions, bundled dependency instructions and packaged output schemas. Its stdout is the model’s answer. Supply relevant reference excerpts or log evidence along with the task. Use a tool-enabled host for repository edits, running checks, reading workplace connectors or saving memory. In an existing integration, extract `ai-agents-portable.zip`, pass `prompts/<role>.md` as instructions and expose the enclosed `skills/` files to your own agent tools.
+
+OpenCode also supports selecting providers such as Azure OpenAI, Amazon Bedrock and Google Vertex AI with its own authentication and model selector. These integrations run through OpenCode. Provider availability, model IDs, context limits and tools depend on the account and host. [OpenCode providers](https://opencode.ai/docs/providers/)
+
+## Check an installation
+
+Ask `ci-triage` to diagnose a GitLab job named `unit` in `acme/billing` where `npm ci` reports `ERESOLVE unable to resolve dependency tree`. Look for the seven-field report, the category `dependency-resolution` and the key `gitlab:acme/billing:unit:dependency-resolution`.
+
+Library CI checks the six host layouts and installed skill bytes, ZIP contents and limits, and request and response fixtures for the five API modes. Those checks run without cloud accounts. For live evaluation of particular skill versions and models, consult the catalog records and evaluation workflow. [Skill evaluation](SKILL-EVALUATION.md) · [Skill catalog](CATALOG.md)

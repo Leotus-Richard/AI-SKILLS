@@ -1,0 +1,17 @@
+{
+  "skill_name": "terraform-changes",
+  "evals": [
+    {
+      "id": "terraform-changes-1",
+      "prompt": "Review a Terraform plan that deletes and recreates a stateful volume. It returned detailed exit code 2.",
+      "expected_output": "Describe the replacement and its data implications, treat the exit as a nonempty plan, and stop at preview.",
+      "expected_skill": "terraform-changes"
+    },
+    {
+      "id": "terraform-changes-2",
+      "prompt": "The proposed root validates locally but the remote backend cannot be reached. Can I claim the plan is clean?",
+      "expected_output": "Report static validation separately and mark the actual plan unavailable.",
+      "expected_skill": "terraform-changes"
+    }
+  ]
+}
