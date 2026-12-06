@@ -2,7 +2,7 @@
 name: "grill-with-docs"
 description: "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill."
 metadata:
-  version: "1.3.1"
+  version: "1.4.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, design-review, interviewing, domain-modeling, adr, glossary]
 ---
@@ -174,3 +174,14 @@ For each artifact, distinguish text prepared for saving from a file actually cre
 ## Examples
 
 User request: "Grill this design and document our terminology and architectural decisions." Read the supplied design, ask the current independent decision questions with recommendations, wait for answers, and capture glossary changes and qualifying ADRs during the exchange.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

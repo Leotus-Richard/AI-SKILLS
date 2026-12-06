@@ -2,7 +2,7 @@
 name: dealing-with-ambiguity
 description: "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -165,3 +165,14 @@ one only when it is installed.
 | No answer comes | The user is away | State the assumptions, take the interpretation that is cheapest to reverse, and proceed on reversible work only |
 | Stakeholders mean different things by one word | The terms were never agreed | List each meaning under "What I still don't know" and ask which applies |
 | The problem statement has no number in it | Success was described with an adjective | Ask for the metric, the target and the date, or propose them and mark them as a proposal |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

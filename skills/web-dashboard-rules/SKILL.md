@@ -2,7 +2,7 @@
 name: web-dashboard-rules
 description: "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -83,3 +83,14 @@ This skill works by itself and requires no other skill. It names two optional co
 | A secondary action cannot be reached by keyboard or on a touch screen | It is revealed only on hover | Put it in a row menu or drawer that keyboard and touch can open |
 | Status colors cannot be told from decoration | Saturated colors are used for borders or chart fills | Keep red, amber and green for status and alert thresholds |
 | An empty table gives no next step | It shows only "No data found" | Say why it is empty and what will fill it, and offer the primary action |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

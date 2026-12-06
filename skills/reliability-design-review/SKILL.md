@@ -2,7 +2,7 @@
 name: reliability-design-review
 description: "Review a service design or change against its availability SLOs, disaster recovery objectives and business KPIs. Use for architecture decisions, recovery exercises and post-rollout reliability reviews."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -34,3 +34,14 @@ A service meets its monthly availability SLO. A regional exercise restored healt
 | --- | --- |
 | A business KPI fell while availability stayed green | Compare populations, windows and instrumentation. Record the divergence and investigate the affected journey before attributing cause. |
 | A drill recovered reads, but the design also promises writes | Report the observed read result and specify the write and data-integrity checks still needed. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

@@ -2,7 +2,7 @@
 name: pull-request
 description: "Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change."
 metadata:
-  version: "1.0.1"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [pull-request, code-review, git, documentation]
 ---
@@ -106,3 +106,14 @@ Expected result: a specific title and a description with every template heading.
 | One pull request needs two descriptions | It holds unrelated changes | Split it, or name each part and say why they travel together |
 | "Documentation updated" is ticked for a README change | In-repository docs were taken for outside documentation | Untick it unless a wiki or other outside page was updated, and name that page when it was |
 | The template in use is not the repository's | The repository's template was not looked for | Check `.github/`, the repository root and `docs/` for a pull request template first |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

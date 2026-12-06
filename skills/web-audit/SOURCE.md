@@ -57,3 +57,7 @@ Two fixes in `scripts/audit_html.py`, both about a translucent background token 
 ## Changes in 2.0.0 (4 December 2026)
 
 Renamed from `website-audit-master` to `web-audit`. The new name drops "master" and takes the `web-` prefix the website skills now share. The title is now "Web Audit". The eval dataset moved to `evals/web-audit/`. The registry keeps `website-audit-master` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+
+## Changes in 2.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

@@ -4,7 +4,7 @@ description: "Design, review or refine frontend interfaces using Impeccable's pr
 license: Apache-2.0
 compatibility: "Uses the bundled reference playbooks without a native plugin. Impeccable's native scripts are not included."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Paul Bakaus"
   tags: [design-and-formatting]
 ---
@@ -71,3 +71,14 @@ The `web-accessibility-rules` skill, when installed, applies fixed rules that ar
 ## Conditional dependencies and provenance
 
 Optional companions, used only when installed: a work-tracking skill such as `agile-work-hierarchy` for shared work records, `commit-workflow` for authorized commits, `create-verification-skill` for a requested reusable app check, and `web-visual-polish` for a marketing website. That skill adds what the playbooks here do not cover: a kill list for generic AI-built looks, seven page-level details, compound editorial grids and micro-interaction values. The playbook here stays in charge of the chosen move and its limits. Read only the selected companion. Preserve `LICENSE.txt` and `NOTICE.md`. The upstream hub and reference playbooks come from Impeccable 4.0.3 (<https://github.com/pbakaus/impeccable>); `SOURCE.md` lists the pinned commit and the few changes.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

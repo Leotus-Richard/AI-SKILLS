@@ -2,7 +2,7 @@
 name: recursive-review
 description: "Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   tags: [workflow]
 ---
 
@@ -35,3 +35,14 @@ Expected result: confirm the retry path, fix it, and exercise two deliveries of 
 | A comment points to a line that moved | The finding was written against an older revision | Follow the symbol and its callers, then verify whether the behavior still exists. |
 | The same finding returns on the next pass | The fix missed a path or the review used stale input | Inspect the current diff and exercise the missed path. If progress stops, return the specific blocker. |
 | The tests are green but the issue remains | The test misses the reported condition | Exercise the exact input or ordering from the finding and check the observable result. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

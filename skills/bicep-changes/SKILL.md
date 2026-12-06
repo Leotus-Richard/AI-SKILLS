@@ -2,7 +2,7 @@
 name: bicep-changes
 description: "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -29,3 +29,14 @@ A role assignment moves from resource group to subscription scope. Identify the 
 | Symptom | Next step |
 | --- | --- |
 | The preview lists an unresolved property | Cite the expression and target scope, and request the missing parameter or more specific preview. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

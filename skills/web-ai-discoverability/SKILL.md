@@ -2,7 +2,7 @@
 name: web-ai-discoverability
 description: "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -226,3 +226,14 @@ no embedded AI feature.
 | Python 3 is not available | The environment has no interpreter | Check `llms.txt` by hand against the format in the references, and say the script was not run |
 | The draft lists pages that should not be public | The root directory holds drafts or private routes | Point `--root` at the built public output and review the draft before saving it |
 | Facts in `llms.txt` or JSON-LD differ from the page | They were written separately from the page | Take every claim and price from the visible page |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

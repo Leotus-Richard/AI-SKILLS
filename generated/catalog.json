@@ -3,7 +3,7 @@
   "skills": [
     {
       "name": "a2ui-catalog-builder",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -42,19 +42,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/a2ui-catalog-builder",
       "fileCount": 3,
-      "uncompressedBytes": 20139,
-      "contentSha256": "23dcba2a16cb690cf62eff72a2639dab54421e96ef37c97e48a20ecf136696b9"
+      "uncompressedBytes": 21144,
+      "contentSha256": "f9beed5109913cee1198d806a500a9bf9943d7e798f843fa6428d1a22b12f8e2"
     },
     {
       "name": "adversarial-review",
       "aliases": [
         "interrogate"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Adversarially review a local design or diff with explicit criteria; independent model review is optional and must be real.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -115,19 +121,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from interrogate to adversarial-review. Existing users install adversarial-review and remove the interrogate folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/adversarial-review",
       "fileCount": 8,
-      "uncompressedBytes": 30396,
-      "contentSha256": "4e78ba31738ab07167b98423741363d72e29868e54ee10a89a6a9393f54bd453"
+      "uncompressedBytes": 31401,
+      "contentSha256": "0ddc535ea000cd69e16d929e2c48d0c29a843136c8dbeb3e6ad2eafe151d4a60"
     },
     {
       "name": "agent-workflow-graphs",
       "aliases": [
         "graph-engineering"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -158,16 +170,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from graph-engineering to agent-workflow-graphs. Existing users install agent-workflow-graphs and remove the graph-engineering folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/agent-workflow-graphs",
       "fileCount": 6,
-      "uncompressedBytes": 36488,
-      "contentSha256": "b4a00d4547b559b98e41355383097ee8e377998e73951199e5807291e5aa1a95"
+      "uncompressedBytes": 37493,
+      "contentSha256": "3c6c8189130965839ea539e1546f1721db7a6e3e67938a9acfa99d468991f116"
     },
     {
       "name": "agile-work-hierarchy",
-      "version": "1.2.1",
+      "version": "2.0.0",
       "description": "Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -212,16 +230,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering) and recon (formerly wayfinder) by their new names. Behavior is unchanged.",
           "version": "1.2.1"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-06",
+          "expectedBehavior": "No longer sets or changes a work item's size, estimate or impact rating. A Bug records who or what is affected and leaves the impact rating to a person, so a user who relied on the skill to rate impact or size must now set them. Existing values are kept. Adds the 'Left to a person' section: no changelog or comment on a pull request, and emails and Teams chat messages as drafts only.",
+          "version": "2.0.0"
         }
       ],
       "path": "skills/agile-work-hierarchy",
       "fileCount": 12,
-      "uncompressedBytes": 94006,
-      "contentSha256": "1c21e3b17a09aa1f43fadb87091a78050c79fd852f5cda25b9d338a6abbff077"
+      "uncompressedBytes": 95435,
+      "contentSha256": "333b732901727ae5e705101380d2488dc3b7b0373163fc01be9efc171076bf1d"
     },
     {
       "name": "bicep-changes",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -243,16 +267,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/bicep-changes",
       "fileCount": 3,
-      "uncompressedBytes": 13367,
-      "contentSha256": "c33e6c6f7dbdb75c5acda0710023a78727db30368d77a5c69f36086d0792b7ae"
+      "uncompressedBytes": 14372,
+      "contentSha256": "970dce2e1f96fc7859f3539ed1f6f73c6832a988faf0d07f16d29019d40a78ed"
     },
     {
       "name": "bug-report",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -277,16 +307,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged.",
           "version": "1.0.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/bug-report",
       "fileCount": 4,
-      "uncompressedBytes": 19078,
-      "contentSha256": "8047191fbbeac5e28351816bcd27c6fda1a0f310272be1198fe9761b6d779d8c"
+      "uncompressedBytes": 20083,
+      "contentSha256": "130071dbb8cea032217d7859331cfbd775e7a87e6e075d32a9ad7386d678ef59"
     },
     {
       "name": "ci-failure-triage",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "description": "Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -323,16 +359,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Locates failed-job evidence and diagnoses queue issues across GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines. Optional provider and queue inputs distinguish incidents while preserving legacy log-only reports.",
           "version": "1.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.4.0"
         }
       ],
       "path": "skills/ci-failure-triage",
       "fileCount": 6,
-      "uncompressedBytes": 24390,
-      "contentSha256": "16a0900cea6635676562f080ba288311e85dd0d6bddb27081e7238c25e35e8f4"
+      "uncompressedBytes": 25395,
+      "contentSha256": "4303f22888a6deb95a527325b74676a38791aac3c03bf10a1b669cf0e52a4a1c"
     },
     {
       "name": "commit-workflow",
-      "version": "1.4.0",
+      "version": "1.5.0",
       "description": "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -383,16 +425,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Names git-commit-discipline under Contradictions: when both are installed, this skill's rule holds (a commit needs the requester's go-ahead and confirmed identity, and its message lines), while the other skill's staging, splitting, default-branch and guard rules still apply. Steps and rules are unchanged.",
           "version": "1.4.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.5.0"
         }
       ],
       "path": "skills/commit-workflow",
       "fileCount": 6,
-      "uncompressedBytes": 29665,
-      "contentSha256": "c57439f3d4f5781d8a8ec8874b232614cccee5550411cc71436f685702a05053"
+      "uncompressedBytes": 30670,
+      "contentSha256": "c119de58489c6d0318c1ff4f30cd4628997de94aec643c0eea2739f0e664e1c1"
     },
     {
       "name": "create-verification-skill",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "description": "Generate and execute a project-local verification skill for a local app; not remote deployment or installation.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -449,16 +497,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "3.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.3.0"
         }
       ],
       "path": "skills/create-verification-skill",
       "fileCount": 9,
-      "uncompressedBytes": 35603,
-      "contentSha256": "b38f37f041e9ae80739b286ea4b418eb227d1125dbeae6aa1d9bca9d94971ff0"
+      "uncompressedBytes": 36608,
+      "contentSha256": "43002337ce5b93fa555bb1e57cfe823037b45d2fd98f57483f01f15b6c2e792d"
     },
     {
       "name": "dark-code-audit",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use before a refactor or risk review to rank poorly understood code by blast radius and obscurity, with evidence for ownership, coverage and unknowns.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -479,16 +533,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Ranks code paths by separate blast-radius and obscurity evidence, marks coverage gaps and recommends a read-only audit handoff.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/dark-code-audit",
       "fileCount": 3,
-      "uncompressedBytes": 14294,
-      "contentSha256": "a3b70867c20a239499c63a463fdb4a226f8a3a3c4f59c710d9c72fa857e3ff8f"
+      "uncompressedBytes": 15299,
+      "contentSha256": "41c3a919a9dbe2ddd3ea22009f83b1797476329f7558df8148fb639c5010e44d"
     },
     {
       "name": "dealing-with-ambiguity",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -526,19 +586,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
           "version": "1.1.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/dealing-with-ambiguity",
       "fileCount": 3,
-      "uncompressedBytes": 22323,
-      "contentSha256": "314bc6576ab5e122d8c4eedb1a659f07a721011fbee2d097c887db7ef1786a86"
+      "uncompressedBytes": 23328,
+      "contentSha256": "164ff08ffbb47f5a3016f53b38e5e6ba52bece6262e98ce3176418247bc9c45b"
     },
     {
       "name": "decision-trail",
       "aliases": [
         "show-me-your-work"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Maintain one local append-only evidence-linked decision trail for a selected long task; no transcript crawling or fabricated cross-model review.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -595,19 +661,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from show-me-your-work to decision-trail. Existing users install decision-trail and remove the show-me-your-work folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/decision-trail",
       "fileCount": 7,
-      "uncompressedBytes": 25659,
-      "contentSha256": "4184ce5ee4b79510c3dda373b0afdc9615fdd4ba08da7417327b4883b39fd7e1"
+      "uncompressedBytes": 26664,
+      "contentSha256": "52c2b1515ee48448052f96330b70088a6a8ea7638384cbe8815c2cfc2904d9fa"
     },
     {
       "name": "deep-learning",
       "aliases": [
         "understand-anything"
       ],
-      "version": "2.1.0",
+      "version": "2.2.0",
       "description": "Learn a codebase, a wiki knowledge base or a Figma design file in depth from an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/): answer questions, explain one part, assess what a change affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a draw.io file, or as Mermaid on request. Formerly named understand-anything. Not for neural networks or machine-learning work, and not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -663,19 +735,25 @@
           "date": "2026-12-05",
           "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources.",
           "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.2.0"
         }
       ],
       "path": "skills/deep-learning",
       "fileCount": 13,
-      "uncompressedBytes": 92926,
-      "contentSha256": "502c495da80681c0da6c821a23097cf7ceaaba665d4595d017f5dfa08a378d19"
+      "uncompressedBytes": 93931,
+      "contentSha256": "cbba93cf16d6e2cf6c1adcbb21a626b1611b0ddd3474f8de7b8b50da7ba604be"
     },
     {
       "name": "design-docs",
       "aliases": [
         "design-reviews"
       ],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -726,16 +804,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Adds an optional Python checker that flags duplicate IDs, malformed EARS statements, and missing or unmatched acceptance criteria in the documented tables.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/design-docs",
       "fileCount": 5,
-      "uncompressedBytes": 28570,
-      "contentSha256": "ab4a740082e9c75ea54f5dcfe9cb885ea2684a233a00997bd7810050f2402a2c"
+      "uncompressedBytes": 29575,
+      "contentSha256": "3413803574e36dce20df0dc5a10a6c303100ede3a9d1a3b5a6064c84516b4ce3"
     },
     {
       "name": "deslop",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Review an authorized local change for unnecessary generated code and redundant guards without weakening trust boundaries.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -784,16 +868,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/deslop",
       "fileCount": 4,
-      "uncompressedBytes": 9836,
-      "contentSha256": "6b4a754c1fb265478c92f7ecf7bad3d888738a19140e4d1c498f0b6bec470c12"
+      "uncompressedBytes": 10841,
+      "contentSha256": "a5993206645a559bfe0b308cfea3fbd1aba322c3825ca1ac5a778435b6cdf098"
     },
     {
       "name": "domain-modeling",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs.",
       "category": "workflow",
       "license": "MIT",
@@ -836,16 +926,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/domain-modeling",
       "fileCount": 7,
-      "uncompressedBytes": 16895,
-      "contentSha256": "8d84abe43980bbdfa9bc17658e0dad0a0d8bf26f84440de24353f4183ba4fbae"
+      "uncompressedBytes": 17900,
+      "contentSha256": "82a1bd00e46f0a0159db64cb95fa930760e0377dc559869ec524590bb3ae21de"
     },
     {
       "name": "email-templates",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "description": "Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -875,16 +971,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-06",
+          "expectedBehavior": "Never sends. The exception that let it send a draft on explicit request is removed, so a user who had it send must now send the draft. Adds the 'Left to a person' section: no changelog or comment on a pull request, emails and Teams chat messages as drafts only, and no setting or changing a work item's size or impact. Wiki documentation and comments in code stay allowed.",
+          "version": "2.0.0"
         }
       ],
       "path": "skills/email-templates",
       "fileCount": 3,
-      "uncompressedBytes": 20073,
-      "contentSha256": "767d9f7f52a56e790a9a1b25d293ac524d87dd4a2a1a7b22f2df7de26dc36d42"
+      "uncompressedBytes": 21101,
+      "contentSha256": "9b3a2b17da8ed38d044aa8438aa3b3fc3c829b325b9b23a3cc1a89a1e5c71289"
     },
     {
       "name": "enterprise-agent-architecture",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -915,16 +1017,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/enterprise-agent-architecture",
       "fileCount": 4,
-      "uncompressedBytes": 32532,
-      "contentSha256": "80b747fd4ff37ecf2ec00db9cb3a9ca4fadc7edcb50c34cc9e9f20c4f0a0dac6"
+      "uncompressedBytes": 33537,
+      "contentSha256": "dece150b188678400a7cbb2a212d97d2561b5e5dc34b40237b486b05daf6a86b"
     },
     {
       "name": "evaluate-skill",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -945,16 +1053,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/evaluate-skill",
       "fileCount": 3,
-      "uncompressedBytes": 13157,
-      "contentSha256": "80bca881cb8b715441e8bad9b483fd2fc7a8f88c0f9e8b6ee881c88d4e4ffc61"
+      "uncompressedBytes": 14162,
+      "contentSha256": "aadf038092ee3c1a6a7851dfe7da1a1a51aabe4898fed367b53e5b723be92bef"
     },
     {
       "name": "evidence-grounded-investigation",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use to test draft claims against primary evidence across systems, reconcile conflicting sources and size new work against verified prior art.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -973,16 +1087,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Returns a provenance-graded claim ledger, draft corrections, prior-art reuse decisions and evidenced blocking relationships while preserving scope and access gaps.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/evidence-grounded-investigation",
       "fileCount": 3,
-      "uncompressedBytes": 15817,
-      "contentSha256": "83d67fd77931dde44889a2e5ba1799b5dc14f6efb26cab86f65c8c92533594c1"
+      "uncompressedBytes": 16822,
+      "contentSha256": "79395656ed5197c9fed66e90aa24daf7418d62617636ebd90431a6423ffbb0c3"
     },
     {
       "name": "git-commit-discipline",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Stage and commit changes as small, safe, single-purpose git commits. Use when asked to commit changes, stage files, write a commit message or split mixed work into commits, and when committing at checkpoints during implementation. Covers explicit file staging (never git add -A or git add .), the user's own git identity with no agent author or AI co-author trailer, separate commits for formatting, dependency bumps, refactors and behavior changes, commit-message convention detection (CONTRIBUTING.md, then commitlint, then recent history), default-branch protection, a staged-content guard for secrets, debug code, large binaries and build output, no hook bypass or silent history rewrite, and local commits made on the agent's own initiative, with nothing pushed before the user approves it. Not for creating a pull request, resolving a merge conflict or tagging a release.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -1003,19 +1123,25 @@
           "date": "2026-12-05",
           "expectedBehavior": "Commits local work as small single-purpose commits: stages files by path, uses the user's git identity with no agent author or AI co-author line, splits formatting, dependency, refactor and behavior changes, matches the repository's commit convention, stays off the default branch, and runs the bundled guard on the staged changes. Commits without asking and never pushes without the user's approval. With commit-workflow installed, that skill decides whether a commit may be made.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/git-commit-discipline",
       "fileCount": 6,
-      "uncompressedBytes": 78926,
-      "contentSha256": "0460a8f3086e48581f3184f09ffd7655206143b5c457db0602a6fb4ce0ed2801"
+      "uncompressedBytes": 79931,
+      "contentSha256": "1c4bd4eaa8426636b56875cb229671699c2a8d1dfd1632a8137c1e80eaa5b109"
     },
     {
       "name": "gpui-desktop-ui",
       "aliases": [
         "gpui"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Use when building, extending or reviewing a native desktop UI in Rust with GPUI, the Zed team's GPU-accelerated framework: project setup, entities and views, elements and styling, actions and key bindings, async tasks. Not for web-view apps (Tauri, Electron) or non-Rust UIs.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -1057,16 +1183,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from gpui to gpui-desktop-ui. Existing users install gpui-desktop-ui and remove the gpui folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/gpui-desktop-ui",
       "fileCount": 10,
-      "uncompressedBytes": 70256,
-      "contentSha256": "17426827f7d360bfcbc92474aec8390266c387cedf4d60631d835f1758edd3a3"
+      "uncompressedBytes": 71261,
+      "contentSha256": "35e03309e98eda6286215368e476ef64d8ba6a480081334f6d4457c04d23723d"
     },
     {
       "name": "grill-with-docs",
-      "version": "1.3.1",
+      "version": "1.4.0",
       "description": "Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill.",
       "category": "workflow",
       "license": "MIT",
@@ -1121,16 +1253,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names adversarial-review (formerly interrogate) and recon (formerly wayfinder) by their new names. Behavior is unchanged.",
           "version": "1.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.4.0"
         }
       ],
       "path": "skills/grill-with-docs",
       "fileCount": 3,
-      "uncompressedBytes": 15566,
-      "contentSha256": "4a82a561f235d54e5eb514e391df831a737689609f39d2e221ca5e7038b2a9ca"
+      "uncompressedBytes": 16571,
+      "contentSha256": "9566235393a3823c85c1b03210fcaf0f49b2460a5ca3a19aaaf7f7e1274278d6"
     },
     {
       "name": "how-it-works",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -1191,16 +1329,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is used to find the code to read, and the explanation still comes from the source.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/how-it-works",
       "fileCount": 6,
-      "uncompressedBytes": 16338,
-      "contentSha256": "c1a05f296280bb9e61c047ad49547ca8cc91eb7b62f7e7e5ca539b662107d890"
+      "uncompressedBytes": 17343,
+      "contentSha256": "fad4a82042b584a5c7f9a34564ae613c69eb2991cd7df426965a73d0a05552e3"
     },
     {
       "name": "judge-prompt-writer",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use to write a reusable judge prompt with observable scoring criteria, anchored examples, a machine-readable verdict and a human calibration plan.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1219,16 +1363,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/judge-prompt-writer",
       "fileCount": 3,
-      "uncompressedBytes": 14261,
-      "contentSha256": "e9688b7fc9558d0abb4a961e77a2798ef2cac9a3c1a5500156afde9f9e8d39dd"
+      "uncompressedBytes": 15266,
+      "contentSha256": "b4bbfd186084ba74c10c48075af73f5b237686c91447d07e8aab541d07c20832"
     },
     {
       "name": "maintain-verification-skill",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "description": "Refresh an existing local verification skill and feature map against observed app behavior.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -1279,19 +1429,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "3.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.3.0"
         }
       ],
       "path": "skills/maintain-verification-skill",
       "fileCount": 4,
-      "uncompressedBytes": 14419,
-      "contentSha256": "f7c96f476f31aecaa8e14fe918211ad4ea0be33a47547c56ea95651a6babc5be"
+      "uncompressedBytes": 15424,
+      "contentSha256": "b339b351c0df6c09f916e2f1ca4bc9edd82f58b46d373ae0c0aece333393f585"
     },
     {
       "name": "math-in-markdown",
       "aliases": [
         "latex"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -1334,16 +1490,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from latex to math-in-markdown. Existing users install math-in-markdown and remove the latex folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/math-in-markdown",
       "fileCount": 3,
-      "uncompressedBytes": 17310,
-      "contentSha256": "3089580f5da5c3ea5001ff56c67212933dd4631a4fb50c92ad3a0363a2aa7fc7"
+      "uncompressedBytes": 18315,
+      "contentSha256": "deafa3841e09bef04f47675aeca4b3050a35e25cf539717ff68c1a5161df6745"
     },
     {
       "name": "negative-space-programming",
-      "version": "1.1.2",
+      "version": "1.2.0",
       "description": "Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -1380,16 +1542,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names principle-make-illegal-states-unrepresentable (formerly principle-type-system-discipline), principle-validate-at-boundaries (formerly principle-boundary-discipline) by their new names. Behavior is unchanged.",
           "version": "1.1.2"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/negative-space-programming",
       "fileCount": 4,
-      "uncompressedBytes": 19759,
-      "contentSha256": "b0bf36a5d121af8851e6419495412345e0271ba5aab388fe580d1c47a554cb85"
+      "uncompressedBytes": 20764,
+      "contentSha256": "b1ca2897b1f28894bf698c45889f38e212b2d11e4e74c8761b68329d14bd9891"
     },
     {
       "name": "orchestrate",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1443,16 +1611,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names agent-workflow-graphs (formerly graph-engineering), decision-trail (formerly show-me-your-work) by their new names. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/orchestrate",
       "fileCount": 5,
-      "uncompressedBytes": 26525,
-      "contentSha256": "2e6006cb55c1a4eb3628a0d3771060a640f5aed1ee243b6c436a2274b5a5378a"
+      "uncompressedBytes": 27530,
+      "contentSha256": "05f4e4ada74e1ed304074a3f1d87864e5cd291acca06e8dbf01e39d0ce9bc55f"
     },
     {
       "name": "personas",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1489,16 +1663,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names adversarial-review (formerly interrogate), design-docs (formerly design-reviews) by their new names. Behavior is unchanged.",
           "version": "1.1.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/personas",
       "fileCount": 3,
-      "uncompressedBytes": 22153,
-      "contentSha256": "9e31d738ffe1275da61052d6120eef134caf5bca52e78db78e8254b4471e1c3f"
+      "uncompressedBytes": 23158,
+      "contentSha256": "f6ed2e4691be0ed2796daec2104a448035f0b34d36d2127124e558c94b312616"
     },
     {
       "name": "pretty-but-wrong-detector",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use before sending a deck, report or spreadsheet to check its numbers and factual claims against source data and rank consequential discrepancies.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1519,16 +1699,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Rechecks the claims and numbers of a supplied report or deck with the required claim-ledger procedure and returns consequence-ranked findings without editing it.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/pretty-but-wrong-detector",
       "fileCount": 3,
-      "uncompressedBytes": 14088,
-      "contentSha256": "125ced25ab000f961d9192bf9b43510a19c1ffab0dd46a8d6e1f8979aa124ffb"
+      "uncompressedBytes": 15093,
+      "contentSha256": "f6fb27033935e78b7638179ec0746f7507f206f6978837147ce447272cb02cbe"
     },
     {
       "name": "principle-attack-the-premise",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Apply when two or more fixes that share one premise have failed the same gate. Take a census of which actors hold the imbalance before the next fix, then question the premise instead of writing another fix that assumes it.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1580,19 +1766,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-make-the-smallest-change (formerly principle-laziness-protocol) by their new names. Behavior is unchanged.",
           "version": "2.2.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-attack-the-premise",
       "fileCount": 3,
-      "uncompressedBytes": 7371,
-      "contentSha256": "8fd534f2627f4bdf2e3ba5b6bb2461ba0c5e2ac175df799112477a4edf522ce6"
+      "uncompressedBytes": 8376,
+      "contentSha256": "7e5097c2a0498e5867cd9d555c0dceed02759de2757c6c1ec2abf98825cbba3b"
     },
     {
       "name": "principle-build-the-tool",
       "aliases": [
         "principle-build-the-lever"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1649,19 +1841,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-build-the-lever to principle-build-the-tool. Existing users install principle-build-the-tool and remove the principle-build-the-lever folder; the installer still accepts the old name and prints the new one. The title is now \"Build the Tool (Build the Lever)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-build-the-tool",
       "fileCount": 3,
-      "uncompressedBytes": 8737,
-      "contentSha256": "6d2cce56476c1860edfb0b6f29a2ef04a9fa54711d06debf1a7d8ec5817a8a97"
+      "uncompressedBytes": 9742,
+      "contentSha256": "f50f36d667f2e15b91b66b176a2fdb9a94cc22f7b7b4e4d76311ea48a4e9d045"
     },
     {
       "name": "principle-converge-on-the-target",
       "aliases": [
         "principle-outcome-oriented-execution"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply during planned rewrites and migrations with explicit phase boundaries. Converge on the target architecture; don't preserve smooth intermediate states with throwaway compatibility code.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1714,16 +1912,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-outcome-oriented-execution to principle-converge-on-the-target. Existing users install principle-converge-on-the-target and remove the principle-outcome-oriented-execution folder; the installer still accepts the old name and prints the new one. The title is now \"Converge on the Target (Outcome-Oriented Execution)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-converge-on-the-target",
       "fileCount": 3,
-      "uncompressedBytes": 7485,
-      "contentSha256": "e3a4a7e5bb8867d011ffbde1c4cbf34a9001d2d5c39ecbd9f97718c709eb14d8"
+      "uncompressedBytes": 8490,
+      "contentSha256": "69f5f200d969b6abee0fd7076f93c62e09286da7ce5a4bfad4eb46f3fa796e3e"
     },
     {
       "name": "principle-encode-lessons-in-structure",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when you catch yourself writing the same instruction a second time, or notice a recurring correction. Encode the rule as a lint, metadata flag, runtime check, or script instead of more text.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1764,16 +1968,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-encode-lessons-in-structure",
       "fileCount": 3,
-      "uncompressedBytes": 5708,
-      "contentSha256": "c7489c11967af21c2b07e19022632d0092282882c92561314961e40c740783af"
+      "uncompressedBytes": 6713,
+      "contentSha256": "b24acda5a1173af57225ce206377152b5361ba27d240d788d64ab69aa59b5c83"
     },
     {
       "name": "principle-exhaust-the-design-space",
-      "version": "2.3.0",
+      "version": "2.4.0",
       "description": "Apply when facing a novel UI interaction or architectural decision with no precedent in the codebase. Build 2-3 competing prototypes and compare side by side before committing.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1820,16 +2030,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/principle-exhaust-the-design-space",
       "fileCount": 3,
-      "uncompressedBytes": 5903,
-      "contentSha256": "8e2ae5721faca6f99b1d0c1f963f30e0d8138114653c5ec29e6ff00888ce085a"
+      "uncompressedBytes": 6908,
+      "contentSha256": "b051f40bf4d0f7b63dcaa6137df2e81418166938705ee09ae800b1ed0ababcac"
     },
     {
       "name": "principle-explain-the-number",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply before you trust, report, or act on a number you measured: a speedup, a regression, a throughput, a latency, or an eval result. Find what limits it, and rule out that it measured anything but the work you think.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1872,16 +2088,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-explain-the-number",
       "fileCount": 4,
-      "uncompressedBytes": 12162,
-      "contentSha256": "9333bb2167aeadc235d2e248e60a2b299c828ac780d47345d22e29ea1b2206b0"
+      "uncompressedBytes": 13167,
+      "contentSha256": "422b514a7af6edb1b74087ac34e3e842272491efbfdbdf77f0f78f31e6d758a2"
     },
     {
       "name": "principle-fix-root-causes",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when debugging. Trace each symptom to its root cause and fix it there; reproduce first, ask why until you reach it, resist nil-check guards that silence crashes.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1922,19 +2144,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-fix-root-causes",
       "fileCount": 3,
-      "uncompressedBytes": 5981,
-      "contentSha256": "b4c13d1c1f4865f29d432da2ed1d983271e9661207d081afb8dfb34ddefb1580"
+      "uncompressedBytes": 6986,
+      "contentSha256": "8119ee232245f603319f94ccf59b6d035a1f12347b037fbabca414e5e70ed4c5"
     },
     {
       "name": "principle-get-data-structures-right",
       "aliases": [
         "principle-foundational-thinking"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply before writing logic: choosing core types and data structures, sequencing scaffold-vs-feature work, asking what concurrent actors share. Get the data structures right so downstream code becomes obvious.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -1981,16 +2209,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-foundational-thinking to principle-get-data-structures-right. Existing users install principle-get-data-structures-right and remove the principle-foundational-thinking folder; the installer still accepts the old name and prints the new one. The title is now \"Get Data Structures Right (Foundational Thinking)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-get-data-structures-right",
       "fileCount": 3,
-      "uncompressedBytes": 6951,
-      "contentSha256": "90d0bbd99ea8b9f3d0255e95a718c104de1909a74fb8ee3e9e860de47568106d"
+      "uncompressedBytes": 7956,
+      "contentSha256": "aade73c5e581b5d723d7942b130cf3f1ecafd767bbde5fbd3121bdd6f987ca49"
     },
     {
       "name": "principle-guard-the-context-window",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Apply when context is filling up: large outputs, long files, repeated reads, fan-out planning. Route bulk to subagents; keep summaries in the main thread, not raw payloads.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2043,19 +2277,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever) by its new name. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/principle-guard-the-context-window",
       "fileCount": 3,
-      "uncompressedBytes": 6288,
-      "contentSha256": "b04041740e1bd5891ea2bba2ccd620cd924c343dc804b2bb884a185ecb4d07d6"
+      "uncompressedBytes": 7293,
+      "contentSha256": "b2e64a175045f4daa0eaf069e78eff0d5439303de741544f5332f9cf6d88041c"
     },
     {
       "name": "principle-make-illegal-states-unrepresentable",
       "aliases": [
         "principle-type-system-discipline"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply when designing types, reviewing a function signature, or writing code in any statically-typed language. Make illegal states unrepresentable, brand semantic primitives, parse external data at boundaries, refuse to lie to the compiler, exhaust variants, derive from authoritative schemas.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2111,16 +2351,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-type-system-discipline to principle-make-illegal-states-unrepresentable. Existing users install principle-make-illegal-states-unrepresentable and remove the principle-type-system-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Make Illegal States Unrepresentable (Type System Discipline)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-make-illegal-states-unrepresentable",
       "fileCount": 3,
-      "uncompressedBytes": 10302,
-      "contentSha256": "67595fddf485bead420261594c06e00eae4c5afa837c81e3316e67d6ddc2d891"
+      "uncompressedBytes": 11307,
+      "contentSha256": "5a1e95fbbd04e52da7e3d3c6a60819a790891d5a18f07ac2694f0d036451a3ef"
     },
     {
       "name": "principle-make-operations-idempotent",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when designing commands, lifecycle steps, or processing loops that run amid crashes, restarts, and retries. Converge to the same end state regardless of partial prior runs.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2161,19 +2407,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-make-operations-idempotent",
       "fileCount": 3,
-      "uncompressedBytes": 5989,
-      "contentSha256": "999819994985ae3e7f0a2dd1eb56af160389c3562ae88d5b98841dd28f055a05"
+      "uncompressedBytes": 6994,
+      "contentSha256": "a622ba96ad2e4bdd81aa4713539a6d5e8ea452b9f87cb8c4cde25d24f96774ae"
     },
     {
       "name": "principle-make-the-smallest-change",
       "aliases": [
         "principle-laziness-protocol"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply when refactoring, evaluating diff size, or tempted to add abstractions, layers, or signal threading. Bias toward deletion and the smallest change that solves the problem.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2226,16 +2478,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-laziness-protocol to principle-make-the-smallest-change. Existing users install principle-make-the-smallest-change and remove the principle-laziness-protocol folder; the installer still accepts the old name and prints the new one. The title is now \"Make the Smallest Change (Laziness Protocol)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-make-the-smallest-change",
       "fileCount": 3,
-      "uncompressedBytes": 7073,
-      "contentSha256": "e2e36f9398059585c9d148107b20e350a1a55f6f9659e6cff87bdc02ea81ad5d"
+      "uncompressedBytes": 8078,
+      "contentSha256": "ca221dab0386d04bceb5a720b35663a00674c6a5c850844881649aa653f0c1dd"
     },
     {
       "name": "principle-migrate-callers-then-delete-legacy-apis",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when introducing a new internal API while old callers still exist. Migrate callers and delete the old API in the same wave instead of preserving compatibility layers.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2276,16 +2534,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-migrate-callers-then-delete-legacy-apis",
       "fileCount": 3,
-      "uncompressedBytes": 5803,
-      "contentSha256": "e35fd91c2559b651359858173bb1151273e8b46507c36a82a3c5c087cfd5fc75"
+      "uncompressedBytes": 6808,
+      "contentSha256": "b342f2de347537e347b027bf902a501c8492abe02a4fe83da5d476f4483c0e3c"
     },
     {
       "name": "principle-minimize-reader-load",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when reviewing or shaping code that's hard to trace. Count layers between question and answer, and hidden state in the reader's head; collapse one-caller wrappers and shrink mutable scope.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2328,16 +2592,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-minimize-reader-load",
       "fileCount": 3,
-      "uncompressedBytes": 6994,
-      "contentSha256": "6c4f6bd3cd0b79081509bf831d3097b4b4ba11adc45472f8bff631d7afbc1821"
+      "uncompressedBytes": 7999,
+      "contentSha256": "83a3fea5db93af20b6b30688f0f858c69452037d43e96be84aeb714eaed51c73"
     },
     {
       "name": "principle-model-the-domain",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when writing stateful logic, or when code branches a lot or repeats a shape assumption across files.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2378,16 +2648,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-model-the-domain",
       "fileCount": 3,
-      "uncompressedBytes": 6419,
-      "contentSha256": "bbe588c18e970fd716af30045c4c478dda271109838ece9f6fb6fd3b71bf4738"
+      "uncompressedBytes": 7424,
+      "contentSha256": "f283a8d0140cd229d496ff97396911daceb3ed7e0d1c371f9db3810762373da0"
     },
     {
       "name": "principle-never-block-on-the-human",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Apply when tempted to ask 'should I do X?' on reversible work.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2440,16 +2716,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/principle-never-block-on-the-human",
       "fileCount": 3,
-      "uncompressedBytes": 6647,
-      "contentSha256": "d28d1e5cad83fa455717c920c401c3803558ad89ba84e38b38d48f0fd75cebe3"
+      "uncompressedBytes": 7652,
+      "contentSha256": "125a7ad3d671514054c0655856050aa90a605cf9d832a3be9c40dbffb99a9277"
     },
     {
       "name": "principle-prove-it-works",
-      "version": "2.2.1",
+      "version": "2.3.0",
       "description": "Apply after completing a task, before declaring done. Verify against the real artifact (run the feature, read the actual value, inspect the diff), not a proxy, self-report, or 'it compiles.'",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2498,19 +2780,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names decision-trail (formerly show-me-your-work) by its new name. Behavior is unchanged.",
           "version": "2.2.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-prove-it-works",
       "fileCount": 3,
-      "uncompressedBytes": 6236,
-      "contentSha256": "41425468c0569904197295145b3bb56a9304719298548de608617f68c492163f"
+      "uncompressedBytes": 7241,
+      "contentSha256": "b9ab348196940858f61a5992df3572af0109d24f39f7244cee2f7be4f565a597"
     },
     {
       "name": "principle-put-user-experience-first",
       "aliases": [
         "principle-experience-first"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply when product, UX, or feature-scope tradeoffs come up. Choose user delight over implementation convenience; ship fewer polished features over more rough ones.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2563,16 +2851,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-experience-first to principle-put-user-experience-first. Existing users install principle-put-user-experience-first and remove the principle-experience-first folder; the installer still accepts the old name and prints the new one. The title is now \"Put User Experience First (Experience First)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-put-user-experience-first",
       "fileCount": 3,
-      "uncompressedBytes": 7210,
-      "contentSha256": "62e6be4618de6b90e23b75e22107341b0cfe4c8097fadce25c0bd9f8782f612a"
+      "uncompressedBytes": 8215,
+      "contentSha256": "bf59aca624f9f5ee52feda150e9aef3ead331182f30f7492834b196688d82359"
     },
     {
       "name": "principle-redesign-from-first-principles",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Apply when integrating a new requirement into an existing design.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2625,16 +2919,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names principle-make-the-smallest-change (formerly principle-laziness-protocol) by its new name. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/principle-redesign-from-first-principles",
       "fileCount": 3,
-      "uncompressedBytes": 6395,
-      "contentSha256": "0acc34248b0fd18450009c9d1ab2133f9a58c2e9246ac324d1d517d568e0f87f"
+      "uncompressedBytes": 7400,
+      "contentSha256": "212a3abf98b6bdfba12ac6a8790fd0cd3ba7262ef3426f2e2f387af82f35fa83"
     },
     {
       "name": "principle-separate-before-serializing-shared-state",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when concurrent actors might write to the same file, branch, key, or state object. Eliminate the sharing first; serialize structurally only when one shared writer is a real invariant.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2675,16 +2975,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-separate-before-serializing-shared-state",
       "fileCount": 3,
-      "uncompressedBytes": 6167,
-      "contentSha256": "08dc368aceb8acebcfd0407b29ace3d948320658fa31a48882335dff1417e8bc"
+      "uncompressedBytes": 7172,
+      "contentSha256": "837dacfd3705ffd30ff5763951b8b8056bdde9bdf488d886623daf0d2a9b4b26"
     },
     {
       "name": "principle-sequence-verifiable-units",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Apply to multi-step work (sweeps, migrations, runs of similar edits) and to how you stack commits and PRs. Break work into small units that each end in a verifiable state, check each before the next, and order delivery so the sequence proves itself to a reviewer.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2740,16 +3046,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names principle-build-the-tool (formerly principle-build-the-lever), principle-converge-on-the-target (formerly principle-outcome-oriented-execution) by their new names. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/principle-sequence-verifiable-units",
       "fileCount": 3,
-      "uncompressedBytes": 7629,
-      "contentSha256": "75aee3966ff468e9aed9588d1eb70b95bdb71acd0667e9c57cc6f5ea4949107b"
+      "uncompressedBytes": 8634,
+      "contentSha256": "830761fc7f86cc872a3958789161a0787bc0c3b03e26f6704be5324c0b20f98e"
     },
     {
       "name": "principle-subtract-before-you-add",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when sequencing an addition, refactor, or rewrite. Remove dead code, redundant validators, and stub references first, then build on the simpler base.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2790,16 +3102,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-subtract-before-you-add",
       "fileCount": 3,
-      "uncompressedBytes": 5263,
-      "contentSha256": "c1aaf5f0db99c6da5c82722208d5ec7e43450b3787e8ca65a5511835e2813ad4"
+      "uncompressedBytes": 6268,
+      "contentSha256": "2a62ca9bbff5690dbf7c4ead840c03c9411b56f378601de5c468d1c1a6768908"
     },
     {
       "name": "principle-test-behavior-not-implementation",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2840,19 +3158,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a one-line Prerequisites section and a Troubleshooting table of the common ways the principle is misapplied, each with its correction taken from the principle's own rules. The rules, trigger and description are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/principle-test-behavior-not-implementation",
       "fileCount": 3,
-      "uncompressedBytes": 5788,
-      "contentSha256": "e3c9580ce135c907d7fe58fe1f86de114ef62dffb62c302488e5226f9c30bad9"
+      "uncompressedBytes": 6793,
+      "contentSha256": "eba8f5ccf87e88fcb06e512ab37a980dca3639622a39a97d712c0b86afb76501"
     },
     {
       "name": "principle-validate-at-boundaries",
       "aliases": [
         "principle-boundary-discipline"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions.",
       "category": "engineering-principles",
       "license": "MIT",
@@ -2905,16 +3229,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from principle-boundary-discipline to principle-validate-at-boundaries. Existing users install principle-validate-at-boundaries and remove the principle-boundary-discipline folder; the installer still accepts the old name and prints the new one. The title is now \"Validate at Boundaries (Boundary Discipline)\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/principle-validate-at-boundaries",
       "fileCount": 3,
-      "uncompressedBytes": 8106,
-      "contentSha256": "da62abe59a4390818755853a074eeea012fa769e102b628b12c0d4a66969738e"
+      "uncompressedBytes": 9111,
+      "contentSha256": "b0abf082574a5dea1696483f7a9001e96188d3f0106a1bae1959caea24e4dcfd"
     },
     {
       "name": "project-learning",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -2938,16 +3268,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/project-learning",
       "fileCount": 3,
-      "uncompressedBytes": 13889,
-      "contentSha256": "d7c44c0f6ec9d2ac5dce094485706c081ccd74aad66d0ef632b9c13bb0bfd29c"
+      "uncompressedBytes": 14894,
+      "contentSha256": "e3215695e32c098e5a4be663bcb882b5058ba7bd79e5023ed817e793ab9e07bf"
     },
     {
       "name": "prototype",
-      "version": "2.3.1",
+      "version": "2.4.0",
       "description": "Create a disposable local logic or UI prototype to settle a named design question; not production implementation.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -3008,16 +3344,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Names recon (formerly wayfinder) by its new name. Behavior is unchanged.",
           "version": "2.3.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.4.0"
         }
       ],
       "path": "skills/prototype",
       "fileCount": 7,
-      "uncompressedBytes": 25821,
-      "contentSha256": "bfcbd0fd897a8f72fab1e9154db934e304d67b934bd38bb4b165b1056633ca4b"
+      "uncompressedBytes": 26826,
+      "contentSha256": "3660d0de4c2458d6af0dc82d8310f88a7b373245aca766656f140ddc66aeb1ba"
     },
     {
       "name": "pull-request",
-      "version": "1.0.1",
+      "version": "1.1.0",
       "description": "Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change.",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -3044,16 +3386,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "The Workflow section is now headed Instructions. The steps and everything else are unchanged.",
           "version": "1.0.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/pull-request",
       "fileCount": 4,
-      "uncompressedBytes": 21267,
-      "contentSha256": "fb7cfff1bac212498c3853bb3d31d2467da6c313a62a370458b3fbe9b2de9039"
+      "uncompressedBytes": 22272,
+      "contentSha256": "6805108cb3f7c2c754ad5c172f639ad3fb0434483592ee686fdad6e1070d5a78"
     },
     {
       "name": "rapid-onboarding",
-      "version": "1.3.0",
+      "version": "1.4.0",
       "description": "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3102,19 +3450,25 @@
           "date": "2026-12-06",
           "expectedBehavior": "Use recorded work and wiki evidence to surface decision-relevant SLIs, SLOs, KPIs, recovery objectives, milestone progress, owners and gaps in the first-week brief. Works from supplied sources alone.",
           "version": "1.3.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.4.0"
         }
       ],
       "path": "skills/rapid-onboarding",
       "fileCount": 3,
-      "uncompressedBytes": 23488,
-      "contentSha256": "bbb026169240c50aabe251f3efe99d8180c2ef29e30a659115caf3f244e41b3a"
+      "uncompressedBytes": 24493,
+      "contentSha256": "f9b322cf3a07bcb179b9193a63a4373cd6e41a7cbaf23dd4fc45966901401f48"
     },
     {
       "name": "recon",
       "aliases": [
         "wayfinder"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs.",
       "category": "workflow",
       "license": "MIT",
@@ -3179,16 +3533,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from wayfinder to recon, and the skill calls itself Recon. Existing users install recon and remove the wayfinder folder; the installer still accepts the old name and prints the new one. A map made under the old name is resumed as before, and the tracker labels keep their wayfinder: prefix. The steps, ticket types and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/recon",
       "fileCount": 4,
-      "uncompressedBytes": 25984,
-      "contentSha256": "87b1d49ea7cb8273b510320f1397591d2bf708da32f052ff20180257ef723d97"
+      "uncompressedBytes": 26989,
+      "contentSha256": "1a8bdb179e5e4705cbd4728ecd33b644f9c97cf1c3f9b1f276055f83c77088ff"
     },
     {
       "name": "recursive-review",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3209,16 +3569,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Starts from supplied findings or a deep review, fixes substantive findings, skips nits and informational notes, and re-reviews the updated diff until verified or blocked.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/recursive-review",
       "fileCount": 3,
-      "uncompressedBytes": 15487,
-      "contentSha256": "c1ff0dc3c7ed879fa447d847019d34b53332987dc88a4f586266c1064160cd4c"
+      "uncompressedBytes": 16492,
+      "contentSha256": "6e240b98617ad177d2c1909305ec48900e3993ecbfba7989601f1f02926f804f"
     },
     {
       "name": "reliability-design-review",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Review a service design or change against its availability SLOs, disaster recovery objectives and business KPIs. Use for architecture decisions, recovery exercises and post-rollout reliability reviews.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3241,16 +3607,22 @@
           "date": "2026-12-06",
           "expectedBehavior": "Assess a design against its journey-level SLIs and SLOs, RTO and RPO drill evidence, and business KPIs. Return separate findings, acceptance criteria, owners and an ongoing measurement plan to the architect.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/reliability-design-review",
       "fileCount": 3,
-      "uncompressedBytes": 16534,
-      "contentSha256": "d086448dda8da7059c3b69ceac829a68e9e2cf7d931a052b8b1304e0758d351f"
+      "uncompressedBytes": 17539,
+      "contentSha256": "934e9012022495197828377813c75beb06a438482b74588d39083bf0d2725981"
     },
     {
       "name": "retro",
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -3293,16 +3665,22 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/retro",
       "fileCount": 9,
-      "uncompressedBytes": 30779,
-      "contentSha256": "892ecd65964f95a5159da27be5c14537dc2fe8c3f5b48ebb8470a93445874b9f"
+      "uncompressedBytes": 31784,
+      "contentSha256": "5f08b2cef77402324c9444d82788af9b45181c69cb6f315f380e0894d1d7466d"
     },
     {
       "name": "status-updates",
-      "version": "1.1.0",
+      "version": "2.0.0",
       "description": "Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3332,19 +3710,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "major",
+          "date": "2026-12-06",
+          "expectedBehavior": "No longer sends an update by email or in chat, even on explicit request, so a user who had it send must now send the draft. Posting to a wiki page still needs an explicit request and an available tool. Adds the 'Left to a person' section: no changelog or comment on a pull request, emails and Teams chat messages as drafts only, and no setting or changing a work item's size or impact.",
+          "version": "2.0.0"
         }
       ],
       "path": "skills/status-updates",
       "fileCount": 3,
-      "uncompressedBytes": 20686,
-      "contentSha256": "6f87de59fffbfa876be76a84e486c7bfd2e65021abef30b03298fac65404f639"
+      "uncompressedBytes": 21904,
+      "contentSha256": "4efbd070b1468d7774966889739ecbee9732ab6f4083f8aa18e0af242f06c4d7"
     },
     {
       "name": "technical-program-management",
       "aliases": [
         "tpm"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Manage a technical project or multi-project program. Use for a charter, dependency-aware delivery plan, risk register, stakeholder decisions or a milestone and KPI update grounded in recorded work.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3369,16 +3753,22 @@
           "date": "2026-12-06",
           "expectedBehavior": "Choose the appropriate TPM stage for a project or cross-project program. Use wiki and recorded-work evidence to trace milestones, metric outcomes, dependencies, risks, owners and decisions. Produce an audience-appropriate draft or delivery forecast.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/technical-program-management",
       "fileCount": 4,
-      "uncompressedBytes": 18989,
-      "contentSha256": "29e5bce50e57902eaea453b84af906b39cf2db0fe49b0df935ace86149f26811"
+      "uncompressedBytes": 19994,
+      "contentSha256": "874a6cfd51a87fee52a03375b6d9ede174fb2e46042341d25937ddf4f11388ca"
     },
     {
       "name": "terraform-changes",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3400,16 +3790,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/terraform-changes",
       "fileCount": 3,
-      "uncompressedBytes": 13543,
-      "contentSha256": "c847047f2faa0a4779a5fba155f1e24c59cb8a64ae860d7ba7a540d4c69d157c"
+      "uncompressedBytes": 14548,
+      "contentSha256": "9be7a40aadd088b41f3fba6295d9ac577329f41f08553cd7f7330fede5e62a6b"
     },
     {
       "name": "verify-branch-ci",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3432,16 +3828,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/verify-branch-ci",
       "fileCount": 3,
-      "uncompressedBytes": 13530,
-      "contentSha256": "980c9e2a5dc1924686b9cb6008fb8ae0e5224386cfa092d10483f150998505a4"
+      "uncompressedBytes": 14535,
+      "contentSha256": "f5e31c55be8d76c50f22229352558f913228e223af1f3a3e3fe9327c33a3cd6d"
     },
     {
       "name": "voice-profile",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -3469,19 +3871,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/voice-profile",
       "fileCount": 3,
-      "uncompressedBytes": 21780,
-      "contentSha256": "19536503fa0bf583ea671922271071f0d367fcd0838eb63f379e474bd942bf39"
+      "uncompressedBytes": 22785,
+      "contentSha256": "5d4caea150af8bea8dabfeb786d7a27df546bcf3f91e7ba7bc03fe233030a47b"
     },
     {
       "name": "web-accessibility-rules",
       "aliases": [
         "a11y-semantic-audit"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3533,19 +3941,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from a11y-semantic-audit to web-accessibility-rules. Existing users install web-accessibility-rules and remove the a11y-semantic-audit folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/web-accessibility-rules",
       "fileCount": 3,
-      "uncompressedBytes": 22690,
-      "contentSha256": "74abb8e2d3bc7046119da47462368786787a86bb1ccd7eee850bdd41b9b30ba8"
+      "uncompressedBytes": 23695,
+      "contentSha256": "7c306d6a9b19c11c35b7aefbb4908007fd1cce61bf6e768daee038efd9442a76"
     },
     {
       "name": "web-ai-discoverability",
       "aliases": [
         "web-aeo-and-agent-readiness"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3592,19 +4006,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from web-aeo-and-agent-readiness to web-ai-discoverability. Existing users install web-ai-discoverability and remove the web-aeo-and-agent-readiness folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-ai-discoverability",
       "fileCount": 8,
-      "uncompressedBytes": 98745,
-      "contentSha256": "62d837cb194df8ea72bfababf768e7a6d3f501cf82f31dbccbd21dea66756ca6"
+      "uncompressedBytes": 99750,
+      "contentSha256": "cde97a2904f377ff8d367e57bab0a342fc6318799b3579eec8c6275cc962d543"
     },
     {
       "name": "web-audit",
       "aliases": [
         "website-audit-master"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use web-marketing-pages), post-build visual steering only (use web-visual-polish), or standalone brand-token creation (use web-brand-tokens).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3655,19 +4075,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from website-audit-master to web-audit. Existing users install web-audit and remove the website-audit-master folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-audit",
       "fileCount": 7,
-      "uncompressedBytes": 117484,
-      "contentSha256": "7be407ac9b2715ce7ccfaf945d7735b8d793cb2a9f883f3fe09401ccb85c0eac"
+      "uncompressedBytes": 118489,
+      "contentSha256": "d896d178165b7a8063b8657a1be35d50c6b9d465226e409443dec3afcb5cd051"
     },
     {
       "name": "web-brand-tokens",
       "aliases": [
         "web-design-system-and-brand-tokens"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use web-marketing-pages), post-build visual steering passes (use web-visual-polish), full site audits (use web-audit), or generic Figma and design-handoff workflows.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3709,19 +4135,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from web-design-system-and-brand-tokens to web-brand-tokens. Existing users install web-brand-tokens and remove the web-design-system-and-brand-tokens folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-brand-tokens",
       "fileCount": 7,
-      "uncompressedBytes": 78895,
-      "contentSha256": "064d17a03b68f40cc4db5348c488b6f6aa96925fc1d07f61748f558e310229ab"
+      "uncompressedBytes": 79900,
+      "contentSha256": "98df586bac2fd55f5a6757a53e313e66f162fd7503ca665cabb698bd95212c42"
     },
     {
       "name": "web-dashboard-rules",
       "aliases": [
         "dashboard-data-orchestrator"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3773,19 +4205,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from dashboard-data-orchestrator to web-dashboard-rules. Existing users install web-dashboard-rules and remove the dashboard-data-orchestrator folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/web-dashboard-rules",
       "fileCount": 3,
-      "uncompressedBytes": 19625,
-      "contentSha256": "bafe9cab8a7dad3a23b42ff8972888101944a4debbb7d9100b8e8ed13235455a"
+      "uncompressedBytes": 20630,
+      "contentSha256": "c7eec0038adb789af422fb0411036a1a2888c1292aa0e85524ce773fee44eb23"
     },
     {
       "name": "web-design-playbooks",
       "aliases": [
         "impeccable"
       ],
-      "version": "3.0.0",
+      "version": "3.1.0",
       "description": "Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3855,19 +4293,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from impeccable to web-design-playbooks. Existing users install web-design-playbooks and remove the impeccable folder; the installer still accepts the old name and prints the new one. The title is now \"Web Design Playbooks\". The description, steps and outputs are unchanged.",
           "version": "3.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "3.1.0"
         }
       ],
       "path": "skills/web-design-playbooks",
       "fileCount": 42,
-      "uncompressedBytes": 315561,
-      "contentSha256": "66d56652235779379b52419809cf0a4f42c09c5c5f186f8d2646544bdea27aeb"
+      "uncompressedBytes": 316566,
+      "contentSha256": "5e40f960c2a3ce6fc1b0077bab8450ee830f4fdb55ce7d0e90fbfe2d17777bfd"
     },
     {
       "name": "web-marketing-pages",
       "aliases": [
         "website-build-and-polish"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Plan, write, architect, and build high-credibility business websites, homepages, service pages, and launch/sales pages from scratch or for full redesigns using the 5-section StoryBrand homepage flow, $100k Launch buyer-question sequence, Voice-of-Customer mining, ethical Click! persuasion, Emotional UX reassurance microcopy, and de-slopped 3-tier UI libraries. Use when creating, rebuilding, or writing copy and layout code for a marketing site, homepage, offer page, or AI-generated site rewrite. Do NOT use for post-build visual steering/art direction only (use web-visual-polish), full 20-point site audits (use web-audit), standalone brand token creation (use web-brand-tokens), complex forms/wizards/dashboards (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3912,19 +4356,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from website-build-and-polish to web-marketing-pages. Existing users install web-marketing-pages and remove the website-build-and-polish folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-marketing-pages",
       "fileCount": 6,
-      "uncompressedBytes": 59886,
-      "contentSha256": "5b28edcc606451c82598c59780559980886ef42dd3fdd102ecb151cf318d4e51"
+      "uncompressedBytes": 60891,
+      "contentSha256": "785d73cdbe0d21bf65df4c437b8c21ee809c03c749fba9bb537656b661c11395"
     },
     {
       "name": "web-performance",
       "aliases": [
         "web-performance-and-media-craft"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -3969,19 +4419,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from web-performance-and-media-craft to web-performance. Existing users install web-performance and remove the web-performance-and-media-craft folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-performance",
       "fileCount": 6,
-      "uncompressedBytes": 72127,
-      "contentSha256": "f662d66a662b2772378416a23066a6d08d7e19207f502156c5be7ae49075b23c"
+      "uncompressedBytes": 73132,
+      "contentSha256": "f383348ec7d771200d5645ce3f8cc6f72008b5b98a888bd991eecfed17cfbd95"
     },
     {
       "name": "web-ui-lint",
       "aliases": [
         "agentic-design-lint"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -4027,19 +4483,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from agentic-design-lint to web-ui-lint. Existing users install web-ui-lint and remove the agentic-design-lint folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-ui-lint",
       "fileCount": 5,
-      "uncompressedBytes": 27943,
-      "contentSha256": "83ed367793d0c39e1c6a8c612575d151700910a0c738a21955153ea1677f3250"
+      "uncompressedBytes": 28948,
+      "contentSha256": "c23cd03fe72126583497a786f81710dcf42a17f6cf0ef1ca05d093757f193e6a"
     },
     {
       "name": "web-ui-patterns",
       "aliases": [
         "inclusive-forms-and-ui-patterns"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use web-audit), marketing hero copywriting (use web-marketing-pages), brand token authoring (use web-brand-tokens), or Core Web Vitals image optimization (use web-performance).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -4085,19 +4547,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from inclusive-forms-and-ui-patterns to web-ui-patterns. Existing users install web-ui-patterns and remove the inclusive-forms-and-ui-patterns folder; the installer still accepts the old name and prints the new one. It requires web-brand-tokens (formerly web-design-system-and-brand-tokens). The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-ui-patterns",
       "fileCount": 8,
-      "uncompressedBytes": 80333,
-      "contentSha256": "18233ecbcf11708d93ae0347616f4129edb422b71d6862ff19338cc3b2c897b9"
+      "uncompressedBytes": 81338,
+      "contentSha256": "344f7136ac94f98835e09e1db3e01541160794134fa6984e2f6cbd43b54ef1b4"
     },
     {
       "name": "web-visual-polish",
       "aliases": [
         "premium-web-craft-polish"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability).",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -4142,19 +4610,25 @@
           "date": "2026-12-04",
           "expectedBehavior": "Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/web-visual-polish",
       "fileCount": 6,
-      "uncompressedBytes": 57705,
-      "contentSha256": "378449854512cc775004a0de11232ef73b504dacad8dd602650b97771de64b69"
+      "uncompressedBytes": 58710,
+      "contentSha256": "387d89c434dbace85f95b043d86f370f383a048f545af66fffdfe4fe43187958"
     },
     {
       "name": "wiki-synthesis",
       "aliases": [
         "wiki-synthesis-agent"
       ],
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use to turn scattered source material into a cited wiki entry for a defined audience, including canonical facts, unresolved conflicts and gaps.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -4175,16 +4649,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Drafts or updates a single cited wiki entry and gap list from deduplicated audience-appropriate sources.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/wiki-synthesis",
       "fileCount": 3,
-      "uncompressedBytes": 14118,
-      "contentSha256": "9bbf8b073e325f13eb81595bb406b93db02b11b20e62f5611b6b3b2613cc8c9e"
+      "uncompressedBytes": 15123,
+      "contentSha256": "93f57d30b4f01e9766311ed6f037f034794288280aef738087edce1e9ffc6cf8"
     },
     {
       "name": "work-shape-triage",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use to decide whether work belongs in chat, an agent, an agent team or a simpler process, and which recurring automation is worth building first.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -4207,16 +4687,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Returns a chat, single-agent, team or don’t-build recommendation using four estimates, recurrence, value, review cost and an acceptance check.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/work-shape-triage",
       "fileCount": 4,
-      "uncompressedBytes": 19530,
-      "contentSha256": "552ff0c9d62b10164c917e5feed96923ffc3da79f58a4e05752fbdf4002b3d6b"
+      "uncompressedBytes": 20535,
+      "contentSha256": "501e082b8f2d40282fd9c56b5c8c646b9c746873f46cac5d3b00ddd7527e1be5"
     },
     {
       "name": "workflow-audit",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Use before automating an existing workflow to classify each step as automate, assist or keep human and recommend a bounded pilot.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -4237,16 +4723,22 @@
           "date": "2026-12-05",
           "expectedBehavior": "Maps steps and exceptions, classifies each as automate, assist or keep human, and returns a bounded pilot with a check and owner.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/workflow-audit",
       "fileCount": 3,
-      "uncompressedBytes": 14324,
-      "contentSha256": "250bcb6f65649cf36a2134d1dda624a36f55583b4fa189543eca261423958f9d"
+      "uncompressedBytes": 15329,
+      "contentSha256": "440004e6e8a66dd0fcd8109515bb18c3e56134ef172e4fdf72cffd222d6d07ef"
     },
     {
       "name": "workplace-evidence",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -4274,12 +4766,18 @@
           "date": "2026-12-06",
           "expectedBehavior": "Trace project metrics and milestones from wiki definitions to dated work and outcome evidence. Distinguish targets from observations and committed dates from forecasts and verified exits.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/workplace-evidence",
       "fileCount": 3,
-      "uncompressedBytes": 15342,
-      "contentSha256": "7012459e77dc2f3b35d2777d59bff4dd49f672bfde174225bbbd3e5c6e7d51cc"
+      "uncompressedBytes": 16347,
+      "contentSha256": "5cca3b3a14cf760ea5334403c46394293cb66bf58eba9689d5f30ea175ecc666"
     }
   ],
   "contradictions": [

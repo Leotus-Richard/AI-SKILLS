@@ -2,7 +2,7 @@
 name: agent-workflow-graphs
 description: "Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: Leotus-Richard
   tags: [ai-agents, workflows, orchestration, execution-graphs, design-review]
 ---
@@ -97,3 +97,14 @@ For a worked operational case, see [references/incident-example.md](references/i
 ## Provenance
 
 Adapted from the user's graph-engineering runbook, which attributes its guidance to “Graph Engineering: How to Build AI Agent Systems That Don't Break at Scale” (whrrari.substack.com) and related material. Treat this as user-supplied attribution, not independent verification of the publication.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

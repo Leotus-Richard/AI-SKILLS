@@ -2,7 +2,7 @@
 name: rapid-onboarding
 description: "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -159,3 +159,14 @@ This skill can run on supplied material alone. When available, `workplace-eviden
 | A process fails when run | The environment is not set up, or the docs are out of date | Record the failure in the question log. Ask before running anything that changes shared systems |
 | The concept map is wrong | It was drawn from documents and not checked | Mark the unchecked relationships, check them in the source, and date the map |
 | The question log only grows | Resolved questions are not being closed | Review it each session and move resolved questions out of the open list |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

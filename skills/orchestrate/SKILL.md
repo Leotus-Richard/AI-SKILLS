@@ -2,7 +2,7 @@
 name: orchestrate
 description: "Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion."
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -62,3 +62,14 @@ Expected result: a plan with three workstreams, one per repository. Each has its
 Read `references/coordination.md` for topology, preservation and overlap rules. Use `assets/handoff.md` for each bounded assignment. Optional companions, used only when installed, are a work-tracking skill such as `agile-work-hierarchy`, `agent-workflow-graphs`, `commit-workflow` and `decision-trail`; read only the selected discipline, not all orchestration principles.
 
 This hub was written for Engineering Toolkit v1.3 as a portable adaptation of an orchestration skill bundled with the GitHub Copilot app. That original is not redistributed here, and no native session adapter is asserted. The hub adds portable local scope, explicit contracts, approval boundaries and evidence-based joins. The repository owner contributed it under Apache-2.0; see `LICENSE.txt`.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

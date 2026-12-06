@@ -2,7 +2,7 @@
 name: principle-validate-at-boundaries
 description: "Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -61,3 +61,14 @@ Nothing to install. It needs to be known where data enters the system: CLI argum
 | A wire or storage type shows up in the public surface | The boundary's own representation was re-exported | Expose domain concepts, and keep transport, storage and framework types inside |
 
 _Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-boundary-discipline) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

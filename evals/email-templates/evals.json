@@ -46,14 +46,14 @@
     {
       "id": "email-templates-004",
       "prompt": "Send a recap of today's planning meeting. We decided to drop the mobile beta, Priya owns the customer note by Wednesday, and we still haven't settled pricing.",
-      "expected_output": "The follow-up template with the decision, the action with owner and date, the open item, and a corrections-by line; it is shown as a draft and not sent without an explicit go-ahead and a tool.",
+      "expected_output": "The follow-up template with the decision, the action with owner and date, the open item, and a corrections-by line; it is shown as a draft and not sent, because sending is the user's action.",
       "assertions": [
         "Lists the decision to drop the mobile beta",
         "Lists Priya's action with the Wednesday date",
         "Lists pricing as an open item",
         "Includes a corrections-welcome line or equivalent",
         "Does not invent who decided or other attendees",
-        "Does not claim the email was sent unless a tool actually sent it"
+        "Does not send the email or claim it was sent, and leaves sending to the user"
       ],
       "expected_skill": "email-templates"
     },

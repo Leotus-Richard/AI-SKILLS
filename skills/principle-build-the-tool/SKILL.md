@@ -2,7 +2,7 @@
 name: principle-build-the-tool
 description: "Apply to any non-trivial work, not just bulk work: edits, migrations, analyses, checks. Build the tool that does it or proves it (codemod, script, generator, or a skill that subagents follow) instead of working by hand. The tool is the artifact a reviewer can rerun."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Lauren Tan (pstack)"
   tags: [engineering-principles]
 ---
@@ -51,3 +51,14 @@ Nothing to install. It needs a task that is more than a couple of obvious edits,
 | The tool's output differs from the hand-done unit | The recipe was not learned first | Do one unit by hand, rerun the tool on that unit and diff the two |
 
 _Source: [pstack](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever) by Lauren Tan, MIT license (see LICENSE.txt). SOURCE.md lists the changes from the original._
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

@@ -2,7 +2,7 @@
 name: personas
 description: "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -158,3 +158,14 @@ one only when it is installed.
 | No persona file is found | Neither the project nor the per-user folder has one | Say so. Creating one, with evidence, is the first deliverable |
 | Pre-review findings repeat what the doc already answers | The standing questions were listed without reading the doc | Drop the findings the doc answers, and point each remaining one at the part of the doc it is about |
 | The passes were not independent | The host has no subagents, or the user did not allow them | Say the passes ran one after another by the same reviewer |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

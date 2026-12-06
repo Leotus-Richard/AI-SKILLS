@@ -21,3 +21,7 @@ Front-loaded the description's "Use when" trigger and shortened it; added `metad
 ## Changes in 1.1.0
 
 The repository owner supplied the blueprint again with a request to apply it to the default agents. This revision front-loads the discovery trigger, keeps the supplied invocation examples in the purpose section, adds guidance for using the standard inside a specialist role and includes an original framework comparison linked to primary documentation. The table distinguishes SDK features from services provided by the hosting platform. The existing distinctions between observed state and approved policy, and between trace references and secrets, still apply. The packaged reference was written for this revision.
+
+## Changes in 1.2.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

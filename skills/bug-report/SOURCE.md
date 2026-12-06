@@ -11,3 +11,7 @@ The workflow, example, gotchas and troubleshooting in `SKILL.md` were drafted on
 ## Changes in 1.0.1 (4 December 2026)
 
 The `## Workflow` heading became `## Instructions`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The steps are unchanged.
+
+## Changes in 1.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

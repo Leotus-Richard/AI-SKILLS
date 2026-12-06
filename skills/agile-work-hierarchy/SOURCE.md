@@ -30,3 +30,7 @@ A `## Usage` section that orders the existing sections was added, so the skill h
 ## Changes in 1.2.1 (4 December 2026)
 
 Skills this one names were renamed: `graph-engineering` is now `agent-workflow-graphs`, `wayfinder` is now `recon`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+
+## Changes in 2.0.0 (6 December 2026)
+
+`references/work-item-contracts.md` now leaves the size or estimate of any item, and the impact rating of a Bug, for a person to set, and keeps values that are already there. A Bug records who or what is affected. Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed.

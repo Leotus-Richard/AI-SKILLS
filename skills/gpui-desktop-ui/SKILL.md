@@ -4,7 +4,7 @@ description: "Use when building, extending or reviewing a native desktop UI in R
 license: Apache-2.0
 compatibility: "Compiling needs a Rust toolchain and GPUI's platform build dependencies. API notes were read from gpui 0.2.2 and Zed commit a36d4850; none of the examples were compiled."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -95,3 +95,14 @@ The `web-accessibility-rules` skill, when installed, checks semantic HTML and AR
 ## Troubleshooting
 
 Start with [troubleshooting](references/troubleshooting.md). It maps common compile errors and runtime symptoms to their cause and fix.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

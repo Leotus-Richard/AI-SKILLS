@@ -2,7 +2,7 @@
 name: judge-prompt-writer
 description: "Use to write a reusable judge prompt with observable scoring criteria, anchored examples, a machine-readable verdict and a human calibration plan."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -34,3 +34,14 @@ For a cited answer, require each material claim to match a supplied passage. Inc
 | --- | --- |
 | Judges give different scores for the same sample | Examine the per-criterion disagreements and add a distinguishing anchor before changing weights. |
 | Only favorable examples are available | Mark calibration incomplete and solicit a real failure and a boundary case. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.
