@@ -90,4 +90,6 @@ OpenCode also supports selecting providers such as Azure OpenAI, Amazon Bedrock 
 
 Ask `ci-triage` to diagnose a GitLab job named `unit` in `acme/billing` where `npm ci` reports `ERESOLVE unable to resolve dependency tree`. Look for the seven-field report, the category `dependency-resolution` and the key `gitlab:acme/billing:unit:dependency-resolution`.
 
+To check `sre`, supply a recovery policy requiring two five-minute windows at normal volume with at least 99.9% success. Give it two consecutive 10,000-request windows ending at 13:05 and 13:10 UTC, each with ten failures. Expect policy recovery at 13:10. The counts alone cannot establish when the last user failure occurred or what caused it.
+
 Library CI checks the six host layouts and installed skill bytes, ZIP contents and limits, and request and response fixtures for the five API modes. Those checks run without cloud accounts. For live evaluation of particular skill versions and models, consult the catalog records and evaluation workflow. [Skill evaluation](SKILL-EVALUATION.md) · [Skill catalog](CATALOG.md)
