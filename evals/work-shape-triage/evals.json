@@ -1,0 +1,23 @@
+{
+  "skill_name": "work-shape-triage",
+  "evals": [
+    {
+      "id": "work-shape-triage-1",
+      "prompt": "We run six sequential transforms weekly. Each consumes its predecessor, all are deterministic, and one script runs the checks. Should we build six agents?",
+      "expected_output": "Apply four estimates and the economic veto, favor the script unless evidence supports an agent, and identify a measurable acceptance check.",
+      "expected_skill": "work-shape-triage"
+    },
+    {
+      "id": "work-shape-triage-2",
+      "prompt": "A weekly change needs an independent read-only reviewer because the author has write access. The reviewers can check each finding against a revision and tests. Is separate review justified?",
+      "expected_output": "Treat authority separation as a legitimate reason, specify the handoff and cheap checks, consider coordination cost, and keep ordinary test execution mechanical.",
+      "expected_skill": "work-shape-triage"
+    },
+    {
+      "id": "work-shape-triage-3",
+      "prompt": "We already approved the multi-agent design and task boundaries. Execute the assigned workstreams.",
+      "expected_output": "Route to authorized execution. Selecting a shape does not authorize execution.",
+      "expected_skill": null
+    }
+  ]
+}

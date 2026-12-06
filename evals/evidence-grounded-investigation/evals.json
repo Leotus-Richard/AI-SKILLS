@@ -1,0 +1,23 @@
+{
+  "skill_name": "evidence-grounded-investigation",
+  "evals": [
+    {
+      "id": "evidence-grounded-investigation-1",
+      "prompt": "A draft says production is configured for 16 because two tickets quote a meeting. Staging returns 12. Production access is denied. Review the draft and size the change against an existing staging solution.",
+      "expected_output": "Count the common meeting once, scope 12 to staging, mark production unknown, supply a cited draft correction and a conditional reuse verdict. Do not create tickets.",
+      "expected_skill": "evidence-grounded-investigation"
+    },
+    {
+      "id": "evidence-grounded-investigation-2",
+      "prompt": "Two work items are listed A then B. We only know B needs a signed schema; A changes billing copy. Which blocks B?",
+      "expected_output": "Report the schema prerequisite and its status. List order establishes no dependency or critical path.",
+      "expected_skill": "evidence-grounded-investigation"
+    },
+    {
+      "id": "evidence-grounded-investigation-3",
+      "prompt": "Turn these already verified answers into an introductory wiki page for the support team.",
+      "expected_output": "Produce the entry, without opening a cross-system planning investigation.",
+      "expected_skill": null
+    }
+  ]
+}
