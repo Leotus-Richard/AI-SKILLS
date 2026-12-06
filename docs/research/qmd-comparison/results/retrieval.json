@@ -1,0 +1,217 @@
+{
+  "plain": [
+    {
+      "id": "exact",
+      "question": "What delay did PAY-417 establish?",
+      "modes": [
+        "literal"
+      ],
+      "elapsed_ms": 0.22,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice."
+        }
+      ]
+    },
+    {
+      "id": "paraphrase",
+      "question": "Who takes over if charging the customer twice does not work?",
+      "modes": [
+        "literal"
+      ],
+      "elapsed_ms": 0.1,
+      "hits": []
+    },
+    {
+      "id": "superseded",
+      "question": "Which renewal delay applies today?",
+      "modes": [
+        "literal"
+      ],
+      "elapsed_ms": 0.1,
+      "hits": [
+        {
+          "file": "renewal-v1.md",
+          "document": "1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical."
+        },
+        {
+          "file": "renewals.md",
+          "document": "1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice."
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "question": "Which SMS provider was approved for renewal reminders?",
+      "modes": [
+        "literal"
+      ],
+      "elapsed_ms": 0.09,
+      "hits": []
+    }
+  ],
+  "archive_corrected": [
+    {
+      "id": "exact",
+      "question": "What delay did PAY-417 establish?",
+      "modes": [
+        "search"
+      ],
+      "elapsed_ms": 430.94,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "paraphrase",
+      "question": "Who takes over if charging the customer twice does not work?",
+      "modes": [
+        "search",
+        "query"
+      ],
+      "elapsed_ms": 24337.29,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        },
+        {
+          "file": "account-holds.md",
+          "document": "qmd://comparison/account-holds.md  #cf254b\n---\n\n1: # Account hold\n2: Status: accepted.\n3: \n4: Suspended accounts wait for the trust team to release the hold.\n5: The trust team does not review failed invoices.\n6:"
+        },
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "superseded",
+      "question": "Which renewal delay applies today?",
+      "modes": [
+        "search"
+      ],
+      "elapsed_ms": 627.06,
+      "hits": [
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        },
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "question": "Which SMS provider was approved for renewal reminders?",
+      "modes": [
+        "search",
+        "query"
+      ],
+      "elapsed_ms": 2873.8,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        },
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        },
+        {
+          "file": "account-holds.md",
+          "document": "qmd://comparison/account-holds.md  #cf254b\n---\n\n1: # Account hold\n2: Status: accepted.\n3: \n4: Suspended accounts wait for the trust team to release the hold.\n5: The trust team does not review failed invoices.\n6:"
+        }
+      ]
+    }
+  ],
+  "upstream": [
+    {
+      "id": "exact",
+      "question": "What delay did PAY-417 establish?",
+      "modes": [
+        "search"
+      ],
+      "elapsed_ms": 421.38,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "paraphrase",
+      "question": "Who takes over if charging the customer twice does not work?",
+      "modes": [
+        "query"
+      ],
+      "elapsed_ms": 1828.51,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        },
+        {
+          "file": "account-holds.md",
+          "document": "qmd://comparison/account-holds.md  #cf254b\n---\n\n1: # Account hold\n2: Status: accepted.\n3: \n4: Suspended accounts wait for the trust team to release the hold.\n5: The trust team does not review failed invoices.\n6:"
+        },
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "superseded",
+      "question": "Which renewal delay applies today?",
+      "modes": [
+        "query"
+      ],
+      "elapsed_ms": 2595.65,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        },
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        },
+        {
+          "file": "account-holds.md",
+          "document": "qmd://comparison/account-holds.md  #cf254b\n---\n\n1: # Account hold\n2: Status: accepted.\n3: \n4: Suspended accounts wait for the trust team to release the hold.\n5: The trust team does not review failed invoices.\n6:"
+        }
+      ]
+    },
+    {
+      "id": "absent",
+      "question": "Which SMS provider was approved for renewal reminders?",
+      "modes": [
+        "query"
+      ],
+      "elapsed_ms": 1841.2,
+      "hits": [
+        {
+          "file": "renewals.md",
+          "document": "qmd://comparison/renewals.md  #6b0b8c\n---\n\n1: # Subscription renewal\n2: Status: accepted. Supersedes renewal-v1.\n3: \n4: PAY-417 sets the payment retry delay to ten minutes.\n5: After a second payment failure, a billing specialist reviews the invoice.\n6:"
+        },
+        {
+          "file": "renewal-v1.md",
+          "document": "qmd://comparison/renewal-v1.md  #7086e8\n---\n\n1: # Original subscription renewal\n2: Status: superseded by renewals.md.\n3: \n4: The original pilot retried after thirty minutes.\n5: This decision is historical.\n6:"
+        },
+        {
+          "file": "account-holds.md",
+          "document": "qmd://comparison/account-holds.md  #cf254b\n---\n\n1: # Account hold\n2: Status: accepted.\n3: \n4: Suspended accounts wait for the trust team to release the hold.\n5: The trust team does not review failed invoices.\n6:"
+        }
+      ]
+    }
+  ],
+  "qmd_version": "qmd 2.9.0 (335195b)"
+}
