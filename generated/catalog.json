@@ -255,7 +255,7 @@
     },
     {
       "name": "ci-failure-triage",
-      "version": "1.1.0",
+      "version": "1.2.0",
       "description": "Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -280,12 +280,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Adds bounded head and tail signal extraction from a local log file, with fixed diagnostic classes and byte offsets so message contents stay local.",
           "version": "1.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Produces a deterministic seven-field CI report from local logs with stable keys, conservative handling of conflicting signals, and a manual-inspection fallback.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/ci-failure-triage",
-      "fileCount": 5,
-      "uncompressedBytes": 17698,
-      "contentSha256": "fdf0502ff029cdc23f6caff32e687789de3f10e78e1ab8d4a8612c14ae6984cd"
+      "fileCount": 6,
+      "uncompressedBytes": 20490,
+      "contentSha256": "eb57b9a53c41ba37eb5fe931fa73da9a7877841697867a8d49837f9fa030f11c"
     },
     {
       "name": "commit-workflow",
