@@ -1,0 +1,17 @@
+{
+  "skill_name": "workplace-evidence",
+  "evals": [
+    {
+      "id": "workplace-evidence-1",
+      "prompt": "Find the approved retry count from a supplied mail export, PR and chat thread. Chat quotes the email. The PR implements a different number.",
+      "expected_output": "Cite the original proposal once, cite the merged behavior, leave production state open.",
+      "expected_skill": "workplace-evidence"
+    },
+    {
+      "id": "workplace-evidence-2",
+      "prompt": "Only a meeting invite and a summary are accessible. What exact value is shown in the demo at minute three?",
+      "expected_output": "Mark the visual detail unverified and identify the missing recording.",
+      "expected_skill": "workplace-evidence"
+    }
+  ]
+}

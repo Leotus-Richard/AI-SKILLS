@@ -351,6 +351,28 @@
       "evaluations": []
     },
     {
+      "name": "bicep-changes",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if",
+          "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter"
+        ],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "bug-report",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -672,6 +694,12 @@
           "date": "2026-12-05",
           "bump": "major",
           "expectedBehavior": "Renamed from understand-anything to deep-learning; the installer still accepts the old name and prints the new one. It now also reads the wiki and Figma design graphs the plugin writes, and labels what a model inferred or what could not be checked against a source. A new diagram mode runs the bundled graph_diagram.py to draw the layers, the tour or a change's direct links as a draw.io file beside the graph, or as Mermaid on request. Questions about a codebase graph are answered as before."
+        },
+        {
+          "version": "2.1.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources."
         }
       ],
       "evaluations": []
@@ -877,6 +905,27 @@
           "date": "2026-12-04",
           "bump": "patch",
           "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "evaluate-skill",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://github.com/NVIDIA/SkillEvaluator"
+        ],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs."
         }
       ],
       "evaluations": []
@@ -2507,6 +2556,32 @@
       "evaluations": []
     },
     {
+      "name": "project-learning",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions."
+        }
+      ],
+      "evaluations": [],
+      "requires": [
+        "how-it-works",
+        "workplace-evidence"
+      ],
+      "related": [
+        "deep-learning"
+      ]
+    },
+    {
       "name": "prototype",
       "category": "engineering-practice",
       "license": "MIT",
@@ -2629,6 +2704,12 @@
           "date": "2026-12-05",
           "bump": "patch",
           "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is a source for the concept map and the pointer directory."
+        },
+        {
+          "version": "1.2.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources."
         }
       ],
       "evaluations": []
@@ -2795,6 +2876,51 @@
           "date": "2026-12-04",
           "bump": "minor",
           "expectedBehavior": "Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "terraform-changes",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://developer.hashicorp.com/terraform/cli/commands/plan",
+          "https://developer.hashicorp.com/terraform/cli/commands/validate"
+        ],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "verify-branch-ci",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://docs.github.com/en/rest/checks/runs",
+          "https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/",
+          "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies"
+        ],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines."
         }
       ],
       "evaluations": []
@@ -3411,6 +3537,28 @@
           "date": "2026-12-04",
           "bump": "major",
           "expectedBehavior": "Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged."
+        }
+      ],
+      "evaluations": []
+    },
+    {
+      "name": "workplace-evidence",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+          "https://developers.glean.com/api/client-api/search/search"
+        ],
+        "notes": "Original workflow for the default agent profiles."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-05",
+          "bump": "initial",
+          "expectedBehavior": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports."
         }
       ],
       "evaluations": []

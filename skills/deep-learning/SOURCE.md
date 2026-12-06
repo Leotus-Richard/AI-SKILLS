@@ -112,3 +112,7 @@ Not checked:
 - No graph written by the plugin was read: not a codebase graph newer than its sample, and no wiki or design graph at all. The invented graphs follow the shapes in the files listed above.
 - The Figma link form in `references/design.md` was not opened.
 - No agent evaluation was run.
+
+## Changes in 2.1.0
+
+AI-SKILLS added the setup and resume procedure for a consumer-selected project, repository or personal memory file.

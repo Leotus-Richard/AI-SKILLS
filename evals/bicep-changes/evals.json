@@ -1,0 +1,17 @@
+{
+  "skill_name": "bicep-changes",
+  "evals": [
+    {
+      "id": "bicep-changes-1",
+      "prompt": "Review a Bicep change moving a role assignment from a resource group to a subscription. Its what-if result is attached.",
+      "expected_output": "Name the intended scope, principal and role, and the permission expansion evidenced in the preview.",
+      "expected_skill": "bicep-changes"
+    },
+    {
+      "id": "bicep-changes-2",
+      "prompt": "The Bicep template builds but there is no identity available for subscription what-if. Summarize the change.",
+      "expected_output": "Give the local build result and make the missing preview explicit.",
+      "expected_skill": "bicep-changes"
+    }
+  ]
+}

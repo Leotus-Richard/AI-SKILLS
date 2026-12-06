@@ -6,18 +6,17 @@ import { tmpdir } from 'node:os';
 import { resolve, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { collectSkillFiles } from '../scripts/catalog.mjs';
+import { PROJECT_HOSTS } from '../scripts/build-agents.mjs';
 
 const repoRoot = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 
-test('pinned installer places complete skills for Codex, Cursor and Claude in an isolated project', { timeout: 60_000 }, async t => {
+test('pinned installer places complete skills in each supported host’s project layout', { timeout: 60_000 }, async t => {
   const fixture = mkdtempSync(join(tmpdir(), 'ai-skills-installer-'));
   t.after(() => {
     assert.equal(dirname(resolve(fixture)), resolve(tmpdir()));
     rmSync(fixture, { recursive: true, force: true });
   });
-  const project = join(fixture, 'project');
   const profile = join(fixture, 'profile');
-  mkdirSync(project);
   mkdirSync(profile);
   // Override only this child process. The contributor's profile is not an install target.
   const environment = {
@@ -40,28 +39,27 @@ test('pinned installer places complete skills for Codex, Cursor and Claude in an
   };
   const installed = JSON.parse(readFileSync(join(repoRoot, 'node_modules', 'skills', 'package.json'), 'utf8'));
   assert.equal(installed.version, '1.7.4');
-  const command = spawnSync(process.execPath, [
-    join(repoRoot, 'node_modules', 'skills', 'bin', 'cli.mjs'),
-    'add', join(repoRoot, 'skills'), '--skill', '*',
-    '--agent', 'codex', 'claude-code', 'cursor', '--copy', '--yes',
-  ], { cwd: project, env: environment, encoding: 'utf8', timeout: 45_000, maxBuffer: 4_000_000 });
-  assert.equal(command.error, undefined, command.error?.message);
-  assert.equal(command.status, 0, `${command.stdout}\n${command.stderr}`);
-
   const registry = JSON.parse(readFileSync(join(repoRoot, 'registry', 'skills.json'), 'utf8'));
-  // These are the CLI1.7.4 project paths. Codex and Cursor share the canonical directory.
-  for (const base of ['.agents/skills', '.claude/skills']) {
-    for (const { name } of registry.skills) {
-      const sourceFiles = await collectSkillFiles(join(repoRoot, 'skills', name));
-      const target = join(project, base, name);
-      const targetFiles = await collectSkillFiles(target);
-      assert.deepEqual(targetFiles.map(f => f.path), sourceFiles.map(f => f.path));
-      for (const source of sourceFiles) {
-        assert.deepEqual(readFileSync(join(target, source.path)), source.bytes, `${base}/${name}/${source.path}`);
+  const sources = new Map();
+  for (const { name } of registry.skills) sources.set(name, await collectSkillFiles(join(repoRoot, 'skills', name)));
+  for (const [host, layout] of Object.entries(PROJECT_HOSTS)) {
+    const project = join(fixture, host);
+    mkdirSync(project);
+    const command = spawnSync(process.execPath, [
+      join(repoRoot, 'node_modules', 'skills', 'bin', 'cli.mjs'),
+      'add', join(repoRoot, 'skills'), '--skill', '*', '--agent', host, '--copy', '--yes',
+    ], { cwd: project, env: environment, encoding: 'utf8', timeout: 45_000, maxBuffer: 4_000_000 });
+    assert.equal(command.error, undefined, command.error?.message);
+    assert.equal(command.status, 0, command.stdout + command.stderr);
+    for (const [name, files] of sources) {
+      const installedFiles = await collectSkillFiles(join(project, layout.skills, name));
+      assert.deepEqual(installedFiles.map(f => f.path), files.map(f => f.path));
+      for (const [i, source] of files.entries()) {
+        assert.deepEqual(installedFiles[i].bytes, source.bytes, host + '/' + name + '/' + source.path);
       }
     }
+    assert.ok(existsSync(join(project, 'skills-lock.json')), host + ' project lock');
   }
-  assert.ok(existsSync(join(project, 'skills-lock.json')), 'project installation should retain its source lock');
 });
 
 test('the install command adds required skills and leaves optional ones out', { timeout: 60_000 }, t => {
