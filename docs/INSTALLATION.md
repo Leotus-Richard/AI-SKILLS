@@ -2,10 +2,12 @@
 
 This repository distributes skill directories you can install one at a time, and uploadable archives. It reuses Vercel's external [Skills CLI 1.7.4](https://github.com/vercel-labs/skills/tree/v1.7.4); it does not implement another installer or promise native plugin registration. The one addition is a small script that works out which skills a skill requires and passes them to that CLI.
 
+For a named role with all its procedures, build and extract a project profile bundle or upload a role to Perplexity Computer. [Default agents and model API usage](DEFAULT-AGENTS.md)
+
 ## Requirements
 
 - Node.js **22.20.0 or newer** for the pinned CLI and repository tooling.
-- An agent supported by the CLI, such as `codex`, `claude-code`, or `cursor`, for coding-agent installation.
+- An agent supported by the CLI, such as `codex`, `claude-code`, `gemini-cli`, `cursor`, `github-copilot` or `opencode`, for coding-agent installation.
 - A Perplexity plan with Computer and any required organization permission for Perplexity imports.
 
 Installing a skill makes its instructions and supporting files available. It does not create external accounts, grant credentials, start background agents, or establish that the host can perform every operation described by a workflow. Read the selected skill's `SOURCE.md` and applicable notices.

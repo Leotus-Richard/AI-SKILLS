@@ -2,7 +2,7 @@
 name: rapid-onboarding
 description: "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress."
 metadata:
-  version: "1.1.1"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -95,6 +95,10 @@ buckets, draft the page-one fact list, the pointer directory and the concept
 map from their material, and start their question log. Keep the notes where
 the user asks. When nothing persists between sessions, return the notes in
 the reply for the user to save.
+
+## Project memory
+
+When the user wants continuity, use the exact memory.md location they choose in their project, consuming repository, or personal notes. On first setup, read an existing file before editing it, or initialize the selected file with goals, system behavior, standards, decisions and open questions. Keep the path in the corresponding project or personal instructions when requested. On later sessions, verify relevant entries against current evidence, update only the affected entries and preserve the reader's notes. Record source, scope, exception and last-verified date for a standard. Limit shared notes to evidence appropriate for that audience. If writing is unavailable, return a proposed edit.
 
 ## Examples
 

@@ -220,6 +220,37 @@
       "contentSha256": "1c21e3b17a09aa1f43fadb87091a78050c79fd852f5cda25b9d338a6abbff077"
     },
     {
+      "name": "bicep-changes",
+      "version": "1.0.0",
+      "description": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": [
+          "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if",
+          "https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/bicep-changes",
+      "fileCount": 3,
+      "uncompressedBytes": 13367,
+      "contentSha256": "c33e6c6f7dbdb75c5acda0710023a78727db30368d77a5c69f36086d0792b7ae"
+    },
+    {
       "name": "bug-report",
       "version": "1.0.1",
       "description": "Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed.",
@@ -546,7 +577,7 @@
       "aliases": [
         "understand-anything"
       ],
-      "version": "2.0.0",
+      "version": "2.1.0",
       "description": "Learn a codebase, a wiki knowledge base or a Figma design file in depth from an Understand-Anything knowledge graph already in the project (knowledge-graph.json under .ua/, or under the older .understand-anything/): answer questions, explain one part, assess what a change affects, write an onboarding guide, or draw the layers, the tour or a change's impact as a draw.io file, or as Mermaid on request. Formerly named understand-anything. Not for neural networks or machine-learning work, and not for building the graph: that needs the Understand-Anything plugin, which this skill does not bundle.",
       "category": "engineering-practice",
       "license": "MIT",
@@ -596,12 +627,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Renamed from understand-anything to deep-learning; the installer still accepts the old name and prints the new one. It now also reads the wiki and Figma design graphs the plugin writes, and labels what a model inferred or what could not be checked against a source. A new diagram mode runs the bundled graph_diagram.py to draw the layers, the tour or a change's direct links as a draw.io file beside the graph, or as Mermaid on request. Questions about a codebase graph are answered as before.",
           "version": "2.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources.",
+          "version": "2.1.0"
         }
       ],
       "path": "skills/deep-learning",
       "fileCount": 13,
-      "uncompressedBytes": 92233,
-      "contentSha256": "280c39a764cfb5b5f0f063d20f356f8bf6b426a8d2aa38e536f91b2d2c1d0627"
+      "uncompressedBytes": 92926,
+      "contentSha256": "502c495da80681c0da6c821a23097cf7ceaaba665d4595d017f5dfa08a378d19"
     },
     {
       "name": "design-docs",
@@ -817,8 +854,8 @@
     },
     {
       "name": "enterprise-agent-architecture",
-      "version": "1.0.1",
-      "description": "Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph.",
+      "version": "1.1.0",
+      "description": "Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -842,12 +879,48 @@
           "date": "2026-12-04",
           "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.",
           "version": "1.0.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/enterprise-agent-architecture",
+      "fileCount": 4,
+      "uncompressedBytes": 32532,
+      "contentSha256": "80b747fd4ff37ecf2ec00db9cb3a9ca4fadc7edcb50c34cc9e9f20c4f0a0dac6"
+    },
+    {
+      "name": "evaluate-skill",
+      "version": "1.0.0",
+      "description": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": [
+          "https://github.com/NVIDIA/SkillEvaluator"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/evaluate-skill",
       "fileCount": 3,
-      "uncompressedBytes": 26402,
-      "contentSha256": "64f4a49c07c0c123ae9f96cb148bdb1a70658f5e831a1519b68673d60dee07d3"
+      "uncompressedBytes": 13157,
+      "contentSha256": "80bca881cb8b715441e8bad9b483fd2fc7a8f88c0f9e8b6ee881c88d4e4ffc61"
     },
     {
       "name": "git-commit-discipline",
@@ -2724,6 +2797,39 @@
       "contentSha256": "da62abe59a4390818755853a074eeea012fa769e102b628b12c0d4a66969738e"
     },
     {
+      "name": "project-learning",
+      "version": "1.0.0",
+      "description": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "how-it-works",
+        "workplace-evidence"
+      ],
+      "related": [
+        "deep-learning"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Learn how a project works, connect its goals to delivery and code, and document existing standards, evidence and exceptions.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/project-learning",
+      "fileCount": 3,
+      "uncompressedBytes": 13889,
+      "contentSha256": "d7c44c0f6ec9d2ac5dce094485706c081ccd74aad66d0ef632b9c13bb0bfd29c"
+    },
+    {
       "name": "prototype",
       "version": "2.3.1",
       "description": "Create a disposable local logic or UI prototype to settle a named design question; not production implementation.",
@@ -2831,7 +2937,7 @@
     },
     {
       "name": "rapid-onboarding",
-      "version": "1.1.1",
+      "version": "1.2.0",
       "description": "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -2867,12 +2973,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "The optional companion it names is now called deep-learning (formerly understand-anything). Behavior is unchanged: when that skill is installed and the project has a knowledge graph, the graph is a source for the concept map and the pointer directory.",
           "version": "1.1.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources.",
+          "version": "1.2.0"
         }
       ],
       "path": "skills/rapid-onboarding",
       "fileCount": 3,
-      "uncompressedBytes": 21536,
-      "contentSha256": "94be5ea95c1538bffd5afda84e3e995a26ebd3165f5393f431d741ec5f1bb867"
+      "uncompressedBytes": 22392,
+      "contentSha256": "5b0ed3a07736189a416a649b92b27d277e02a912aea3fcb7b46ac2dec6849867"
     },
     {
       "name": "recon",
@@ -3071,6 +3183,69 @@
       "fileCount": 3,
       "uncompressedBytes": 20686,
       "contentSha256": "6f87de59fffbfa876be76a84e486c7bfd2e65021abef30b03298fac65404f639"
+    },
+    {
+      "name": "terraform-changes",
+      "version": "1.0.0",
+      "description": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": [
+          "https://developer.hashicorp.com/terraform/cli/commands/plan",
+          "https://developer.hashicorp.com/terraform/cli/commands/validate"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/terraform-changes",
+      "fileCount": 3,
+      "uncompressedBytes": 13543,
+      "contentSha256": "c847047f2faa0a4779a5fba155f1e24c59cb8a64ae860d7ba7a540d4c69d157c"
+    },
+    {
+      "name": "verify-branch-ci",
+      "version": "1.0.0",
+      "description": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": [
+          "https://docs.github.com/en/rest/checks/runs",
+          "https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/",
+          "https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/verify-branch-ci",
+      "fileCount": 3,
+      "uncompressedBytes": 13530,
+      "contentSha256": "980c9e2a5dc1924686b9cb6008fb8ae0e5224386cfa092d10483f150998505a4"
     },
     {
       "name": "voice-profile",
@@ -3781,6 +3956,37 @@
       "fileCount": 6,
       "uncompressedBytes": 57705,
       "contentSha256": "378449854512cc775004a0de11232ef73b504dacad8dd602650b97771de64b69"
+    },
+    {
+      "name": "workplace-evidence",
+      "version": "1.0.0",
+      "description": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original workflow for the default agent profiles.",
+        "urls": [
+          "https://learn.microsoft.com/en-us/microsoft-365/copilot/extensibility/work-iq/mcp/tool-reference",
+          "https://developers.glean.com/api/client-api/search/search"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/workplace-evidence",
+      "fileCount": 3,
+      "uncompressedBytes": 13585,
+      "contentSha256": "98c7a379330b106f456b767b5c601f2388cd105372d8f95f09f0c6866ab1cb4c"
     }
   ],
   "contradictions": [
