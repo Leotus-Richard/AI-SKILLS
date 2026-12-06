@@ -20,6 +20,7 @@
     "registry/skills.json"
   ],
   "scripts": {
+    "agents:run": "node scripts/run-agent.mjs",
     "skills:list": "skills add ./skills --list",
     "skills:install": "node scripts/install.mjs",
     "skills:check": "skills check",

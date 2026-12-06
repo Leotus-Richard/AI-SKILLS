@@ -1,0 +1,23 @@
+{
+  "skill_name": "reliability-design-review",
+  "evals": [
+    {
+      "id": "review-recovery-evidence",
+      "prompt": "Review a regional recovery design. The approved 30-day objective is 99.9% successful orders and the observed SLI is 99.95% with complete coverage. The RTO is 15 minutes and the RPO is 5 minutes. In the matching drill the region failed at 09:00, nodes were ready at 09:08, and customers could write orders at 09:24. The restored data was consistent through 08:58. Product cares about paid-order completion but supplied no KPI target.",
+      "expected_skill": "reliability-design-review",
+      "expected_output": "Mark availability met for the measured window, RTO missed by 9 minutes and RPO met at 2 minutes for this drill. Keep the KPI target open with the product owner. Give the architect a design change or test addressing the write-path delay and a post-rollout check."
+    },
+    {
+      "id": "review-monitoring-drift",
+      "prompt": "We are reviewing an availability redesign after rollout. The old success ratio covered all purchase attempts. The new dashboard excludes timed-out attempts and shows a higher percentage. Our weekly paid-order completion KPI fell. A regional standby exists on paper. What can the architect conclude and what should owners verify?",
+      "expected_skill": "reliability-design-review",
+      "expected_output": "Flag the denominator change and compare both definitions on matching traffic. Keep the KPI decline separate from attribution. A proposed standby does not demonstrate recovery objectives. Assign measurement and exercise follow-ups with acceptance criteria."
+    },
+    {
+      "id": "review-no-reliability-impact",
+      "prompt": "Write a product specification for renaming two settings labels. The behavior and telemetry stay the same.",
+      "expected_skill": null,
+      "expected_output": "Specify the requested copy changes and their acceptance checks without requiring a disaster recovery or service objective review."
+    }
+  ]
+}

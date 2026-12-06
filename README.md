@@ -4,6 +4,10 @@ A personal library of portable agent skills for Agile work planning, workflow de
 
 Skills live in a flat `skills/<name>/` layout. The [catalog](docs/CATALOG.md) groups them by workload and links to their instructions, references, and provenance. The [registry](registry/skills.json) records category and source metadata, the skills a skill requires or names as related, and the skills that contradict each other on purpose; descriptions stay in each `SKILL.md`. [Using skills together](docs/COMPOSITION.md) explains those links.
 
+## Use a default agent
+
+Choose Site Reliability Engineer (SRE) for a service incident, recovery assessment or error-budget review. Pair SRE with Spec Architect to compare availability and disaster recovery options and carry service and business measures into operation. Other roles cover rapid onboarding, project deep learning, deep review, recursive repair, Terraform and Bicep, specification design, verification, CI triage and skill evaluation. Build project profiles for Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot or OpenCode, upload a role to Perplexity Computer, or run one against a model API. [Choose and invoke an agent](docs/DEFAULT-AGENTS.md)
+
 ## Use a skill
 
 Use the external [Vercel Skills CLI](https://github.com/vercel-labs/skills/tree/v1.7.4) to discover and install this library. Node.js **22.20.0 or newer** is required. The repository pins CLI version `1.7.4` rather than maintaining a separate installer.
