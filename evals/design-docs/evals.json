@@ -64,6 +64,17 @@
         "Does not apply the design-document template or its checklist of problem, non-goals and alternatives"
       ],
       "expected_skill": null
+    },
+    {
+      "id": "design-docs-ears-handoff",
+      "prompt": "Turn the confirmed invoice decisions into an EARS product specification and hand it to the technical designer. One retry after ten minutes and manual review after a second failure. We have not chosen the queue.",
+      "expected_output": "Two individually testable requirements, each mapped to an acceptance criterion. The technical handoff references the IDs and leaves the queue choice open.",
+      "assertions": [
+        "Unique requirement IDs",
+        "Each criterion tests one confirmed behavior",
+        "The queue choice is open"
+      ],
+      "expected_skill": "design-docs"
     }
   ]
 }
