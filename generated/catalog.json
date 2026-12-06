@@ -2937,13 +2937,14 @@
     },
     {
       "name": "rapid-onboarding",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "description": "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress.",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
       "related": [
-        "deep-learning"
+        "deep-learning",
+        "workplace-evidence"
       ],
       "provenance": {
         "kind": "adapted-upstream",
@@ -2979,12 +2980,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Can resume a learning guide in a consumer-selected project, repo or personal memory file, preserving existing entries and checking their sources.",
           "version": "1.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Use recorded work and wiki evidence to surface decision-relevant SLIs, SLOs, KPIs, recovery objectives, milestone progress, owners and gaps in the first-week brief. Works from supplied sources alone.",
+          "version": "1.3.0"
         }
       ],
       "path": "skills/rapid-onboarding",
       "fileCount": 3,
-      "uncompressedBytes": 22392,
-      "contentSha256": "5b0ed3a07736189a416a649b92b27d277e02a912aea3fcb7b46ac2dec6849867"
+      "uncompressedBytes": 23488,
+      "contentSha256": "bbb026169240c50aabe251f3efe99d8180c2ef29e30a659115caf3f244e41b3a"
     },
     {
       "name": "recon",
@@ -3215,6 +3222,43 @@
       "fileCount": 3,
       "uncompressedBytes": 20686,
       "contentSha256": "6f87de59fffbfa876be76a84e486c7bfd2e65021abef30b03298fac65404f639"
+    },
+    {
+      "name": "technical-program-management",
+      "aliases": [
+        "tpm"
+      ],
+      "version": "1.0.0",
+      "description": "Manage a technical project or multi-project program. Use for a charter, dependency-aware delivery plan, risk register, stakeholder decisions or a milestone and KPI update grounded in recorded work.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "agile-work-hierarchy",
+        "status-updates",
+        "workplace-evidence"
+      ],
+      "related": [],
+      "provenance": {
+        "kind": "adapted-upstream",
+        "notes": "Adapted from the charter, plan, risk, stakeholder and status workflows in L. Richard’s TPM plugin 0.1.0. Reuses the library evidence, Agile hierarchy and status skills.",
+        "urls": [
+          "https://github.com/BittahCriminal/tpm-plugin/tree/cb7d3efabc807136e17d5146184f1e95ddbee5a4"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-06",
+          "expectedBehavior": "Choose the appropriate TPM stage for a project or cross-project program. Use wiki and recorded-work evidence to trace milestones, metric outcomes, dependencies, risks, owners and decisions. Produce an audience-appropriate draft or delivery forecast.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/technical-program-management",
+      "fileCount": 4,
+      "uncompressedBytes": 18989,
+      "contentSha256": "29e5bce50e57902eaea453b84af906b39cf2db0fe49b0df935ace86149f26811"
     },
     {
       "name": "terraform-changes",
@@ -3991,7 +4035,7 @@
     },
     {
       "name": "workplace-evidence",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "description": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports.",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -4013,12 +4057,18 @@
           "date": "2026-12-05",
           "expectedBehavior": "Find and cite permitted project evidence from code hosts, work trackers, email, enterprise chat, documents, meetings and supplied exports.",
           "version": "1.0.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-06",
+          "expectedBehavior": "Trace project metrics and milestones from wiki definitions to dated work and outcome evidence. Distinguish targets from observations and committed dates from forecasts and verified exits.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/workplace-evidence",
       "fileCount": 3,
-      "uncompressedBytes": 13585,
-      "contentSha256": "98c7a379330b106f456b767b5c601f2388cd105372d8f95f09f0c6866ab1cb4c"
+      "uncompressedBytes": 15342,
+      "contentSha256": "7012459e77dc2f3b35d2777d59bff4dd49f672bfde174225bbbd3e5c6e7d51cc"
     }
   ],
   "contradictions": [

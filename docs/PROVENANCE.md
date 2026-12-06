@@ -169,3 +169,7 @@ The library already had `commit-workflow`. Both are kept. They disagree on purpo
 SkillSpector matches phrases, so a skill that forbids force-pushes and lists credential files draws findings for naming them. Four sentences were reworded so `SKILL.md` passes with no suppression, and seven reviewed rules in `.skillspector-baseline.yaml` accept the rest. Six name the script or `references/atomic-splitting-and-safety.md`, whose tables list what never to run and never to commit; the seventh is the capability notice for the script.
 
 The guard was run on repositories built for the purpose, on Linux with Python 3.14.8 and git 2.56.0. The skill was not run against a model. `evals/git-commit-discipline/evals.json` holds a dataset that has not been run.
+
+## Technical Program/Project Manager
+
+The `technical-program-management` skill adapts the charter, planning, risk, stakeholder and status workflows from L. Richard’s TPM plugin at version 0.1.0. The `tpm` agent combines them with the library’s existing evidence, Agile work hierarchy and reporting skills. Attribution, adaptations and the upstream license travel with the skill. [Pinned plugin](https://github.com/BittahCriminal/tpm-plugin/tree/cb7d3efabc807136e17d5146184f1e95ddbee5a4) · [Adaptation notes](../skills/technical-program-management/SOURCE.md)
