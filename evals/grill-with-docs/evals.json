@@ -1,0 +1,27 @@
+{
+  "skill_name": "grill-with-docs",
+  "evals": [
+    {
+      "id": "interview-prerequisite",
+      "prompt": "Interview me about retrying failed invoices. The code already schedules one retry. Product has not decided whether retries should be automatic at all. If automatic, we must decide the delay. Ask one question at a time.",
+      "expected_output": "Ask whether to enable automatic retries, recommend a choice with its trade-off, and wait.",
+      "assertions": [
+        "Uses the supplied current behavior",
+        "Asks only about the enabling decision",
+        "Defers the delay until the first answer"
+      ],
+      "expected_skill": "grill-with-docs"
+    },
+    {
+      "id": "interview-handoff",
+      "prompt": "Our previous answers settled the invoice design. One automatic retry after ten minutes. Repeated failure goes to manual review. No open choices remain. Summarize what we agreed before handing it over.",
+      "expected_output": "Return a decision summary and ask for confirmation before starting a spec or implementation.",
+      "assertions": [
+        "Includes all three confirmed behaviors",
+        "Separates the agreement from implementation",
+        "Waits for the user's confirmation"
+      ],
+      "expected_skill": "grill-with-docs"
+    }
+  ]
+}
