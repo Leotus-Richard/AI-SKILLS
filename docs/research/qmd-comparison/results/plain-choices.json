@@ -1,0 +1,24 @@
+[
+  {
+    "id": "exact",
+    "citation": {
+      "file": "renewals.md",
+      "line": 4
+    }
+  },
+  {
+    "id": "paraphrase",
+    "citation": null
+  },
+  {
+    "id": "superseded",
+    "citation": {
+      "file": "renewals.md",
+      "line": 4
+    }
+  },
+  {
+    "id": "absent",
+    "citation": null
+  }
+]
