@@ -20,6 +20,10 @@ Keep instructions portable. Name necessary capabilities rather than assuming a p
 
 For source updates, read the relevant primary documentation and versioned API declarations. Preserve attribution, license notices, and documented evidence limits. Graph Engineering's publication attribution is user-supplied and unverified; do not silently promote it to independently verified provenance. The root Apache-2.0 license does not replace imported notices.
 
+Some writing and some judgments belong to a person. No skill or agent writes a changelog or a comment on a pull request. That text is intended for human understanding, so the skill or agent refuses and leaves it to the person. Emails and Teams chat messages are drafts only: the skill or agent prepares the text and the person sends it. A skill or agent may write a work item, but it does not set or change the item's size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). Wiki documentation and comments in code are allowed. Other outputs a skill or role defines, such as a pull request description, commit message, bug report or design document, are unaffected.
+
+Every `SKILL.md` carries this rule in a `## Left to a person` section, and `scripts/build-agents.mjs` adds it to every packaged agent. Give a new skill the same section, keep the copies identical, and follow the rule when working in this repository. The `versions` entry and `SOURCE.md` note that a skill change requires are release records, and are still written.
+
 Avoid adding secrets, private paths, live credentials, or chat transcripts. Do not broaden an adaptation into a product or framework choice that the user did not request. Keep ordinary package, catalog, and validation work inside this repository or isolated temporary directories.
 
 ## Validation
