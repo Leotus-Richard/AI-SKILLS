@@ -22,6 +22,9 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
     const source = await readFile(join(root, 'agents', role + '.md'), 'utf8');
     const profile = readSkillFrontmatter(source);
     assert.ok(profile.skills.includes('enterprise-agent-architecture'), role + ' needs the governance standard');
+    if (role === 'sre' || role === 'spec-architect') {
+      assert.ok(profile.skills.includes('reliability-design-review'), role + ' needs the shared reliability review in its standalone package');
+    }
     const inspectOnly = ['ci-triage', 'deep-review', 'sre'].includes(role);
     const canEdit = ['rapid-onboarding', 'deep-learning', 'spec-architect', 'recursive-review', 'iac'].includes(role);
     const canExecute = ['verification', 'skill-evaluator', 'recursive-review', 'iac'].includes(role);

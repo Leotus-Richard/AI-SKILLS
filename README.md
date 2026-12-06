@@ -6,7 +6,7 @@ Skills live in a flat `skills/<name>/` layout. The [catalog](docs/CATALOG.md) gr
 
 ## Use a default agent
 
-Choose Site Reliability Engineer (SRE) for a service incident, recovery assessment or error-budget review. Other roles cover rapid onboarding, project deep learning, deep review, recursive repair, Terraform and Bicep, specification design, verification, CI triage and skill evaluation. Build project profiles for Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot or OpenCode, upload a role to Perplexity Computer, or run one against a model API. [Choose and invoke an agent](docs/DEFAULT-AGENTS.md)
+Choose Site Reliability Engineer (SRE) for a service incident, recovery assessment or error-budget review. Pair SRE with Spec Architect to compare availability and disaster recovery options and carry service and business measures into operation. Other roles cover rapid onboarding, project deep learning, deep review, recursive repair, Terraform and Bicep, specification design, verification, CI triage and skill evaluation. Build project profiles for Codex, Claude Code, Gemini CLI, Cursor, GitHub Copilot or OpenCode, upload a role to Perplexity Computer, or run one against a model API. [Choose and invoke an agent](docs/DEFAULT-AGENTS.md)
 
 ## Use a skill
 
