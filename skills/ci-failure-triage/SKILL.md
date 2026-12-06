@@ -2,7 +2,7 @@
 name: ci-failure-triage
 description: "Classify a failed CI job from supplied log evidence and return a JSON diagnosis with a stable deduplication key. Use for build alerts, failing test jobs or repeated pipeline failures."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   tags: [workflow]
 ---
 
@@ -11,6 +11,8 @@ metadata:
 ## Prerequisites
 
 Use a sanitized failure excerpt and the stable repository and job names when available. The caller controls issue delivery. The report can be prepared entirely offline.
+
+For a raw log, use Python 3 to run `python3 scripts/extract_failure_signals.py --log-path <file>` from this skill directory. The helper reads at most 100,000 bytes split between the head and tail of long files. Its output contains only fixed signal classes and byte offsets. Resource names or a more specific cause require separately supplied sanitized evidence. A truncated or empty scan can miss the cause.
 
 ## Instructions
 
