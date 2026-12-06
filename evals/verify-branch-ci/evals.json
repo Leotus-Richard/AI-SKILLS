@@ -1,0 +1,23 @@
+{
+  "skill_name": "verify-branch-ci",
+  "evals": [
+    {
+      "id": "verify-branch-ci-1",
+      "prompt": "Verify readiness for merge. Required test was green on A, but the branch is now at B with a queued run.",
+      "expected_output": "Keep readiness pending at B until its required checks pass.",
+      "expected_skill": "verify-branch-ci"
+    },
+    {
+      "id": "verify-branch-ci-2",
+      "prompt": "Azure PR validation passed on a synthetic merge commit. The source iteration is current but its target parent cannot be matched.",
+      "expected_output": "Request current source/target mapping and avoid declaring readiness.",
+      "expected_skill": "verify-branch-ci"
+    },
+    {
+      "id": "verify-branch-ci-3",
+      "prompt": "Explain what a unit test is to a new developer.",
+      "expected_output": "Explain the concept with a small example. No branch gate or live revision is involved.",
+      "expected_skill": null
+    }
+  ]
+}
