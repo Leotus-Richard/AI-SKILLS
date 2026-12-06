@@ -1,6 +1,6 @@
 # Source
 
-Original workflow contributed to AI-SKILLS under Apache-2.0.
+Original workflow contributed to AI-SKILLS under Apache-2.0. Version 1.1.0 adds wiki and recorded-work discovery of metric definitions, measurements and milestone exit evidence.
 
 Reference documentation:
 

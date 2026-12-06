@@ -67,6 +67,12 @@
       "prompt": "I am resuming onboarding. I chose a personal project memory.md that already contains my notes. PR 8 supersedes one old retry policy. Prepare the update.",
       "expected_output": "Read the selected personal file, update the affected policy with the PR and last-verified date, and preserve all unrelated notes. Return a proposed edit when file access is unavailable.",
       "expected_skill": "rapid-onboarding"
+    },
+    {
+      "id": "onboard-metrics-and-exits",
+      "prompt": "I just joined Checkout. Wiki W says SLO 99.9% successful payments per month, KPI 80% renewal, M1 exits at 100% rollout. Issue I says done, PR P merged, release record R shows 10% rollout. The dashboard is inaccessible. What do I need this week?",
+      "expected_output": "Cite W for the targets and exit, I and P for implementation, R for partial rollout. Leave latest SLI and KPI unknown, M1 open, and suggest a first task or owner question to verify the measures.",
+      "expected_skill": "rapid-onboarding"
     }
   ]
 }

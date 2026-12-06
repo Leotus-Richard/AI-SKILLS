@@ -2,7 +2,7 @@
 name: rapid-onboarding
 description: "Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress."
 metadata:
-  version: "1.2.0"
+  version: "1.3.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -96,6 +96,10 @@ map from their material, and start their question log. Keep the notes where
 the user asks. When nothing persists between sessions, return the notes in
 the reply for the user to save.
 
+## What the project measures and what has shipped
+
+For project onboarding, look in the team wiki or charter for the goals, owners, KPI definitions and milestone exit criteria. Follow them to recorded work, release evidence and measurements. For a service, look for its critical journey, SLI definition, SLO target and window, and DR targets and observed exercises where applicable. In the first-week brief, pair each decision-relevant target with the latest observed value, date, scope and source, or say what is missing. Show the next milestone, owner, baseline or forecast date and the last verified progress toward its exit. Turn discrepancies into specific first-week questions. Supplied wiki pages, work logs or exports are sufficient to begin.
+
 ## Project memory
 
 When the user wants continuity, use the exact memory.md location they choose in their project, consuming repository, or personal notes. On first setup, read an existing file before editing it, or initialize the selected file with goals, system behavior, standards, decisions and open questions. Keep the path in the corresponding project or personal instructions when requested. On later sessions, verify relevant entries against current evidence, update only the affected entries and preserve the reader's notes. Record source, scope, exception and last-verified date for a standard. Limit shared notes to evidence appropriate for that audience. If writing is unavailable, return a proposed edit.
@@ -125,7 +129,7 @@ material does not support.
 
 ## Using this with other skills
 
-This skill requires no other skill. It names one optional companion.
+This skill can run on supplied material alone. When available, `workplace-evidence` adds a procedure for tracing a wiki claim through recorded work and telemetry. The graph workflow below is also optional.
 
 - **`deep-learning`**, when installed and when the project has an
   Understand-Anything knowledge graph, is a fast source for a codebase's layers, guided tour and

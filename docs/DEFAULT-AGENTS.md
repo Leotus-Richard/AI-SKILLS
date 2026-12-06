@@ -5,6 +5,7 @@ Choose the role by the result you want. Each profile packages its named skills, 
 | Ask for | Agent | Example request |
 | --- | --- | --- |
 | A service reliability decision | `sre` | “Checkout errors rose after a rollout. Who is affected, how fast are we spending the error budget, and what observation would establish recovery?” |
+| A project plan or cross-team delivery decision | `tpm` | “Use the wiki, tracker and release records to brief leadership on the migration. Which milestone is verified, which KPI is at risk, and who owns the next decision?” |
 | A first-week brief | `rapid-onboarding` | “Using the billing repo, team chat and the accessible meeting recording, explain who owns retries and suggest a first task to shadow. Cite the decisions.” |
 | A project guide and standards register | `deep-learning` | “Trace the duplicate-payment goal through a PR, code and tests. Which rules are enforced, which have exceptions, and which are suggestions?” |
 | Findings on a proposed change | `deep-review` | “Review this diff and follow affected callers outside the changed files. Give a triggering case for each finding.” |
@@ -19,6 +20,8 @@ For an outage, start with `sre`. It can follow the investigation from the first 
 
 For a design that changes availability or disaster recovery, start with `spec-architect`. Give `sre` the candidate designs, revision, critical user journeys, approved targets and available drill or telemetry evidence. SRE compares options and returns gaps. The architect turns them into design decisions and acceptance criteria, and the service owner uses the same measures after rollout. A single-role host can carry the SRE assessment between invocations or have the architect apply the shared procedure directly. [Reliability design review](../skills/reliability-design-review/SKILL.md)
 
+For a first-week brief, `rapid-onboarding` locates the project’s important measures and next milestone. For a delivery decision, `tpm` follows the same evidence into forecasts, risk responses and decisions across projects. It adapts the TPM plugin’s five stages and packages the existing evidence, work-hierarchy and status-writing procedures. [Technical program management](../skills/technical-program-management/SKILL.md)
+
 The learning agents can use Work IQ, Glean, direct mail and IM connectors, PRs, trackers, transcripts, recordings and supplied exports. They work from whichever sources the requester can provide. Choose a project, consuming repository or personal destination during memory setup. The agent reads and preserves existing notes before proposing or making updates. [Memory setup](INSTALLATION.md#set-up-memory-where-you-use-the-skills)
 
 ## Evidence and action boundaries
@@ -29,7 +32,7 @@ Every role includes the same [enterprise architecture skill](../skills/enterpris
 | --- | --- | --- |
 | SRE | Read and search | Inspect scoped telemetry, changes and objectives. Give the on-call owner incident findings and the architect evidence on availability, recovery and KPI risks. |
 | CI triage, deep review | Read and search | Inspect logs, revisions and callers. Return the diagnosis or findings. |
-| Rapid onboarding, deep learning, spec architect | Read, search and edit | Start with reads. Enable a scoped writer for the requested consumer memory or draft file only when the task calls for saving it. |
+| Rapid onboarding, deep learning, spec architect, TPM | Read, search and edit | Start with reads. Enable a scoped writer for the requested consumer memory or draft file only when the task calls for saving it. |
 | Verification, skill evaluator | Read, search and execute | Use an isolated, constrained test runner or supplied run evidence. Record checks that could not run. |
 | IaC, recursive review | Read, search, edit and execute | Limit edits and checks to the requested checkout, target and approved preview or test commands. Hand off High changes at the plan checkpoint. |
 
