@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **67 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **68 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -71,7 +71,7 @@ This repository contains **67 skills**. Each Perplexity upload archive contains 
 | [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.2.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
 | [principle-validate-at-boundaries](../skills/principle-validate-at-boundaries/SKILL.md) | 3.0.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
 
-## workflow (15)
+## workflow (16)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
@@ -88,6 +88,7 @@ This repository contains **67 skills**. Each Perplexity upload archive contains 
 | [personas](../skills/personas/SKILL.md) | 1.1.1 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
 | [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.1.1 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
 | [recon](../skills/recon/SKILL.md) | 3.0.0 | MIT | Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs. |
+| [recursive-review](../skills/recursive-review/SKILL.md) | 1.0.0 | Apache-2.0 | Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments. |
 | [status-updates](../skills/status-updates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
 | [voice-profile](../skills/voice-profile/SKILL.md) | 1.1.0 | Apache-2.0 | Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf. |
 
@@ -158,6 +159,7 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **pull-request** optionally works with `commit-workflow`.
 - **rapid-onboarding** optionally works with `deep-learning`.
 - **recon** requires `grill-with-docs`; optional `dealing-with-ambiguity`, `domain-modeling`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill recon --skill grill-with-docs`
+- **recursive-review** requires `adversarial-review`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill recursive-review --skill adversarial-review`
 - **status-updates** requires `voice-profile`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill status-updates --skill voice-profile`
 - **web-accessibility-rules** optionally works with `web-ui-lint`, `web-ui-patterns`.
 - **web-ai-discoverability** requires `a2ui-catalog-builder`; optional `web-audit`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill web-ai-discoverability --skill a2ui-catalog-builder`
@@ -245,6 +247,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **pull-request** 1.0.1: not yet tested with a model
 - **rapid-onboarding** 1.1.1: not yet tested with a model
 - **recon** 3.0.0: not yet tested with a model
+- **recursive-review** 1.0.0: not yet tested with a model
 - **retro** 2.2.0: not yet tested with a model
 - **status-updates** 1.1.0: not yet tested with a model
 - **voice-profile** 1.1.0: not yet tested with a model
@@ -669,6 +672,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): Uses the grill-with-docs skill for its interviews and glossary and ADR formats, and no longer carries a copy at references/grill-with-docs.md. Existing users: grill-with-docs must be installed too; the installer adds it and the upload ZIP includes it. The decision map, tickets, frontier, fog and resume packet are unchanged.
 - **1.0.0** (2026-11-24, initial): Charts and maintains a multi-session decision map: destination, separate decision tickets, frontier, fog, and a resume packet. Plans only, never implements, and points decisions that fit one session to grill-with-docs.
 
+### recursive-review
+
+- **1.0.0** (2026-12-05, initial): Starts from supplied findings or a deep review, fixes substantive findings, skips nits and informational notes, and re-reviews the updated diff until verified or blocked.
+
 ### retro
 
 - **2.2.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
@@ -830,6 +837,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **pull-request**: original; user-supplied source with no independently verified URL.
 - **rapid-onboarding**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/rapid-onboarding/SKILL.md>.
 - **recon**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/wayfinder/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/research/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/prototype/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/setup-matt-pocock-skills/issue-tracker-local.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
+- **recursive-review**: original; user-supplied source with no independently verified URL.
 - **retro**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/writing-for-agents>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/correct>.
 - **status-updates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/status-updates/SKILL.md>.
 - **voice-profile**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/voice-profile/SKILL.md>.
