@@ -2,7 +2,7 @@
 name: web-ui-lint
 description: "Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -76,3 +76,14 @@ The rules are syntactic heuristics. They read string literal attributes only, so
 | The workflow fails at the ESLint step before any file is linted | `eslint` is not in the lockfile, so it is not there after `npm ci` | Add `eslint` as a dev dependency and commit the lockfile |
 | A violation in the code is not reported | The class name is built from an expression or a utility such as `clsx` | The rules read string literals only. Review those components by hand |
 | The workflow never runs | The paths filter does not match the project's source layout | Adjust the filter in the workflow file |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

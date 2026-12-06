@@ -2,7 +2,7 @@
 name: ci-failure-triage
 description: "Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key."
 metadata:
-  version: "1.3.0"
+  version: "1.4.0"
   tags: [workflow]
 ---
 
@@ -52,3 +52,14 @@ Input: repository `billing`, job `unit`, sanitized excerpt `AssertionError in In
 | Only a wrapper exit code is visible | Return the unknown report and identify the job step whose log is needed. |
 | A queued job has no step log | Inspect the provider's job status for an approval or scheduling message before diagnosing runner capacity. |
 | Two incidents share a job | Use the observed failure class to distinguish them. Keep repeated deliveries of the same failure keyed identically. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

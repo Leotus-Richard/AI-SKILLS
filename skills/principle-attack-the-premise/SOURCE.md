@@ -24,3 +24,7 @@ The MIT license (Copyright (c) 2026 Lauren Tan) is bundled in `LICENSE.txt`.
 ## Changes in 2.2.1 (4 December 2026)
 
 Skills this one names were renamed: `principle-build-the-lever` is now `principle-build-the-tool`, `principle-laziness-protocol` is now `principle-make-the-smallest-change`. The text uses the new names. Earlier notes in this file keep the names in use when they were written. Nothing else changed.
+
+## Changes in 2.3.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

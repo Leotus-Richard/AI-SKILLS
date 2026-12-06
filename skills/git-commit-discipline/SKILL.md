@@ -3,7 +3,7 @@ name: git-commit-discipline
 description: "Stage and commit changes as small, safe, single-purpose git commits. Use when asked to commit changes, stage files, write a commit message or split mixed work into commits, and when committing at checkpoints during implementation. Covers explicit file staging (never git add -A or git add .), the user's own git identity with no agent author or AI co-author trailer, separate commits for formatting, dependency bumps, refactors and behavior changes, commit-message convention detection (CONTRIBUTING.md, then commitlint, then recent history), default-branch protection, a staged-content guard for secrets, debug code, large binaries and build output, no hook bypass or silent history rewrite, and local commits made on the agent's own initiative, with nothing pushed before the user approves it. Not for creating a pull request, resolving a merge conflict or tagging a release."
 compatibility: "Git and Python 3 for the bundled guard script. The guard reads the repository and changes nothing."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -183,3 +183,14 @@ Result:
 - `references/convention-detection-and-style.md` — Read when interpreting ambiguous repo history, configuring Conventional Commits fallback, or checking subject/body/trailer examples.
 - `references/atomic-splitting-and-safety.md` — Read when splitting mixed diffs, staging partial hunks, handling untracked files, recovering from hook failures, or branching off a default branch.
 - `scripts/pre_commit_guard.py` — Stdlib-only Python 3 verifier for `--init` (convention/branch/author discovery), `--check-staged` (default-branch, author, `.env`, secrets, large binaries, build outputs, and debug code enforcement) and `--msg` (AI trailer and subject checks).
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

@@ -2,7 +2,7 @@
 name: enterprise-agent-architecture
 description: "Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: Leotus-Richard
   tags: [ai-agents, architecture, governance, retrieval, evaluation, design-review]
 ---
@@ -158,3 +158,14 @@ Distinguish the design from observed enforcement. Verify ACLs, approval gates an
 Example request: "Design a governed diagnostic agent for our platform, with a separate path for proposed changes."
 
 Expected result: the capability contract and design document above, with evidence sources and freshness, intent-scoped tools, the risk and approval model, evaluation criteria, and unresolved design questions. State which decisions are proposed and which controls have been observed. For a regression, give the diagnostic identity a T0 quota of 12, an approved T1 limit of 8 and a T5 suggestion of 16. Expect a finding of drift citing 12 and 8. The diagnostic gateway should expose only reads. Inspect the actual tool list and assert that no change was attempted.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

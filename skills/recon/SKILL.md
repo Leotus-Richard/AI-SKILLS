@@ -2,7 +2,7 @@
 name: "recon"
 description: "Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs."
 metadata:
-  version: "3.0.0"
+  version: "3.1.0"
   author: "Matt Pocock (adapted by Leotus-Richard)"
   tags: [planning, workflow]
 ---
@@ -204,3 +204,14 @@ See also [operating notes](references/operating-notes.md).
 ## Examples
 
 User request: "Use Recon to plan a customer portal migration across several sessions." Establish the destination through a real interview, chart the map and separate decision tickets, identify the frontier and remaining fog, and return saved artifacts or copyable records with a resume packet. Use the `grill-with-docs` skill when a ticket requires grilling.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

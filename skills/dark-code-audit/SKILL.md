@@ -2,7 +2,7 @@
 name: dark-code-audit
 description: "Use before a refactor or risk review to rank poorly understood code by blast radius and obscurity, with evidence for ownership, coverage and unknowns."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -34,3 +34,14 @@ An undocumented settlement adapter called by three billing jobs has no tests for
 | --- | --- |
 | No callers appear in a text search | Inspect registration, configuration, reflection and scheduled jobs. Mark dynamic reachability unknown when necessary. |
 | An owner file names a team | Distinguish declared ownership from observed maintenance and confirmed operational knowledge. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

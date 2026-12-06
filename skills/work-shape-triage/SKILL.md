@@ -2,7 +2,7 @@
 name: work-shape-triage
 description: "Use to decide whether work belongs in chat, an agent, an agent team or a simpler process, and which recurring automation is worth building first."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -35,3 +35,14 @@ A weekly discrepancy report needs ten independent source extracts and a determin
 | --- | --- |
 | The pitch lists several agents doing one dependent sequence | Ask which result can be checked independently or which authority must be separate. Retain a single owner if neither applies. |
 | Ten generated answers disagree and verification costs as much as production | Stop sampling. Narrow the question or route judgment to its accountable owner. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

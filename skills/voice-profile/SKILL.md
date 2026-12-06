@@ -2,7 +2,7 @@
 name: voice-profile
 description: "Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf."
 metadata:
-  version: "1.1.0"
+  version: "1.2.0"
   author: "Leotus-Richard"
   tags: [workflow]
 ---
@@ -145,3 +145,14 @@ on the user's behalf may require this one for the voice.
 | The profile misses an audience | No sample covered it | List that audience as not yet known and ask for samples |
 | The user keeps making the same edit | The profile is out of date | Fold the pattern into the profile with a dated note |
 | The profile cannot be saved | There is no write tool, or nothing persists | Return the profile text in the reply for the user to save |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

@@ -3,7 +3,7 @@ name: commit-workflow
 description: "Prepare small, tested Git commits with structured messages, confirmed requester identity and no agent credit or co-author trailers. Use for implementation checkpoints or commit policy; not permission to push, rewrite history or commit someone else's work."
 compatibility: "Git. The project's own check commands must be known; this skill does not guess them."
 metadata:
-  version: "1.4.0"
+  version: "1.5.0"
   author: "Leotus-Richard"
   tags: [engineering-practice]
 ---
@@ -67,3 +67,14 @@ Expected result: only the files of the retry fix are staged, and the README edit
 Read `references/policy.md` for cadence/message/size rules and `references/identity.md` for identity safety. Use `assets/message.txt` only as a template.
 
 Where a test-driven-development skill or a work-tracking skill is installed, it supplies the observed red/green checks or the canonical work IDs when relevant. In this library the work-tracking skill is `agile-work-hierarchy`. These are conditional disciplines, not mandatory stages or blanket publication permission.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

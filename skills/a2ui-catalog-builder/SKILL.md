@@ -2,7 +2,7 @@
 name: a2ui-catalog-builder
 description: "Constructs and enforces client-side Agent-to-User Interface (A2UI) component catalogs, separating generative UI layout specs from raw data payloads. Use when designing generative UI pipelines, agent-driven action cards, or conversational interface surfaces."
 metadata:
-  version: "2.2.0"
+  version: "2.3.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -108,3 +108,14 @@ Expected result: a catalog entry for a `RefundCard` component with typed propert
 | The agent references a component that does not render | The component is not in the catalog, or the catalog version differs | Add it to the catalog with typed properties, or correct `catalogId` and the version |
 | Agent output is long and repeats boilerplate | No macro covers the pattern | Add a server-side macro and have the agent emit the compact intent |
 | An action that cannot be reversed ran before anyone approved it | It was given an undo buffer where an approval step was needed | Keep the explicit approval step for every action that cannot be undone |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

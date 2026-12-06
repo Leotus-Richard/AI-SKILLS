@@ -2,7 +2,7 @@
 name: prototype
 description: "Create a disposable local logic or UI prototype to settle a named design question; not production implementation."
 metadata:
-  version: "2.3.1"
+  version: "2.4.0"
   author: "Matt Pocock"
   tags: [engineering-practice]
 ---
@@ -72,3 +72,14 @@ The full original skill and its resources are preserved under `references/upstre
 ## Provenance
 
 Adapted from [mattpocock:prototype](https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/prototype/SKILL.md). The original MIT notice is bundled. This is a local-only adaptation, not an endorsement or a claim of native host support.
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

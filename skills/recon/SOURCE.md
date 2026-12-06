@@ -42,3 +42,7 @@ Step 2 of charting a map names `dealing-with-ambiguity` as an optional companion
 ## Changes in 3.0.0 (4 December 2026)
 
 Renamed from `wayfinder` to `recon`, at the repository owner's choice. The skill now calls itself Recon: the title, the sentences that named the skill, the example request and the operating notes. The description says "a Recon map (formerly a Wayfinder map)", so a request to resume a map made under the old name still reaches the skill. Three things keep the name Wayfinder: the attribution to Matt Pocock's Wayfinder skill, the upstream URL, and the tracker labels (`wayfinder:map` and the four ticket labels), so maps that already carry those labels are still found. The registry keeps `wayfinder` under `aliases`, so the installer still accepts it and prints the new name. Earlier notes in this file keep the names in use when they were written. No step, ticket type or output changed.
+
+## Changes in 3.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.

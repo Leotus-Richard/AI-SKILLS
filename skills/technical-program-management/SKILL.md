@@ -2,7 +2,7 @@
 name: technical-program-management
 description: "Manage a technical project or multi-project program. Use for a charter, dependency-aware delivery plan, risk register, stakeholder decisions or a milestone and KPI update grounded in recorded work."
 metadata:
-  version: "1.0.0"
+  version: "1.1.0"
   author: "L. Richard"
   tags: [workflow]
 ---
@@ -43,3 +43,14 @@ A roadmap forecasts general availability on 20 May. A merged change and a 5% pil
 | --- | --- |
 | Two teams report the same completed dependency | Trace both to the original deliverable and record it once in the program rollup. |
 | A risk threatens a target with no accepted delivery date | Show the affected dependency and the next decision. Keep the date as a forecast until the owner confirms it. |
+
+## Left to a person
+
+Some writing and some judgments belong to a person.
+
+- Do not write a changelog or a comment on a pull request. They are written for people to understand the work, so refuse and leave them to the person.
+- Emails and Teams chat messages are drafts only. Prepare the text and let the person send it.
+- A work item can be written, but do not set or change its size (small, medium or large, or points such as 1, 3 or 7) or its impact (low, medium or high). A person sets those.
+- Wiki documentation and comments in code are fine.
+
+This does not otherwise change the output this skill defines.

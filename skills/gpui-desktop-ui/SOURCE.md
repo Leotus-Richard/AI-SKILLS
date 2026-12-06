@@ -42,3 +42,7 @@ The `## Workflow` heading became `## Instructions` and `## Example` became `## E
 ## Changes in 2.0.0 (4 December 2026)
 
 Renamed from `gpui` to `gpui-desktop-ui`. The four-letter name was the last medium finding in SkillEvaluator's Tier 1 check, which wants five characters or more. The eval dataset moved to `evals/gpui-desktop-ui/`. The registry keeps `gpui` under `aliases`, so the installer still accepts it and prints the new name. Other skills this one names are given their current names. Earlier notes in this file keep the names in use when they were written. No step, rule or output changed.
+
+## Changes in 2.1.0 (6 December 2026)
+
+Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.
