@@ -1,6 +1,6 @@
 ---
 name: enterprise-agent-architecture
-description: "Design, review, or document governed enterprise AI agents using the Two-Plane blueprint (Domain Knowledge Plane + Agent Capability Plane), eight design pillars, T0–T5 source authority tiers, five-mechanism hybrid retrieval, intent-scoped tool gateways, risk-tiered governance (Low/Medium/High with HITL), OpenTelemetry auditability, and nine-dimension evaluation. Use this whenever the user is architecting a domain-specific knowledge agent, ops/diagnostic agent, or multi-agent system; choosing between Microsoft Agent Framework, Google ADK/Gemini Enterprise, OpenAI Agents SDK, CrewAI or LangGraph; defining agent guardrails, approval gates, tool permissions or blast radius; or writing an agent design doc, ADR, capability contract or governance baseline — even if they just say \"build an agent for our platform\" or \"how should we govern our agents\"."
+description: "Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices."
 metadata:
   version: "1.1.0"
   author: Leotus-Richard
@@ -9,9 +9,9 @@ metadata:
 
 # Enterprise Agent Architecture
 
-A domain agent is not a chatbot with documents attached. It is a **governed reasoning system** that establishes facts from ranked evidence, models domain semantics explicitly, and takes bounded actions under identity and policy. Use this skill to drive design conversations, produce design docs, and review existing agent architectures against that bar.
+## Purpose
 
-This is a self-contained design and review guide. For framework-specific APIs and platform support, consult the current official documentation for the selected framework before making implementation recommendations.
+Use the two-plane blueprint to design domain knowledge agents, diagnostic and action agents, and multi-agent systems. It applies to requests such as “build an agent for our platform” or “how should we govern our agents?”, including an ADR, design document, governance baseline or framework choice. Establish facts from ranked evidence, model domain semantics and limit actions through identity and policy.
 
 ## Instructions
 
@@ -142,9 +142,7 @@ Use these to structure a design doc or to find gaps in an existing one.
 
 ## Limitations
 
-- This is design guidance. A design document does not show that a control is enforced, a retrieval path honors ACLs, or an evaluation gate runs.
-- Framework capabilities change between releases, and this skill does not verify them.
-- It is not a security, legal, or regulatory compliance assessment.
+Distinguish the design from observed enforcement. Verify ACLs, approval gates and tracing in the selected runtime. A compliance assessment requires its own scope and evidence.
 
 ## Troubleshooting
 
