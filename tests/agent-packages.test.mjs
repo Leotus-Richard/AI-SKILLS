@@ -9,7 +9,7 @@ import { collectSkillFiles, createCatalog, readSkillFrontmatter } from '../scrip
 import { resolveInstallSet } from '../scripts/dependencies.mjs';
 
 const root = resolve(import.meta.dirname, '..');
-const roles = ['ci-triage', 'deep-learning', 'deep-review', 'iac', 'rapid-onboarding', 'recursive-review', 'skill-evaluator', 'spec-architect', 'verification'];
+const roles = ['ci-triage', 'deep-learning', 'deep-review', 'iac', 'rapid-onboarding', 'recursive-review', 'skill-evaluator', 'spec-architect', 'sre', 'verification'];
 
 test('native profiles, portable prompts and Perplexity uploads carry the actual skill closure', async () => {
   const catalog = await createCatalog(root);
@@ -22,7 +22,7 @@ test('native profiles, portable prompts and Perplexity uploads carry the actual 
     const source = await readFile(join(root, 'agents', role + '.md'), 'utf8');
     const profile = readSkillFrontmatter(source);
     assert.ok(profile.skills.includes('enterprise-agent-architecture'), role + ' needs the governance standard');
-    const inspectOnly = ['ci-triage', 'deep-review'].includes(role);
+    const inspectOnly = ['ci-triage', 'deep-review', 'sre'].includes(role);
     const canEdit = ['rapid-onboarding', 'deep-learning', 'spec-architect', 'recursive-review', 'iac'].includes(role);
     const canExecute = ['verification', 'skill-evaluator', 'recursive-review', 'iac'].includes(role);
     assert.deepEqual(profile.tools, ['read', 'search', ...(canEdit ? ['edit'] : []), ...(canExecute ? ['execute'] : [])]);
