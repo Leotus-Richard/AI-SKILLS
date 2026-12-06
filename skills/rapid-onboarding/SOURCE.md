@@ -36,3 +36,7 @@ Bundled files: `LICENSE.txt`, `SKILL.md`, `SOURCE.md`.
 ## Changes in 1.1.1 (5 December 2026)
 
 The optional companion is named `deep-learning`, the new name of `understand-anything`. Nothing else changed.
+
+## Changes in 1.2.0
+
+AI-SKILLS added the setup and resume procedure for a consumer-selected project, repository or personal memory file.

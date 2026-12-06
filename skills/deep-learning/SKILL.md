@@ -4,7 +4,7 @@ description: "Learn a codebase, a wiki knowledge base or a Figma design file in 
 license: MIT
 compatibility: "Needs file search and, for freshness and change checks, git. Diagrams need Python 3.9 or newer, and draw.io to open them. Building or refreshing a graph, the dashboard and domain analysis need the upstream plugin, installed separately."
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "Egonex (Understand-Anything)"
   tags: [engineering-practice]
 ---
@@ -88,6 +88,10 @@ Expected result: the graph's `kind` is `design`, so `references/design.md` is re
 - For a wiki, what a model wrote into the graph is labelled as that unless an article confirmed it. For a design file, the answer says it comes from the graph.
 - A diagram came from the script, or says it was written by hand, and carries the script's notes on what it left out.
 - Nothing was written, installed or sent that the user did not ask for.
+
+## Resuming a saved learning guide
+
+When the user wants to keep the onboarding guide as project memory, use their chosen memory.md in the consuming project, repo, or personal notes. Read any existing guide before editing. On a later session, recheck evidence for the affected goals, subsystem descriptions and standards, date the changes and preserve unrelated notes. Ask for the destination if it is ambiguous. The user can record that path in their project or personal instructions for future sessions. Without write access, return the proposed entry.
 
 ## Prerequisites
 
