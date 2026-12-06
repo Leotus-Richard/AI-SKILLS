@@ -46,3 +46,35 @@ test('reports follow the shipped schema for repeated, truncated and inconclusive
   assert.ok(long.confidence < report.confidence);
   assert.equal(generate('ERESOLVE\nAssertionError').confidence, 0);
 });
+
+test('provider reports distinguish failed and queued jobs across the three pipelines', t => {
+  const dir = mkdtempSync(join(tmpdir(), 'ci-providers-'));
+  t.after(() => rmSync(dir, { recursive: true, force: true }));
+  const path = join(dir, 'job.log');
+  const providers = [
+    ['github', '##[error]Process completed with exit code 1.', /runs-on/],
+    ['gitlab', 'ERROR: Job failed: exit code 1', /tags/],
+    ['azure-devops', "##[error]Bash exited with code '1'.", /pool/],
+  ];
+  for (const [provider, wrapper, queueCheck] of providers) {
+    const generate = (...source) => {
+      const result = spawnSync('python3', [join(skill, 'scripts/triage_report.py'), '--repository', 'acme/billing',
+        '--job', 'unit', '--provider', provider, ...source], { encoding: 'utf8' });
+      assert.equal(result.status, 0, result.stderr);
+      const report = JSON.parse(result.stdout);
+      checkContract(report);
+      return report;
+    };
+    writeFileSync(path, wrapper);
+    const inconclusive = generate('--log-path', path);
+    assert.equal(inconclusive.dedupKey, `${provider}:acme/billing:unit:unknown`);
+    assert.equal(inconclusive.confidence, 0);
+    writeFileSync(path, 'AssertionError\n' + wrapper);
+    const diagnosed = generate('--log-path', path);
+    assert.equal(diagnosed.dedupKey, `${provider}:acme/billing:unit:test-assertion`);
+    const queued = generate('--queued');
+    assert.equal(queued.dedupKey, `${provider}:acme/billing:unit:queued:unknown`);
+    assert.equal(queued.confidence, 0);
+    assert.match(queued.recommendedNextStep, queueCheck);
+  }
+});
