@@ -17,3 +17,7 @@ Front-loaded the description's "Use when" trigger and shortened it; added `metad
 ## Changes in 1.0.1 (4 December 2026)
 
 `## How to work` became `## Instructions` and `## Example use and acceptance` became `## Examples and acceptance`, so the skill has the sections SkillEvaluator's Tier 1 check recommends. The content is unchanged.
+
+## Changes in 1.1.0
+
+The repository owner supplied the blueprint again with a request to apply it to the default agents. This revision restores the detailed discovery description, adds guidance for using the standard inside a specialist role and includes an original framework comparison linked to primary documentation. The table distinguishes SDK features from services provided by the hosting platform. The existing distinctions between observed state and approved policy, and between trace references and secrets, still apply. The packaged reference was written for this revision.

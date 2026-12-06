@@ -854,8 +854,8 @@
     },
     {
       "name": "enterprise-agent-architecture",
-      "version": "1.0.1",
-      "description": "Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph.",
+      "version": "1.1.0",
+      "description": "Design, review, or document governed enterprise AI agents using the Two-Plane blueprint (Domain Knowledge Plane + Agent Capability Plane), eight design pillars, T0–T5 source authority tiers, five-mechanism hybrid retrieval, intent-scoped tool gateways, risk-tiered governance (Low/Medium/High with HITL), OpenTelemetry auditability, and nine-dimension evaluation. Use this whenever the user is architecting a domain-specific knowledge agent, ops/diagnostic agent, or multi-agent system; choosing between Microsoft Agent Framework, Google ADK/Gemini Enterprise, OpenAI Agents SDK, CrewAI or LangGraph; defining agent guardrails, approval gates, tool permissions or blast radius; or writing an agent design doc, ADR, capability contract or governance baseline — even if they just say \"build an agent for our platform\" or \"how should we govern our agents\".",
       "category": "workflow",
       "license": "Apache-2.0",
       "requires": [],
@@ -879,12 +879,18 @@
           "date": "2026-12-04",
           "expectedBehavior": "The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.",
           "version": "1.0.1"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-05",
+          "expectedBehavior": "Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit.",
+          "version": "1.1.0"
         }
       ],
       "path": "skills/enterprise-agent-architecture",
-      "fileCount": 3,
-      "uncompressedBytes": 26402,
-      "contentSha256": "64f4a49c07c0c123ae9f96cb148bdb1a70658f5e831a1519b68673d60dee07d3"
+      "fileCount": 4,
+      "uncompressedBytes": 33459,
+      "contentSha256": "f7d83ffcad32d8a89a3965fb69778292d6dfa41fafeb7af3afb67d65e723b0d9"
     },
     {
       "name": "evaluate-skill",

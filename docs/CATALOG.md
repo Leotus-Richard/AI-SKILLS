@@ -83,7 +83,7 @@ This repository contains **74 skills**. Each Perplexity upload archive contains 
 | [design-docs](../skills/design-docs/SKILL.md) | 2.2.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
 | [email-templates](../skills/email-templates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
-| [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
+| [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.1.0 | Apache-2.0 | Design, review, or document governed enterprise AI agents using the Two-Plane blueprint (Domain Knowledge Plane + Agent Capability Plane), eight design pillars, T0–T5 source authority tiers, five-mechanism hybrid retrieval, intent-scoped tool gateways, risk-tiered governance (Low/Medium/High with HITL), OpenTelemetry auditability, and nine-dimension evaluation. Use this whenever the user is architecting a domain-specific knowledge agent, ops/diagnostic agent, or multi-agent system; choosing between Microsoft Agent Framework, Google ADK/Gemini Enterprise, OpenAI Agents SDK, CrewAI or LangGraph; defining agent guardrails, approval gates, tool permissions or blast radius; or writing an agent design doc, ADR, capability contract or governance baseline — even if they just say "build an agent for our platform" or "how should we govern our agents". |
 | [evaluate-skill](../skills/evaluate-skill/SKILL.md) | 1.0.0 | Apache-2.0 | Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs. |
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.3.1 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill. |
 | [orchestrate](../skills/orchestrate/SKILL.md) | 2.3.1 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
@@ -217,7 +217,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **deslop** 2.3.0: not yet tested with a model
 - **domain-modeling** 2.2.0: not yet tested with a model
 - **email-templates** 1.1.0: not yet tested with a model
-- **enterprise-agent-architecture** 1.0.1: not yet tested with a model
+- **enterprise-agent-architecture** 1.1.0: not yet tested with a model
 - **evaluate-skill** 1.0.0: not yet tested with a model
 - **git-commit-discipline** 1.0.0: not yet tested with a model
 - **gpui-desktop-ui** 2.0.0: not yet tested with a model
@@ -398,6 +398,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### enterprise-agent-architecture
 
+- **1.1.0** (2026-12-05, minor): Can apply the two-plane blueprint to specialist role contracts, preserving their output schemas and distinguishing observed state, normative policy and authorization. Includes a framework comparison and regression cases for evidence, approval and audit.
 - **1.0.1** (2026-12-04, patch): The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.
 - **1.0.0** (2026-11-24, initial): Guides design and review of governed enterprise AI agents through the eight pillars, source authority tiers, hybrid retrieval and risk-tiered governance. Produces design documents or ranked reviews that separate proposed controls from implemented ones, and checks framework claims against current documentation.
 

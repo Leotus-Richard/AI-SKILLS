@@ -16,6 +16,23 @@ Choose the role by the result you want. Each profile packages its named skills, 
 
 The learning agents can use Work IQ, Glean, direct mail and IM connectors, PRs, trackers, transcripts, recordings and supplied exports. They work from whichever sources the requester can provide. Choose a project, consuming repository or personal destination during memory setup. The agent reads and preserves existing notes before proposing or making updates. [Memory setup](INSTALLATION.md#set-up-memory-where-you-use-the-skills)
 
+## Evidence and action boundaries
+
+Every role includes the same [enterprise architecture skill](../skills/enterprise-agent-architecture/SKILL.md). Its Domain Knowledge Plane ranks accessible evidence by purpose, authority and freshness. Its Agent Capability Plane defines the actions the role can take. For example, a CI job’s current result answers “what ran?” while approved branch policy answers “what must pass?” A green result for a different revision leaves verification open.
+
+| Roles | Local tool capabilities | Boundary for a task |
+| --- | --- | --- |
+| CI triage, deep review | Read and search | Inspect logs, revisions and callers. Return the diagnosis or findings. |
+| Rapid onboarding, deep learning, spec architect | Read, search and edit | Start with reads. Enable a scoped writer for the requested consumer memory or draft file only when the task calls for saving it. |
+| Verification, skill evaluator | Read, search and execute | Use an isolated, constrained test runner or supplied run evidence. Record checks that could not run. |
+| IaC, recursive review | Read, search, edit and execute | Limit edits and checks to the requested checkout, target and approved preview or test commands. Hand off High changes at the plan checkpoint. |
+
+Configure identities, tenant ACLs, method and path restrictions, and audit export in the consuming host. A native tool list sets an upper bound on tool families. For example, a general shell still needs a sandbox and a command policy for a preview. Scope the host to the current intent before invoking a mixed-mode role. If a required boundary or Medium/High execution trace is unavailable, provide the scoped evidence to the agent and request a proposed change. The library ships role definitions. Approval persistence, identity checks and OpenTelemetry collection run in the consuming environment.
+
+- Claude Code, Gemini CLI and GitHub Copilot exports declare local tool lists. For connected evidence, allowlist specific read methods on the consuming profile or pass scoped exports. Verify that out-of-scope tools are unavailable with the intended principal. [Claude Code](https://code.claude.com/docs/en/sub-agents) · [Gemini CLI](https://geminicli.com/docs/core/subagents/) · [GitHub Copilot](https://docs.github.com/en/copilot/reference/custom-agents-configuration)
+- Cursor sets its read-only flag for CI triage and deep review. Codex inherits sandbox and MCP policy from the parent session. Start those two Codex roles in a read-only parent with read-scoped connectors. Their profiles also disable permission escalation requests. [Cursor](https://cursor.com/docs/context/subagents) · [Codex](https://learn.chatgpt.com/docs/agent-configuration/subagents)
+- Configure OpenCode permissions in the consuming project for its installed major version. For Perplexity Computer, scope connectors and actions in the workspace or supply exports. The text API runner exposes no tools. [OpenCode v1](https://opencode.ai/v1/docs/agents/) · [OpenCode v2](https://opencode.ai/docs/agents/)
+
 ## Install the profiles in a project
 
 From a checkout of the library, with Node.js 22.20.0 or newer, build the packages and select the ZIP for your host. For example, to install the nine profiles in a project that uses Cursor:
