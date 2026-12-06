@@ -2946,6 +2946,36 @@
       "contentSha256": "87b1d49ea7cb8273b510320f1397591d2bf708da32f052ff20180257ef723d97"
     },
     {
+      "name": "recursive-review",
+      "version": "1.0.0",
+      "description": "Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [
+        "adversarial-review"
+      ],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original procedure for resolving and verifying actionable findings through repeated review.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-05",
+          "expectedBehavior": "Starts from supplied findings or a deep review, fixes substantive findings, skips nits and informational notes, and re-reviews the updated diff until verified or blocked.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/recursive-review",
+      "fileCount": 3,
+      "uncompressedBytes": 15487,
+      "contentSha256": "c1ff0dc3c7ed879fa447d847019d34b53332987dc88a4f586266c1064160cd4c"
+    },
+    {
       "name": "retro",
       "version": "2.2.0",
       "description": "Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes.",
