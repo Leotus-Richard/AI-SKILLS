@@ -402,6 +402,12 @@
           "date": "2026-12-05",
           "bump": "minor",
           "expectedBehavior": "Produces a deterministic seven-field CI report from local logs with stable keys, conservative handling of conflicting signals, and a manual-inspection fallback."
+        },
+        {
+          "version": "1.3.0",
+          "date": "2026-12-05",
+          "bump": "minor",
+          "expectedBehavior": "Locates failed-job evidence and diagnoses queue issues across GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines. Optional provider and queue inputs distinguish incidents while preserving legacy log-only reports."
         }
       ],
       "evaluations": []
