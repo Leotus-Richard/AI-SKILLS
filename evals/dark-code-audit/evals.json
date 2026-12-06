@@ -1,0 +1,23 @@
+{
+  "skill_name": "dark-code-audit",
+  "evals": [
+    {
+      "id": "dark-code-audit-1",
+      "prompt": "Before refactoring these modules, rank a rarely changed billing adapter with three production consumers and no replay tests versus a larger documented formatter with tests.",
+      "expected_output": "Rank the adapter higher using evidence for both axes, note uncertainty, and recommend a characterization test or owner confirmation. Do not change code.",
+      "expected_skill": "dark-code-audit"
+    },
+    {
+      "id": "dark-code-audit-2",
+      "prompt": "No static call sites or owner entry are visible for a handler registered by configuration. Can we remove it?",
+      "expected_output": "Trace registration and consumers, keep ownership unknown, and return evidence and next action without deleting it.",
+      "expected_skill": "dark-code-audit"
+    },
+    {
+      "id": "dark-code-audit-3",
+      "prompt": "Walk me through the runtime flow of this well-known subsystem.",
+      "expected_output": "Give the requested explanation.",
+      "expected_skill": null
+    }
+  ]
+}

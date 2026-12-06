@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **68 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **75 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -71,26 +71,33 @@ This repository contains **68 skills**. Each Perplexity upload archive contains 
 | [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.2.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
 | [principle-validate-at-boundaries](../skills/principle-validate-at-boundaries/SKILL.md) | 3.0.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
 
-## workflow (16)
+## workflow (23)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.0.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 1.2.1 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
 | [ci-failure-triage](../skills/ci-failure-triage/SKILL.md) | 1.3.0 | Apache-2.0 | Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key. |
+| [dark-code-audit](../skills/dark-code-audit/SKILL.md) | 1.0.0 | Apache-2.0 | Use before a refactor or risk review to rank poorly understood code by blast radius and obscurity, with evidence for ownership, coverage and unknowns. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.1.1 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-docs](../skills/design-docs/SKILL.md) | 2.2.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
 | [domain-modeling](../skills/domain-modeling/SKILL.md) | 2.2.0 | MIT | Build and sharpen a project's domain model. Use when discussing codebase terminology, writing or editing a GLOSSARY.md, or recording or editing an ADR. To stress-test a plan through an interview, use grill-with-docs. |
 | [email-templates](../skills/email-templates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
 | [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.0.1 | Apache-2.0 | Use when designing, reviewing, or documenting governed enterprise AI agents (knowledge, diagnostic, or action agents and multi-agent systems): capability contracts, source authority tiers, hybrid retrieval, tool permissions and approval gates, risk-tiered governance, audit, and evaluation. Covers choosing among Microsoft Agent Framework, Google ADK, OpenAI Agents SDK, CrewAI, and LangGraph. |
+| [evidence-grounded-investigation](../skills/evidence-grounded-investigation/SKILL.md) | 1.0.0 | Apache-2.0 | Use to test draft claims against primary evidence across systems, reconcile conflicting sources and size new work against verified prior art. |
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.3.1 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill. |
+| [judge-prompt-writer](../skills/judge-prompt-writer/SKILL.md) | 1.0.0 | Apache-2.0 | Use to write a reusable judge prompt with observable scoring criteria, anchored examples, a machine-readable verdict and a human calibration plan. |
 | [orchestrate](../skills/orchestrate/SKILL.md) | 2.3.1 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
 | [personas](../skills/personas/SKILL.md) | 1.1.1 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
+| [pretty-but-wrong-detector](../skills/pretty-but-wrong-detector/SKILL.md) | 1.0.0 | Apache-2.0 | Use before sending a deck, report or spreadsheet to check its numbers and factual claims against source data and rank consequential discrepancies. |
 | [rapid-onboarding](../skills/rapid-onboarding/SKILL.md) | 1.1.1 | Apache-2.0 | Framework for getting up to speed fast in a new role, team, codebase, or domain. Use when starting a new job or project, ramping up on an unfamiliar system, onboarding, or drowning in docs, meetings and acronyms without traction. Sorts incoming information into Facts, Processes, and Concepts, each learned differently, and uses a question log to measure progress. |
 | [recon](../skills/recon/SKILL.md) | 3.0.0 | MIT | Use when charting a route, resolving planning decisions, or resuming a Recon map (formerly a Wayfinder map) for a large, uncertain multi-session effort. Keeps decision tickets, a destination, fog, and a resume packet. One-session decisions: use grill-with-docs. |
 | [recursive-review](../skills/recursive-review/SKILL.md) | 1.0.0 | Apache-2.0 | Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments. |
 | [status-updates](../skills/status-updates/SKILL.md) | 1.1.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
 | [voice-profile](../skills/voice-profile/SKILL.md) | 1.1.0 | Apache-2.0 | Captures and applies the user's personal communication style (tone, mannerisms, phrasing, greetings, formality) so drafted emails, updates, and messages sound like them, not like an AI. Use when asked to analyze tone or writing style, 'write like me' or 'sound like me', to match the user's style, or whenever drafting outbound communication (email, status update, chat message) on the user's behalf. |
+| [wiki-synthesis](../skills/wiki-synthesis/SKILL.md) | 1.0.0 | Apache-2.0 | Use to turn scattered source material into a cited wiki entry for a defined audience, including canonical facts, unresolved conflicts and gaps. |
+| [work-shape-triage](../skills/work-shape-triage/SKILL.md) | 1.0.0 | Apache-2.0 | Use to decide whether work belongs in chat, an agent, an agent team or a simpler process, and which recurring automation is worth building first. |
+| [workflow-audit](../skills/workflow-audit/SKILL.md) | 1.0.0 | Apache-2.0 | Use before automating an existing workflow to classify each step as automate, assist or keep human and recommend a bounded pilot. |
 
 ## Former names
 
@@ -124,6 +131,7 @@ A renamed skill keeps its old name under `aliases` in `registry/skills.json`. Th
 | `web-performance-and-media-craft` | `web-performance` |
 | `website-audit-master` | `web-audit` |
 | `website-build-and-polish` | `web-marketing-pages` |
+| `wiki-synthesis-agent` | `wiki-synthesis` |
 
 ## Dependencies
 
@@ -134,6 +142,7 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **agile-work-hierarchy** optionally works with `agent-workflow-graphs`.
 - **commit-workflow** optionally works with `agile-work-hierarchy`.
 - **create-verification-skill** optionally works with `maintain-verification-skill`.
+- **dark-code-audit** optionally works with `how-it-works`.
 - **dealing-with-ambiguity** optionally works with `grill-with-docs`, `principle-never-block-on-the-human`, `recon`.
 - **decision-trail** optionally works with `agile-work-hierarchy`, `commit-workflow`.
 - **deep-learning** optionally works with `how-it-works`, `rapid-onboarding`.
@@ -148,6 +157,7 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **maintain-verification-skill** requires `create-verification-skill`; optional `commit-workflow`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill maintain-verification-skill --skill create-verification-skill`
 - **orchestrate** optionally works with `agent-workflow-graphs`, `agile-work-hierarchy`, `commit-workflow`, `decision-trail`.
 - **personas** optionally works with `adversarial-review`, `design-docs`.
+- **pretty-but-wrong-detector** requires `evidence-grounded-investigation`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill pretty-but-wrong-detector --skill evidence-grounded-investigation`
 - **principle-attack-the-premise** optionally works with `principle-build-the-tool`, `principle-fix-root-causes`, `principle-make-the-smallest-change`, `principle-redesign-from-first-principles`.
 - **principle-build-the-tool** optionally works with `principle-encode-lessons-in-structure`, `principle-make-the-smallest-change`, `principle-prove-it-works`.
 - **principle-explain-the-number** optionally works with `principle-prove-it-works`.
@@ -172,6 +182,9 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **web-ui-lint** optionally works with `web-accessibility-rules`, `web-dashboard-rules`.
 - **web-ui-patterns** requires `web-brand-tokens`; optional `web-accessibility-rules`, `web-audit`, `web-dashboard-rules`, `web-marketing-pages`, `web-performance`, `web-visual-polish`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill web-ui-patterns --skill web-brand-tokens`
 - **web-visual-polish** optionally works with `web-ai-discoverability`, `web-audit`, `web-brand-tokens`, `web-design-playbooks`, `web-marketing-pages`, `web-performance`, `web-ui-patterns`.
+- **wiki-synthesis** optionally works with `evidence-grounded-investigation`.
+- **work-shape-triage** optionally works with `enterprise-agent-architecture`, `orchestrate`, `workflow-audit`.
+- **workflow-audit** optionally works with `work-shape-triage`.
 
 ## Contradictions
 
@@ -202,6 +215,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **ci-failure-triage** 1.3.0: not yet tested with a model
 - **commit-workflow** 1.4.0: not yet tested with a model
 - **create-verification-skill** 3.2.0: not yet tested with a model
+- **dark-code-audit** 1.0.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.1.1: not yet tested with a model
 - **decision-trail** 3.0.0: not yet tested with a model
 - **deep-learning** 2.0.0: not yet tested with a model
@@ -210,15 +224,18 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **domain-modeling** 2.2.0: not yet tested with a model
 - **email-templates** 1.1.0: not yet tested with a model
 - **enterprise-agent-architecture** 1.0.1: not yet tested with a model
+- **evidence-grounded-investigation** 1.0.0: not yet tested with a model
 - **git-commit-discipline** 1.0.0: not yet tested with a model
 - **gpui-desktop-ui** 2.0.0: not yet tested with a model
 - **grill-with-docs** 1.3.1: not yet tested with a model
 - **how-it-works** 2.3.1: not yet tested with a model
+- **judge-prompt-writer** 1.0.0: not yet tested with a model
 - **maintain-verification-skill** 3.2.0: not yet tested with a model
 - **math-in-markdown** 3.0.0: not yet tested with a model
 - **negative-space-programming** 1.1.2: not yet tested with a model
 - **orchestrate** 2.3.1: not yet tested with a model
 - **personas** 1.1.1: not yet tested with a model
+- **pretty-but-wrong-detector** 1.0.0: not yet tested with a model
 - **principle-attack-the-premise** 2.2.1: not yet tested with a model
 - **principle-build-the-tool** 3.0.0: not yet tested with a model
 - **principle-converge-on-the-target** 3.0.0: not yet tested with a model
@@ -262,6 +279,9 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **web-ui-lint** 2.0.0: not yet tested with a model
 - **web-ui-patterns** 2.0.0: not yet tested with a model
 - **web-visual-polish** 2.0.0: not yet tested with a model
+- **wiki-synthesis** 1.0.0: not yet tested with a model
+- **work-shape-triage** 1.0.0: not yet tested with a model
+- **workflow-audit** 1.0.0: not yet tested with a model
 
 ## Version history
 
@@ -327,6 +347,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.0.1** (2026-11-24, patch): Behavior unchanged. SOURCE.md now records the SHA-256 of each upstream file whose link targets were adjusted at import, so the bundled copy can be verified.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Generate and execute a project-local verification skill for a local app; not remote deployment or installation.
 
+### dark-code-audit
+
+- **1.0.0** (2026-12-05, initial): Ranks code paths by separate blast-radius and obscurity evidence, marks coverage gaps and recommends a read-only audit handoff.
+
 ### dealing-with-ambiguity
 
 - **1.1.1** (2026-12-04, patch): Names recon (formerly wayfinder) by its new name. Behavior is unchanged.
@@ -383,6 +407,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.0.1** (2026-12-04, patch): The 'How to work' section is now headed Instructions, and 'Example use and acceptance' is now 'Examples and acceptance'. The content of both is unchanged.
 - **1.0.0** (2026-11-24, initial): Guides design and review of governed enterprise AI agents through the eight pillars, source authority tiers, hybrid retrieval and risk-tiered governance. Produces design documents or ranked reviews that separate proposed controls from implemented ones, and checks framework claims against current documentation.
 
+### evidence-grounded-investigation
+
+- **1.0.0** (2026-12-05, initial): Returns a provenance-graded claim ledger, draft corrections, prior-art reuse decisions and evidenced blocking relationships while preserving scope and access gaps.
+
 ### git-commit-discipline
 
 - **1.0.0** (2026-12-05, initial): Commits local work as small single-purpose commits: stages files by path, uses the user's git identity with no agent author or AI co-author line, splits formatting, dependency, refactor and behavior changes, matches the repository's commit convention, stays off the default branch, and runs the bundled guard on the staged changes. Commits without asking and never pushes without the user's approval. With commit-workflow installed, that skill decides whether a commit may be made.
@@ -411,6 +439,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.1** (2026-11-30, patch): The description no longer points to a why skill, which is not in this library. It now says the skill explains behavior from the source code and is not for the history of why the code was written that way. Behavior is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Explain local subsystem behavior, ownership and runtime flow; use why for historical motivation.
+
+### judge-prompt-writer
+
+- **1.0.0** (2026-12-05, initial): Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status.
 
 ### maintain-verification-skill
 
@@ -449,6 +481,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.1** (2026-12-04, patch): Names adversarial-review (formerly interrogate), design-docs (formerly design-reviews) by their new names. Behavior is unchanged.
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Writes a user persona from the template with a source cited for every claim, an anti-scope section and a date, and writes unsupported claims as open questions. Pre-reviews a design doc through the reviewer personas and reports findings by persona as question, what the doc says or omits, and fix, leaving out what the doc already answers. Says whether the passes were independent and does not edit the doc unless asked.
+
+### pretty-but-wrong-detector
+
+- **1.0.0** (2026-12-05, initial): Rechecks the claims and numbers of a supplied report or deck with the required claim-ledger procedure and returns consequence-ranked findings without editing it.
 
 ### principle-attack-the-premise
 
@@ -782,6 +818,18 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.0.1** (2026-12-04, patch): The 'When to Use & Scope Boundaries' section is now headed 'Usage & Scope Boundaries', and Example is now Examples. The content is unchanged.
 - **1.0.0** (2026-12-03, initial): On an already built site, names one to three steering verbs from the symptom (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden), loads only the matching reference and applies it: the kill list for default looks, the 7 Boring Details, compound grids, calm micro-interactions and a hardening checklist. Leaves pinned brand choices alone and does not rewrite copy beyond trims. With impeccable installed, follows its playbook of the same name and its limits. Reports the verbs, the changes and what was checked in a rendered page.
 
+### wiki-synthesis
+
+- **1.0.0** (2026-12-05, initial): Drafts or updates a single cited wiki entry and gap list from deduplicated audience-appropriate sources.
+
+### work-shape-triage
+
+- **1.0.0** (2026-12-05, initial): Returns a chat, single-agent, team or don’t-build recommendation using four estimates, recurrence, value, review cost and an acceptance check.
+
+### workflow-audit
+
+- **1.0.0** (2026-12-05, initial): Maps steps and exceptions, classifies each as automate, assist or keep human, and returns a bounded pilot with a check and owner.
+
 ## Provenance
 
 - **a2ui-catalog-builder**: user-supplied; user-supplied source with no independently verified URL.
@@ -792,6 +840,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **ci-failure-triage**: user-supplied; user-supplied source with no independently verified URL.
 - **commit-workflow**: user-supplied; user-supplied source with no independently verified URL.
 - **create-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/create-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-ui>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-cli>.
+- **dark-code-audit**: user-supplied; user-supplied source with no independently verified URL.
 - **dealing-with-ambiguity**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/dealing-with-ambiguity/SKILL.md>.
 - **decision-trail**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop>.
 - **deep-learning**: adapted-upstream; <https://github.com/Leotus-Richard/Understand-Anything/tree/b232f356446295e4eaa05b9b285e08ce5cd5e8a0/understand-anything-plugin/skills>, <https://github.com/Egonex-AI/Understand-Anything>.
@@ -800,15 +849,18 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **domain-modeling**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>.
 - **email-templates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/email-templates/SKILL.md>.
 - **enterprise-agent-architecture**: user-supplied; user-supplied source with no independently verified URL.
+- **evidence-grounded-investigation**: user-supplied; user-supplied source with no independently verified URL.
 - **git-commit-discipline**: user-supplied; user-supplied source with no independently verified URL.
 - **gpui-desktop-ui**: original; <https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui>, <https://crates.io/crates/gpui/0.2.2>.
 - **grill-with-docs**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/grill-with-docs/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **how-it-works**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/how/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
+- **judge-prompt-writer**: user-supplied; user-supplied source with no independently verified URL.
 - **maintain-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/maintain-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **math-in-markdown**: user-supplied; user-supplied source with no independently verified URL.
 - **negative-space-programming**: original; user-supplied source with no independently verified URL.
 - **orchestrate**: user-supplied; user-supplied source with no independently verified URL.
 - **personas**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/personas/SKILL.md>.
+- **pretty-but-wrong-detector**: user-supplied; user-supplied source with no independently verified URL.
 - **principle-attack-the-premise**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **principle-build-the-tool**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-build-the-lever/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **principle-converge-on-the-target**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-outcome-oriented-execution/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
@@ -852,3 +904,6 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **web-ui-lint**: user-supplied; user-supplied source with no independently verified URL.
 - **web-ui-patterns**: user-supplied; user-supplied source with no independently verified URL.
 - **web-visual-polish**: user-supplied; user-supplied source with no independently verified URL.
+- **wiki-synthesis**: user-supplied; user-supplied source with no independently verified URL.
+- **work-shape-triage**: user-supplied; user-supplied source with no independently verified URL.
+- **workflow-audit**: user-supplied; user-supplied source with no independently verified URL.
