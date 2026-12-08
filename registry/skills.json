@@ -3893,6 +3893,12 @@
           "date": "2026-12-07",
           "bump": "minor",
           "expectedBehavior": "Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same."
+        },
+        {
+          "version": "2.3.0",
+          "date": "2026-12-07",
+          "bump": "minor",
+          "expectedBehavior": "Loads a bundled reference at the reporting step for the report template, triage examples, and required deliverables. Preserves both audit scoring modes and the report structure."
         }
       ],
       "evaluations": []

@@ -4322,7 +4322,7 @@
       "aliases": [
         "website-audit-master"
       ],
-      "version": "2.2.0",
+      "version": "2.3.0",
       "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a 20-point full-stack rubric or a 12-point Quick Credibility & Copy rubric backed by a static HTML/CSS/tokens/llms.txt script. Use to score or diagnose cheap, generic, or AI-generated designs, conversion, launch readiness, StoryBrand copy, dark-mode WCAG contrast, forms and wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO readiness. Also covers competitor positioning and distribution when requested in a marketing website audit. For greenfield page builds use web-marketing-pages, for post-build visual steering use web-visual-polish, and for brand tokens use web-brand-tokens.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
@@ -4385,12 +4385,18 @@
           "date": "2026-12-07",
           "expectedBehavior": "Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same.",
           "version": "2.2.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-07",
+          "expectedBehavior": "Loads a bundled reference at the reporting step for the report template, triage examples, and required deliverables. Preserves both audit scoring modes and the report structure.",
+          "version": "2.3.0"
         }
       ],
       "path": "skills/web-audit",
-      "fileCount": 7,
-      "uncompressedBytes": 119702,
-      "contentSha256": "b0ea086228420d80815940bf1ea5ee84159144fd99ee66341aabda73a58a6b41"
+      "fileCount": 8,
+      "uncompressedBytes": 120250,
+      "contentSha256": "cc760f7d08138bec109017a842815b42d601e1d36af2a8c04813f03cc06c26c6"
     },
     {
       "name": "web-brand-tokens",
