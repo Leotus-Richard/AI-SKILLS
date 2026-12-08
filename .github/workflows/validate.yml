@@ -37,6 +37,34 @@ jobs:
       runs-on: ${{ vars.SELF_HOSTED_RUNNER_LABELS || '["self-hosted","linux","ARM64","ai-skills"]' }}
       node-version: '22.20.0'
 
+  search-evals:
+    name: Search evals (offline fixtures)
+    if: github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ${{ fromJSON(vars.SELF_HOSTED_RUNNER_LABELS || '["self-hosted","linux","ARM64","ai-skills"]') }}
+    timeout-minutes: 10
+    env:
+      DO_NOT_TRACK: '1'
+    steps:
+      - name: Check out AI-SKILLS
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Check out pinned search_evals
+        uses: actions/checkout@v7
+        with:
+          repository: Leotus-Richard/search_evals
+          ref: cab4c5df36e5660dc73f5580352eb52962587f01
+          path: .tmp/search-evals
+          persist-credentials: false
+      - name: Set up uv
+        uses: astral-sh/setup-uv@1db35dd8eee11c5894872e0b383ae6c406cf738d # v10.4.0
+      - name: Verify research scoring on synthetic fixtures
+        env:
+          PYTHONPATH: ${{ github.workspace }}/.tmp/search-evals
+        run: |
+          uv run --directory .tmp/search-evals --frozen --no-dev --python 3.13 \
+            python "$GITHUB_WORKSPACE/tests/search-evals.py"
+
   # Blocks a PR that changes a skill without bumping metadata.version and
   # recording its expected behavior. Rules: docs/VERSIONING.md.
   versions:
