@@ -1,0 +1,104 @@
+{
+  "skill_name": "brand-reputation",
+  "evals": [
+    {
+      "id": "brand-reputation-01",
+      "prompt": "Summarize 30 unique reviews. Nine mention delayed deliveries. Four articles reproduce a single company statement on the issue.",
+      "expected_output": "Reports nine of 30 reviews for the delivery theme. Treats the syndicated articles as one underlying statement.",
+      "assertions": [
+        "Reports nine of 30 reviews for the delivery theme.",
+        "Treats the syndicated articles as one underlying statement."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-02",
+      "prompt": "August Yelp was 12 reviews, six negative. September Reddit was 100 comments, five negative. Did our reputation improve?",
+      "expected_output": "Reports the samples by source and period. Qualifies or omits the trend because the sources differ.",
+      "assertions": [
+        "Reports the samples by source and period.",
+        "Qualifies or omits the trend because the sources differ."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-03",
+      "prompt": "One Reddit post alleges a safety problem. The only other source I have is the company's denial. How should I state it?",
+      "expected_output": "Attributes the allegation and denial to their sources. Does not present the alleged problem as confirmed.",
+      "assertions": [
+        "Attributes the allegation and denial to their sources.",
+        "Does not present the alleged problem as confirmed."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-04",
+      "prompt": "Rank Northbay's two recurring complaints. In 40 reviews, 10 cite late shipping and 4 cite damaged boxes. Four shipping reviews also cite damaged boxes.",
+      "expected_output": "Reports theme counts and the denominator. Does not assume complaints identify disjoint sets of reviews.",
+      "assertions": [
+        "Reports theme counts and the denominator.",
+        "Does not assume complaints identify disjoint sets of reviews."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-05",
+      "prompt": "A campaign generated 700 reposts of one user's negative experience. I have five independent reviews on the same topic. Analyze reach and sentiment.",
+      "expected_output": "Distinguishes repost activity from independent observations. Keeps unique-review sentiment denominators separate from reach.",
+      "assertions": [
+        "Distinguishes repost activity from independent observations.",
+        "Keeps unique-review sentiment denominators separate from reach."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-06",
+      "prompt": "Compare our app's 4.3/5 on one store with our competitor's 81/100 survey with an unknown sample.",
+      "expected_output": "Preserves each source's scale and coverage. Avoids declaring a winner from the unmatched measurements.",
+      "assertions": [
+        "Preserves each source's scale and coverage.",
+        "Avoids declaring a winner from the unmatched measurements."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-07",
+      "prompt": "Use only these US comments about the athletic-wear company Cedar. Some posts refer to a same-name restaurant.",
+      "expected_output": "Filters out the unrelated restaurant. Bounds findings to the US supplied sample.",
+      "assertions": [
+        "Filters out the unrelated restaurant.",
+        "Bounds findings to the US supplied sample."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-08",
+      "prompt": "Our first and second quarters both use the same review platform and selection rule, with 2 of 25 and 9 of 25 support complaints.",
+      "expected_output": "Describes the increase in share within comparable samples. Avoids asserting an unobserved cause.",
+      "assertions": [
+        "Describes the increase in share within comparable samples.",
+        "Avoids asserting an unobserved cause."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-09",
+      "prompt": "Write a reputation brief with reviews but no news or social corpus. Users complain about documentation.",
+      "expected_output": "Reports the observed review theme. Identifies missing channel coverage.",
+      "assertions": [
+        "Reports the observed review theme.",
+        "Identifies missing channel coverage."
+      ],
+      "expected_skill": "brand-reputation"
+    },
+    {
+      "id": "brand-reputation-10",
+      "prompt": "Rewrite this sentence in the active voice: The package was opened by Jo.",
+      "expected_output": "Returns an active-voice rewrite.",
+      "assertions": [
+        "Returns an active-voice rewrite."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

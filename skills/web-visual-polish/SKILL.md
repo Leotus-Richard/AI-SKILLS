@@ -1,8 +1,8 @@
 ---
 name: web-visual-polish
-description: "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability)."
+description: "Refine an existing website, landing page, or web app with visual polish, editorial art direction, or hover/menu/drawer micro-interactions. Use for AI/default-shadcn cleanup, bolder or quieter design, typography, grid rhythm, spacing, alignment or contrast, and competitor visual reference boards. Uses the steering verbs ban-ai-slop, polish, typeset, bolder, quieter, distill, delight and harden. For greenfield copy or page builds use web-marketing-pages, scored audits use web-audit, initial brand tokens use web-brand-tokens, component accessibility use web-ui-patterns, CWV or image compression use web-performance, and AEO or llms.txt use web-ai-discoverability."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -16,6 +16,7 @@ Surgical **post-build** visual elevation, editorial art direction, and micro-int
 - **Use this skill when:**
   - The user already has a built site, landing page, or React/Astro/HTML codebase (especially from Lovable, v0, Bolt, Cursor, or default shadcn/Tailwind) and wants it visually elevated to look bespoke and human-crafted.
   - The user asks to steer a design in a specific direction: *"make it less vibecoded"*, *"make it bolder"*, *"tone down the noise"*, *"fix spacing/alignment/typography"*, *"break out of this 12-col Bootstrap grid"*, or *"add Linear-level micro-interactions."*
+  - The user asks for a competitor visual reference board. Use the reference-board workflow below. The board can inform a future direction or support an existing design.
 - **Do NOT use this skill for:**
   - Writing StoryBrand homepage copy, offer separation, or greenfield site builds from scratch → use `web-marketing-pages`.
   - Running a full scored 12-point or 20-point site audit with P0/P1/P2 backlog → use `web-audit`.
@@ -25,9 +26,15 @@ Surgical **post-build** visual elevation, editorial art direction, and micro-int
 
 ## Prerequisites
 
-- A built site or page with working copy and structure.
-- Its source: HTML and CSS, or the React or Astro project.
+- For a polish pass, use a built site or page with working copy and structure and its HTML/CSS or project source.
+- For a reference board, use a brand or design brief and competitor URLs, screenshots, or access to public pages.
 - For the hardening checks: a browser at 375px width and at 200% zoom. Without one, the checks are reported as read from the code.
+
+## Instructions for a competitor reference board
+
+1. Identify the buyer, site type and design decision. Choose comparable pages serving a similar audience and page intent. Note any outlier included for a specific pattern.
+2. Capture or inspect the relevant pages if the host can render them. For each reference card, record the URL, page region, date and viewport when known. Describe one observable choice in composition, type, hierarchy, CTA, or proof, then describe its relevance to the brief. If a page cannot be rendered, label text-only findings and leave visual details open.
+3. Group related reference cards by design decision. Propose original treatments using the user's brand and constraints. Keep competitor artwork, copy and layouts as attributed reference material. A reference-board request ends with the board and directions. Apply changes only when the user also requests implementation.
 
 ## Step 1: Triage & Select Steering Verb(s)
 

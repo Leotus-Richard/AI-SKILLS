@@ -1,8 +1,8 @@
 ---
 name: web-audit
-description: "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use web-marketing-pages), post-build visual steering only (use web-visual-polish), or standalone brand-token creation (use web-brand-tokens)."
+description: "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a 20-point full-stack rubric or a 12-point Quick Credibility & Copy rubric backed by a static HTML/CSS/tokens/llms.txt script. Use to score or diagnose cheap, generic, or AI-generated designs, conversion, launch readiness, StoryBrand copy, dark-mode WCAG contrast, forms and wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO readiness. Also covers competitor positioning and distribution when requested in a marketing website audit. For greenfield page builds use web-marketing-pages, for post-build visual steering use web-visual-polish, and for brand tokens use web-brand-tokens."
 metadata:
-  version: "2.1.0"
+  version: "2.2.0"
   author: "Leotus-Richard"
   tags: [design-and-formatting]
 ---
@@ -168,6 +168,13 @@ Whenever Pillar 1 or Pillar 2 issues exist, include all four concrete deliverabl
 4. **Exact Technical Patches:** Copy-pasteable HTML/CSS/token diffs (`max-width: 800px`, `font-size: 18px`, `align-items: stretch`, `margin-top: auto`, verified dark/light hex tokens, `<picture>` + `fetchpriority="high"`, JSON-LD snippets).
 
 ---
+
+## Optional competitor and distribution review
+
+When requested as part of a marketing audit, append the relevant section after the usual action plan. Keep evidence from this review outside the 12- or 20-point score.
+
+- **Competitor positioning.** Select peers serving the same buyer and use case. Compare like pages and offers on audience, stated promise, proof, next step, and price if published. Give a source and observation date for each comparison. For the audited site, propose a testable message or proof change tied to a specific page. Record inaccessible pages or unverified competitor claims as coverage limits.
+- **Distribution opportunities.** Start from a specific buyer question and identify where buyers publicly discuss it. Report a source link, the community or channel context, and an appropriate response or content idea. Rank ideas by buyer fit and evidence of demand. Label traffic or conversion impact unmeasured unless supported by analytics or an experiment.
 
 ## Available Scripts
 

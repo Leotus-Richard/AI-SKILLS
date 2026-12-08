@@ -1,0 +1,104 @@
+{
+  "skill_name": "content-creation",
+  "evals": [
+    {
+      "id": "content-creation-01",
+      "prompt": "Write a newsletter announcing CSV exports for Pro. The release brief says Pro only and gives a setup link. Our customer quote is still awaiting approval.",
+      "expected_output": "Includes subject, preview, body and one setup action. Keeps the availability to Pro and leaves the unapproved quote out of the draft.",
+      "assertions": [
+        "Includes subject, preview, body and one setup action.",
+        "Keeps the availability to Pro and leaves the unapproved quote out of the draft."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-02",
+      "prompt": "Draft a blog introduction for independent clinics. Their main question is how to compare scheduling tools. The brief lists role permissions and change history as useful criteria.",
+      "expected_output": "Answers the comparison question early. Works in the supplied criteria without making unsupported product claims.",
+      "assertions": [
+        "Answers the comparison question early.",
+        "Works in the supplied criteria without making unsupported product claims."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-03",
+      "prompt": "Write a social post about the supplied pilot: 12 orders were reconciled in one hour with a single store. It was a pilot, not a general benchmark.",
+      "expected_output": "Preserves the number, period, and pilot scope. Puts an intelligible hook in the opening.",
+      "assertions": [
+        "Preserves the number, period, and pilot scope.",
+        "Puts an intelligible hook in the opening."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-04",
+      "prompt": "Turn this campaign idea into an email and social post. Goal: invite trial users to a walkthrough. Use the same date, September 9, and keep the formats native.",
+      "expected_output": "Includes the given date and a walkthrough action in both. Uses distinct channel-appropriate openings or structure.",
+      "assertions": [
+        "Includes the given date and a walkthrough action in both.",
+        "Uses distinct channel-appropriate openings or structure."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-05",
+      "prompt": "Give me two headline options for the same new export feature. One should speak to operations and the other to finance.",
+      "expected_output": "Gives the two audiences meaningfully different benefits or jobs. Keeps the factual feature consistent.",
+      "assertions": [
+        "Gives the two audiences meaningfully different benefits or jobs.",
+        "Keeps the factual feature consistent."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-06",
+      "prompt": "Edit this marketing headline: 'Double your team's output overnight.' The only supporting evidence is adding one bulk export operation.",
+      "expected_output": "Narrows the headline to a supported capability. Does not preserve the unsupported promise.",
+      "assertions": [
+        "Narrows the headline to a supported capability.",
+        "Does not preserve the unsupported promise."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-07",
+      "prompt": "Draft an announcement for a webinar replay. The brand samples are direct and use short sentences. The only required CTA is Watch the replay.",
+      "expected_output": "Uses concise direct prose. Keeps Watch the replay as the primary CTA.",
+      "assertions": [
+        "Uses concise direct prose.",
+        "Keeps Watch the replay as the primary CTA."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-08",
+      "prompt": "Write a newsletter preview to pair with the subject 'Spring installation guide'. It should tell readers the guide now covers remote setup in addition to on-site setup.",
+      "expected_output": "Adds the remote setup information to the preview. Avoids merely restating the subject.",
+      "assertions": [
+        "Adds the remote setup information to the preview.",
+        "Avoids merely restating the subject."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-09",
+      "prompt": "Create a public blog outline from a customer case. The customer can be described as a regional grocer, and none of its private figures are approved.",
+      "expected_output": "Uses only the approved customer description and available evidence. Marks quantitative claims as unavailable for publication.",
+      "assertions": [
+        "Uses only the approved customer description and available evidence.",
+        "Marks quantitative claims as unavailable for publication."
+      ],
+      "expected_skill": "content-creation"
+    },
+    {
+      "id": "content-creation-10",
+      "prompt": "Draft a two-line internal status note about our delayed QA check.",
+      "expected_output": "Writes a concise internal status note without inserting a campaign or conversion CTA.",
+      "assertions": [
+        "Writes a concise internal status note without inserting a campaign or conversion CTA."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

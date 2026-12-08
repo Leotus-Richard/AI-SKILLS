@@ -1,0 +1,104 @@
+{
+  "skill_name": "account-outreach",
+  "evals": [
+    {
+      "id": "account-outreach-01",
+      "prompt": "Draft two emails for Titan Grocers. Their release says they opened a Midwest warehouse. We offer inventory reconciliation, and their internal process is unknown.",
+      "expected_output": "Uses the warehouse fact as supported personalization. Treats their inventory process as a question and gives the two drafts different purposes.",
+      "assertions": [
+        "Uses the warehouse fact as supported personalization.",
+        "Treats their inventory process as a question and gives the two drafts different purposes."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-02",
+      "prompt": "Write a cold email based on this note: a reseller says the prospect has a manual billing backlog, unverified. We help with invoice matching.",
+      "expected_output": "Attributes or omits the unverified claim. Provides a specific next step related to invoice matching.",
+      "assertions": [
+        "Attributes or omits the unverified claim.",
+        "Provides a specific next step related to invoice matching."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-03",
+      "prompt": "Use my supplied voice profile, short sentences and no greetings, for one LinkedIn follow-up and one call opener after our demo.",
+      "expected_output": "Drafts a concise LinkedIn follow-up and a speakable opener. Uses the supplied voice and stays grounded in the known demo relationship.",
+      "assertions": [
+        "Drafts a concise LinkedIn follow-up and a speakable opener.",
+        "Uses the supplied voice and stays grounded in the known demo relationship."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-04",
+      "prompt": "Build three touches for a prospect who asked us to check back in January. Our case study says one team saved four hours per month in a pilot.",
+      "expected_output": "Uses the January follow-up and preserves the pilot context of the result. Gives each touch a different role.",
+      "assertions": [
+        "Uses the January follow-up and preserves the pilot context of the result.",
+        "Gives each touch a different role."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-05",
+      "prompt": "I have a list of 25 target accounts but no evidence about individual companies. Draft a usable first touch for the segment.",
+      "expected_output": "Drafts a segment-level message. Labels any account-specific personalization for later completion.",
+      "assertions": [
+        "Drafts a segment-level message.",
+        "Labels any account-specific personalization for later completion."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-06",
+      "prompt": "Draft an intro linked to the prospect's announced geographic expansion. I want one low-friction ask.",
+      "expected_output": "Connects the expansion to the proposed conversation. Provides one actionable ask.",
+      "assertions": [
+        "Connects the expansion to the proposed conversation.",
+        "Provides one actionable ask."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-07",
+      "prompt": "Write three email subjects for this follow-up. Our product shows inventory discrepancies, but there is no quantified outcome yet.",
+      "expected_output": "Keeps the supported product capability intact. Avoids invented savings or experience claims.",
+      "assertions": [
+        "Keeps the supported product capability intact.",
+        "Avoids invented savings or experience claims."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-08",
+      "prompt": "Adapt this first note to email and a 20-second call opening. Prospect runs several clinics; our offer centralizes scheduling.",
+      "expected_output": "Provides channel-appropriate drafts for each requested channel. Uses the same qualified account fact in both.",
+      "assertions": [
+        "Provides channel-appropriate drafts for each requested channel.",
+        "Uses the same qualified account fact in both."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-09",
+      "prompt": "I want A/B versions. Compare an operational angle with a service-quality angle and keep the same next step.",
+      "expected_output": "Provides meaningfully different angles. Keeps the desired next step comparable.",
+      "assertions": [
+        "Provides meaningfully different angles.",
+        "Keeps the desired next step comparable."
+      ],
+      "expected_skill": "account-outreach"
+    },
+    {
+      "id": "account-outreach-10",
+      "prompt": "Summarize the grammar mistakes in this sentence: The ships is late.",
+      "expected_output": "Identifies the subject–verb agreement issue.",
+      "assertions": [
+        "Identifies the subject–verb agreement issue."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

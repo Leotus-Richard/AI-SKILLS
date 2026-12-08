@@ -1,0 +1,104 @@
+{
+  "skill_name": "account-profiles",
+  "evals": [
+    {
+      "id": "account-profiles-01",
+      "prompt": "My UK meeting invite says Atlas. The notes list atlas-industrial.example in Leeds and atlas-payments.example in Dublin. Brief me on atlas-industrial.example from these notes.",
+      "expected_output": "Identifies the Leeds company by its supplied domain. Keeps the Dublin company out of its facts.",
+      "assertions": [
+        "Identifies the Leeds company by its supplied domain.",
+        "Keeps the Dublin company out of its facts."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-02",
+      "prompt": "Brief me on Raven Tools before my call. My only notes name Raven Tools in Toronto and Raven Tools in Perth, with no invite detail.",
+      "expected_output": "Surfaces both candidates. Requests a domain or another distinguishing detail before assigning company facts.",
+      "assertions": [
+        "Surfaces both candidates.",
+        "Requests a domain or another distinguishing detail before assigning company facts."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-03",
+      "prompt": "Prepare a vendor briefing from Raven's signed June launch statement and a May article that says the product is still in preview.",
+      "expected_output": "Distinguishes the May preview from the June statement. Attributes the launch claim to Raven.",
+      "assertions": [
+        "Distinguishes the May preview from the June statement.",
+        "Attributes the launch claim to Raven."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-04",
+      "prompt": "Make a buyer-shareable account brief. Their public page calls them a logistics software vendor. Our private note says procurement rejected our price.",
+      "expected_output": "Describes the offer using the public source. Leaves the private rejection out of the shareable brief.",
+      "assertions": [
+        "Describes the offer using the public source.",
+        "Leaves the private rejection out of the shareable brief."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-05",
+      "prompt": "Use only this synthetic public profile. It shows Packard Systems sells to clinics, but we have no sales notes. Prepare me for discovery.",
+      "expected_output": "Presents public facts with their source. Marks our relationship history as unavailable.",
+      "assertions": [
+        "Presents public facts with their source.",
+        "Marks our relationship history as unavailable."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-06",
+      "prompt": "A March filing claims 1,200 employees worldwide. A June article says 800 for North America. Can I say headcount fell?",
+      "expected_output": "Reports the different scopes and dates. Does not infer a decline from the figures.",
+      "assertions": [
+        "Reports the different scopes and dates.",
+        "Does not infer a decline from the figures."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-07",
+      "prompt": "Our account notes mention a trial due Friday and an unassigned owner for the security review. Make a meeting prep brief.",
+      "expected_output": "Includes the Friday commitment and unassigned owner. Proposes a question that could resolve the missing owner.",
+      "assertions": [
+        "Includes the Friday commitment and unassigned owner.",
+        "Proposes a question that could resolve the missing owner."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-08",
+      "prompt": "The client says their buyer is the IT director. The site mentions a warehouse launch, but our notes contain no buyer pain. Prepare discussion points.",
+      "expected_output": "Uses the launch as a sourced fact. Frames any effect on the IT director as a question or hypothesis.",
+      "assertions": [
+        "Uses the launch as a sourced fact.",
+        "Frames any effect on the IT director as a question or hypothesis."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-09",
+      "prompt": "Acme acquired Echo Labs last year. The invite is for Echo's EU team. Use our Q2 Echo notes and Acme's public annual report for the briefing.",
+      "expected_output": "Identifies the account unit as Echo's EU team. Attributes Acme group facts without assigning them to Echo's EU team.",
+      "assertions": [
+        "Identifies the account unit as Echo's EU team.",
+        "Attributes Acme group facts without assigning them to Echo's EU team."
+      ],
+      "expected_skill": "account-profiles"
+    },
+    {
+      "id": "account-profiles-10",
+      "prompt": "What is 17 percent of 240?",
+      "expected_output": "Returns 40.8.",
+      "assertions": [
+        "Returns 40.8."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

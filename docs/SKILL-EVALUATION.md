@@ -12,6 +12,7 @@ Tier 1 and the PR scan need no model at all. Tier 2, Tier 3 and SkillSpector's L
 | Workflow | Trigger | Runner | Gate |
 | --- | --- | --- | --- |
 | `validate.yml` | PR, push to `main`, manual | Self-hosted. Fork PRs: not run | Blocking |
+| `validate.yml` → Search evals (offline fixtures) | PR, push to `main`, manual | Self-hosted. Fork PRs: not run | Fails on research grading regressions in synthetic account and market cases |
 | `skill-checks.yml` → SkillSpector | PR, push, manual | Self-hosted | **Blocking** on any active finding not in `.skillspector-baseline.yaml` |
 | `skill-checks.yml` → SkillEvaluator Tier 1 | PR (changed skills), push and manual (all) | Self-hosted, native install | Advisory until `SKILL_TIER1_ENFORCE=true` |
 | `skill-checks.yml` → PR comment | PRs from this repository | Self-hosted | Posts both results as one PR comment, updated on each push. The job that writes it never runs PR code |

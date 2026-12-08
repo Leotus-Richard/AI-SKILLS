@@ -46,3 +46,7 @@ Renamed from `premium-web-craft-polish` to `web-visual-polish`. The new name dro
 ## Changes in 2.1.0 (6 December 2026)
 
 Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.
+
+## Version 2.2.0
+
+Adds a competitor visual reference board with sourced observations and original design directions. The existing polish and hardening workflows stay available. This is original library guidance for the workflow identified by the supplied `brand-inspiration.zip`. The package contains no content from that download.

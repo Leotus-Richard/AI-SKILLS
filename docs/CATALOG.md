@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **83 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **93 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -13,7 +13,7 @@ This repository contains **83 skills**. Each Perplexity upload archive contains 
 | [math-in-markdown](../skills/math-in-markdown/SKILL.md) | 3.1.0 | Apache-2.0 | Format mathematical expressions for the chosen Markdown/chat renderer while preserving formula semantics. Use for inline/display math and literal LaTeX examples; not full TeX documents, package compilation or a guarantee of every host's rendering support. |
 | [web-accessibility-rules](../skills/web-accessibility-rules/SKILL.md) | 3.1.0 | Apache-2.0 | Audits and enforces semantic HTML, inclusive component behavior, robust keyboard interaction, and accessible form patterns. Use when authoring or modifying UI components, forms, navigation patterns, or interactive views, or when asked for an accessibility or semantic-HTML audit. |
 | [web-ai-discoverability](../skills/web-ai-discoverability/SKILL.md) | 2.1.0 | Apache-2.0 | Make websites discoverable, accurately cited, and actionable by AI agents and answer engines (ChatGPT, Claude, Perplexity, Gemini, and coding agents), and plan System 1 fast-action UX for embedded AI features. Use this skill whenever the user asks to optimize a site for AEO or GEO, get recommended or ranked in ChatGPT/Claude/Perplexity, create or validate an llms.txt or llms-full.txt file, expose clean Markdown twins, add entity-grounded JSON-LD, make pricing or comparison pages LLM-readable, expose APIs/CLIs/MCP docs for agents, set up OpenAI Business Hub or a Business Agent, run an AEO prompt evaluation battery, track dark off-platform AI traffic, or replace wall-of-text chatbot replies on a website with native components and autocomplete actions. Do NOT use for visual polish, CSS layout/alignment, copywriting from scratch, form validation, or Core Web Vitals optimization. |
-| [web-audit](../skills/web-audit/SKILL.md) | 2.1.0 | Apache-2.0 | Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use web-marketing-pages), post-build visual steering only (use web-visual-polish), or standalone brand-token creation (use web-brand-tokens). |
+| [web-audit](../skills/web-audit/SKILL.md) | 2.2.0 | Apache-2.0 | Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a 20-point full-stack rubric or a 12-point Quick Credibility & Copy rubric backed by a static HTML/CSS/tokens/llms.txt script. Use to score or diagnose cheap, generic, or AI-generated designs, conversion, launch readiness, StoryBrand copy, dark-mode WCAG contrast, forms and wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO readiness. Also covers competitor positioning and distribution when requested in a marketing website audit. For greenfield page builds use web-marketing-pages, for post-build visual steering use web-visual-polish, and for brand tokens use web-brand-tokens. |
 | [web-brand-tokens](../skills/web-brand-tokens/SKILL.md) | 2.1.0 | Apache-2.0 | Codify a web brand's visual identity into machine-readable contracts and WCAG-verified CSS tokens before or during frontend implementation. Use when the user wants to define brand tokens, create a BRAND.md spec for AI coding agents, design light/dark color palettes and typography scales in tokens.css or Tailwind v4 @theme, fix dark-mode contrast regressions, or de-slop shadcn/ui, Base UI, or Radix defaults so a site stops looking AI-generated. Also use when starting a new web project's visual foundation or checking CSS custom property contrast ratios. Do NOT use for marketing copywriting or homepage section layout (use web-marketing-pages), post-build visual steering passes (use web-visual-polish), full site audits (use web-audit), or generic Figma and design-handoff workflows. |
 | [web-dashboard-rules](../skills/web-dashboard-rules/SKILL.md) | 3.1.0 | Apache-2.0 | Enforces data-driven UI layouts, tabular place-value alignment, progressive disclosure, and contextual empty states for analytics and dashboards. Use when designing or modifying metrics cards, data tables, analytics views, or operational dashboards. |
 | [web-design-playbooks](../skills/web-design-playbooks/SKILL.md) | 3.1.0 | Apache-2.0 | Design, review or refine frontend interfaces using Impeccable's product-specific UX and visual craft playbooks. Use for UI hierarchy, accessibility, responsive states, typography, copy or design systems; not backend-only tasks or automatic browser overlays, hooks or publishing. |
@@ -21,7 +21,7 @@ This repository contains **83 skills**. Each Perplexity upload archive contains 
 | [web-performance](../skills/web-performance/SKILL.md) | 2.1.0 | Apache-2.0 | Engineer fast websites that pass Core Web Vitals (LCP <= 2.5s, INP <= 200ms, CLS <= 0.1) with modern image pipelines, disciplined font loading, minimal-JS islands architecture, and third-party script governance. Use this skill whenever the user asks to optimize page speed or Lighthouse scores, fix LCP/CLS/INP regressions, convert or compress images to AVIF/WebP, write responsive picture-element and srcset/sizes markup, preload or prioritize hero images, replace rasterized diagrams with crisp SVGs, optimize WOFF2 webfont loading and eliminate FOIT/FOUT shifts, trim JavaScript bundles, defer third-party scripts with facades, or run a media and performance budget check. Do NOT use for copywriting, brand token creation, visual art direction, form usability, or AEO. |
 | [web-ui-lint](../skills/web-ui-lint/SKILL.md) | 2.1.0 | Apache-2.0 | Adds a bundled ESLint plugin and GitHub Actions gate that mechanically enforce semantic buttons, explicit form labels, right-aligned numeric table cells and 50x50px touch targets in JSX/TSX. Use when setting up CI quality gates for UI code, especially agent-submitted pull requests. |
 | [web-ui-patterns](../skills/web-ui-patterns/SKILL.md) | 2.1.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use web-audit), marketing hero copywriting (use web-marketing-pages), brand token authoring (use web-brand-tokens), or Core Web Vitals image optimization (use web-performance). |
-| [web-visual-polish](../skills/web-visual-polish/SKILL.md) | 2.1.0 | Apache-2.0 | Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability). |
+| [web-visual-polish](../skills/web-visual-polish/SKILL.md) | 2.2.0 | Apache-2.0 | Refine an existing website, landing page, or web app with visual polish, editorial art direction, or hover/menu/drawer micro-interactions. Use for AI/default-shadcn cleanup, bolder or quieter design, typography, grid rhythm, spacing, alignment or contrast, and competitor visual reference boards. Uses the steering verbs ban-ai-slop, polish, typeset, bolder, quieter, distill, delight and harden. For greenfield copy or page builds use web-marketing-pages, scored audits use web-audit, initial brand tokens use web-brand-tokens, component accessibility use web-ui-patterns, CWV or image compression use web-performance, and AEO or llms.txt use web-ai-discoverability. |
 
 ## engineering-practice (14)
 
@@ -71,14 +71,20 @@ This repository contains **83 skills**. Each Perplexity upload archive contains 
 | [principle-test-behavior-not-implementation](../skills/principle-test-behavior-not-implementation/SKILL.md) | 2.3.0 | MIT | Apply when you write, change, or keep a test. Call the code as its users do and assert the exact result they see. Rewrite or delete a test that would pass if every imported function returned undefined. |
 | [principle-validate-at-boundaries](../skills/principle-validate-at-boundaries/SKILL.md) | 3.1.0 | MIT | Apply when wiring validation, error handling, or framework adapters. Concentrate guards at system boundaries (CLI, config, network, external APIs); trust internal types and keep business logic in pure functions. |
 
-## workflow (31)
+## workflow (41)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
+| [account-outreach](../skills/account-outreach/SKILL.md) | 1.0.0 | Apache-2.0 | Draft a personalized prospecting sequence for a named account or buyer. Use for cold outbound, a sales follow-up sequence, or coordinated email, social, and call drafts grounded in account evidence. |
+| [account-profiles](../skills/account-profiles/SKILL.md) | 1.0.0 | Apache-2.0 | Prepare a sourced briefing on one company before an account review, discovery call, sales meeting, or partnership discussion. Resolve which organization the user means, summarize its business and recent changes, and add internal relationship context when the user supplies it or permits access. |
 | [agent-workflow-graphs](../skills/agent-workflow-graphs/SKILL.md) | 2.1.0 | Apache-2.0 | Use when designing, reviewing, or refactoring AI agent workflows into explicit execution graphs: branches, parallel workers, approvals, retries, stateful handoffs, or slow and flaky agent loops. Prefer a script for simple sequential work. |
 | [agile-work-hierarchy](../skills/agile-work-hierarchy/SKILL.md) | 2.0.0 | Apache-2.0 | Use when planning, creating, reviewing, or reconciling Agile work as an Epic or Milestone → Feature → User Story → Task hierarchy, with independent Bugs and separate dependencies, in Linear, GitHub Issues, Azure DevOps, or Jira. |
 | [bicep-changes](../skills/bicep-changes/SKILL.md) | 1.1.0 | Apache-2.0 | Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope. |
+| [brand-reputation](../skills/brand-reputation/SKILL.md) | 1.0.0 | Apache-2.0 | Assess how a named brand is perceived in reviews, social discussion, and press over a defined period. Use for reputation monitoring, recurring complaint themes, sentiment comparisons, or an evidence-based assessment of emerging issues. |
 | [ci-failure-triage](../skills/ci-failure-triage/SKILL.md) | 1.4.0 | Apache-2.0 | Triage failed or queued CI jobs in GitHub Actions, GitLab CI/CD and Azure DevOps Pipelines (ADO), or classify a supplied CI log. Return one evidence-based JSON diagnosis with a stable deduplication key. |
+| [competitive-intelligence](../skills/competitive-intelligence/SKILL.md) | 1.0.0 | Apache-2.0 | Track meaningful changes in named competitors' products, pricing, positioning, or partnerships. Use for a competitor monitoring brief, a comparison against a dated baseline, or a requested recurring competitor watch. |
+| [content-creation](../skills/content-creation/SKILL.md) | 1.0.0 | Apache-2.0 | Draft external marketing content for a blog, social post, or newsletter. Use for campaign copy, headlines, email subjects, and calls to action. Target the requested channel and ground claims in product, customer, or campaign evidence. |
+| [customer-demo](../skills/customer-demo/SKILL.md) | 1.0.0 | Apache-2.0 | Prepare a targeted product demonstration for a named customer or buying team. Use for a demo agenda, talk track, product scenes, discovery questions, or objection handling tied to account evidence. |
 | [dark-code-audit](../skills/dark-code-audit/SKILL.md) | 1.1.0 | Apache-2.0 | Use before a refactor or risk review to rank poorly understood code by blast radius and obscurity, with evidence for ownership, coverage and unknowns. |
 | [dealing-with-ambiguity](../skills/dealing-with-ambiguity/SKILL.md) | 1.2.0 | Apache-2.0 | Question-driven disambiguation for vague or underspecified requests. Use when a task has no clear success criteria, constraints, or scope ('investigate X', 'improve performance', 'make it scalable', 'look into this'), or when stakeholders want conflicting outcomes. Turns ambiguity into a defined problem statement before any solution work starts. |
 | [design-docs](../skills/design-docs/SKILL.md) | 2.3.0 | Apache-2.0 | Templates for architecture design reviews (design docs, RFCs, tech specs) and product design reviews (PDRs, product specs). Use when writing, structuring, or reviewing a design document, architecture proposal, RFC, tech spec, or product spec, or when preparing for a design review meeting. Not for the short architecture decision record written after a decision is made. |
@@ -86,9 +92,12 @@ This repository contains **83 skills**. Each Perplexity upload archive contains 
 | [email-templates](../skills/email-templates/SKILL.md) | 2.0.0 | Apache-2.0 | Templates for high-stakes work emails: delivering bad news early, proactive status pings, making an ask, escalations, and meeting follow-ups. Use when drafting, structuring, or rewriting a work email or message to a manager, stakeholder, or partner team. Drafts in the user's voice via the voice-profile skill. |
 | [enterprise-agent-architecture](../skills/enterprise-agent-architecture/SKILL.md) | 1.2.0 | Apache-2.0 | Use when designing, reviewing or documenting governed enterprise AI agents, capability contracts, tool approval gates, retrieval or framework choices. |
 | [evaluate-skill](../skills/evaluate-skill/SKILL.md) | 1.1.0 | Apache-2.0 | Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs. |
+| [event-prep](../skills/event-prep/SKILL.md) | 1.0.0 | Apache-2.0 | Prepare a webinar, meetup, or customer event with an event brief, registration page or RSVP specification, and invitation and reminder drafts. Use for event launch prep and optionally carry out expressly requested calendar or page publishing actions when supported. |
 | [evidence-grounded-investigation](../skills/evidence-grounded-investigation/SKILL.md) | 1.1.0 | Apache-2.0 | Use to test draft claims against primary evidence across systems, reconcile conflicting sources and size new work against verified prior art. |
 | [grill-with-docs](../skills/grill-with-docs/SKILL.md) | 1.4.0 | MIT | Use when asked to grill a plan, stress-test a design, or clarify and document a domain model in one session: interview in dependency-aware rounds with recommendations, keeping a domain glossary and qualifying architecture decision records. For multi-session planning, use the recon skill. |
 | [judge-prompt-writer](../skills/judge-prompt-writer/SKILL.md) | 1.1.0 | Apache-2.0 | Use to write a reusable judge prompt with observable scoring criteria, anchored examples, a machine-readable verdict and a human calibration plan. |
+| [keyword-generator](../skills/keyword-generator/SKILL.md) | 1.0.0 | Apache-2.0 | Build a paid-search keyword plan with intent-based ad groups, exclusions, and suitable landing pages. Use for search campaign keyword research, competitor ad observations, or prioritizing queries from a supplied keyword dataset. |
+| [market-map](../skills/market-map/SKILL.md) | 1.0.0 | Apache-2.0 | Map a market landscape by identifying companies, grouping them by how they serve buyers, and producing a sourced comparison table. Use for an industry scan, vendor landscape, ecosystem overview, or a market segmentation brief. |
 | [orchestrate](../skills/orchestrate/SKILL.md) | 2.4.0 | Apache-2.0 | Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion. |
 | [personas](../skills/personas/SKILL.md) | 1.2.0 | Apache-2.0 | Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel. |
 | [pretty-but-wrong-detector](../skills/pretty-but-wrong-detector/SKILL.md) | 1.1.0 | Apache-2.0 | Use before sending a deck, report or spreadsheet to check its numbers and factual claims against source data and rank consequential discrepancies. |
@@ -98,6 +107,7 @@ This repository contains **83 skills**. Each Perplexity upload archive contains 
 | [recursive-review](../skills/recursive-review/SKILL.md) | 1.1.0 | Apache-2.0 | Resolve actionable code review findings and re-review the resulting changes until verified. Use when asked to fix a findings list, address deep review feedback, or run a review-and-fix loop. Skip nits and informational comments. |
 | [reliability-design-review](../skills/reliability-design-review/SKILL.md) | 1.1.0 | Apache-2.0 | Review a service design or change against its availability SLOs, disaster recovery objectives and business KPIs. Use for architecture decisions, recovery exercises and post-rollout reliability reviews. |
 | [status-updates](../skills/status-updates/SKILL.md) | 2.0.0 | Apache-2.0 | Templates and rules for weekly, monthly, and quarterly status updates. Use when writing or generating a status report, weekly update, monthly review, quarterly business review (QBR), or sprint or progress summary. Fills them from the project's real work items and drafts in the user's voice via the voice-profile skill. |
+| [store-performance-review](../skills/store-performance-review/SKILL.md) | 1.0.0 | Apache-2.0 | Review the performance of an online store across orders, refunds, fulfillment costs, marketing spend, and inventory. Use for a weekly ecommerce operating review, explaining a revenue or margin change, or reconciling acquisition metrics across store and ad reports. |
 | [technical-program-management](../skills/technical-program-management/SKILL.md) | 1.1.0 | Apache-2.0 | Manage a technical project or multi-project program. Use for a charter, dependency-aware delivery plan, risk register, stakeholder decisions or a milestone and KPI update grounded in recorded work. |
 | [terraform-changes](../skills/terraform-changes/SKILL.md) | 1.1.0 | Apache-2.0 | Prepare or review a Terraform infrastructure change and summarize its plan, including replacements, deletions and changes to permissions. |
 | [verify-branch-ci](../skills/verify-branch-ci/SKILL.md) | 1.1.0 | Apache-2.0 | Verify merge readiness against required branch checks on the actual revision in GitHub Actions, GitLab CI/CD or Azure Pipelines. |
@@ -147,10 +157,14 @@ A renamed skill keeps its old name under `aliases` in `registry/skills.json`. Th
 A skill lists the skills it needs under `requires` in `registry/skills.json`, and the ones its text names as optional under `related`. `npm run skills:install` from a checkout, or `npx --yes github:Leotus-Richard/AI-SKILLS --skill <name>` from any project, adds required skills automatically; see [installation](INSTALLATION.md#skills-that-require-other-skills). A skill not listed here names no other skill.
 
 - **a2ui-catalog-builder** optionally works with `enterprise-agent-architecture`.
+- **account-outreach** optionally works with `account-profiles`, `voice-profile`.
+- **account-profiles** optionally works with `workplace-evidence`.
 - **adversarial-review** optionally works with `personas`.
 - **agile-work-hierarchy** optionally works with `agent-workflow-graphs`.
 - **commit-workflow** optionally works with `agile-work-hierarchy`.
+- **content-creation** optionally works with `web-marketing-pages`.
 - **create-verification-skill** optionally works with `maintain-verification-skill`.
+- **customer-demo** optionally works with `account-profiles`.
 - **dark-code-audit** optionally works with `how-it-works`.
 - **dealing-with-ambiguity** optionally works with `grill-with-docs`, `principle-never-block-on-the-human`, `recon`.
 - **decision-trail** optionally works with `agile-work-hierarchy`, `commit-workflow`.
@@ -219,14 +233,20 @@ Some skills give different guidance on the same point on purpose, because each s
 Every live evaluation (`skill-eval.yml`) of each skill's current version, newest first, from `registry/skills.json`. A result speaks only for the models it names: the same skill can help one model and not another. Lift is the Tier 3 score with the skill minus the score without it.
 
 - **a2ui-catalog-builder** 2.3.0: not yet tested with a model
+- **account-outreach** 1.0.0: not yet tested with a model
+- **account-profiles** 1.0.0: not yet tested with a model
 - **adversarial-review** 3.1.0: not yet tested with a model
 - **agent-workflow-graphs** 2.1.0: not yet tested with a model
 - **agile-work-hierarchy** 2.0.0: not yet tested with a model
 - **bicep-changes** 1.1.0: not yet tested with a model
+- **brand-reputation** 1.0.0: not yet tested with a model
 - **bug-report** 1.1.0: not yet tested with a model
 - **ci-failure-triage** 1.4.0: not yet tested with a model
 - **commit-workflow** 1.5.0: not yet tested with a model
+- **competitive-intelligence** 1.0.0: not yet tested with a model
+- **content-creation** 1.0.0: not yet tested with a model
 - **create-verification-skill** 3.3.0: not yet tested with a model
+- **customer-demo** 1.0.0: not yet tested with a model
 - **dark-code-audit** 1.1.0: not yet tested with a model
 - **dealing-with-ambiguity** 1.2.0: not yet tested with a model
 - **decision-trail** 3.1.0: not yet tested with a model
@@ -237,13 +257,16 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **email-templates** 2.0.0: not yet tested with a model
 - **enterprise-agent-architecture** 1.2.0: not yet tested with a model
 - **evaluate-skill** 1.1.0: not yet tested with a model
+- **event-prep** 1.0.0: not yet tested with a model
 - **evidence-grounded-investigation** 1.1.0: not yet tested with a model
 - **git-commit-discipline** 1.1.0: not yet tested with a model
 - **gpui-desktop-ui** 2.1.0: not yet tested with a model
 - **grill-with-docs** 1.4.0: not yet tested with a model
 - **how-it-works** 2.4.0: not yet tested with a model
 - **judge-prompt-writer** 1.1.0: not yet tested with a model
+- **keyword-generator** 1.0.0: not yet tested with a model
 - **maintain-verification-skill** 3.3.0: not yet tested with a model
+- **market-map** 1.0.0: not yet tested with a model
 - **math-in-markdown** 3.1.0: not yet tested with a model
 - **negative-space-programming** 1.2.0: not yet tested with a model
 - **orchestrate** 2.4.0: not yet tested with a model
@@ -282,13 +305,14 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **reliability-design-review** 1.1.0: not yet tested with a model
 - **retro** 2.3.0: not yet tested with a model
 - **status-updates** 2.0.0: not yet tested with a model
+- **store-performance-review** 1.0.0: not yet tested with a model
 - **technical-program-management** 1.1.0: not yet tested with a model
 - **terraform-changes** 1.1.0: not yet tested with a model
 - **verify-branch-ci** 1.1.0: not yet tested with a model
 - **voice-profile** 1.2.0: not yet tested with a model
 - **web-accessibility-rules** 3.1.0: not yet tested with a model
 - **web-ai-discoverability** 2.1.0: not yet tested with a model
-- **web-audit** 2.1.0: not yet tested with a model
+- **web-audit** 2.2.0: not yet tested with a model
 - **web-brand-tokens** 2.1.0: not yet tested with a model
 - **web-dashboard-rules** 3.1.0: not yet tested with a model
 - **web-design-playbooks** 3.1.0: not yet tested with a model
@@ -296,7 +320,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **web-performance** 2.1.0: not yet tested with a model
 - **web-ui-lint** 2.1.0: not yet tested with a model
 - **web-ui-patterns** 2.1.0: not yet tested with a model
-- **web-visual-polish** 2.1.0: not yet tested with a model
+- **web-visual-polish** 2.2.0: not yet tested with a model
 - **wiki-synthesis** 1.1.0: not yet tested with a model
 - **work-shape-triage** 1.1.0: not yet tested with a model
 - **workflow-audit** 1.1.0: not yet tested with a model
@@ -313,6 +337,14 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.1.0** (2026-12-04, minor): Adds an Instructions section that says in what order to use the four numbered sections and what to check at the end, and an Examples section with one worked request and result. The directives themselves are unchanged.
 - **2.0.0** (2026-11-30, major): States that the directives govern the product's runtime agents, not a coding agent writing the application's source. The undo buffer now applies only to actions that can be undone; an action that cannot, such as moving money or starting a deployment, keeps an explicit approval step. Existing users: an irreversible action card needs that approval step. Names enterprise-agent-architecture, now listed as related, for approval rules.
 - **1.0.0** (2026-11-29, initial): When generative UI is designed, has agents emit declarative JSON that names pre-registered client components from a versioned catalog, never raw HTML, JSX or script; binds live data on the client; expands compact server-side macros into the full tree; and renders inline action cards with keyboard-accessible approval and an undo buffer.
+
+### account-outreach
+
+- **1.0.0** (2026-12-07, initial): Drafts a multichannel outreach sequence with evidence-based personalization, distinct follow-up purposes, and an appropriate next step.
+
+### account-profiles
+
+- **1.0.0** (2026-12-07, initial): Produces a single-account brief that disambiguates the company, attributes dated facts, and keeps optional relationship evidence within its permitted audience.
 
 ### adversarial-review
 
@@ -345,6 +377,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
 - **1.0.0** (2026-12-05, initial): Prepare or review Azure Bicep changes, build and lint modules, and interpret a what-if result at the intended deployment scope.
 
+### brand-reputation
+
+- **1.0.0** (2026-12-07, initial): Summarizes reputation using deduplicated, time-bounded evidence and distinguishes recurring themes, allegations, and coverage gaps.
+
 ### bug-report
 
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
@@ -369,6 +405,14 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.0** (2026-11-30, minor): Adds a Contradictions section: a commit still needs its authority when principle-never-block-on-the-human is installed; no failing-test-only commit when principle-sequence-verifiable-units is installed; planned breakage from principle-outcome-oriented-execution stays in the working tree until the checks pass. Names agile-work-hierarchy as this library's work-tracking skill. The commit rules are unchanged.
 - **1.0.0** (2026-11-24, initial): Prepares small, tested commits one slice at a time: a structured message with Why and the checks that actually passed, the identity the requester confirmed for both author and committer, and no co-author trailer or agent credit. Checks run on the exact staged tree before the commit and again on the commit itself. It grants no authority to commit, push or rewrite history, and it stops and asks when a repository convention conflicts with its rules.
 
+### competitive-intelligence
+
+- **1.0.0** (2026-12-07, initial): Produces a dated competitive baseline and evidence-linked change report, with repeatable monitoring when requested and supported.
+
+### content-creation
+
+- **1.0.0** (2026-12-07, initial): Drafts channel-specific external marketing copy with substantiated claims, a clear audience action and reviewable evidence gaps.
+
 ### create-verification-skill
 
 - **3.3.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
@@ -378,6 +422,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.0.0** (2026-11-24, major): No longer carries a copy of maintain-verification-skill under references/upstream/related/; it names that skill as an optional follow-up for upkeep. Existing users who read the bundled copy should install maintain-verification-skill. control-ui and control-cli stay bundled, and generating and proving a verification skill is unchanged.
 - **1.0.1** (2026-11-24, patch): Behavior unchanged. SOURCE.md now records the SHA-256 of each upstream file whose link targets were adjusted at import, so the bundled copy can be verified.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Generate and execute a project-local verification skill for a local app; not remote deployment or installation.
+
+### customer-demo
+
+- **1.0.0** (2026-12-07, initial): Produces a customer-specific demo script with timed scenes, supported capability claims, audience questions, and explicit contingencies.
 
 ### dark-code-audit
 
@@ -455,6 +503,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
 - **1.0.0** (2026-12-05, initial): Assess when an agent skill is selected and whether it improves task outcomes using matched baseline and candidate runs.
 
+### event-prep
+
+- **1.0.0** (2026-12-07, initial): Produces a consistent event brief, RSVP specification and invitation drafts, with verified calendar or publishing results when requested and supported.
+
 ### evidence-grounded-investigation
 
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
@@ -498,6 +550,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
 - **1.0.0** (2026-12-05, initial): Produces a reusable judge prompt with score anchors, examples, an output contract and calibration status.
 
+### keyword-generator
+
+- **1.0.0** (2026-12-07, initial): Turns buyer intent and available planner data into prioritized ad groups, landing-page targets, and reviewed exclusions.
+
 ### maintain-verification-skill
 
 - **3.3.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
@@ -506,6 +562,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **3.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **2.0.0** (2026-11-24, major): Uses the create-verification-skill skill when the project does not have a verification skill yet, and no longer carries a copy of it under references/upstream/related/. Existing users: create-verification-skill must be installed too; the installer adds it and the upload ZIP includes it. The maintenance pass itself is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Refresh an existing local verification skill and feature map against observed app behavior.
+
+### market-map
+
+- **1.0.0** (2026-12-07, initial): Builds a reproducible market map with explicit inclusion rules, deduplicated organizations, comparable segments, and dated evidence.
 
 ### math-in-markdown
 
@@ -827,6 +887,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
 - **1.0.0** (2026-12-04, initial): Writes a weekly, monthly or quarterly update in the template for that cadence and states the period. Takes done, in-flight and blocked items from the tracker, repository history or pasted text without changing them. Gives every blocker a mitigation and an ask, flags gaps instead of inventing items, metrics or dates, applies the user's voice profile through voice-profile or says none was applied, and does not post the update.
 
+### store-performance-review
+
+- **1.0.0** (2026-12-07, initial): Reconciles ecommerce results to store records, computes auditable margin and acquisition metrics, and identifies decision-relevant data gaps.
+
 ### technical-program-management
 
 - **1.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
@@ -869,6 +933,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### web-audit
 
+- **2.2.0** (2026-12-07, minor): Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same.
 - **2.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
 - **2.0.0** (2026-12-04, major): Renamed from website-audit-master to web-audit. Existing users install web-audit and remove the website-audit-master folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.
 - **1.2.1** (2026-12-04, patch): audit_html.py counts only the token pairs it graded in its pass line and adds a WARN finding that names each translucent background it did not grade. Its contrast function takes the colour behind a translucent background as white. The rubric, the report and the exit codes are unchanged.
@@ -942,6 +1007,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 
 ### web-visual-polish
 
+- **2.2.0** (2026-12-07, minor): Adds a competitor visual reference board with sourced observations and original design directions. The existing polish and hardening workflows stay available.
 - **2.1.0** (2026-12-06, minor): Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.
 - **2.0.0** (2026-12-04, major): Renamed from premium-web-craft-polish to web-visual-polish. Existing users install web-visual-polish and remove the premium-web-craft-polish folder; the installer still accepts the old name and prints the new one. The description, steps and outputs are unchanged.
 - **1.1.0** (2026-12-04, minor): Adds a Prerequisites section (the inputs, tools and access the skill needs) and a Troubleshooting table of symptoms, causes and solutions. Both restate what the skill already said in its steps, limits and failure rules. Trigger, steps and outputs are unchanged.
@@ -972,14 +1038,20 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 ## Provenance
 
 - **a2ui-catalog-builder**: user-supplied; user-supplied source with no independently verified URL.
+- **account-outreach**: original; user-supplied source with no independently verified URL.
+- **account-profiles**: original; <https://www.sec.gov/search-filings>.
 - **adversarial-review**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/interrogate/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **agent-workflow-graphs**: user-supplied; user-supplied source with no independently verified URL.
 - **agile-work-hierarchy**: original; <https://github.com/Leotus-Richard/AI-SKILLS/tree/881f8a1e46a3f8b64f22ac9d6d95824f137e26ea/skills/graph-engineering>, <https://docs.github.com/en/rest/issues/sub-issues>, <https://linear.app/docs/parent-and-sub-issues>, <https://learn.microsoft.com/en-us/azure/devops/boards/backlogs/define-features-epics?view=azure-devops>, <https://support.atlassian.com/jira-cloud-administration/docs/configure-the-issue-type-hierarchy/>.
 - **bicep-changes**: original; <https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/deploy-what-if>, <https://learn.microsoft.com/en-us/azure/azure-resource-manager/bicep/linter>.
+- **brand-reputation**: original; user-supplied source with no independently verified URL.
 - **bug-report**: original; user-supplied source with no independently verified URL.
 - **ci-failure-triage**: user-supplied; user-supplied source with no independently verified URL.
 - **commit-workflow**: user-supplied; user-supplied source with no independently verified URL.
+- **competitive-intelligence**: original; user-supplied source with no independently verified URL.
+- **content-creation**: original; user-supplied source with no independently verified URL.
 - **create-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/create-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-ui>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/cursor-team-kit/skills/control-cli>.
+- **customer-demo**: original; user-supplied source with no independently verified URL.
 - **dark-code-audit**: user-supplied; user-supplied source with no independently verified URL.
 - **dealing-with-ambiguity**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/dealing-with-ambiguity/SKILL.md>.
 - **decision-trail**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/show-me-your-work/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/unslop>.
@@ -990,13 +1062,16 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **email-templates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/email-templates/SKILL.md>.
 - **enterprise-agent-architecture**: user-supplied; user-supplied source with no independently verified URL.
 - **evaluate-skill**: original; <https://github.com/NVIDIA/SkillEvaluator>.
+- **event-prep**: original; user-supplied source with no independently verified URL.
 - **evidence-grounded-investigation**: user-supplied; user-supplied source with no independently verified URL.
 - **git-commit-discipline**: user-supplied; user-supplied source with no independently verified URL.
 - **gpui-desktop-ui**: original; <https://github.com/zed-industries/zed/tree/a36d4850f3c087bfef8a3552e2e15d72d97efdf4/crates/gpui>, <https://crates.io/crates/gpui/0.2.2>.
 - **grill-with-docs**: adapted-upstream; <https://github.com/mattpocock/skills>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/grill-with-docs/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/productivity/grilling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/SKILL.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/GLOSSARY-FORMAT.md>, <https://github.com/mattpocock/skills/blob/a496f5513d4a4cf889bc48e189e579f4b0bdf6aa/skills/engineering/domain-modeling/ADR-FORMAT.md>.
 - **how-it-works**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/how/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
 - **judge-prompt-writer**: user-supplied; user-supplied source with no independently verified URL.
+- **keyword-generator**: original; <https://support.google.com/google-ads/answer/7337243>.
 - **maintain-verification-skill**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/maintain-verification-skill/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
+- **market-map**: original; <https://www.sec.gov/search-filings>.
 - **math-in-markdown**: user-supplied; user-supplied source with no independently verified URL.
 - **negative-space-programming**: original; user-supplied source with no independently verified URL.
 - **orchestrate**: user-supplied; user-supplied source with no independently verified URL.
@@ -1035,6 +1110,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **reliability-design-review**: original; <https://sre.google/workbook/implementing-slos/>, <https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_objective_defined_recovery.html>, <https://docs.aws.amazon.com/wellarchitected/latest/reliability-pillar/rel_planning_for_recovery_dr_tested.html>.
 - **retro**: adapted-upstream; <https://github.com/mattpocock/skills/blob/49dd158d1076134a641b33efb035946536778336/skills/engineering/retro/SKILL.md>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336>, <https://github.com/mattpocock/skills/tree/49dd158d1076134a641b33efb035946536778336/skills/productivity/writing-for-agents>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/correct>.
 - **status-updates**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/status-updates/SKILL.md>.
+- **store-performance-review**: original; <https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report>, <https://support.google.com/analytics/answer/12923437>.
 - **technical-program-management**: adapted-upstream; <https://github.com/BittahCriminal/tpm-plugin/tree/cb7d3efabc807136e17d5146184f1e95ddbee5a4>.
 - **terraform-changes**: original; <https://developer.hashicorp.com/terraform/cli/commands/plan>, <https://developer.hashicorp.com/terraform/cli/commands/validate>.
 - **verify-branch-ci**: original; <https://docs.github.com/en/rest/checks/runs>, <https://docs.gitlab.com/ci/pipelines/merged_results_pipelines/>, <https://learn.microsoft.com/en-us/azure/devops/repos/git/branch-policies>.

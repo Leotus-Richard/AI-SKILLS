@@ -1,0 +1,104 @@
+{
+  "skill_name": "store-performance-review",
+  "evals": [
+    {
+      "id": "store-performance-review-01",
+      "prompt": "Gross sales $12,000, discounts $1,000, refunds $1,000, shipping collected $600, taxes $850, product/fulfillment/processing costs $6,000, acquisition spend $1,500, 30 new buyers. Prior week $11,000 gross, $700 discounts, $300 refunds, $500 shipping, $780 tax, $5,500 costs, $1,000 spend, 40 new buyers. Refunds booked by refund date. Review the change.",
+      "expected_output": "Reports store contribution as $3,100 versus $4,000 and CAC as $50 versus $25. Identifies flat net sales and excludes tax from revenue.",
+      "assertions": [
+        "Reports store contribution as $3,100 versus $4,000 and CAC as $50 versus $25.",
+        "Identifies flat net sales and excludes tax from revenue."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-02",
+      "prompt": "Export net sales $8,000, already net of the $1,200 returns file. Shipping collected $500, applicable costs $5,000, tax separate. Reconcile margin.",
+      "expected_output": "Reports $3,500 in contribution on $8,500 net revenue. Does not deduct the same returns again.",
+      "assertions": [
+        "Reports $3,500 in contribution on $8,500 net revenue.",
+        "Does not deduct the same returns again."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-03",
+      "prompt": "Two ads platforms each claimed 20 new buyers, and the store has 30 identified first-time purchasers. Included spend is $1,500.",
+      "expected_output": "Uses 30 store buyers for $50 blended CAC. Does not report 40 unique buyers from platform claims.",
+      "assertions": [
+        "Uses 30 store buyers for $50 blended CAC.",
+        "Does not report 40 unique buyers from platform claims."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-04",
+      "prompt": "We know sales were $5,000 net and ad spend $750 but have no cost-of-goods or shipping data. Review contribution.",
+      "expected_output": "Reports the supported sales and spend. Marks full contribution margin as unavailable or partial.",
+      "assertions": [
+        "Reports the supported sales and spend.",
+        "Marks full contribution margin as unavailable or partial."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-05",
+      "prompt": "Our rows include 202 USD orders and 32 CAD orders. No FX assumptions were given. Make a weekly net sales comparison.",
+      "expected_output": "Separates the currency cohorts or identifies required conversion inputs. Avoids treating USD and CAD as the same currency.",
+      "assertions": [
+        "Separates the currency cohorts or identifies required conversion inputs.",
+        "Avoids treating USD and CAD as the same currency."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-06",
+      "prompt": "SKU A has 80 units available and 40 units sold in the prior 20 days. SKU B has 20 remaining and no observed demand. Report cover.",
+      "expected_output": "Estimates 40 days of cover for A at the observed rate. States that finite cover for B cannot be estimated from zero observed sales velocity.",
+      "assertions": [
+        "Estimates 40 days of cover for A at the observed rate.",
+        "States that finite cover for B cannot be estimated from zero observed sales velocity."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-07",
+      "prompt": "Our store net sales rose 10 percent while orders fell 3 percent and average order value rose. Ads report higher revenue. What can we conclude?",
+      "expected_output": "Describes the direction of store order and order-value changes. Does not use attributed ad revenue to establish the cause.",
+      "assertions": [
+        "Describes the direction of store order and order-value changes.",
+        "Does not use attributed ad revenue to establish the cause."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-08",
+      "prompt": "April booked refunds for March orders using refund date. March uses original-order attribution. Compare the periods for return rates.",
+      "expected_output": "Explains that the return accounting differs. Requests or constructs comparable windows before comparing return rates.",
+      "assertions": [
+        "Explains that the return accounting differs.",
+        "Requests or constructs comparable windows before comparing return rates."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-09",
+      "prompt": "The same order appears in an order CSV and an event export. Use order IDs to report gross and net sales from this fixture.",
+      "expected_output": "Uses a stable order ID to avoid counting the order twice. Uses the relevant store totals and states the scope.",
+      "assertions": [
+        "Uses a stable order ID to avoid counting the order twice.",
+        "Uses the relevant store totals and states the scope."
+      ],
+      "expected_skill": "store-performance-review"
+    },
+    {
+      "id": "store-performance-review-10",
+      "prompt": "Plan a shelf layout for my home office books.",
+      "expected_output": "Answers the shelf-layout question without producing store performance metrics.",
+      "assertions": [
+        "Answers the shelf-layout question without producing store performance metrics."
+      ],
+      "expected_skill": null
+    }
+  ]
+}
