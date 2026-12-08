@@ -65,3 +65,7 @@ Added the `## Left to a person` section that every skill in this library carries
 ## Version 2.2.0
 
 Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same. This is original library guidance for the workflow identified by the supplied `website-audit.zip`. The package contains no content from that download.
+
+## Version 2.3.0 (7 December 2026)
+
+The report template, severity rules, and required deliverables now live in `references/audit-report.md`. Step 4 links to that file. The report order, scoring modes, and static audit behavior are preserved.
