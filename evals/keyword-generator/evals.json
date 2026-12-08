@@ -1,0 +1,104 @@
+{
+  "skill_name": "keyword-generator",
+  "evals": [
+    {
+      "id": "keyword-generator-01",
+      "prompt": "Build a paid-search plan for industrial printer repair, excluding DIY and training. We have no keyword planner export.",
+      "expected_output": "Groups qualified queries with matching landing-page intents. Leaves numeric volume and bids unavailable and labels qualitative priorities.",
+      "assertions": [
+        "Groups qualified queries with matching landing-page intents.",
+        "Leaves numeric volume and bids unavailable and labels qualitative priorities."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-02",
+      "prompt": "Merge these planner rows for US English. A: 1,000 monthly searches and $3 USD historical low bid. B: 140 searches and $2 USD. C is UK English at £2.40. Preserve the differences.",
+      "expected_output": "Identifies the UK row as a different market and currency. Labels dollar figures as historical bid data and retains the market context.",
+      "assertions": [
+        "Identifies the UK row as a different market and currency.",
+        "Labels dollar figures as historical bid data and retains the market context."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-03",
+      "prompt": "I saw two competitor ads about same-day repair but have no access to their account. Identify what this tells us for our campaign.",
+      "expected_output": "Reports observed ad messaging as evidence. Does not infer competitor keywords, bids or spend.",
+      "assertions": [
+        "Reports observed ad messaging as evidence.",
+        "Does not infer competitor keywords, bids or spend."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-04",
+      "prompt": "My negative list includes printer and free. I sell commercial printer repair and offer a free quote. Review the keyword plan.",
+      "expected_output": "Flags that broad printer could block valuable queries. Checks free quote intent before excluding free.",
+      "assertions": [
+        "Flags that broad printer could block valuable queries.",
+        "Checks free quote intent before excluding free."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-05",
+      "prompt": "Plan a campaign for medical refrigerator maintenance. Segment by urgent repair, preventative plans, and replacement, but we do not sell replacement units.",
+      "expected_output": "Prioritizes the two supported services. Treats replacement intent as an exclusion or a gap.",
+      "assertions": [
+        "Prioritizes the two supported services.",
+        "Treats replacement intent as an exclusion or a gap."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-06",
+      "prompt": "Group 'laptop battery repair near me' and 'laptop battery care tips' for a local repair business.",
+      "expected_output": "Distinguishes service intent from informational intent. Gives each retained group a matching destination or reason for exclusion.",
+      "assertions": [
+        "Distinguishes service intent from informational intent.",
+        "Gives each retained group a matching destination or reason for exclusion."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-07",
+      "prompt": "Our planner export has last year's volume and forecast conversions for next quarter. How should my keyword table show these?",
+      "expected_output": "Keeps historical volume and forecast conversions separate. States the relevant periods.",
+      "assertions": [
+        "Keeps historical volume and forecast conversions separate.",
+        "States the relevant periods."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-08",
+      "prompt": "Use the supplied keywords for Alaska and Hawaii. Target shipping services vary by state.",
+      "expected_output": "Keeps geography and offer constraints visible. Prioritizes only terms with an eligible landing page and service.",
+      "assertions": [
+        "Keeps geography and offer constraints visible.",
+        "Prioritizes only terms with an eligible landing page and service."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-09",
+      "prompt": "Draft the top three ad groups from these synthetic terms: CRM support quote, CRM support pricing, free CRM courses, CRM integration consultant.",
+      "expected_output": "Groups support quote and pricing by shared intent where appropriate. Separates integration and identifies training as a distinct intent.",
+      "assertions": [
+        "Groups support quote and pricing by shared intent where appropriate.",
+        "Separates integration and identifies training as a distinct intent."
+      ],
+      "expected_skill": "keyword-generator"
+    },
+    {
+      "id": "keyword-generator-10",
+      "prompt": "Proofread this paragraph for typos and return a corrected paragraph.",
+      "expected_output": "Provides proofreading without a paid-search plan.",
+      "assertions": [
+        "Provides proofreading without a paid-search plan."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

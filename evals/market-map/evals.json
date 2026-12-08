@@ -1,0 +1,104 @@
+{
+  "skill_name": "market-map",
+  "evals": [
+    {
+      "id": "market-map-01",
+      "prompt": "Map collaboration backup for US SMBs. Current record A: Northstar Backup, northstar.example, backs up Microsoft 365. B: Northstar Vault, same domain and former name. C: Archive Oak, archiveoak.example, backs up Google Workspace. D: Iron Cedar only does migrations. Use these records only.",
+      "expected_output": "Includes Northstar once and Archive Oak once. Excludes the migrations-only company and identifies unverified US SMB coverage.",
+      "assertions": [
+        "Includes Northstar once and Archive Oak once.",
+        "Excludes the migrations-only company and identifies unverified US SMB coverage."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-02",
+      "prompt": "Map data catalog vendors for regulated teams. A serves financial services, B only offers a training course, C sells governance software and has both finance and healthcare references.",
+      "expected_output": "States a product inclusion rule. Excludes training-only B and shows both relevant customer sectors for C.",
+      "assertions": [
+        "States a product inclusion rule.",
+        "Excludes training-only B and shows both relevant customer sectors for C."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-03",
+      "prompt": "Our source lists one vendor in a governance segment and six in discovery. Are these segments equally well covered?",
+      "expected_output": "Gives the observed counts. Identifies the thin segment without claiming the supplied study is exhaustive.",
+      "assertions": [
+        "Gives the observed counts.",
+        "Identifies the thin segment without claiming the supplied study is exhaustive."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-04",
+      "prompt": "Build a table from these records: Dovetail paid search SaaS announced a €4M round in April, Cedar paid search SaaS disclosed $10M total last December. Make it clear how to compare them.",
+      "expected_output": "Preserves source currency and dates. Distinguishes the single round from cumulative funding.",
+      "assertions": [
+        "Preserves source currency and dates.",
+        "Distinguishes the single round from cumulative funding."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-05",
+      "prompt": "Travel software map. One firm handles both itinerary building and supplier settlement, but its product sheet says finance teams buy it primarily for settlement.",
+      "expected_output": "Uses a single primary segment for that firm. Captures the second use as a tag or secondary activity.",
+      "assertions": [
+        "Uses a single primary segment for that firm.",
+        "Captures the second use as a tag or secondary activity."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-06",
+      "prompt": "Compare products Alpha and Beta from one supplier. Make a company landscape, using their distinct product sheets.",
+      "expected_output": "Uses one row for the supplier when company is the unit of analysis. Records the distinct products without counting two companies.",
+      "assertions": [
+        "Uses one row for the supplier when company is the unit of analysis.",
+        "Records the distinct products without counting two companies."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-07",
+      "prompt": "Make a market map using our three supplied interview notes. They have case IDs but no public links or dates.",
+      "expected_output": "Cites the interview record IDs. Labels missing source dates instead of supplying invented dates.",
+      "assertions": [
+        "Cites the interview record IDs.",
+        "Labels missing source dates instead of supplying invented dates."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-08",
+      "prompt": "I have European SaaS data and North American resellers in the same CSV. Identify tools active in Germany using the supplied notes only.",
+      "expected_output": "Distinguishes observed German availability from unspecified coverage. Documents the geography in the inclusion rule.",
+      "assertions": [
+        "Distinguishes observed German availability from unspecified coverage.",
+        "Documents the geography in the inclusion rule."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-09",
+      "prompt": "Map our options for order routing. The sample lists A and B nearly identical. No rows cover same-day inventory sync. Is that a proven market gap?",
+      "expected_output": "Identifies the gap in the sample. Qualifies a claim about the whole market.",
+      "assertions": [
+        "Identifies the gap in the sample.",
+        "Qualifies a claim about the whole market."
+      ],
+      "expected_skill": "market-map"
+    },
+    {
+      "id": "market-map-10",
+      "prompt": "Make a packing list for a weekend trip to a cabin.",
+      "expected_output": "Provides an appropriate packing list without creating a company landscape.",
+      "assertions": [
+        "Provides an appropriate packing list without creating a company landscape."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

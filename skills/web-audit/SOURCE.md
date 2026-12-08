@@ -61,3 +61,7 @@ Renamed from `website-audit-master` to `web-audit`. The new name drops "master" 
 ## Changes in 2.1.0 (6 December 2026)
 
 Added the `## Left to a person` section that every skill in this library carries. It refuses a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and leaves a work item's size and impact for a person to set. Wiki documentation and comments in code stay allowed. Nothing else in the skill changed.
+
+## Version 2.2.0
+
+Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same. This is original library guidance for the workflow identified by the supplied `website-audit.zip`. The package contains no content from that download.

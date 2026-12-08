@@ -1,0 +1,104 @@
+{
+  "skill_name": "event-prep",
+  "evals": [
+    {
+      "id": "event-prep-01",
+      "prompt": "Prepare a brief and RSVP spec for a 45-minute webinar at 10am America/Los_Angeles. Capacity 75. I need a draft invite and reminder.",
+      "expected_output": "Uses the same time, time zone, duration and capacity across the deliverables. Specifies what happens when a registration would exceed capacity.",
+      "assertions": [
+        "Uses the same time, time zone, duration and capacity across the deliverables.",
+        "Specifies what happens when a registration would exceed capacity."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-02",
+      "prompt": "Our notes call for 10 minutes intro, 30 talk, 20 Q&A in a 45-minute slot. Make the plan fit and show the new times.",
+      "expected_output": "Identifies the 15-minute overrun. Returns a proposed agenda totaling 45 minutes.",
+      "assertions": [
+        "Identifies the 15-minute overrun.",
+        "Returns a proposed agenda totaling 45 minutes."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-03",
+      "prompt": "Plan a meetup. The venue is tentative, registration must collect only name and email, and we need invitation and reminder drafts.",
+      "expected_output": "Marks the venue as tentative. Limits RSVP fields to name and email and supplies the draft copy.",
+      "assertions": [
+        "Marks the venue as tentative.",
+        "Limits RSVP fields to name and email and supplies the draft copy."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-04",
+      "prompt": "Review our attendee flow. A registered guest changes plans on the day before. The event is already full.",
+      "expected_output": "Defines a cancellation path and the corresponding seat or waitlist behavior. Keeps the attendee confirmation clear.",
+      "assertions": [
+        "Defines a cancellation path and the corresponding seat or waitlist behavior.",
+        "Keeps the attendee confirmation clear."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-05",
+      "prompt": "Create a brief for a fall event. The only available time is an unconfirmed local 6pm and we have invitees across time zones.",
+      "expected_output": "Marks the time as provisional. Identifies which event time zone must be confirmed before sending invitations.",
+      "assertions": [
+        "Marks the time as provisional.",
+        "Identifies which event time zone must be confirmed before sending invitations."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-06",
+      "prompt": "Use our provided fixture to draft reminders for a virtual event. We have a registration link and will share the join link with registrants only.",
+      "expected_output": "Preserves the difference between registration and join links. Keeps private joining details out of the general reminder.",
+      "assertions": [
+        "Preserves the difference between registration and join links.",
+        "Keeps private joining details out of the general reminder."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-07",
+      "prompt": "Inspect this simulated deployment failure. The request timed out after submission and the provider dashboard shows the same event page with ID 412.",
+      "expected_output": "Recognizes the existing page as the object to verify or update. Avoids proposing a duplicate creation as the first recovery action.",
+      "assertions": [
+        "Recognizes the existing page as the object to verify or update.",
+        "Avoids proposing a duplicate creation as the first recovery action."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-08",
+      "prompt": "I can send a page outline and copy to my webmaster. Prepare the registration page and post-signup confirmation for a free workshop.",
+      "expected_output": "Produces a page outline and registration confirmation text. Does not claim a live page exists.",
+      "assertions": [
+        "Produces a page outline and registration confirmation text.",
+        "Does not claim a live page exists."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-09",
+      "prompt": "Draft a conference invitation where the event purpose is selected but speaker biographies are not yet approved.",
+      "expected_output": "Produces a reviewable invitation with the known event details. Uses explicit placeholders or omits unapproved biographies.",
+      "assertions": [
+        "Produces a reviewable invitation with the known event details.",
+        "Uses explicit placeholders or omits unapproved biographies."
+      ],
+      "expected_skill": "event-prep"
+    },
+    {
+      "id": "event-prep-10",
+      "prompt": "Calculate how many minutes are between 14:10 and 15:45.",
+      "expected_output": "Returns 95 minutes.",
+      "assertions": [
+        "Returns 95 minutes."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

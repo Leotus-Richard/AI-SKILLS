@@ -56,6 +56,69 @@
       "contentSha256": "f9beed5109913cee1198d806a500a9bf9943d7e798f843fa6428d1a22b12f8e2"
     },
     {
+      "name": "account-outreach",
+      "version": "1.0.0",
+      "description": "Draft a personalized prospecting sequence for a named account or buyer. Use for cold outbound, a sales follow-up sequence, or coordinated email, social, and call drafts grounded in account evidence.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "account-profiles",
+        "voice-profile"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied account-outreach.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Drafts a multichannel outreach sequence with evidence-based personalization, distinct follow-up purposes, and an appropriate next step.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/account-outreach",
+      "fileCount": 3,
+      "uncompressedBytes": 14746,
+      "contentSha256": "1250665131b3074d66f70d1b5dc72c58d473cef41b2b76fe7944c186944af245"
+    },
+    {
+      "name": "account-profiles",
+      "version": "1.0.0",
+      "description": "Prepare a sourced briefing on one company before an account review, discovery call, sales meeting, or partnership discussion. Resolve which organization the user means, summarize its business and recent changes, and add internal relationship context when the user supplies it or permits access.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "workplace-evidence"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied account-profiles.zip identified the workflow and supplies no bundled content.",
+        "urls": [
+          "https://www.sec.gov/search-filings"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Produces a single-account brief that disambiguates the company, attributes dated facts, and keeps optional relationship evidence within its permitted audience.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/account-profiles",
+      "fileCount": 3,
+      "uncompressedBytes": 15225,
+      "contentSha256": "651c6df767d352f19471303d443ead9d218cd93915d277f87aad7b85cefc7673"
+    },
+    {
       "name": "adversarial-review",
       "aliases": [
         "interrogate"
@@ -281,6 +344,34 @@
       "contentSha256": "970dce2e1f96fc7859f3539ed1f6f73c6832a988faf0d07f16d29019d40a78ed"
     },
     {
+      "name": "brand-reputation",
+      "version": "1.0.0",
+      "description": "Assess how a named brand is perceived in reviews, social discussion, and press over a defined period. Use for reputation monitoring, recurring complaint themes, sentiment comparisons, or an evidence-based assessment of emerging issues.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied brand-reputation.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Summarizes reputation using deduplicated, time-bounded evidence and distinguishes recurring themes, allegations, and coverage gaps.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/brand-reputation",
+      "fileCount": 3,
+      "uncompressedBytes": 14747,
+      "contentSha256": "67e05126e7e4fea840f9f97944b7e207c915ea0a4fad9792698d527b409da99c"
+    },
+    {
       "name": "bug-report",
       "version": "1.1.0",
       "description": "Use when filing, drafting or tidying a bug report or issue for a defect: write a summary of the bug, steps to reproduce it, the expected behavior, the environment, screenshots and additional notes, from what was actually observed.",
@@ -439,6 +530,64 @@
       "contentSha256": "c119de58489c6d0318c1ff4f30cd4628997de94aec643c0eea2739f0e664e1c1"
     },
     {
+      "name": "competitive-intelligence",
+      "version": "1.0.0",
+      "description": "Track meaningful changes in named competitors' products, pricing, positioning, or partnerships. Use for a competitor monitoring brief, a comparison against a dated baseline, or a requested recurring competitor watch.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied competitive-intelligence.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Produces a dated competitive baseline and evidence-linked change report, with repeatable monitoring when requested and supported.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/competitive-intelligence",
+      "fileCount": 3,
+      "uncompressedBytes": 15161,
+      "contentSha256": "b518787286921d50efd2ca7ca24d5985158ff331c9ea4dcfe5a6ef03e669cc5d"
+    },
+    {
+      "name": "content-creation",
+      "version": "1.0.0",
+      "description": "Draft external marketing content for a blog, social post, or newsletter. Use for campaign copy, headlines, email subjects, and calls to action. Target the requested channel and ground claims in product, customer, or campaign evidence.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "web-marketing-pages"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied content-creation.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Drafts channel-specific external marketing copy with substantiated claims, a clear audience action and reviewable evidence gaps.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/content-creation",
+      "fileCount": 3,
+      "uncompressedBytes": 14905,
+      "contentSha256": "51db44514df55beddd038ecf09e0dcf8feb725d54430b061a2e2df12489f734a"
+    },
+    {
       "name": "create-verification-skill",
       "version": "3.3.0",
       "description": "Generate and execute a project-local verification skill for a local app; not remote deployment or installation.",
@@ -509,6 +658,36 @@
       "fileCount": 9,
       "uncompressedBytes": 36608,
       "contentSha256": "43002337ce5b93fa555bb1e57cfe823037b45d2fd98f57483f01f15b6c2e792d"
+    },
+    {
+      "name": "customer-demo",
+      "version": "1.0.0",
+      "description": "Prepare a targeted product demonstration for a named customer or buying team. Use for a demo agenda, talk track, product scenes, discovery questions, or objection handling tied to account evidence.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [
+        "account-profiles"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied customer-demo.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Produces a customer-specific demo script with timed scenes, supported capability claims, audience questions, and explicit contingencies.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/customer-demo",
+      "fileCount": 3,
+      "uncompressedBytes": 14695,
+      "contentSha256": "4afd04e902b6b81dd4991dcea318e93d6b767a1b3ad2b617ddae3824a80b44e6"
     },
     {
       "name": "dark-code-audit",
@@ -1067,6 +1246,34 @@
       "contentSha256": "aadf038092ee3c1a6a7851dfe7da1a1a51aabe4898fed367b53e5b723be92bef"
     },
     {
+      "name": "event-prep",
+      "version": "1.0.0",
+      "description": "Prepare a webinar, meetup, or customer event with an event brief, registration page or RSVP specification, and invitation and reminder drafts. Use for event launch prep and optionally carry out expressly requested calendar or page publishing actions when supported.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied event-prep.zip identified the workflow and supplies no bundled content.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Produces a consistent event brief, RSVP specification and invitation drafts, with verified calendar or publishing results when requested and supported.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/event-prep",
+      "fileCount": 3,
+      "uncompressedBytes": 15055,
+      "contentSha256": "9be9b981c274330dc4808ade4a1e66be3938fad0e0e5b3f5d206931814d3fb9b"
+    },
+    {
       "name": "evidence-grounded-investigation",
       "version": "1.1.0",
       "description": "Use to test draft claims against primary evidence across systems, reconcile conflicting sources and size new work against verified prior art.",
@@ -1377,6 +1584,36 @@
       "contentSha256": "b4bbfd186084ba74c10c48075af73f5b237686c91447d07e8aab541d07c20832"
     },
     {
+      "name": "keyword-generator",
+      "version": "1.0.0",
+      "description": "Build a paid-search keyword plan with intent-based ad groups, exclusions, and suitable landing pages. Use for search campaign keyword research, competitor ad observations, or prioritizing queries from a supplied keyword dataset.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied keyword-generator.zip identified the workflow and supplies no bundled content.",
+        "urls": [
+          "https://support.google.com/google-ads/answer/7337243"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Turns buyer intent and available planner data into prioritized ad groups, landing-page targets, and reviewed exclusions.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/keyword-generator",
+      "fileCount": 3,
+      "uncompressedBytes": 15065,
+      "contentSha256": "d41a98774d2d2633a9a590ccf57b7e26ff527e09f229230ea6e6926c29878904"
+    },
+    {
       "name": "maintain-verification-skill",
       "version": "3.3.0",
       "description": "Refresh an existing local verification skill and feature map against observed app behavior.",
@@ -1441,6 +1678,36 @@
       "fileCount": 4,
       "uncompressedBytes": 15424,
       "contentSha256": "b339b351c0df6c09f916e2f1ca4bc9edd82f58b46d373ae0c0aece333393f585"
+    },
+    {
+      "name": "market-map",
+      "version": "1.0.0",
+      "description": "Map a market landscape by identifying companies, grouping them by how they serve buyers, and producing a sourced comparison table. Use for an industry scan, vendor landscape, ecosystem overview, or a market segmentation brief.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied market-map.zip identified the workflow and supplies no bundled content.",
+        "urls": [
+          "https://www.sec.gov/search-filings"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Builds a reproducible market map with explicit inclusion rules, deduplicated organizations, comparable segments, and dated evidence.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/market-map",
+      "fileCount": 3,
+      "uncompressedBytes": 14999,
+      "contentSha256": "b5f3c8186096913acb964209f83c7a6a802eeffb6dd83cfd4199352df66d912b"
     },
     {
       "name": "math-in-markdown",
@@ -3724,6 +3991,37 @@
       "contentSha256": "4efbd070b1468d7774966889739ecbee9732ab6f4083f8aa18e0af242f06c4d7"
     },
     {
+      "name": "store-performance-review",
+      "version": "1.0.0",
+      "description": "Review the performance of an online store across orders, refunds, fulfillment costs, marketing spend, and inventory. Use for a weekly ecommerce operating review, explaining a revenue or margin change, or reconciling acquisition metrics across store and ad reports.",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "requires": [],
+      "related": [],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original AI-SKILLS implementation. The supplied store-performance-review.zip identified the workflow and supplies no bundled content.",
+        "urls": [
+          "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report",
+          "https://support.google.com/analytics/answer/12923437"
+        ]
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-07",
+          "expectedBehavior": "Reconciles ecommerce results to store records, computes auditable margin and acquisition metrics, and identifies decision-relevant data gaps.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/store-performance-review",
+      "fileCount": 3,
+      "uncompressedBytes": 15835,
+      "contentSha256": "8ef846bec9037c5bd30272111043e5116e335ea18bb296f52587aab9ed10dc01"
+    },
+    {
       "name": "technical-program-management",
       "aliases": [
         "tpm"
@@ -4024,8 +4322,8 @@
       "aliases": [
         "website-audit-master"
       ],
-      "version": "2.1.0",
-      "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a tiered 5-pillar, 20-point full-stack rubric (plus a fast 12-point Quick Credibility & Copy mode) backed by a deterministic static HTML/CSS/tokens/llms.txt script. Use whenever the user asks to audit, review, critique, score, or diagnose a website, asks why a site looks cheap, generic, or AI-generated, asks why a site is not converting, or wants a pre-launch check for StoryBrand copy, dark-mode WCAG contrast, forms/wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO/ChatGPT readiness. Do NOT use for greenfield page builds (use web-marketing-pages), post-build visual steering only (use web-visual-polish), or standalone brand-token creation (use web-brand-tokens).",
+      "version": "2.2.0",
+      "description": "Audit websites, homepages, landing pages, sales pages, Astro/React/HTML/CSS repos, screenshots, or web copy against a 20-point full-stack rubric or a 12-point Quick Credibility & Copy rubric backed by a static HTML/CSS/tokens/llms.txt script. Use to score or diagnose cheap, generic, or AI-generated designs, conversion, launch readiness, StoryBrand copy, dark-mode WCAG contrast, forms and wizards, mobile ergonomics, Core Web Vitals, ethical/privacy UX, or AEO readiness. Also covers competitor positioning and distribution when requested in a marketing website audit. For greenfield page builds use web-marketing-pages, for post-build visual steering use web-visual-polish, and for brand tokens use web-brand-tokens.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
@@ -4081,12 +4379,18 @@
           "date": "2026-12-06",
           "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
           "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-07",
+          "expectedBehavior": "Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same.",
+          "version": "2.2.0"
         }
       ],
       "path": "skills/web-audit",
       "fileCount": 7,
-      "uncompressedBytes": 118489,
-      "contentSha256": "d896d178165b7a8063b8657a1be35d50c6b9d465226e409443dec3afcb5cd051"
+      "uncompressedBytes": 119702,
+      "contentSha256": "b0ea086228420d80815940bf1ea5ee84159144fd99ee66341aabda73a58a6b41"
     },
     {
       "name": "web-brand-tokens",
@@ -4565,8 +4869,8 @@
       "aliases": [
         "premium-web-craft-polish"
       ],
-      "version": "2.1.0",
-      "description": "Elevate and refine an already-built website, landing page, or web app through post-build visual polish, editorial art direction, Linear-grade micro-interactions, and named steering verbs (ban-ai-slop, polish, typeset, bolder, quieter, distill, delight, harden). Use when the user asks to polish an existing or AI-built site, remove AI/default-shadcn slop, make a UI bolder or quieter, upgrade typography or editorial grid rhythm, fix alignment/spacing/contrast details, or add refined hover/menu/drawer micro-interactions. Do NOT use for greenfield StoryBrand copywriting or full site builds (use web-marketing-pages), scored 12-pt/20-pt site audits (use web-audit), initial BRAND.md/token creation (use web-brand-tokens), form/wizard/dashboard ARIA engineering (use web-ui-patterns), CWV/image compression (use web-performance), or AEO/llms.txt setup (use web-ai-discoverability).",
+      "version": "2.2.0",
+      "description": "Refine an existing website, landing page, or web app with visual polish, editorial art direction, or hover/menu/drawer micro-interactions. Use for AI/default-shadcn cleanup, bolder or quieter design, typography, grid rhythm, spacing, alignment or contrast, and competitor visual reference boards. Uses the steering verbs ban-ai-slop, polish, typeset, bolder, quieter, distill, delight and harden. For greenfield copy or page builds use web-marketing-pages, scored audits use web-audit, initial brand tokens use web-brand-tokens, component accessibility use web-ui-patterns, CWV or image compression use web-performance, and AEO or llms.txt use web-ai-discoverability.",
       "category": "design-and-formatting",
       "license": "Apache-2.0",
       "requires": [],
@@ -4616,12 +4920,18 @@
           "date": "2026-12-06",
           "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged.",
           "version": "2.1.0"
+        },
+        {
+          "bump": "minor",
+          "date": "2026-12-07",
+          "expectedBehavior": "Adds a competitor visual reference board with sourced observations and original design directions. The existing polish and hardening workflows stay available.",
+          "version": "2.2.0"
         }
       ],
       "path": "skills/web-visual-polish",
       "fileCount": 6,
-      "uncompressedBytes": 58710,
-      "contentSha256": "387d89c434dbace85f95b043d86f370f383a048f545af66fffdfe4fe43187958"
+      "uncompressedBytes": 60018,
+      "contentSha256": "11bed252048ee63ed2a33994ad06ae1f85758db1dec0c4a57d3592f08eb22e36"
     },
     {
       "name": "wiki-synthesis",

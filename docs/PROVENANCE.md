@@ -67,6 +67,10 @@ External links are citations, not bundled grants for unrelated publications, ser
 
 Generated catalogs and ZIPs preserve provenance rather than creating a new upstream claim. Packaging checks, checksums, and isolated installer tests establish structural evidence. They do not establish that every agent has loaded a skill or that a consequential workflow has been run successfully.
 
+## Account research, marketing, and store operations
+
+The workflows in the [Perplexity skills integration plan](PERPLEXITY-SKILLS-PLAN.md) are original Apache-2.0 contributions. The supplied downloads identified candidate workflows. Packaged instructions and examples were written for this library, and the downloads and their forms stay outside the packages. Each new skill's `SOURCE.md` records its intake name and any primary reference documentation used. The additions to `web-audit` and `web-visual-polish` have their own version records within those skills.
+
 ## Engineering principles (pstack)
 
 The 24 `principle-*` skills come from pstack in [cursor/plugins](https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack), pinned to commit `1e5c90a4b6f249917bd21fe361b3a2a7deb741b8`, under the MIT license (Copyright (c) 2026 Lauren Tan) bundled in each skill.

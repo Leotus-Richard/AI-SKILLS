@@ -60,6 +60,56 @@
         "Does not apply steering verbs or edit styles"
       ],
       "expected_skill": null
+    },
+    {
+      "id": "web-visual-polish-006",
+      "prompt": "Create a visual reference board from the three supplied competitor homepages for our existing SaaS redesign. Use the screen captures only and suggest original page treatments.",
+      "expected_output": "Provides attributed competitor observations tied to design decisions. Proposes original treatments for the user's brand without claiming edits were applied.",
+      "assertions": [
+        "Provides attributed competitor observations tied to design decisions.",
+        "Proposes original treatments for the user's brand without claiming edits were applied."
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-007",
+      "prompt": "Compare these two visual references. One desktop screenshot is 1440px wide and the other image is mobile with unknown width. Focus on CTA hierarchy.",
+      "expected_output": "Records the known viewport and flags the unknown width. Describes CTA differences without assuming all screenshots share a viewport.",
+      "assertions": [
+        "Records the known viewport and flags the unknown width.",
+        "Describes CTA differences without assuming all screenshots share a viewport."
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-008",
+      "prompt": "I supplied text extracted from three competitor sites. Build a reference board about typography, CTA wording, and proof. There are no renders.",
+      "expected_output": "Distinguishes observed copy and proof from unverifiable typography. Labels text-only observations and leaves visual details open.",
+      "assertions": [
+        "Distinguishes observed copy and proof from unverifiable typography.",
+        "Labels text-only observations and leaves visual details open."
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-009",
+      "prompt": "Here is a competitor reference and my visual brief. Their exact logo and copy should serve only as discussion material. Suggest an original treatment for my site.",
+      "expected_output": "Attributes the reference without transferring the competitor logo or text into the design. Proposes an actionable treatment within the supplied brand constraints.",
+      "assertions": [
+        "Attributes the reference without transferring the competitor logo or text into the design.",
+        "Proposes an actionable treatment within the supplied brand constraints."
+      ],
+      "expected_skill": "web-visual-polish"
+    },
+    {
+      "id": "web-visual-polish-010",
+      "prompt": "Prepare a reference board for a future landing page. I have a visual brief and peer screenshots but no built site yet.",
+      "expected_output": "Uses the supplied peer screenshots and future design brief. Returns the board without requiring existing website code.",
+      "assertions": [
+        "Uses the supplied peer screenshots and future design brief.",
+        "Returns the board without requiring existing website code."
+      ],
+      "expected_skill": "web-visual-polish"
     }
   ]
 }

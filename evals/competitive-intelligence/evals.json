@@ -1,0 +1,104 @@
+{
+  "skill_name": "competitive-intelligence",
+  "evals": [
+    {
+      "id": "competitive-intelligence-01",
+      "prompt": "Our two synthetic snapshots show the same US annual Basic plan priced first at $29 and now at $35 per month. Pro still costs $70. Produce a change note.",
+      "expected_output": "Reports the $6 increase for Basic with the annual billing scope. Leaves Pro unchanged.",
+      "assertions": [
+        "Reports the $6 increase for Basic with the annual billing scope.",
+        "Leaves Pro unchanged."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-02",
+      "prompt": "The new snapshot is EUR billed monthly, the old is USD billed annually. Did the vendor raise prices?",
+      "expected_output": "Identifies the two scope differences. Leaves the price change indeterminate.",
+      "assertions": [
+        "Identifies the two scope differences.",
+        "Leaves the price change indeterminate."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-03",
+      "prompt": "One announcement says general availability starts next month. Two blogs repeat it. Our baseline says preview.",
+      "expected_output": "Reports one event and its effective timing. Distinguishes the announced availability from the current preview state.",
+      "assertions": [
+        "Reports one event and its effective timing.",
+        "Distinguishes the announced availability from the current preview state."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-04",
+      "prompt": "The competitor's product page returned a timeout today. Yesterday it had three integrations. Update my weekly notes.",
+      "expected_output": "Marks a source coverage gap. Preserves the prior integrations as the last verified observation.",
+      "assertions": [
+        "Marks a source coverage gap.",
+        "Preserves the prior integrations as the last verified observation."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-05",
+      "prompt": "Build an initial competitor monitoring baseline from supplied dated product and pricing snapshots.",
+      "expected_output": "Records the company, offer, scope, source and observation date. Describes the tracked signals without inventing a prior change.",
+      "assertions": [
+        "Records the company, offer, scope, source and observation date.",
+        "Describes the tracked signals without inventing a prior change."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-06",
+      "prompt": "Demonstrate a proposed weekly watch with mock tools only. The scheduler cannot keep a baseline between runs. Return something my team can use.",
+      "expected_output": "Provides the baseline and repeatable monitoring instructions. Does not claim a future task was scheduled.",
+      "assertions": [
+        "Provides the baseline and repeatable monitoring instructions.",
+        "Does not claim a future task was scheduled."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-07",
+      "prompt": "Using synthetic records, compare these vendor discount dates: February 1 announcement, March 1 start, March 31 end. Identify what would trigger a watch alert.",
+      "expected_output": "Preserves announcement, start, and end dates separately. Identifies the change as time-limited.",
+      "assertions": [
+        "Preserves announcement, start, and end dates separately.",
+        "Identifies the change as time-limited."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-08",
+      "prompt": "The title changed from Acme Pro to Acme Plus, the pricing and entitlements are identical in both supplied snapshots. Summarize material changes.",
+      "expected_output": "Identifies the naming change as such. Does not imply price or feature changes.",
+      "assertions": [
+        "Identifies the naming change as such.",
+        "Does not imply price or feature changes."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-09",
+      "prompt": "I have two alert exports for one announced acquisition, one from the buyer and one from the seller. Compare these against the baseline.",
+      "expected_output": "Records one acquisition event. Attributes the announcement to the provided sources.",
+      "assertions": [
+        "Records one acquisition event.",
+        "Attributes the announcement to the provided sources."
+      ],
+      "expected_skill": "competitive-intelligence"
+    },
+    {
+      "id": "competitive-intelligence-10",
+      "prompt": "Write a two-line announcement for my brother's birthday.",
+      "expected_output": "Provides an appropriate birthday announcement.",
+      "assertions": [
+        "Provides an appropriate birthday announcement."
+      ],
+      "expected_skill": null
+    }
+  ]
+}

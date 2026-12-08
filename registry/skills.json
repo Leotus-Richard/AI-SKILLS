@@ -212,6 +212,51 @@
       "evaluations": []
     },
     {
+      "name": "account-outreach",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "related": [
+        "account-profiles",
+        "voice-profile"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied account-outreach.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Drafts a multichannel outreach sequence with evidence-based personalization, distinct follow-up purposes, and an appropriate next step."
+        }
+      ]
+    },
+    {
+      "name": "account-profiles",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "related": [
+        "workplace-evidence"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://www.sec.gov/search-filings"
+        ],
+        "notes": "Original AI-SKILLS implementation. The supplied account-profiles.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Produces a single-account brief that disambiguates the company, attributes dated facts, and keeps optional relationship evidence within its permitted audience."
+        }
+      ]
+    },
+    {
       "name": "adversarial-review",
       "aliases": [
         "interrogate"
@@ -403,6 +448,24 @@
       "evaluations": []
     },
     {
+      "name": "brand-reputation",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied brand-reputation.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Summarizes reputation using deduplicated, time-bounded evidence and distinguishes recurring themes, allegations, and coverage gaps."
+        }
+      ]
+    },
+    {
       "name": "bug-report",
       "category": "engineering-practice",
       "license": "Apache-2.0",
@@ -535,6 +598,45 @@
       "evaluations": []
     },
     {
+      "name": "competitive-intelligence",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied competitive-intelligence.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Produces a dated competitive baseline and evidence-linked change report, with repeatable monitoring when requested and supported."
+        }
+      ]
+    },
+    {
+      "name": "content-creation",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "related": [
+        "web-marketing-pages"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied content-creation.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Drafts channel-specific external marketing copy with substantiated claims, a clear audience action and reviewable evidence gaps."
+        }
+      ]
+    },
+    {
       "name": "create-verification-skill",
       "category": "engineering-practice",
       "license": "MIT",
@@ -597,6 +699,27 @@
         }
       ],
       "evaluations": []
+    },
+    {
+      "name": "customer-demo",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "related": [
+        "account-profiles"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied customer-demo.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Produces a customer-specific demo script with timed scenes, supported capability claims, audience questions, and explicit contingencies."
+        }
+      ]
     },
     {
       "name": "dark-code-audit",
@@ -1073,6 +1196,24 @@
       "evaluations": []
     },
     {
+      "name": "event-prep",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original AI-SKILLS implementation. The supplied event-prep.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Produces a consistent event brief, RSVP specification and invitation drafts, with verified calendar or publishing results when requested and supported."
+        }
+      ]
+    },
+    {
       "name": "evidence-grounded-investigation",
       "category": "workflow",
       "license": "Apache-2.0",
@@ -1333,6 +1474,26 @@
       "evaluations": []
     },
     {
+      "name": "keyword-generator",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://support.google.com/google-ads/answer/7337243"
+        ],
+        "notes": "Original AI-SKILLS implementation. The supplied keyword-generator.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Turns buyer intent and available planner data into prioritized ad groups, landing-page targets, and reviewed exclusions."
+        }
+      ]
+    },
+    {
       "name": "maintain-verification-skill",
       "category": "engineering-practice",
       "license": "MIT",
@@ -1390,6 +1551,26 @@
         }
       ],
       "evaluations": []
+    },
+    {
+      "name": "market-map",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://www.sec.gov/search-filings"
+        ],
+        "notes": "Original AI-SKILLS implementation. The supplied market-map.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Builds a reproducible market map with explicit inclusion rules, deduplicated organizations, comparable segments, and dated evidence."
+        }
+      ]
     },
     {
       "name": "math-in-markdown",
@@ -3383,6 +3564,27 @@
       "evaluations": []
     },
     {
+      "name": "store-performance-review",
+      "category": "workflow",
+      "license": "Apache-2.0",
+      "provenance": {
+        "kind": "original",
+        "urls": [
+          "https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/finances-report",
+          "https://support.google.com/analytics/answer/12923437"
+        ],
+        "notes": "Original AI-SKILLS implementation. The supplied store-performance-review.zip identified the workflow and supplies no bundled content."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-07",
+          "bump": "initial",
+          "expectedBehavior": "Reconciles ecommerce results to store records, computes auditable margin and acquisition metrics, and identifies decision-relevant data gaps."
+        }
+      ]
+    },
+    {
       "name": "technical-program-management",
       "aliases": [
         "tpm"
@@ -3685,6 +3887,12 @@
           "date": "2026-12-06",
           "bump": "minor",
           "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "bump": "minor",
+          "expectedBehavior": "Adds an optional sourced competitor positioning and distribution review after the action plan. The 12- and 20-point scoring rubrics stay the same."
         }
       ],
       "evaluations": []
@@ -4158,6 +4366,12 @@
           "date": "2026-12-06",
           "bump": "minor",
           "expectedBehavior": "Adds the 'Left to a person' section. The skill refuses to write a changelog or a comment on a pull request, keeps emails and Teams chat messages as drafts the person sends, and does not set or change a work item's size or impact. Wiki documentation and comments in code stay allowed. Its own output is unchanged."
+        },
+        {
+          "version": "2.2.0",
+          "date": "2026-12-07",
+          "bump": "minor",
+          "expectedBehavior": "Adds a competitor visual reference board with sourced observations and original design directions. The existing polish and hardening workflows stay available."
         }
       ],
       "evaluations": []

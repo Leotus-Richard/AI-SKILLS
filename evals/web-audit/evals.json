@@ -63,6 +63,56 @@
         "Does not produce a 12-point or 20-point scorecard"
       ],
       "expected_skill": null
+    },
+    {
+      "id": "web-audit-006",
+      "prompt": "Audit our marketing page and append a comparison against two supplied competitor pages for the same buyer. One is a pricing page and the other is a support article.",
+      "expected_output": "Keeps the standard scorecard and priorities. Reports the noncomparable page type and cites evidence in the added comparison.",
+      "assertions": [
+        "Keeps the standard scorecard and priorities.",
+        "Reports the noncomparable page type and cites evidence in the added comparison."
+      ],
+      "expected_skill": "web-audit"
+    },
+    {
+      "id": "web-audit-007",
+      "prompt": "Audit this landing page and find distribution opportunities. The supplied trade community has three buyer discussions of the exact routing issue. We have zero analytics.",
+      "expected_output": "Names the buyer question and cites the provided discussions. Recommends a context-appropriate content idea without estimating traffic or conversion lift.",
+      "assertions": [
+        "Names the buyer question and cites the provided discussions.",
+        "Recommends a context-appropriate content idea without estimating traffic or conversion lift."
+      ],
+      "expected_skill": "web-audit"
+    },
+    {
+      "id": "web-audit-008",
+      "prompt": "Competitors make incompatible claims about AI accuracy, and two supplied marketing snapshots conflict. Add positioning recommendations to my website audit.",
+      "expected_output": "Attributes the claims and flags the conflict. Proposes a testable own-site change without asserting the competitor claims are verified.",
+      "assertions": [
+        "Attributes the claims and flags the conflict.",
+        "Proposes a testable own-site change without asserting the competitor claims are verified."
+      ],
+      "expected_skill": "web-audit"
+    },
+    {
+      "id": "web-audit-009",
+      "prompt": "Do a 12-point credibility audit on the attached static screenshot. Leave competitor research outside this task.",
+      "expected_output": "Keeps the quick audit and the existing score count. Reports screenshot limits without adding a competitor review.",
+      "assertions": [
+        "Keeps the quick audit and the existing score count.",
+        "Reports screenshot limits without adding a competitor review."
+      ],
+      "expected_skill": "web-audit"
+    },
+    {
+      "id": "web-audit-010",
+      "prompt": "Review positioning and distribution across the supplied page notes as part of a full launch audit. The only competitor URL available returns a login page.",
+      "expected_output": "Gives a 20-point audit with unavailable observations identified as such. Reports the competitor coverage gap and preserves the main scoring rubric.",
+      "assertions": [
+        "Gives a 20-point audit with unavailable observations identified as such.",
+        "Reports the competitor coverage gap and preserves the main scoring rubric."
+      ],
+      "expected_skill": "web-audit"
     }
   ]
 }

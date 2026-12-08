@@ -1,0 +1,104 @@
+{
+  "skill_name": "customer-demo",
+  "evals": [
+    {
+      "id": "customer-demo-01",
+      "prompt": "Plan a 25-minute demo for warehouse operations and IT. We can show stock alerts today. ERP write-back is on the roadmap.",
+      "expected_output": "Builds a timeboxed run of show that fits 25 minutes. Clearly labels ERP write-back as planned.",
+      "assertions": [
+        "Builds a timeboxed run of show that fits 25 minutes.",
+        "Clearly labels ERP write-back as planned."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-02",
+      "prompt": "Show two workflows to the purchasing team. They care about approval speed, but we do not know their baseline.",
+      "expected_output": "Connects each scene to an approval question or outcome. Leaves the customer's savings unquantified or states the formula and missing baseline.",
+      "assertions": [
+        "Connects each scene to an approval question or outcome.",
+        "Leaves the customer's savings unquantified or states the formula and missing baseline."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-03",
+      "prompt": "An integration usually fails on guest Wi-Fi. Prepare a fallback for our live demo.",
+      "expected_output": "Includes a usable fallback for the failed integration. Identifies a recording or mock as such if used.",
+      "assertions": [
+        "Includes a usable fallback for the failed integration.",
+        "Identifies a recording or mock as such if used."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-04",
+      "prompt": "Write a 20-minute script for a logistics buyer who cannot share live customer records.",
+      "expected_output": "Uses appropriately scoped sample data. Gives the audience an observable outcome for each scene.",
+      "assertions": [
+        "Uses appropriately scoped sample data.",
+        "Gives the audience an observable outcome for each scene."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-05",
+      "prompt": "Our old case study documents $10,000 saved by a 50-person team after 90 days. The prospect has five users. Add the proof to the demo.",
+      "expected_output": "Presents the case result with its conditions. Avoids promising the same savings to the prospect.",
+      "assertions": [
+        "Presents the case result with its conditions.",
+        "Avoids promising the same savings to the prospect."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-06",
+      "prompt": "The audience includes a screen reader user and a security lead. Make a 15-minute demo agenda for secure sharing.",
+      "expected_output": "Includes accessible demo preparation and a security-specific check or question. Fits the requested duration.",
+      "assertions": [
+        "Includes accessible demo preparation and a security-specific check or question.",
+        "Fits the requested duration."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-07",
+      "prompt": "We have ten features and only 12 minutes. The buyer asked how the tool prevents duplicate payments. Plan the demo.",
+      "expected_output": "Chooses scenes that answer the buyer's question. Allocates time for the result and questions within 12 minutes.",
+      "assertions": [
+        "Chooses scenes that answer the buyer's question.",
+        "Allocates time for the result and questions within 12 minutes."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-08",
+      "prompt": "The customer asks whether SSO supports their provider. Our docs only confirm SAML. Prepare an answer and a scene.",
+      "expected_output": "States the supported evidence precisely. Identifies the provider match as an open confirmation.",
+      "assertions": [
+        "States the supported evidence precisely.",
+        "Identifies the provider match as an open confirmation."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-09",
+      "prompt": "Write an opening for a demo where our notes suggest the audience wants a faster handoff, but they haven't confirmed it.",
+      "expected_output": "Frames faster handoff as something to verify. Includes a discovery prompt before presenting the workflow.",
+      "assertions": [
+        "Frames faster handoff as something to verify.",
+        "Includes a discovery prompt before presenting the workflow."
+      ],
+      "expected_skill": "customer-demo"
+    },
+    {
+      "id": "customer-demo-10",
+      "prompt": "What is the difference between standard and daylight time?",
+      "expected_output": "Explains the clock offset concept.",
+      "assertions": [
+        "Explains the clock offset concept."
+      ],
+      "expected_skill": null
+    }
+  ]
+}
