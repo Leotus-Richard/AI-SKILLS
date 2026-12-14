@@ -2,7 +2,7 @@
 
 Generated from canonical `skills/<name>/SKILL.md` files and `registry/skills.json`. Run `npm run catalog` after source changes.
 
-This repository contains **93 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
+This repository contains **94 skills**. Each Perplexity upload archive contains one skill with `SKILL.md` at its root, plus any skills it requires.
 
 ## design-and-formatting (14)
 
@@ -23,7 +23,7 @@ This repository contains **93 skills**. Each Perplexity upload archive contains 
 | [web-ui-patterns](../skills/web-ui-patterns/SKILL.md) | 2.1.0 | Apache-2.0 | Engineer accessible, ergonomic, and ethical interactive web UI patterns from scratch or during component refactoring. Use whenever the user asks to build or fix a web form, multi-step intake wizard, checkout/onboarding flow, accessible tabs, accordion, modal dialog, menu, tooltip, responsive data table, SaaS dashboard, activity timeline, pricing/comparison table, faceted filter bar, mobile bottom sheet/touch ergonomics, or GDPR/privacy cookie consent banner. Also use for ARIA keyboard maps, form validation/error summaries, dashboard data presentation, or anti-dark-pattern consent flows. Do NOT use for scored whole-site audits (use web-audit), marketing hero copywriting (use web-marketing-pages), brand token authoring (use web-brand-tokens), or Core Web Vitals image optimization (use web-performance). |
 | [web-visual-polish](../skills/web-visual-polish/SKILL.md) | 2.2.0 | Apache-2.0 | Refine an existing website, landing page, or web app with visual polish, editorial art direction, or hover/menu/drawer micro-interactions. Use for AI/default-shadcn cleanup, bolder or quieter design, typography, grid rhythm, spacing, alignment or contrast, and competitor visual reference boards. Uses the steering verbs ban-ai-slop, polish, typeset, bolder, quieter, distill, delight and harden. For greenfield copy or page builds use web-marketing-pages, scored audits use web-audit, initial brand tokens use web-brand-tokens, component accessibility use web-ui-patterns, CWV or image compression use web-performance, and AEO or llms.txt use web-ai-discoverability. |
 
-## engineering-practice (14)
+## engineering-practice (15)
 
 | Skill | Version | License | Description |
 | --- | --- | --- | --- |
@@ -38,6 +38,7 @@ This repository contains **93 skills**. Each Perplexity upload archive contains 
 | [how-it-works](../skills/how-it-works/SKILL.md) | 2.4.0 | MIT | Explain local subsystem behavior, ownership and runtime flow from the source code. Not for the history of why the code was written that way. |
 | [maintain-verification-skill](../skills/maintain-verification-skill/SKILL.md) | 3.3.0 | MIT | Refresh an existing local verification skill and feature map against observed app behavior. |
 | [negative-space-programming](../skills/negative-space-programming/SKILL.md) | 1.2.0 | Apache-2.0 | Use when code relies on optional values, loose data, state transitions, or implicit assumptions: enforce internal invariants with assertions that fail fast. Not for expected user or network errors. |
+| [performance-review](../skills/performance-review/SKILL.md) | 1.0.0 | Apache-2.0 | Use when reviewing code or diffs for performance bottlenecks: separates confirmed profiler evidence from static leads with verification commands. |
 | [prototype](../skills/prototype/SKILL.md) | 2.4.0 | MIT | Create a disposable local logic or UI prototype to settle a named design question; not production implementation. |
 | [pull-request](../skills/pull-request/SKILL.md) | 1.1.0 | Apache-2.0 | Use when opening, drafting or updating a pull request (PR) or merge request: write its title and description from the actual change, with what changed and why, the type of change, how to test it, how to validate the outcome, a checklist ticked only for what was done, and what is left for a future change. |
 | [retro](../skills/retro/SKILL.md) | 2.3.0 | MIT | Review a selected coding session for environment improvements using supplied local evidence; do not apply unrequested changes. |
@@ -179,6 +180,7 @@ A skill lists the skills it needs under `requires` in `registry/skills.json`, an
 - **how-it-works** optionally works with `deep-learning`.
 - **maintain-verification-skill** requires `create-verification-skill`; optional `commit-workflow`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill maintain-verification-skill --skill create-verification-skill`
 - **orchestrate** optionally works with `agent-workflow-graphs`, `agile-work-hierarchy`, `commit-workflow`, `decision-trail`.
+- **performance-review** requires `adversarial-review`, `principle-explain-the-number`; optional `dark-code-audit`, `dealing-with-ambiguity`, `how-it-works`, `principle-build-the-tool`, `principle-prove-it-works`, `web-performance`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill performance-review --skill adversarial-review --skill principle-explain-the-number`
 - **personas** optionally works with `adversarial-review`, `design-docs`.
 - **pretty-but-wrong-detector** requires `evidence-grounded-investigation`. Install with what it requires: `npx --yes skills@1.7.4 add Leotus-Richard/AI-SKILLS --skill pretty-but-wrong-detector --skill evidence-grounded-investigation`
 - **principle-attack-the-premise** optionally works with `principle-build-the-tool`, `principle-fix-root-causes`, `principle-make-the-smallest-change`, `principle-redesign-from-first-principles`.
@@ -270,6 +272,7 @@ Every live evaluation (`skill-eval.yml`) of each skill's current version, newest
 - **math-in-markdown** 3.1.0: not yet tested with a model
 - **negative-space-programming** 1.2.0: not yet tested with a model
 - **orchestrate** 2.4.0: not yet tested with a model
+- **performance-review** 1.0.0: not yet tested with a model
 - **personas** 1.2.0: not yet tested with a model
 - **pretty-but-wrong-detector** 1.1.0: not yet tested with a model
 - **principle-attack-the-premise** 2.3.0: not yet tested with a model
@@ -593,6 +596,10 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **2.1.0** (2026-11-30, minor): Names agile-work-hierarchy as this library's work-tracking skill, now listed as related, where the text used to name a work-tracking skill that is not in this library. Coordination behavior is unchanged.
 - **2.0.0** (2026-11-24, major): The shared references/local-execution-contract.md is removed. The limits that govern this skill are now a short list under Scope in SKILL.md: selected task only, local files only, no installs, commits, pushes or publishing on its own initiative, ask before destructive steps, bounded retries, and no claims it did not observe. Existing users: nothing else needs reading at task start. The contract's commit rules now belong to the commit-workflow skill, used when installed. The workflow is unchanged.
 - **1.0.0** (2026-11-24, initial): Task-scoped and local-only. Coordinate bounded multi-repository or independent workstreams with explicit ownership, real dependencies, handoff contracts and result verification. Use for authorized fan-out or local coordination briefs; not automatic cloud sessions, PR publication, autonomous approvals or session deletion.
+
+### performance-review
+
+- **1.0.0** (2026-12-13, initial): Performs a read-only, evidence-grounded performance code review across algorithmic, I/O/DB, memory, concurrency, and web frontend bottlenecks, separating Confirmed profiler/benchmark evidence from Inferred static leads, vetting measurement claims via principle-explain-the-number, and leaving files, changelogs, and PR comments untouched.
 
 ### personas
 
@@ -1076,6 +1083,7 @@ Newest first. Each entry states the expected behavior of that version; see [vers
 - **math-in-markdown**: user-supplied; user-supplied source with no independently verified URL.
 - **negative-space-programming**: original; user-supplied source with no independently verified URL.
 - **orchestrate**: user-supplied; user-supplied source with no independently verified URL.
+- **performance-review**: original; user-supplied source with no independently verified URL.
 - **personas**: adapted-upstream; <https://github.com/BittahCriminal/Chief-of-Staff/blob/a8619fe1f99f2651f3597ed17465f0543b8ba46b/skills/personas/SKILL.md>.
 - **pretty-but-wrong-detector**: user-supplied; user-supplied source with no independently verified URL.
 - **principle-attack-the-premise**: adapted-upstream; <https://github.com/cursor/plugins/blob/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack/skills/principle-attack-the-premise/SKILL.md>, <https://github.com/cursor/plugins/tree/1e5c90a4b6f249917bd21fe361b3a2a7deb741b8/pstack>.
