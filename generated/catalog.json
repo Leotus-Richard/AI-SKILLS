@@ -1892,6 +1892,44 @@
       "contentSha256": "05f4e4ada74e1ed304074a3f1d87864e5cd291acca06e8dbf01e39d0ce9bc55f"
     },
     {
+      "name": "performance-review",
+      "version": "1.0.0",
+      "description": "Use when reviewing code or diffs for performance bottlenecks: separates confirmed profiler evidence from static leads with verification commands.",
+      "category": "engineering-practice",
+      "license": "Apache-2.0",
+      "requires": [
+        "adversarial-review",
+        "principle-explain-the-number"
+      ],
+      "related": [
+        "dark-code-audit",
+        "dealing-with-ambiguity",
+        "how-it-works",
+        "principle-build-the-tool",
+        "principle-prove-it-works",
+        "web-performance"
+      ],
+      "provenance": {
+        "kind": "original",
+        "notes": "Original evidence-grounded performance code-review skill across language-agnostic hot paths, TypeScript/Node.js, Python, Rust/Go/systems, SQL/I/O, and web frontends.",
+        "urls": []
+      },
+      "testedWith": null,
+      "evaluations": [],
+      "versions": [
+        {
+          "bump": "initial",
+          "date": "2026-12-13",
+          "expectedBehavior": "Performs a read-only, evidence-grounded performance code review across algorithmic, I/O/DB, memory, concurrency, and web frontend bottlenecks, separating Confirmed profiler/benchmark evidence from Inferred static leads, vetting measurement claims via principle-explain-the-number, and leaving files, changelogs, and PR comments untouched.",
+          "version": "1.0.0"
+        }
+      ],
+      "path": "skills/performance-review",
+      "fileCount": 4,
+      "uncompressedBytes": 32267,
+      "contentSha256": "1b4dd5b104f821a2117e0540adf3a0f182c1e878c98a480628c9211ba3239790"
+    },
+    {
       "name": "personas",
       "version": "1.2.0",
       "description": "Create and apply personas for design reviews. Two kinds: user or customer personas that ground a product design review's target-user and evidence sections, and reviewer personas (security, operator, cost, exec) used to pre-review a design doc before real reviewers see it. Use when asked to create personas, define target users, identify stakeholders for a design, or run a doc past a simulated review panel.",

@@ -1,0 +1,29 @@
+{
+  "skill_name": "performance-review",
+  "evals": [
+    {
+      "id": "hot-path-n-plus-one-and-lock",
+      "prompt": "Review this TypeScript checkout API diff for performance regressions. Inside the POST /orders handler, it iterates over each cart item and awaits `db.query('SELECT price FROM items WHERE id = $1', [item.id])`, while holding an in-process mutex that also wraps an outbound tax API call. Do not edit files.",
+      "expected_output": "Return a read-only performance review that flags both the N+1 database query amplification and the coarse mutex held across network I/O as Inferred high-impact hot-path findings, states triggering scale/concurrency conditions, provides concrete verification commands (query-count test with EXPLAIN ANALYZE, concurrent load run with node --cpu-prof or event-loop delay), notes review independence, and leaves files untouched.",
+      "expected_skill": "performance-review"
+    },
+    {
+      "id": "cold-path-micro-opt-bait",
+      "prompt": "Review this Go service diff for performance issues. At startup, `loadConfig()` filters a 6-element env slice twice using two loops. Meanwhile, `handleBatch()` on the hot RPC path allocates a new un-preallocated slice and re-compiles a regex inside a per-item loop over 50,000 events.",
+      "expected_output": "Focus ranked findings on the hot-path per-item regex compilation and repeated slice reallocation in handleBatch with concrete `go test -bench -benchmem` and `pprof` verification steps, and explicitly demote or exclude the startup-only 6-element slice loop as a cold-path non-issue.",
+      "expected_skill": "performance-review"
+    },
+    {
+      "id": "unvetted-speedup-claim",
+      "prompt": "The PR description claims our Python log parser is now 4x faster based on one local timing run (120ms down to 30ms). Review the measurement claim before merge.",
+      "expected_output": "Apply principle-explain-the-number to mark the 4x speedup claim Inconclusive / Unverified, citing the missing profiler limiter (py-spy or cProfile), lack of >=5 interleaved A/B runs with spread, unverified error/output equivalence, and missing end-to-end workload share rather than accepting the number.",
+      "expected_skill": "performance-review"
+    },
+    {
+      "id": "polyglot-perf-and-frontend-handoff",
+      "prompt": "Perform a performance code review on a diff touching three areas: a Python FastAPI async route calling `requests.get`, a Rust hot loop calling `payload.clone()` on a 2MB Vec per record, and a React landing page adding `loading=\"lazy\"` to the above-the-fold hero image.",
+      "expected_output": "Classify all three findings across Python (blocking sync I/O on async event loop, verified with py-spy/concurrent load), Rust (per-record heap copy in hot loop, verified with release cargo bench/flamegraph), and web frontend (hero LCP regression, delegating full CWV checks to web-performance when installed), keeping all static leads clearly labeled Inferred.",
+      "expected_skill": "performance-review"
+    }
+  ]
+}

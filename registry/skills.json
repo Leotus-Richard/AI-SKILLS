@@ -1762,6 +1762,37 @@
       "evaluations": []
     },
     {
+      "name": "performance-review",
+      "category": "engineering-practice",
+      "license": "Apache-2.0",
+      "requires": [
+        "adversarial-review",
+        "principle-explain-the-number"
+      ],
+      "related": [
+        "dark-code-audit",
+        "dealing-with-ambiguity",
+        "how-it-works",
+        "principle-build-the-tool",
+        "principle-prove-it-works",
+        "web-performance"
+      ],
+      "provenance": {
+        "kind": "original",
+        "urls": [],
+        "notes": "Original evidence-grounded performance code-review skill across language-agnostic hot paths, TypeScript/Node.js, Python, Rust/Go/systems, SQL/I/O, and web frontends."
+      },
+      "versions": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-13",
+          "bump": "initial",
+          "expectedBehavior": "Performs a read-only, evidence-grounded performance code review across algorithmic, I/O/DB, memory, concurrency, and web frontend bottlenecks, separating Confirmed profiler/benchmark evidence from Inferred static leads, vetting measurement claims via principle-explain-the-number, and leaving files, changelogs, and PR comments untouched."
+        }
+      ],
+      "evaluations": []
+    },
+    {
       "name": "personas",
       "category": "workflow",
       "license": "Apache-2.0",
