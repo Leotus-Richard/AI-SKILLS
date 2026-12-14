@@ -97,4 +97,4 @@ When `web-performance` is installed, delegate detailed Core Web Vitals (LCP, INP
 
 ### Verification Commands
 - **Bundle inspection:** Project build stats / source-map explorer / Vite/Webpack bundle analyzer on a production build (`npm run build`).
-- **Runtime audit:** Lighthouse CLI (`npx lighthouse <url> --only-categories=performance`) or Playwright/DevTools Performance trace across ≥5 runs on production builds (not dev/HMR servers).
+- **Runtime audit:** Project-installed Lighthouse CLI (`lighthouse <url> --only-categories=performance`, without unpinned package downloads) or Playwright/DevTools Performance trace across ≥5 runs on production builds (not dev/HMR servers).
