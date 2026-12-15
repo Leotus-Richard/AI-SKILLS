@@ -1,5 +1,7 @@
 # Using skills together
 
+See [ten engineering workflows](WORKFLOWS.md) for examples of how to pass work between skills and agent profiles.
+
 Every skill installs and works by itself. Some also name other skills. The registry records three kinds of link, and the [catalog](CATALOG.md) lists them all.
 
 | Link | Meaning | Read more |
